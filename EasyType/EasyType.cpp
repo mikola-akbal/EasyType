@@ -1,10 +1,34 @@
 ﻿#include "framework.h"
 #include "EasyType.h"
+#include "UniqueInstance.h"
+#include "NotifyWindow.h"
+#include "TrayIcon.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\crt\crt.h"
 #include "..\units\executable\executable.h"
 #include "..\units\window.functions\window.functions.h"
+
+HINSTANCE InstanceHandle = null;
+
+static bool Initialize() {
+	crt_initialize();
+	errors_initialize();
+	if (!executable_initialize()) return false;
+	windows_initialize();
+
+	return true;
+}
+
+static proc Release() {
+	TrayIconRelease();
+	NotifyWindowRelease();
+	UniqueInstanceRelease();
+
+	windows_release();
+	executable_release();
+	errors_release();
+}
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 					 _In_opt_ HINSTANCE hPrevInstance,
@@ -14,12 +38,26 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	crt_initialize();
-	errors_initialize();
-	if (!executable_initialize()) return false;
-	windows_initialize();
+	InstanceHandle = hInstance;
 
-	error(L"Тестируем. Число = ");
+	do {
+		if (!Initialize()) break;
+
+		if (!UniqueInstanceAcquireMutex()) break;
+
+		if (!NotifyWindowCreate()) break;
+
+		if (!TrayIconCreate()) break;
+
+		MSG Message;
+		while (GetMessageW(&Message, nullptr, 0, 0))
+		{
+			TranslateMessage(&Message);
+			DispatchMessageW(&Message);
+		}
+	} while (0);
+
+	Release();
 
 	return 0;
 }

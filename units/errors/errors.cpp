@@ -63,8 +63,12 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 		wchar_t file_name[file_name_length];
 
 		file_name[0] = 0;
-		if(executable) if(!wchar_t_append(file_name, file_name_length, executable->path)) break;
-		if(!wchar_t_append(file_name, file_name_length, L".errors.txt")) break;
+		if (executable) {
+			if (!wchar_t_append(file_name, file_name_length, executable->folder)) break;
+			if (!wchar_t_append(file_name, file_name_length, executable->name_without_extension)) break;
+			if (!wchar_t_append(file_name, file_name_length, L".")) break;
+		}
+		if(!wchar_t_append(file_name, file_name_length, L"errors.txt")) break;
 
 		bool PlaceByteOrderMark = false;
 

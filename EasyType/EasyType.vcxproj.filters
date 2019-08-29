@@ -13,6 +13,18 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="NotifyWindow">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TrayIcon">
+      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UniqueInstance">
+      <UniqueIdentifier>{0eb075a3-49fa-4635-9645-b4f59c8868e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EasyType">
+      <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -24,13 +36,31 @@
     <ClInclude Include="Resource.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="NotifyWindow.h">
+      <Filter>NotifyWindow</Filter>
+    </ClInclude>
+    <ClInclude Include="TrayIcon.h">
+      <Filter>TrayIcon</Filter>
+    </ClInclude>
+    <ClInclude Include="UniqueInstance.h">
+      <Filter>UniqueInstance</Filter>
+    </ClInclude>
     <ClInclude Include="EasyType.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>EasyType</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="NotifyWindow.cpp">
+      <Filter>NotifyWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="TrayIcon.cpp">
+      <Filter>TrayIcon</Filter>
+    </ClCompile>
+    <ClCompile Include="UniqueInstance.cpp">
+      <Filter>UniqueInstance</Filter>
+    </ClCompile>
     <ClCompile Include="EasyType.cpp">
-      <Filter>Исходные файлы</Filter>
+      <Filter>EasyType</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
