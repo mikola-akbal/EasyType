@@ -80,6 +80,152 @@ convert_wchar_t_to_char(const wchar_t * input, char * output, const uint output_
 	return result;
 }
 
+proc
+normalize_char_to_utf8(char * string) {
+	uint index = 0;
+	while (string[index]) {
+		string[index] &= 0x7F;
+		/* For avoiding string break in case of symbol 0x80 - replace it with space */
+		if (!string[index]) string[index] = ' ';
+		index++;
+	}
+}
+
+bool
+convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint output_buffer_length) {
+	if (output_buffer_length == 0) {
+		if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - output_buffer_length == 0"); }
+		return false;
+	}
+
+	bool result = true;
+
+	/* input length in wchar_t symbols */
+	uint input_length = wcslen(input);
+
+	/* count of bytes already written to output */
+	uint output_length = 0;
+
+	for (uint index = 0; index < input_length; index++) {
+		wchar_t current = input[index];
+
+		uint32 code;
+
+		/* Regular */
+		if (current < 0xD800 || current > 0xDFFF) code = current;
+		/* Surrogate pair */
+		else {
+			uint16 high = current;
+
+			if (!(high >= 0xD800 && high <= 0xDBFF)) {
+				if (!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong high symbol of surrogate pair. high = ", high); }
+				result = false;
+				continue;
+			}
+
+			if (index + 1 >= input_length) {
+				if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - last surrogate symbol is corrupted"); }
+				result = false;
+				break;
+			}
+
+			uint16 low = input[index + 1];
+
+			if (!(low >= 0xDC00 && low <= 0xDFFF)) {
+				if (!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong low symbol of surrogate pair. low = ", low); }
+				result = false;
+				continue;
+			}
+
+			code = (((uint32)high - 0xD800) << 10) + (low - 0xDC00) + 0x10000;
+			index++;
+		}
+
+		/* Maximum code value from UTF-16 can be: 0x0010FFFF = 0000.0000.0001.0000.1111.1111.1111.1111
+		 * Только 21 младшие биты - значащие
+		*/
+
+		uint count;
+		if (code <= 0x0000007F) {
+			count = 1;
+		}
+		else if (code <= 0x000007FF) {
+			count = 2;
+		}
+		else if (code <= 0x0000FFFF) {
+			count = 3;
+		}
+		else {
+			count = 4;
+		}
+
+		if (output_length + count + 1 > output_buffer_length) {
+			if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - there is no more space in output buffer"); }
+			result = false;
+			break;
+		}
+
+		/*  | Байтов | Значащих бит | Схема                               |
+		    ---------------------------------------------------------------
+		    |   1    |       7      | 0xxxxxxx                            |
+			|   2    |      11      | 110xxxxx 10xxxxxx                   |
+		    |   3    |      16      | 1110xxxx 10xxxxxx 10xxxxxx          |
+		    |   4    |      21      | 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx |
+
+										byte0    byte1    byte2    byte3
+
+			Начать заполнение с младших битов номера символа,
+			поставив их в младшие биты последнего октета,
+			продолжить справа налево до первого октета.
+			Свободные биты первого октета, оставшиеся незадействованными,
+			заполнить нулями.
+		*/
+
+		if (count == 1) {
+			byte byte0 = (byte)code; /* Старший бит УЖЕ нулевой */
+
+			*((byte *)output + output_length++) = byte0;
+		}
+		else if (count == 2) {
+			byte byte1 = ((byte)code & 0x3F) | 0x80;
+			byte byte0 = ((byte)(code >> 6) & 0x1F) | 0xC0;
+
+			*((byte *)output + output_length++) = byte0;
+			*((byte *)output + output_length++) = byte1;
+		}
+		else if (count == 3) {
+			byte byte2 = ((byte)code & 0x3F) | 0x80;
+			byte byte1 = ((byte)(code >> 6)  & 0x3F) | 0x80;
+			byte byte0 = ((byte)(code >> 12) & 0x0F) | 0xE0;
+
+			*((byte *)output + output_length++) = byte0;
+			*((byte *)output + output_length++) = byte1;
+			*((byte *)output + output_length++) = byte2;
+		}
+		else { /* count == 4 */
+			byte byte3 = ((byte)code & 0x3F) | 0x80;
+			byte byte2 = ((byte)(code >> 6)  & 0x3F) | 0x80;
+			byte byte1 = ((byte)(code >> 12) & 0x3F) | 0x80;
+			byte byte0 = ((byte)(code >> 18) & 0x07) | 0xF0;
+
+			*((byte *)output + output_length++) = byte0;
+			*((byte *)output + output_length++) = byte1;
+			*((byte *)output + output_length++) = byte2;
+			*((byte *)output + output_length++) = byte3;
+		}
+	}
+
+	/* Place null-termination of UTF-8 string */
+	output[output_length] = 0;
+
+	return result;
+}
+
+uint
+utf8_length_in_bytes(const char * UTF8String) {
+	return strlen(UTF8String);
+}
+
 bool
 wchar_t_append(wchar_t * destination, const uint destination_buffer_length, const wchar_t * append){
 	uint destination_length = wcslen(destination);

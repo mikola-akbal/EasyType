@@ -9,7 +9,9 @@ enum symbol_encoding {
 	encoding_utf16_le,
 	encoding_microsoft_wchar_t = encoding_utf16_le,
 	/* char */
-	encoding_char
+	encoding_char,
+	/* UTF-8 */
+	encoding_utf8
 };
 
 /*	Converts from char (US-ASCII, 0x00 - 0x7F) to wchar_t.
@@ -29,6 +31,24 @@ bool convert_char_to_wchar_t(const char * input, wchar_t * output, const uint ou
 	Always (if output_buffer_length > 0) null-terminates output string.
 */
 bool convert_wchar_t_to_char(const wchar_t * input, char * output, const uint output_buffer_length);
+
+/*	Normalizes char string to UTF-8 (clearing bit 7 for all bytes in string).
+	Written correctly char string - with US-ASCII symbols (codes 0x00...0x7F) - is ready for using as UTF-8 string
+	without preparing. This function ensures that string is correct exactly.
+	Uncorrect symbol 0x80 is replaced by space - for avoiding string breaking.
+*/
+proc normalize_char_to_utf8(char * string);
+
+/*	Converts UTF-16 LE (Microsoft wchar_t) to UTF-8 string. output_buffer_length - in bytes.
+	If output buffer is not enough, converts so much symbols as possible, and returns false.
+	If corrupted surrogate pair found omits it, on finish returns false.
+	Always (if output_buffer_length > 0) null-terminates output string.
+*/
+bool convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint output_buffer_length);
+
+/* Возвращает длину строки UTF-8 в байтах
+*/
+uint utf8_length_in_bytes(const char * UTF8String);
 
 /*	Appends wchar_t string securely. Returns true if everything is OK.
 	If destination buffer is too small, appends much symbols as possible, and returns false.
