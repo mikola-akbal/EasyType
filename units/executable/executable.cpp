@@ -20,6 +20,8 @@ executable = null;
 #define path_buffer_length (4 * 1024)
 #define folder_buffer_length path_buffer_length
 #define name_buffer_length (512)
+#define extension_buffer_length name_buffer_length
+#define name_without_extension_buffer_length name_buffer_length
 
 bool
 executable_initialize(){
@@ -31,7 +33,9 @@ executable_initialize(){
 		const uint64 common_length = sizeof(executable_structure)
 									+ path_buffer_length * sizeof(wchar_t)
 									+ folder_buffer_length * sizeof(wchar_t)
-									+ name_buffer_length * sizeof(wchar_t);
+									+ name_buffer_length * sizeof(wchar_t)
+									+ extension_buffer_length * sizeof(wchar_t)
+									+ name_without_extension_buffer_length * sizeof(wchar_t);
 
 		byte * common = memory_allocate(common_length);
 		if(!common){
@@ -51,11 +55,19 @@ executable_initialize(){
 		offset += folder_buffer_length * sizeof(wchar_t);
 
 		executable->name = (wchar_t *)(common + offset);
-		/* offset += name_buffer_length * sizeof(wchar_t); */
+		offset += name_buffer_length * sizeof(wchar_t);
+
+		executable->extension = (wchar_t *)(common + offset);
+		offset += extension_buffer_length * sizeof(wchar_t);
+
+		executable->name_without_extension = (wchar_t *)(common + offset);
+		//offset += name_without_extension_buffer_length * sizeof(wchar_t);
 
 		/* executable->path[0] = 0; - no, because it will be filled by GetModuleFileNameW() */
 		executable->folder[0] = 0;
 		executable->name[0] = 0;
+		executable->extension[0] = 0;
+		executable->name_without_extension[0] = 0;
 
 		uint32 count = Windows::GetModuleFileNameW(null, executable->path, path_buffer_length);
 		if(!count){
@@ -88,6 +100,24 @@ executable_initialize(){
 
 		/* End folder after slash */
 		executable->folder[index + 1] = 0;
+
+		if (!wchar_t_append(executable->name_without_extension, name_without_extension_buffer_length, executable->name)) {
+			error("executable_initialize() - error in wchar_t_append() - 3");
+			break;
+		}
+
+		// Ищем последнюю точку в имени файла
+		wchar_t * LastDotPointer = wcsrchr(executable->name_without_extension, L'.');
+
+		// Если точка в имени файла присуцтвует
+		if (LastDotPointer) {
+			if (!wchar_t_append(executable->extension, extension_buffer_length, LastDotPointer)) {
+				error("executable_initialize() - error in wchar_t_append() - 4");
+				break;
+			}
+
+			*LastDotPointer = 0;
+		}
 
 		result = true;
 	} while(null);
