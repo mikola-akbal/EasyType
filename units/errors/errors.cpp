@@ -13,7 +13,6 @@ namespace Windows {
 #include "..\..\common\generic.h"
 #include "..\time\time.h"
 #include "..\strings\strings.h"
-#include "..\sueuf\sueuf.h"
 #include "..\files\files.h"
 #include "..\mutexes\mutexes.h"
 #include "..\executable\executable.h"
@@ -83,8 +82,8 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 
 		snprintf(buffer, buffer_length, "%04u.%02u.%02u %02u:%02u:%02u.%03u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, current_time.milliseconds);
 		buffer[buffer_length - 1] = 0;
-		normalize_char_to_sueuf(buffer);
-		if(!file_write(file, (byte *)buffer, (uint32)sueuf_length_in_bytes((sueuf *)buffer))) break;
+		normalize_char_to_utf8(buffer);
+		if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) break;
 
 		bool nested_break = false;
 		for(uint32 i = 0; i < count; i++){
@@ -92,19 +91,19 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 				const char * string = va_arg(strings, const char *);
 				buffer[0] = 0;
 				char_append(buffer, buffer_length, string);
-				normalize_char_to_sueuf(buffer);
-				if(!file_write(file, (byte *)buffer, (uint32)sueuf_length_in_bytes((sueuf *)buffer))) { nested_break = true; break; }
+				normalize_char_to_utf8(buffer);
+				if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) { nested_break = true; break; }
 			}
 			else if(encoding == encoding_microsoft_wchar_t){
 				const wchar_t * string = va_arg(strings, const wchar_t *);
-				convert_utf_16_le_to_sueuf(string, (sueuf *)buffer, buffer_length);
-				if(!file_write(file, (byte *)buffer, (uint32)sueuf_length_in_bytes((sueuf *)buffer))) { nested_break = true; break; }
+				convert_utf_16_le_to_utf8(string, (byte *)buffer, buffer_length);
+				if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) { nested_break = true; break; }
 			}
 		}
 		if(nested_break) break;
 
 		const char * new_line = "\r\n";
-		if(!file_write(file, (byte *)new_line, (uint32)sueuf_length_in_bytes((sueuf *)new_line))) break;
+		if(!file_write(file, (byte *)new_line, (uint32)utf8_length_in_bytes(new_line))) break;
 
 		break;
 	} while(true);
