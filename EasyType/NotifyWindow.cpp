@@ -1,4 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include "framework.h"
 
 #include "EasyType.h"
@@ -135,6 +134,11 @@ bool NotifyWindowCreate() {
 
 proc NotifyWindowRelease() {
 	TrayMenuRelease();
+
+	if (NotifyWindowHandle) {
+		DestroyWindow(NotifyWindowHandle);
+		NotifyWindowHandle = null;
+	}
 
 	if (WindowClassAtom) {
 		if (!UnregisterClassW(WindowClassName, InstanceHandle)) {

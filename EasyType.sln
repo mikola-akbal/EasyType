@@ -7,6 +7,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType", "EasyType\EasyTy
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{5B244703-4A75-4E94-8819-38548103CC45}"
 	ProjectSection(SolutionItems) = preProject
+		common\control.h = common\control.h
 		common\framework.h = common\framework.h
 		common\generic.h = common\generic.h
 		common\targetver.h = common\targetver.h
@@ -41,6 +42,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "window.functions", "units\window.functions\window.functions.vcxproj", "{33A69985-9BA8-4246-AEE0-760AA641212E}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Hook", "Hook\Hook.vcxproj", "{506E6008-117E-4F74-83C4-6DB0A63460C0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "HookController", "HookController\HookController.vcxproj", "{34967AFB-2236-42D7-8574-5A6595EE0AA4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -170,6 +173,14 @@ Global
 		{506E6008-117E-4F74-83C4-6DB0A63460C0}.Release|x64.Build.0 = Release|x64
 		{506E6008-117E-4F74-83C4-6DB0A63460C0}.Release|x86.ActiveCfg = Release|Win32
 		{506E6008-117E-4F74-83C4-6DB0A63460C0}.Release|x86.Build.0 = Release|Win32
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Debug|x64.ActiveCfg = Debug|x64
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Debug|x64.Build.0 = Debug|x64
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Debug|x86.ActiveCfg = Debug|Win32
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Debug|x86.Build.0 = Debug|Win32
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x64.ActiveCfg = Release|x64
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x64.Build.0 = Release|x64
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x86.ActiveCfg = Release|Win32
+		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
