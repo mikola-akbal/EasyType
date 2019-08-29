@@ -109,6 +109,9 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -165,6 +168,9 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="ControlWindow.h" />
@@ -183,9 +189,6 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="HookController.rc" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="HookController.ico" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\units\crt\crt.vcxproj">
@@ -212,6 +215,10 @@
     <ProjectReference Include="..\units\time\time.vcxproj">
       <Project>{85ec074b-3ed8-430a-a850-0ecba8154ee6}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="HookController32.ico" />
+    <Image Include="HookController64.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

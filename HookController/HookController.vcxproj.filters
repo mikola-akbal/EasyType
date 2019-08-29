@@ -69,7 +69,10 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="HookController.ico">
+    <Image Include="HookController32.ico">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="HookController64.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
