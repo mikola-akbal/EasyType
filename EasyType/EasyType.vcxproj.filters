@@ -25,6 +25,9 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ForegroundWindowChangeEvent">
+      <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -48,6 +51,9 @@
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
     </ClInclude>
+    <ClInclude Include="ForegroundWindowChangeEvent.h">
+      <Filter>ForegroundWindowChangeEvent</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -61,6 +67,9 @@
     </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
+    </ClCompile>
+    <ClCompile Include="ForegroundWindowChangeEvent.cpp">
+      <Filter>ForegroundWindowChangeEvent</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

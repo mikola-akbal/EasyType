@@ -164,6 +164,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.h" />
+    <ClInclude Include="ForegroundWindowChangeEvent.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
@@ -173,6 +174,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.cpp" />
+    <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
