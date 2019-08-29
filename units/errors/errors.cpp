@@ -66,8 +66,22 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 		if(executable) if(!wchar_t_append(file_name, file_name_length, executable->path)) break;
 		if(!wchar_t_append(file_name, file_name_length, L".errors.sueuf")) break;
 
+		bool PlaceByteOrderMark = false;
+
+		bool FileExists;
+		if (does_file_exist(file_name, &FileExists)) {
+			if (!FileExists) {
+				PlaceByteOrderMark = true;
+			}
+		}
+
 		file = file_open(file_name, access_write, share_read);
 		if(!file) break;
+
+		if (PlaceByteOrderMark) {
+			byte ByteOrderMark[3] = { 0xEF, 0xBB, 0xBF };
+			if (!file_write(file, ByteOrderMark, 3)) break;
+		}
 
 		if(!file_set_position(file, file_end, 0)) break;
 
