@@ -1,4 +1,5 @@
 #include "framework.h"
+#include "Hook.h"
 
 #include "..\common\generic.h"
 #include "..\units\errors\errors.h"
@@ -60,7 +61,12 @@ static proc EventProcedure(
 
 	CloseHandle(ProcessHandle);
 
-	//error_uint64("Wow64Process = ", (uint64)Wow64Process);
+	if (Wow64Process) {
+		HookBitness(32);
+	}
+	else {
+		HookBitness(64);
+	}
 
 	LastThreadId = idEventThread;
 }

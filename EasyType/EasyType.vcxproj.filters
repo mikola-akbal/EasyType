@@ -28,6 +28,9 @@
     <Filter Include="ForegroundWindowChangeEvent">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Hook">
+      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -54,6 +57,9 @@
     <ClInclude Include="ForegroundWindowChangeEvent.h">
       <Filter>ForegroundWindowChangeEvent</Filter>
     </ClInclude>
+    <ClInclude Include="Hook.h">
+      <Filter>Hook</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -70,6 +76,9 @@
     </ClCompile>
     <ClCompile Include="ForegroundWindowChangeEvent.cpp">
       <Filter>ForegroundWindowChangeEvent</Filter>
+    </ClCompile>
+    <ClCompile Include="Hook.cpp">
+      <Filter>Hook</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
