@@ -28,5 +28,6 @@ proc error_memory(const char * string, const byte * memory, const uint length);
 extern "C" proc error_errno();
 
 proc error_last();
+proc error_code(uint32 code);
 extern "C" proc error_wsa();
 proc error_common_dialog();

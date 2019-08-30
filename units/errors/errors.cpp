@@ -392,6 +392,12 @@ error_last(){
 	error_format_message(last_error);
 }
 
+proc
+error_code(uint32 code) {
+	error_uint64("error code = ", code);
+	error_format_message(code);
+}
+
 extern "C"
 proc
 error_wsa(){
