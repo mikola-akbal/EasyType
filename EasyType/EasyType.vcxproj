@@ -166,7 +166,7 @@
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="ForegroundWindowChangeEvent.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Hook.h" />
+    <ClInclude Include="KeyboardHook.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
@@ -176,7 +176,7 @@
   <ItemGroup>
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
-    <ClCompile Include="Hook.cpp" />
+    <ClCompile Include="KeyboardHook.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
@@ -196,6 +196,9 @@
     </ProjectReference>
     <ProjectReference Include="..\units\executable\executable.vcxproj">
       <Project>{08e0d63f-4505-4dca-8da6-4639d074a39f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\units\execute\execute.vcxproj">
+      <Project>{58969b50-f079-4de5-b4d2-648247e24b8c}</Project>
     </ProjectReference>
     <ProjectReference Include="..\units\files\files.vcxproj">
       <Project>{77363845-04df-4b5b-8413-0d2b4ff456b2}</Project>

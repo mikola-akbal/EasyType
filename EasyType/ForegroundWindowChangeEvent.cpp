@@ -1,5 +1,5 @@
 #include "framework.h"
-#include "Hook.h"
+#include "KeyboardHook.h"
 
 #include "..\common\generic.h"
 #include "..\units\errors\errors.h"
@@ -7,7 +7,7 @@
 static HWINEVENTHOOK EventHook = null;
 static DWORD LastThreadId = 0;
 
-static proc EventProcedure(
+static proc __stdcall EventProcedure(
 	HWINEVENTHOOK hWinEventHook,
 	DWORD event,
 	HWND hwnd,
@@ -62,10 +62,10 @@ static proc EventProcedure(
 	CloseHandle(ProcessHandle);
 
 	if (Wow64Process) {
-		HookBitness(32);
+		KeyboardHookBitness(32);
 	}
 	else {
-		HookBitness(64);
+		KeyboardHookBitness(64);
 	}
 
 	LastThreadId = idEventThread;

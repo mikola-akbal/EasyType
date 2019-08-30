@@ -4,6 +4,7 @@
 #include "NotifyWindow.h"
 #include "TrayIcon.h"
 #include "ForegroundWindowChangeEvent.h"
+#include "KeyboardHook.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\crt\crt.h"
@@ -22,10 +23,11 @@ static bool Initialize() {
 }
 
 static proc Release() {
+	ForegroundWindowChangeEventRelease();
+	KeyboardHookStop();
 	TrayIconRelease();
 	NotifyWindowRelease();
 	UniqueInstanceRelease();
-	ForegroundWindowChangeEventRelease();
 
 	windows_release();
 	executable_release();
@@ -50,6 +52,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		if (!NotifyWindowCreate()) break;
 
 		if (!TrayIconCreate()) break;
+
+		if (!KeyboardHookRun()) break;
 
 		if (!ForegroundWindowChangeEventListen()) break;
 
