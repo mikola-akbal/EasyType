@@ -13,10 +13,16 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="KeyboardLayoutSwitcher">
+      <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
       <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyboardLayoutSwitcher.h">
+      <Filter>KeyboardLayoutSwitcher</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -24,7 +30,7 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="KeyboardLayoutSwitcher.cpp">
-      <Filter>Исходные файлы</Filter>
+      <Filter>KeyboardLayoutSwitcher</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
