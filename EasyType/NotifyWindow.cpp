@@ -2,6 +2,7 @@
 
 #include "EasyType.h"
 #include "NotifyWindow.h"
+#include "AboutDialog.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
@@ -56,6 +57,12 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 				case IDCLOSE:
 				{
 					SendMessageW(hWnd, WM_CLOSE, 0, 0);
+					break;
+				}
+
+				case ID_MENU_ITEM_ABOUT:
+				{
+					AboutDialogShow();
 					break;
 				}
 

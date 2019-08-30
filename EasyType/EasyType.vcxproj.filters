@@ -31,6 +31,9 @@
     <Filter Include="KeyboardHook">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AboutDialog">
+      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -60,6 +63,9 @@
     <ClInclude Include="KeyboardHook.h">
       <Filter>KeyboardHook</Filter>
     </ClInclude>
+    <ClInclude Include="AboutDialog.h">
+      <Filter>AboutDialog</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -79,6 +85,9 @@
     </ClCompile>
     <ClCompile Include="KeyboardHook.cpp">
       <Filter>KeyboardHook</Filter>
+    </ClCompile>
+    <ClCompile Include="AboutDialog.cpp">
+      <Filter>AboutDialog</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

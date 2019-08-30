@@ -163,6 +163,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AboutDialog.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="ForegroundWindowChangeEvent.h" />
     <ClInclude Include="framework.h" />
@@ -174,6 +175,7 @@
     <ClInclude Include="UniqueInstance.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AboutDialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
     <ClCompile Include="KeyboardHook.cpp" />
