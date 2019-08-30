@@ -3,6 +3,7 @@
 
 #include "..\common\generic.h"
 #include "..\units\errors\errors.h"
+#include "..\units\window.functions\window.functions.h"
 
 static HWND DialogHandle = null;
 
@@ -13,6 +14,8 @@ static INT_PTR __stdcall DialogProcedure(HWND hDlg, UINT Message, WPARAM wParam,
 	{
 		case WM_INITDIALOG:
 		{
+			DialogHandle = hDlg;
+			window_set_standard_font(DialogHandle);
 			return (INT_PTR)TRUE;
 		}
 
@@ -41,7 +44,7 @@ proc AboutDialogShow() {
 		}
 	}
 	else {
-		DialogHandle = CreateDialogParamW(
+		HWND dialog_handle = CreateDialogParamW(
 			InstanceHandle,
 			MAKEINTRESOURCE(IDD_ABOUT),
 			null,
@@ -49,12 +52,12 @@ proc AboutDialogShow() {
 			0
 		);
 
-		if (!DialogHandle) {
+		if (!dialog_handle) {
 			error_last();
 			error("AboutDialogShow() - error in CreateDialogParamW()");
 			return;
 		}
 
-		ShowWindow(DialogHandle, SW_SHOW);
+		ShowWindow(dialog_handle, SW_SHOWNORMAL);
 	}
 }

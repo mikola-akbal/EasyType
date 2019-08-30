@@ -170,6 +170,7 @@
     <ClInclude Include="KeyboardHook.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="SettingsDialog.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TrayIcon.h" />
     <ClInclude Include="UniqueInstance.h" />
@@ -180,6 +181,7 @@
     <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
     <ClCompile Include="KeyboardHook.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
+    <ClCompile Include="SettingsDialog.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
   </ItemGroup>
