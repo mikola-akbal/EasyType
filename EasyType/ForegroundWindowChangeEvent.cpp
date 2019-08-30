@@ -44,6 +44,14 @@ static proc __stdcall EventProcedure(
 
 	HANDLE ProcessHandle = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, ProcessId);
 	if (!ProcessHandle) {
+		/* Иногда возникает эта ошибка
+		 * Видимо, доступ к каким-то системным процессам
+		 * Не записываем
+		*/
+		if (GetLastError() == ERROR_ACCESS_DENIED) {
+			return;
+		}
+
 		error_last();
 		error("EventProcedure() - error in OpenProcess()");
 		return;
