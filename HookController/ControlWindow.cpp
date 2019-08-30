@@ -5,7 +5,7 @@
 
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
-#include "..\common\control.h"
+#include "..\common\common.h"
 
 #if defined(_WIN64)
 	#define WindowClassName HookController64WindowClassName

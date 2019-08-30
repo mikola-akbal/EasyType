@@ -7,7 +7,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType", "EasyType\EasyTy
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{5B244703-4A75-4E94-8819-38548103CC45}"
 	ProjectSection(SolutionItems) = preProject
-		common\control.h = common\control.h
+		common\common.h = common\common.h
 		common\framework.h = common\framework.h
 		common\generic.h = common\generic.h
 		common\targetver.h = common\targetver.h

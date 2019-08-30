@@ -7,3 +7,7 @@
 
 #define WM_HOOK_CONTROLLER_HOOK (WM_APP + 22)
 #define WM_HOOK_CONTROLLER_UNHOOK (WM_APP + 24)
+
+#define EasyTypeRegistryRootKey (CurrentUser)
+#define EasyTypeRegistrySubKey (L"Software\\EmmiSoft\\EasyType")
+#define EasyTypeRegistrySwitchKeyValue (L"SwitchKey")

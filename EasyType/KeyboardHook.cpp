@@ -1,7 +1,7 @@
 #include "framework.h"
 
 #include "..\common\generic.h"
-#include "..\common\control.h"
+#include "..\common\common.h"
 #include "..\units\execute\execute.h"
 #include "..\units\errors\errors.h"
 

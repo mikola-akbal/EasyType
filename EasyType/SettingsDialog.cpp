@@ -2,20 +2,29 @@
 #include "EasyType.h"
 
 #include "..\common\generic.h"
+#include "..\common\common.h"
 #include "..\units\errors\errors.h"
+#include "..\units\registry\registry.h"
 #include "..\units\window.functions\window.functions.h"
 
 static HWND DialogHandle = null;
 
+static HWND GetComboBoxVirtualKeys() {
+	HWND Result = GetDlgItem(DialogHandle, IDCB_VIRTUAL_KEYS);
+	if (!Result) {
+		error_last();
+		error("SettingsDialog.GetComboBoxVirtualKeys() - error in GetDlgItem(IDCB_VIRTUAL_KEYS)");
+		return null;
+	}
+
+	return Result;
+}
+
 static proc Initialize() {
 	window_set_standard_font(DialogHandle);
 
-	HWND ComboBoxVirtualKeys = GetDlgItem(DialogHandle, IDCB_VIRTUAL_KEYS);
-	if (!ComboBoxVirtualKeys) {
-		error_last();
-		error("SettingsDialog.Initialize() - error in GetDlgItem(IDCB_VIRTUAL_KEYS)");
-		return;
-	}
+	HWND ComboBoxVirtualKeys = GetComboBoxVirtualKeys();
+	if (!ComboBoxVirtualKeys) return;
 
 	combo_box_add(ComboBoxVirtualKeys, L"Pause", VK_PAUSE);
 	combo_box_add(ComboBoxVirtualKeys, L"Scroll Lock", VK_SCROLL);
@@ -32,7 +41,23 @@ static proc Initialize() {
 	combo_box_add(ComboBoxVirtualKeys, L"F11", VK_F11);
 	combo_box_add(ComboBoxVirtualKeys, L"F12", VK_F12);
 
-	combo_box_set_current_value(ComboBoxVirtualKeys, VK_PAUSE);
+	uint32 SwitchKey;
+	if (registry_read_uint32(EasyTypeRegistryRootKey, EasyTypeRegistrySubKey, EasyTypeRegistrySwitchKeyValue, &SwitchKey)) {
+		combo_box_set_current_value(ComboBoxVirtualKeys, SwitchKey);
+	}
+	else {
+		combo_box_set_current_value(ComboBoxVirtualKeys, VK_PAUSE);
+	}
+}
+
+static proc SaveSettings() {
+	HWND ComboBoxVirtualKeys = GetComboBoxVirtualKeys();
+	if (!ComboBoxVirtualKeys) return;
+
+	uint32 CurrentValue;
+	if (!combo_box_get_current_value(ComboBoxVirtualKeys, &CurrentValue)) return;
+
+	registry_write_uint32(EasyTypeRegistryRootKey, EasyTypeRegistrySubKey, EasyTypeRegistrySwitchKeyValue, CurrentValue);
 }
 
 static INT_PTR __stdcall DialogProcedure(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam) {
@@ -50,7 +75,15 @@ static INT_PTR __stdcall DialogProcedure(HWND hDlg, UINT Message, WPARAM wParam,
 		case WM_COMMAND:
 		{
 			WORD Command = LOWORD(wParam);
-			if (Command == IDOK || Command == IDCANCEL)
+
+			if (Command == IDOK)
+			{
+				SaveSettings();
+				EndDialog(DialogHandle, Command);
+				DialogHandle = null;
+				return (INT_PTR)TRUE;
+			}
+			else if (Command == IDCANCEL)
 			{
 				EndDialog(DialogHandle, Command);
 				DialogHandle = null;

@@ -27,6 +27,16 @@ bool registry_read_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKe
 	do {
 		LSTATUS Result = RegOpenKeyExW(RootKey, SubKey, 0, KEY_QUERY_VALUE, &SubKeyHandle);
 		if (Result != ERROR_SUCCESS) {
+			/* Считаем эту ошибку типичной, и "не ошибкой"
+			 * Часто запрашиваем значения ключей, которые ещё не сохранены в реестре
+			 *
+			 * Сообщение об ошибке не записываем
+			*/
+			if (Result == ERROR_FILE_NOT_FOUND) {
+				FunctionResult = false;
+				break;
+			}
+
 			error_code(Result);
 			error("registry_read_uint32() - error in RegOpenKeyExW()");
 			FunctionResult = false;
@@ -38,6 +48,16 @@ bool registry_read_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKe
 		DWORD DataLength = sizeof(DWORD);
 		Result = RegQueryValueExW(SubKeyHandle, ValueName, null, &DataType, (byte*)&Data, &DataLength);
 		if (Result != ERROR_SUCCESS) {
+			/* Считаем эту ошибку типичной, и "не ошибкой"
+			 * Часто запрашиваем значения ключей, которые ещё не сохранены в реестре
+			 *
+			 * Сообщение об ошибке не записываем
+			*/
+			if (Result == ERROR_FILE_NOT_FOUND) {
+				FunctionResult = false;
+				break;
+			}
+
 			error_code(Result);
 			error("registry_read_uint32() - error in RegQueryValueExW()");
 			FunctionResult = false;
@@ -79,10 +99,10 @@ bool registry_write_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubK
 	HKEY SubKeyHandle = null;
 
 	do {
-		LSTATUS Result = RegOpenKeyExW(RootKey, SubKey, 0, KEY_SET_VALUE, &SubKeyHandle);
+		LSTATUS Result = RegCreateKeyExW(RootKey, SubKey, 0, null, REG_OPTION_NON_VOLATILE, KEY_CREATE_SUB_KEY | KEY_SET_VALUE, null, &SubKeyHandle, null);
 		if (Result != ERROR_SUCCESS) {
 			error_code(Result);
-			error("registry_write_uint32() - error in RegOpenKeyExW()");
+			error("registry_write_uint32() - error in RegCreateKeyExW()");
 			FunctionResult = false;
 			break;
 		}

@@ -10,6 +10,7 @@
 #include "..\units\crt\crt.h"
 #include "..\units\executable\executable.h"
 #include "..\units\window.functions\window.functions.h"
+#include "..\units\registry\registry.h"
 
 HINSTANCE InstanceHandle = null;
 

@@ -11,4 +11,4 @@ enum RootRegistryKey {
 };
 
 bool registry_read_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKey, const wchar_t * ValueName, uint32 * Value);
-bool registry_write_uint32(RootRegistryKey RootRegistryKey, const wchar_t* SubKey, const wchar_t* ValueName, const uint32 Value);
+bool registry_write_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKey, const wchar_t * ValueName, const uint32 Value);
