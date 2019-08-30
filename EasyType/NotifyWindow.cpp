@@ -34,6 +34,14 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 					break;
 				}
 
+				/* Если не сделать окном переднего плана,
+				 * менюшка не будет исчезать при клике вне её
+				*/
+				if (!SetForegroundWindow(NotifyWindowHandle)) {
+					error_last();
+					error("WindowProcedure() - error in SetForegroundWindow()");
+				}
+
 				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, NotifyWindowHandle, NULL);
 			}
 
