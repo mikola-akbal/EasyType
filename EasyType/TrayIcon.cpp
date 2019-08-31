@@ -6,10 +6,19 @@
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
 
-static NOTIFYICONDATAW TrayIconData;
+static GUID Guid = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
 static bool Created = false;
 
 bool TrayIconCreate() {
+	if (Created) return true;
+
+	if (CoCreateGuid(&Guid) != S_OK) {
+		error_last();
+		error("TrayIconCreate() - error in CoCreateGuid()");
+		return false;
+	}
+
+	NOTIFYICONDATAW TrayIconData;
 	memset(&TrayIconData, 0, sizeof(NOTIFYICONDATAW));
 
 	TrayIconData.cbSize = sizeof(NOTIFYICONDATAW);
@@ -19,14 +28,11 @@ bool TrayIconCreate() {
 	TrayIconData.uCallbackMessage = WM_NOTIFY_WINDOW_CALLBACK_MESSAGE;
 	TrayIconData.hIcon = LoadIcon(InstanceHandle, MAKEINTRESOURCE(IDI_EASYTYPE));
 
-	CoCreateGuid(&TrayIconData.guidItem);
+	memcpy(&TrayIconData.guidItem, &Guid, sizeof(GUID));
 
 	const wchar_t * Tip = L"EasyType";
 	TrayIconData.szTip[0] = 0;
 	wchar_t_append(TrayIconData.szTip, sizeof(TrayIconData.szTip) / sizeof(wchar_t), Tip);
-
-	TrayIconData.dwState = NIS_HIDDEN;
-	TrayIconData.dwStateMask = NIS_HIDDEN;
 
 	if (!Shell_NotifyIconW(NIM_ADD, &TrayIconData)) {
 		error_last();
@@ -40,14 +46,19 @@ bool TrayIconCreate() {
 }
 
 proc TrayIconRelease() {
-	if (Created) {
-		TrayIconData.uFlags = NIF_GUID;
+	if (!Created) return;
 
-		if (!Shell_NotifyIconW(NIM_DELETE, &TrayIconData)) {
-			error_last();
-			error("TrayIconRelease() - error in Shell_NotifyIconW(NIM_DELETE)");
-		}
+	NOTIFYICONDATAW TrayIconData;
+	memset(&TrayIconData, 0, sizeof(NOTIFYICONDATAW));
 
-		Created = false;
+	TrayIconData.cbSize = sizeof(NOTIFYICONDATAW);
+	TrayIconData.uFlags = NIF_GUID;
+	memcpy(&TrayIconData.guidItem, &Guid, sizeof(GUID));
+
+	if (!Shell_NotifyIconW(NIM_DELETE, &TrayIconData)) {
+		error_last();
+		error("TrayIconRelease() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}
+
+	Created = false;
 }
