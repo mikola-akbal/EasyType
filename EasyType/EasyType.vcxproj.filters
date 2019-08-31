@@ -100,4 +100,7 @@
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="Описание.txt" />
+  </ItemGroup>
 </Project>
