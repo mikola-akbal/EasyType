@@ -170,7 +170,6 @@
     <ClInclude Include="KeyboardHook.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
-    <ClInclude Include="SettingsDialog.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TrayIcon.h" />
     <ClInclude Include="UniqueInstance.h" />
@@ -181,7 +180,6 @@
     <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
     <ClCompile Include="KeyboardHook.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
-    <ClCompile Include="SettingsDialog.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
   </ItemGroup>
@@ -212,9 +210,6 @@
     </ProjectReference>
     <ProjectReference Include="..\units\mutexes\mutexes.vcxproj">
       <Project>{05801566-39f5-4d34-9447-ea34e7fbcd9a}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\units\registry\registry.vcxproj">
-      <Project>{b7b3586c-0f03-4128-a9f7-43aea5eec8c8}</Project>
     </ProjectReference>
     <ProjectReference Include="..\units\strings\strings.vcxproj">
       <Project>{c0ce08e3-e37d-4b69-9df8-5e2a26c71a69}</Project>

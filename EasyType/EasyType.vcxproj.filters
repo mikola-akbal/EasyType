@@ -34,9 +34,6 @@
     <Filter Include="AboutDialog">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
-    <Filter Include="SettingsDialog">
-      <UniqueIdentifier>{3542d14b-a949-4c16-be90-30a7e26e267f}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,9 +66,6 @@
     <ClInclude Include="AboutDialog.h">
       <Filter>AboutDialog</Filter>
     </ClInclude>
-    <ClInclude Include="SettingsDialog.h">
-      <Filter>SettingsDialog</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -94,9 +88,6 @@
     </ClCompile>
     <ClCompile Include="AboutDialog.cpp">
       <Filter>AboutDialog</Filter>
-    </ClCompile>
-    <ClCompile Include="SettingsDialog.cpp">
-      <Filter>SettingsDialog</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
