@@ -5,16 +5,16 @@
 #if defined(_WIN64)
 	#define HookLibraryFileName (L"Hook64.dll")
 	#define KeyboardProcedureName ("KeyboardLayoutSwitcher")
-	#define GetMessageProcedureName ("KeyboardLayoutSwitcher")
+	#define WindowProcedureName ("CaretColoring")
 #else
 	#define HookLibraryFileName (L"Hook32.dll")
 	#define KeyboardProcedureName ("_KeyboardLayoutSwitcher@12")
-	#define GetMessageProcedureName ("KeyboardLayoutSwitcher")
+	#define WindowProcedureName ("_CaretColoring@12")
 #endif
 
 HMODULE HookLibraryHandle = null;
 HOOKPROC KeyboardProcedure = null;
-HOOKPROC GetMessageProcedure = null;
+HOOKPROC WindowProcedure = null;
 
 bool HookLibraryLoad() {
 	if (HookLibraryHandle) return true;
@@ -33,10 +33,10 @@ bool HookLibraryLoad() {
 		return false;
 	}
 
-	GetMessageProcedure = (HOOKPROC)GetProcAddress(HookLibraryHandle, GetMessageProcedureName);
-	if (GetMessageProcedure == null) {
+	WindowProcedure = (HOOKPROC)GetProcAddress(HookLibraryHandle, WindowProcedureName);
+	if (WindowProcedure == null) {
 		error_last();
-		error("HookLibraryLoad() - error in GetProcAddress(HookLibraryHandle, ", GetMessageProcedureName, ")");
+		error("HookLibraryLoad() - error in GetProcAddress(HookLibraryHandle, ", WindowProcedureName, ")");
 		return false;
 	}
 

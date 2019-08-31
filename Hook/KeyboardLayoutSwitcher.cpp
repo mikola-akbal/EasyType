@@ -7,9 +7,9 @@ static HKL RussianRUHandle = null;
 static HKL UkrainianUAHandle = null;
 
 proc KeyboardLayoutSwitcherInitialize() {
-	EnglishUSHandle = LoadKeyboardLayoutW(L"00000409", 0);
-	RussianRUHandle = LoadKeyboardLayoutW(L"00000419", 0);
-	UkrainianUAHandle = LoadKeyboardLayoutW(L"00020422", 0);
+	EnglishUSHandle   = LoadKeyboardLayoutW(L"00000409", 0);
+	RussianRUHandle   = LoadKeyboardLayoutW(L"00000419", 0);
+	UkrainianUAHandle = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
 }
 
 extern "C"
@@ -33,7 +33,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконной процедурой
+			 * другими хуками и оконными процедурами
 			*/
 			return TRUE;
 		}
@@ -48,7 +48,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконной процедурой
+			 * другими хуками и оконными процедурами
 			*/
 			return TRUE;
 		}
@@ -63,7 +63,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконной процедурой
+			 * другими хуками и оконными процедурами
 			*/
 			return TRUE;
 		}
@@ -78,7 +78,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконной процедурой
+			 * другими хуками и оконными процедурами
 			*/
 			return TRUE;
 		}

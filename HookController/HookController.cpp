@@ -3,7 +3,7 @@
 #include "UniqueInstance.h"
 #include "ControlWindow.h"
 #include "KeyboardHook.h"
-#include "GetMessageHook.h"
+#include "WindowProcedureHook.h"
 #include "HookLibrary.h"
 
 #include "..\units\crt\crt.h"
@@ -24,7 +24,7 @@ static bool Initialize() {
 static proc Release() {
 	ControlWindowRelease();
 	KeyboardHookRelease();
-	GetMessageHookRelease();
+	WindowProcedureHookRelease();
 	HookLibraryRelease();
 	UniqueInstanceRelease();
 

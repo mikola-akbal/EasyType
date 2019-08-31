@@ -16,6 +16,9 @@
     <Filter Include="KeyboardLayoutSwitcher">
       <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="CaretColoring">
+      <UniqueIdentifier>{6a326744-df64-4b1c-aa1d-4eb9422c6c34}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -24,6 +27,9 @@
     <ClInclude Include="KeyboardLayoutSwitcher.h">
       <Filter>KeyboardLayoutSwitcher</Filter>
     </ClInclude>
+    <ClInclude Include="CaretColoring.h">
+      <Filter>CaretColoring</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -31,6 +37,9 @@
     </ClCompile>
     <ClCompile Include="KeyboardLayoutSwitcher.cpp">
       <Filter>KeyboardLayoutSwitcher</Filter>
+    </ClCompile>
+    <ClCompile Include="CaretColoring.cpp">
+      <Filter>CaretColoring</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
