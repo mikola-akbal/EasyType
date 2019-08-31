@@ -6,12 +6,19 @@
 #include "..\units\errors\errors.h"
 
 static uint8 CurrentBitness = 0;
+static bool Started = false;
 
 bool KeyboardHookRun() {
-	if (!execute(L"HookController64.exe")) return false;
-	if (!execute(L"HookController32.exe")) return false;
+	if (Started) return true;
 
-	return true;
+	bool Result = true;
+
+	if (!execute(L"HookController64.exe")) { Result = false; }
+	if (!execute(L"HookController32.exe")) { Result = false; }
+
+	Started = true;
+
+	return Result;
 }
 
 static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Message) {
@@ -28,6 +35,8 @@ static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Mes
 }
 
 proc KeyboardHookStop() {
+	if (!Started) return;
+
 	if (!SendMessageToControlWindow(HookController64WindowClassName, WM_CLOSE)) {
 		error("KeyboardHookStop() - error in SendMessageToControlWindow(HookController64WindowClassName, WM_CLOSE)");
 	}
@@ -35,6 +44,8 @@ proc KeyboardHookStop() {
 	if (!SendMessageToControlWindow(HookController32WindowClassName, WM_CLOSE)) {
 		error("KeyboardHookStop() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_CLOSE)");
 	}
+
+	Started = false;
 }
 
 proc KeyboardHookBitness(uint8 Bitness) {
