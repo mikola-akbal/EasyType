@@ -23,6 +23,9 @@ static HWND GetComboBoxVirtualKeys() {
 static proc Initialize() {
 	window_set_standard_font(DialogHandle);
 
+	SendMessageW(DialogHandle, WM_SETICON, ICON_BIG, (LPARAM)ApplicationIcon);
+	SendMessageW(DialogHandle, WM_SETICON, ICON_SMALL, (LPARAM)ApplicationIcon);
+
 	HWND ComboBoxVirtualKeys = GetComboBoxVirtualKeys();
 	if (!ComboBoxVirtualKeys) return;
 

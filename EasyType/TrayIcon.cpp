@@ -26,7 +26,7 @@ bool TrayIconCreate() {
 	TrayIconData.uFlags = NIF_MESSAGE | NIF_ICON | NIF_GUID | NIF_TIP;
 
 	TrayIconData.uCallbackMessage = WM_NOTIFY_WINDOW_CALLBACK_MESSAGE;
-	TrayIconData.hIcon = LoadIcon(InstanceHandle, MAKEINTRESOURCE(IDI_EASYTYPE));
+	TrayIconData.hIcon = ApplicationIcon;
 
 	memcpy(&TrayIconData.guidItem, &Guid, sizeof(GUID));
 

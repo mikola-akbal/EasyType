@@ -14,11 +14,19 @@
 
 HINSTANCE InstanceHandle = null;
 
+HICON ApplicationIcon = null;
+
 static bool Initialize() {
 	crt_initialize();
 	errors_initialize();
 	if (!executable_initialize()) return false;
 	windows_initialize();
+
+	ApplicationIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_EASYTYPE));
+	if (!ApplicationIcon) {
+		error_last();
+		error("Initialize() - error in LoadIconW()");
+	}
 
 	return true;
 }
