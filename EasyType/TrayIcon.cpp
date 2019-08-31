@@ -19,17 +19,7 @@ bool TrayIconCreate() {
 	TrayIconData.uCallbackMessage = WM_NOTIFY_WINDOW_CALLBACK_MESSAGE;
 	TrayIconData.hIcon = LoadIcon(InstanceHandle, MAKEINTRESOURCE(IDI_EASYTYPE));
 
-	TrayIconData.guidItem.Data1 = (uint32)0x094b9e4d;
-	TrayIconData.guidItem.Data2 = (uint16)0x4b6f;
-	TrayIconData.guidItem.Data3 = (uint16)0x9acf;
-	TrayIconData.guidItem.Data4[0] = 0x39;
-	TrayIconData.guidItem.Data4[1] = 0x7b;
-	TrayIconData.guidItem.Data4[2] = 0x42;
-	TrayIconData.guidItem.Data4[3] = 0x21;
-	TrayIconData.guidItem.Data4[4] = 0x50;
-	TrayIconData.guidItem.Data4[5] = 0x3c;
-	TrayIconData.guidItem.Data4[6] = 0xb8;
-	TrayIconData.guidItem.Data4[7] = 0xf7;
+	CoCreateGuid(&TrayIconData.guidItem);
 
 	const wchar_t * Tip = L"EasyType";
 	TrayIconData.szTip[0] = 0;
@@ -51,6 +41,8 @@ bool TrayIconCreate() {
 
 proc TrayIconRelease() {
 	if (Created) {
+		TrayIconData.uFlags = NIF_GUID;
+
 		if (!Shell_NotifyIconW(NIM_DELETE, &TrayIconData)) {
 			error_last();
 			error("TrayIconRelease() - error in Shell_NotifyIconW(NIM_DELETE)");

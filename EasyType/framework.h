@@ -16,3 +16,4 @@
 
 #include <commctrl.h>
 #include <shellapi.h>
+#include <combaseapi.h>
