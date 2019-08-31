@@ -3,6 +3,8 @@
 #include "UniqueInstance.h"
 #include "ControlWindow.h"
 #include "KeyboardHook.h"
+#include "GetMessageHook.h"
+#include "HookLibrary.h"
 
 #include "..\units\crt\crt.h"
 #include "..\units\errors\errors.h"
@@ -22,6 +24,8 @@ static bool Initialize() {
 static proc Release() {
 	ControlWindowRelease();
 	KeyboardHookRelease();
+	GetMessageHookRelease();
+	HookLibraryRelease();
 	UniqueInstanceRelease();
 
 	executable_release();
@@ -42,6 +46,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		if (!Initialize()) break;
 
 		if (!UniqueInstanceAcquireMutex()) break;
+
+		if (!HookLibraryLoad()) break;
 
 		if (!ControlWindowCreate()) break;
 

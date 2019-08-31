@@ -25,6 +25,12 @@
     <Filter Include="KeyboardHook">
       <UniqueIdentifier>{73cc31d1-36d9-4775-99e9-7d42a0cb95c5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GetMessageHook">
+      <UniqueIdentifier>{f1ec1e17-766d-4c2c-b861-04b636ebc78e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HookLibrary">
+      <UniqueIdentifier>{61b47749-143a-4810-b1b8-5b5ee07b2295}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -48,6 +54,12 @@
     <ClInclude Include="KeyboardHook.h">
       <Filter>KeyboardHook</Filter>
     </ClInclude>
+    <ClInclude Include="GetMessageHook.h">
+      <Filter>GetMessageHook</Filter>
+    </ClInclude>
+    <ClInclude Include="HookLibrary.h">
+      <Filter>HookLibrary</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="UniqueInstance.cpp">
@@ -61,6 +73,12 @@
     </ClCompile>
     <ClCompile Include="KeyboardHook.cpp">
       <Filter>KeyboardHook</Filter>
+    </ClCompile>
+    <ClCompile Include="GetMessageHook.cpp">
+      <Filter>GetMessageHook</Filter>
+    </ClCompile>
+    <ClCompile Include="HookLibrary.cpp">
+      <Filter>HookLibrary</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

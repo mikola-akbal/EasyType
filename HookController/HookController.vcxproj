@@ -175,7 +175,9 @@
   <ItemGroup>
     <ClInclude Include="ControlWindow.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="GetMessageHook.h" />
     <ClInclude Include="HookController.h" />
+    <ClInclude Include="HookLibrary.h" />
     <ClInclude Include="KeyboardHook.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
@@ -183,7 +185,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ControlWindow.cpp" />
+    <ClCompile Include="GetMessageHook.cpp" />
     <ClCompile Include="HookController.cpp" />
+    <ClCompile Include="HookLibrary.cpp" />
     <ClCompile Include="KeyboardHook.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
   </ItemGroup>

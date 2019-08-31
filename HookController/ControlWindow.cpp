@@ -2,6 +2,7 @@
 
 #include "HookController.h"
 #include "KeyboardHook.h"
+#include "GetMessageHook.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
@@ -23,12 +24,14 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 		case WM_HOOK_CONTROLLER_HOOK:
 		{
 			KeyboardHookSet();
+			GetMessageHookSet();
 			break;
 		}
 
 		case WM_HOOK_CONTROLLER_UNHOOK:
 		{
 			KeyboardHookRelease();
+			GetMessageHookRelease();
 			break;
 		}
 
