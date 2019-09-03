@@ -180,6 +180,7 @@
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Keyboard.cpp" />
     <ClCompile Include="WindowProcedure.cpp" />
+    <ClCompile Include="WindowProcedureReturn.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\units\crt\crt.vcxproj">

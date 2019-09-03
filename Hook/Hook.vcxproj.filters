@@ -25,6 +25,9 @@
     <Filter Include="dllmain">
       <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="WindowProcedureReturn">
+      <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -49,6 +52,9 @@
     </ClCompile>
     <ClCompile Include="dllmain.cpp">
       <Filter>dllmain</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowProcedureReturn.cpp">
+      <Filter>WindowProcedureReturn</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

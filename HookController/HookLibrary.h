@@ -2,9 +2,11 @@
 
 #include "..\common\generic.h"
 
-extern HMODULE HookLibraryHandle;
-extern HOOKPROC KeyboardProcedure;
-extern HOOKPROC WindowProcedure;
-
 bool HookLibraryLoad();
 proc HookLibraryRelease();
+
+extern HMODULE HookLibraryHandle;
+
+extern HOOKPROC KeyboardProcedure;
+extern HOOKPROC WindowProcedure;
+extern HOOKPROC WindowProcedureReturn;
