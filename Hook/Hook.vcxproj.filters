@@ -22,6 +22,9 @@
     <Filter Include="WindowProcedure">
       <UniqueIdentifier>{bfd34099-b688-43ab-9ca0-8ef31bba357e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="dllmain">
+      <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -35,9 +38,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="dllmain.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="Caret.cpp">
       <Filter>Caret</Filter>
     </ClCompile>
@@ -46,6 +46,9 @@
     </ClCompile>
     <ClCompile Include="WindowProcedure.cpp">
       <Filter>WindowProcedure</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>dllmain</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

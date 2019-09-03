@@ -17,15 +17,19 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 			crt_initialize();
 			errors_initialize();
 			executable_initialize();
+
 			KeyboardInitialize();
+
 			break;
 		}
 
 		case DLL_PROCESS_DETACH:
 		{
 			CaretRelease();
+
 			executable_release();
 			errors_release();
+
 			break;
 		}
 	}
