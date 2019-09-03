@@ -57,3 +57,5 @@ bool window_set_text(HWND window, const wchar_t * string);
 proc window_enable(HWND window, const bool state);
 
 proc edit_set_text_limit(HWND edit, const uint32 limit);
+
+const char * get_window_message_mnemonic(uint32 Message);
