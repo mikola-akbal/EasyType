@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "KeyboardLayoutSwitcher.h"
+#include "Keyboard.h"
 
 #include "..\common\generic.h"
 #include "..\units\errors\errors.h"
@@ -57,7 +57,7 @@ static HBITMAP GetBitmap(uint32 Width, uint32 Height, uint32 Color) {
 	return Bitmap.Handle;
 }
 
-static proc SetCaret(HWND WindowHandle) {
+proc CaretSet(HWND WindowHandle) {
 	if (!WindowHandle) return;
 
 	HDC DeviceContext = null;
@@ -116,13 +116,13 @@ static proc SetCaret(HWND WindowHandle) {
 		HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
 
 		uint32 Color;
-		if (KeyboardLayout == KeyboardLayoutEnglishUS) {
+		if (KeyboardLayout == KeyboardLayouts.EnglishUS) {
 			Color = 0xFFD900;
 		}
-		else if (KeyboardLayout == KeyboardLayoutRussianRU) {
+		else if (KeyboardLayout == KeyboardLayouts.RussianRU) {
 			Color = 0xFF5AEF;
 		}
-		else if (KeyboardLayout == KeyboardLayoutUkrainianUA) {
+		else if (KeyboardLayout == KeyboardLayouts.UkrainianUA) {
 			Color = 0x0027FF;
 		}
 		else {
@@ -158,54 +158,13 @@ static proc SetCaret(HWND WindowHandle) {
 	}
 }
 
-proc CaretColoringRelease() {
+proc CaretRelease() {
 	if (!Bitmap.Handle) return;
 
 	if (!DeleteObject(Bitmap.Handle)) {
 		error_last();
-		error("CaretColoringRelease() - error in DeleteObject(Bitmap.Handle)");
+		error("CaretRelease() - error in DeleteObject(Bitmap.Handle)");
 	}
 
 	Bitmap.Handle = null;
-}
-
-extern "C"
-__declspec(dllexport)
-LRESULT
-CALLBACK
-CaretColoring(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
-	if (code < 0) {
-		return CallNextHookEx(NULL, code, wParam, lParam);
-	}
-
-	if (code == HC_ACTION) {
-		if (lParam) {
-			CWPSTRUCT * Structure = (CWPSTRUCT *)lParam;
-
-			switch (Structure->message) {
-				case WM_COMMAND:
-				{
-					/* HIWORD(wParam):
-					 * 0 - Menu
-					 * 1 - Accelerator
-					 * Control-defined notification code - Notification from child window
-					*/
-					switch (HIWORD(Structure->wParam)) {
-						case EN_SETFOCUS:
-						case EN_UPDATE:
-						{
-							/* lParam - Handle to the control window
-							*/
-							SetCaret((HWND)Structure->lParam);
-							break;
-						}
-					}
-
-					break;
-				}
-			}
-		}
-	}
-
-	return CallNextHookEx(NULL, code, wParam, lParam);
 }

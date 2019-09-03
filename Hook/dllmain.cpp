@@ -4,8 +4,8 @@
 #include "..\units\errors\errors.h"
 #include "..\units\executable\executable.h"
 
-#include "KeyboardLayoutSwitcher.h"
-#include "CaretColoring.h"
+#include "Keyboard.h"
+#include "Caret.h"
 
 BOOL APIENTRY DllMain( HMODULE hModule,
 					   DWORD ul_reason_for_call,
@@ -17,13 +17,13 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 			crt_initialize();
 			errors_initialize();
 			executable_initialize();
-			KeyboardLayoutSwitcherInitialize();
+			KeyboardInitialize();
 			break;
 		}
 
 		case DLL_PROCESS_DETACH:
 		{
-			CaretColoringRelease();
+			CaretRelease();
 			executable_release();
 			errors_release();
 			break;

@@ -4,12 +4,12 @@
 
 #if defined(_WIN64)
 	#define HookLibraryFileName (L"Hook64.dll")
-	#define KeyboardProcedureName ("KeyboardLayoutSwitcher")
-	#define WindowProcedureName ("CaretColoring")
+	#define KeyboardProcedureName ("KeyboardProcedure")
+	#define WindowProcedureName ("WindowProcedure")
 #else
 	#define HookLibraryFileName (L"Hook32.dll")
-	#define KeyboardProcedureName ("_KeyboardLayoutSwitcher@12")
-	#define WindowProcedureName ("_CaretColoring@12")
+	#define KeyboardProcedureName ("_KeyboardProcedure@12")
+	#define WindowProcedureName ("_WindowProcedure@12")
 #endif
 
 HMODULE HookLibraryHandle = null;

@@ -171,14 +171,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="CaretColoring.h" />
+    <ClInclude Include="Caret.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="KeyboardLayoutSwitcher.h" />
+    <ClInclude Include="Keyboard.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CaretColoring.cpp" />
+    <ClCompile Include="Caret.cpp" />
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="KeyboardLayoutSwitcher.cpp" />
+    <ClCompile Include="Keyboard.cpp" />
+    <ClCompile Include="WindowProcedure.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\units\crt\crt.vcxproj">
