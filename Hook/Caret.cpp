@@ -117,13 +117,13 @@ proc CaretSet(HWND WindowHandle) {
 
 		uint32 Color;
 		if (KeyboardLayout == KeyboardLayouts.EnglishUS) {
-			Color = 0xFFD900;
+			Color = 0xFFFF00;
 		}
 		else if (KeyboardLayout == KeyboardLayouts.RussianRU) {
-			Color = 0xFF5AEF;
+			Color = 0xFF61F0;
 		}
 		else if (KeyboardLayout == KeyboardLayouts.UkrainianUA) {
-			Color = 0x0027FF;
+			Color = 0x005F9F;
 		}
 		else {
 			Color = 0xFFFFFF;
