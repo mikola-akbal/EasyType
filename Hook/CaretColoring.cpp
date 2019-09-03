@@ -1,5 +1,7 @@
 #include "framework.h"
 
+#include "KeyboardLayoutSwitcher.h"
+
 #include "..\common\generic.h"
 #include "..\units\errors\errors.h"
 #include "..\units\memory\memory.h"
@@ -107,7 +109,25 @@ static proc SetCaret(HWND WindowHandle) {
 			Width = 5;
 		}
 
-		uint32 Color = 0xFFFF00; // yellow
+		/* Случаи ошибок в документации не указаны */
+		DWORD ThreadId = GetWindowThreadProcessId(WindowHandle, null);
+
+		/* Случаи ошибок в документации не указаны */
+		HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
+
+		uint32 Color;
+		if (KeyboardLayout == KeyboardLayoutEnglishUS) {
+			Color = 0xFFD900;
+		}
+		else if (KeyboardLayout == KeyboardLayoutRussianRU) {
+			Color = 0xFF5AEF;
+		}
+		else if (KeyboardLayout == KeyboardLayoutUkrainianUA) {
+			Color = 0x0027FF;
+		}
+		else {
+			Color = 0xFFFFFF;
+		}
 
 		HBITMAP Bitmap = GetBitmap(Width, Height, Color);
 		if (!Bitmap) {

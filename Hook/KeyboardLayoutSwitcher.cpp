@@ -2,14 +2,14 @@
 
 #include "..\common\generic.h"
 
-static HKL EnglishUSHandle = null;
-static HKL RussianRUHandle = null;
-static HKL UkrainianUAHandle = null;
+HKL KeyboardLayoutEnglishUS = null;
+HKL KeyboardLayoutRussianRU = null;
+HKL KeyboardLayoutUkrainianUA = null;
 
 proc KeyboardLayoutSwitcherInitialize() {
-	EnglishUSHandle   = LoadKeyboardLayoutW(L"00000409", 0);
-	RussianRUHandle   = LoadKeyboardLayoutW(L"00000419", 0);
-	UkrainianUAHandle = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
+	KeyboardLayoutEnglishUS   = LoadKeyboardLayoutW(L"00000409", 0);
+	KeyboardLayoutRussianRU   = LoadKeyboardLayoutW(L"00000419", 0);
+	KeyboardLayoutUkrainianUA = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
 }
 
 extern "C"
@@ -44,7 +44,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(EnglishUSHandle, 0);
+				ActivateKeyboardLayout(KeyboardLayoutEnglishUS, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
@@ -59,7 +59,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(RussianRUHandle, 0);
+				ActivateKeyboardLayout(KeyboardLayoutRussianRU, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
@@ -74,7 +74,7 @@ KeyboardLayoutSwitcher(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(UkrainianUAHandle, 0);
+				ActivateKeyboardLayout(KeyboardLayoutUkrainianUA, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
