@@ -120,7 +120,7 @@ proc CaretSet(HWND WindowHandle) {
 			Color = 0xFFFF00;
 		}
 		else if (KeyboardLayout == KeyboardLayouts.RussianRU) {
-			Color = 0xFF61F0;
+			Color = 0xFF48F3;
 		}
 		else if (KeyboardLayout == KeyboardLayouts.UkrainianUA) {
 			Color = 0x005F9F;
