@@ -179,6 +179,7 @@
     <ClCompile Include="Caret.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Keyboard.cpp" />
+    <ClCompile Include="KeyboardProcedure.cpp" />
     <ClCompile Include="WindowProcedure.cpp" />
     <ClCompile Include="WindowProcedureReturn.cpp" />
   </ItemGroup>

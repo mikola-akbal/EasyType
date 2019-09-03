@@ -16,9 +16,6 @@
     <Filter Include="Caret">
       <UniqueIdentifier>{6a326744-df64-4b1c-aa1d-4eb9422c6c34}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Keyboard">
-      <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="WindowProcedure">
       <UniqueIdentifier>{bfd34099-b688-43ab-9ca0-8ef31bba357e}</UniqueIdentifier>
     </Filter>
@@ -27,6 +24,12 @@
     </Filter>
     <Filter Include="WindowProcedureReturn">
       <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Keyboard">
+      <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KeyboardProcedure">
+      <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -44,9 +47,6 @@
     <ClCompile Include="Caret.cpp">
       <Filter>Caret</Filter>
     </ClCompile>
-    <ClCompile Include="Keyboard.cpp">
-      <Filter>Keyboard</Filter>
-    </ClCompile>
     <ClCompile Include="WindowProcedure.cpp">
       <Filter>WindowProcedure</Filter>
     </ClCompile>
@@ -55,6 +55,12 @@
     </ClCompile>
     <ClCompile Include="WindowProcedureReturn.cpp">
       <Filter>WindowProcedureReturn</Filter>
+    </ClCompile>
+    <ClCompile Include="Keyboard.cpp">
+      <Filter>Keyboard</Filter>
+    </ClCompile>
+    <ClCompile Include="KeyboardProcedure.cpp">
+      <Filter>KeyboardProcedure</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
