@@ -16,6 +16,12 @@ WindowProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			CWPSTRUCT * Structure = (CWPSTRUCT *)lParam;
 
 			switch (Structure->message) {
+				case WM_KILLFOCUS:
+				{
+					DestroyCaret();
+					break;
+				}
+
 				case WM_COMMAND:
 				{
 					/* HIWORD(wParam):
