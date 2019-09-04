@@ -31,5 +31,3 @@ proc error_last();
 proc error_code(uint32 code);
 extern "C" proc error_wsa();
 proc error_common_dialog();
-
-proc error_window_message_mnemonic(uint32 WindowMessage);
