@@ -9,4 +9,4 @@ proc NotifyWindowRelease();
 
 extern HWND NotifyWindowHandle;
 
-#define WM_NOTIFY_WINDOW_CALLBACK_MESSAGE (WM_APP + 12)
+#define WM_EASY_TYPE_CALLBACK_MESSAGE (WM_APP + 12)

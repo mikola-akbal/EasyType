@@ -2,7 +2,22 @@
 
 #include "Caret.h"
 
+#include "..\common\common.h"
+
 #include "..\units\errors\errors.h"
+
+static bool SendMessageToEasyTypeWindow(UINT Message) {
+	HWND EasyTypeWindow = FindWindowW(EasyTypeWindowClassName, null);
+	if (!EasyTypeWindow) {
+		error_last();
+		error(L"SendMessageToEasyTypeWindow() - не найдено окно с классом \"", EasyTypeWindowClassName, L"\"");
+		return false;
+	}
+
+	SendMessageW(EasyTypeWindow, Message, 0, 0);
+
+	return true;
+}
 
 extern "C"
 __declspec(dllexport)
@@ -21,6 +36,7 @@ WindowProcedureReturn(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				case WM_INPUTLANGCHANGE:
 				{
 					CaretSet(Structure->hwnd);
+					SendMessageToEasyTypeWindow(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
 					break;
 				}
 			}

@@ -3,7 +3,7 @@
 #include "UniqueInstance.h"
 #include "NotifyWindow.h"
 #include "TrayIcon.h"
-#include "ForegroundWindowChangeEvent.h"
+#include "Events.h"
 #include "KeyboardHook.h"
 
 #include "..\units\errors\errors.h"
@@ -28,11 +28,13 @@ static bool Initialize() {
 		error("Initialize() - error in LoadIconW()");
 	}
 
+	if (!TrayIconInitialize()) return false;
+
 	return true;
 }
 
 static proc Release() {
-	ForegroundWindowChangeEventRelease();
+	EventsRelease();
 	KeyboardHookStop();
 	TrayIconRelease();
 	NotifyWindowRelease();
@@ -64,7 +66,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!KeyboardHookRun()) break;
 
-		if (!ForegroundWindowChangeEventListen()) break;
+		if (!EventsListen()) break;
 
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))

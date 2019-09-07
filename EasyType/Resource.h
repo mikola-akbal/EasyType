@@ -7,6 +7,10 @@
 #define IDI_EASYTYPE                    107
 #define IDR_MAINFRAME                   128
 #define IDR_TRAYMENU                    129
+#define IDI_US                          131
+#define IDI_RUSSIA                      132
+#define IDI_UKRAINE                     133
+#define IDI_UNKNOWN                     134
 #define ID_MENU_ITEM_ABOUT              32772
 #define IDC_STATIC                      -1
 
@@ -15,7 +19,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        131
+#define _APS_NEXT_RESOURCE_VALUE        135
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1001
 #define _APS_NEXT_SYMED_VALUE           110

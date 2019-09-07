@@ -165,7 +165,7 @@
   <ItemGroup>
     <ClInclude Include="AboutDialog.h" />
     <ClInclude Include="EasyType.h" />
-    <ClInclude Include="ForegroundWindowChangeEvent.h" />
+    <ClInclude Include="Events.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="KeyboardHook.h" />
     <ClInclude Include="NotifyWindow.h" />
@@ -177,7 +177,7 @@
   <ItemGroup>
     <ClCompile Include="AboutDialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
-    <ClCompile Include="ForegroundWindowChangeEvent.cpp" />
+    <ClCompile Include="Events.cpp" />
     <ClCompile Include="KeyboardHook.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
@@ -188,6 +188,10 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="EasyType.ico" />
+    <Image Include="Russia.ico" />
+    <Image Include="Ukraine.ico" />
+    <Image Include="Unknown.ico" />
+    <Image Include="US.ico" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\units\crt\crt.vcxproj">

@@ -3,11 +3,12 @@
 #include "EasyType.h"
 #include "NotifyWindow.h"
 #include "AboutDialog.h"
+#include "TrayIcon.h"
+
+#include "..\common\common.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
-
-static const wchar_t * WindowClassName = L"WindowClass05EE918B6A184773A35DE16459D94FDC";
 
 static ATOM WindowClassAtom = null;
 static HMENU TrayMenuHandle = null;
@@ -18,7 +19,7 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 {
 	switch (Message)
 	{
-		case WM_NOTIFY_WINDOW_CALLBACK_MESSAGE:
+		case  WM_EASY_TYPE_CALLBACK_MESSAGE:
 		{
 			if (lParam == WM_RBUTTONUP) {
 				HMENU SubMenu = GetSubMenu(TrayMenuHandle, 0);
@@ -46,6 +47,12 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, NotifyWindowHandle, NULL);
 			}
 
+			break;
+		}
+
+		case WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE:
+		{
+			TrayIconUpdate();
 			break;
 		}
 
@@ -101,7 +108,7 @@ static bool RegisterWindowClass()
 	WindowClassEx.lpfnWndProc = WindowProcedure;
 	WindowClassEx.hInstance = InstanceHandle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-	WindowClassEx.lpszClassName = WindowClassName;
+	WindowClassEx.lpszClassName = EasyTypeWindowClassName;
 
 	WindowClassAtom = RegisterClassExW(&WindowClassEx);
 	if (!WindowClassAtom) {
@@ -134,7 +141,7 @@ static proc TrayMenuRelease() {
 bool NotifyWindowCreate() {
 	if (!RegisterWindowClass()) return false;
 
-	NotifyWindowHandle = CreateWindowW(WindowClassName, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
+	NotifyWindowHandle = CreateWindowW(EasyTypeWindowClassName, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
 
 	if (!NotifyWindowHandle) {
 		error_last();
@@ -156,7 +163,7 @@ proc NotifyWindowRelease() {
 	}
 
 	if (WindowClassAtom) {
-		if (!UnregisterClassW(WindowClassName, InstanceHandle)) {
+		if (!UnregisterClassW(EasyTypeWindowClassName, InstanceHandle)) {
 			error_last();
 			error("NotifyWindowRelease() - error in UnregisterClassW(WindowClassName, InstanceHandle)");
 		}
