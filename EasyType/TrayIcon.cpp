@@ -7,7 +7,7 @@
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
 
-static GUID Guid = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
+static const GUID Guid = { 0x95a6b019, 0xd09b, 0x4537, { 0x88, 0x0b, 0x53, 0xef, 0x2b, 0x55, 0xac, 0x20 } };
 static bool Created = false;
 
 static struct {
@@ -66,14 +66,6 @@ bool TrayIconInitialize() {
 bool TrayIconCreate() {
 	if (Created) return true;
 
-	IconKeyboardLayout = null;
-
-	if (CoCreateGuid(&Guid) != S_OK) {
-		error_last();
-		error("TrayIconCreate() - error in CoCreateGuid()");
-		return false;
-	}
-
 	NOTIFYICONDATAW TrayIconData;
 	memset(&TrayIconData, 0, sizeof(NOTIFYICONDATAW));
 
@@ -95,6 +87,7 @@ bool TrayIconCreate() {
 		return false;
 	}
 
+	IconKeyboardLayout = null;
 	Created = true;
 
 	TrayIconUpdate();
