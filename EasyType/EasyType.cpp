@@ -66,6 +66,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!EventsListen()) break;
 
+		HooksUpdate();
+
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))
 		{
