@@ -11,56 +11,45 @@ static const GUID Guid = { 0x95a6b019, 0xd09b, 0x4537, { 0x88, 0x0b, 0x53, 0xef,
 static bool Created = false;
 
 static struct {
-	HKL EnglishUS = null;
-	HICON EnglishUSIcon = null;
+	HICON US = null;
+	HICON Russia = null;
+	HICON Ukraine = null;
+	HICON Unknown = null;
+} Icons;
 
-	HKL RussianRU = null;
-	HICON RussianRUIcon = null;
-
-	HKL UkrainianUA = null;
-	HICON UkrainianUAIcon = null;
-
-	HICON UnknownIcon = null;
-} KeyboardLayouts;
-
-static HKL IconKeyboardLayout = null;
-
-bool TrayIconInitialize() {
-	KeyboardLayouts.EnglishUS = LoadKeyboardLayoutW(L"00000409", 0);
-
-	KeyboardLayouts.EnglishUSIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_US));
-	if (!KeyboardLayouts.EnglishUSIcon) {
-		error_last();
-		error("TrayIconCreate() - error in LoadIconW(IDI_US)");
-		return false;
+static HICON TakeOrLoadIcon(HICON * IconHandle, uint16 ResourceId) {
+	if (*IconHandle) {
+		return *IconHandle;
 	}
 
-	KeyboardLayouts.RussianRU = LoadKeyboardLayoutW(L"00000419", 0);
-
-	KeyboardLayouts.RussianRUIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_RUSSIA));
-	if (!KeyboardLayouts.RussianRUIcon) {
+	*IconHandle = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCEW(ResourceId));
+	if (*IconHandle == null) {
 		error_last();
-		error("TrayIconCreate() - error in LoadIconW(IDI_RUSSIA)");
-		return false;
+		error_uint64("TrayIcon.TakeOrLoadIcon() - error in LoadIconW(ResourceId). ResourceId = ", ResourceId);
 	}
 
-	KeyboardLayouts.UkrainianUA = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
+	return *IconHandle;
+}
 
-	KeyboardLayouts.UkrainianUAIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_UKRAINE));
-	if (!KeyboardLayouts.UkrainianUAIcon) {
-		error_last();
-		error("TrayIconCreate() - error in LoadIconW(IDI_UKRAINE)");
-		return false;
+static HICON GetIcon(uint8 PrimaryLanguageId, uint8 SublanguageId) {
+	switch (PrimaryLanguageId) {
+		case LANG_ENGLISH:
+		{
+			return TakeOrLoadIcon(&Icons.US, IDI_US);
+		}
+
+		case LANG_RUSSIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Russia, IDI_RUSSIA);
+		}
+
+		case LANG_UKRAINIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Ukraine, IDI_UKRAINE);
+		}
 	}
 
-	KeyboardLayouts.UnknownIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_UNKNOWN));
-	if (!KeyboardLayouts.UnknownIcon) {
-		error_last();
-		error("TrayIconCreate() - error in LoadIconW(IDI_UNKNOWN)");
-		return false;
-	}
-
-	return true;
+	return TakeOrLoadIcon(&Icons.Unknown, IDI_UNKNOWN);
 }
 
 bool TrayIconCreate() {
@@ -87,7 +76,6 @@ bool TrayIconCreate() {
 		return false;
 	}
 
-	IconKeyboardLayout = null;
 	Created = true;
 
 	TrayIconUpdate();
@@ -110,9 +98,11 @@ proc TrayIconRelease() {
 		error("TrayIconRelease() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}
 
-	IconKeyboardLayout = null;
 	Created = false;
 }
+
+static uint8 IconPrimaryLanguageId = LANG_NEUTRAL;
+static uint8 IconSublanguageId = SUBLANG_NEUTRAL;
 
 proc TrayIconUpdate() {
 	HWND ForegroundWindowHandle = GetForegroundWindow();
@@ -129,7 +119,10 @@ proc TrayIconUpdate() {
 	/* Случаи ошибок в документации не указаны */
 	HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
 
-	if (KeyboardLayout == IconKeyboardLayout) {
+	uint8 PrimaryLanguageId = (uint8)(uint)KeyboardLayout;
+	uint8 SublanguageId = (uint8)((uint)KeyboardLayout >> 8);
+
+	if (PrimaryLanguageId == IconPrimaryLanguageId && SublanguageId == IconSublanguageId) {
 		return;
 	}
 
@@ -140,18 +133,7 @@ proc TrayIconUpdate() {
 	TrayIconData.uFlags = NIF_GUID | NIF_ICON;
 	memcpy(&TrayIconData.guidItem, &Guid, sizeof(GUID));
 
-	if (KeyboardLayout == KeyboardLayouts.EnglishUS) {
-		TrayIconData.hIcon = KeyboardLayouts.EnglishUSIcon;
-	}
-	else if (KeyboardLayout == KeyboardLayouts.RussianRU) {
-		TrayIconData.hIcon = KeyboardLayouts.RussianRUIcon;
-	}
-	else if (KeyboardLayout == KeyboardLayouts.UkrainianUA) {
-		TrayIconData.hIcon = KeyboardLayouts.UkrainianUAIcon;
-	}
-	else {
-		TrayIconData.hIcon = KeyboardLayouts.UnknownIcon;
-	}
+	TrayIconData.hIcon = GetIcon(PrimaryLanguageId, SublanguageId);
 
 	if (!Shell_NotifyIconW(NIM_MODIFY, &TrayIconData)) {
 		error_last();
@@ -159,5 +141,6 @@ proc TrayIconUpdate() {
 		return;
 	}
 
-	IconKeyboardLayout = KeyboardLayout;
+	IconPrimaryLanguageId = PrimaryLanguageId;
+	IconSublanguageId = SublanguageId;
 }

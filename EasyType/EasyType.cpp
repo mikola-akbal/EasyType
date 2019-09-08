@@ -28,8 +28,6 @@ static bool Initialize() {
 		error("Initialize() - error in LoadIconW()");
 	}
 
-	if (!TrayIconInitialize()) return false;
-
 	return true;
 }
 
