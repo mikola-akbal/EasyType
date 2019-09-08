@@ -8,7 +8,7 @@
 static uint8 CurrentBitness = 0;
 static bool Started = false;
 
-bool KeyboardHookRun() {
+bool HooksRun() {
 	if (Started) return true;
 
 	bool Result = true;
@@ -34,38 +34,38 @@ static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Mes
 	return true;
 }
 
-proc KeyboardHookStop() {
+proc HooksStop() {
 	if (!Started) return;
 
 	if (!SendMessageToControlWindow(HookController64WindowClassName, WM_CLOSE)) {
-		error("KeyboardHookStop() - error in SendMessageToControlWindow(HookController64WindowClassName, WM_CLOSE)");
+		error("HooksStop() - error in SendMessageToControlWindow(HookController64WindowClassName, WM_CLOSE)");
 	}
 
 	if (!SendMessageToControlWindow(HookController32WindowClassName, WM_CLOSE)) {
-		error("KeyboardHookStop() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_CLOSE)");
+		error("HooksStop() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_CLOSE)");
 	}
 
 	Started = false;
 }
 
-proc KeyboardHookBitness(uint8 Bitness) {
+proc HooksBitness(uint8 Bitness) {
 	if (Bitness != CurrentBitness) {
 		if (Bitness == 64) {
 			if (!SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error("KeyboardHookBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
+				error("HooksBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
 			if (!SendMessageToControlWindow(HookController64WindowClassName, WM_HOOK_CONTROLLER_HOOK)) {
-				error("KeyboardHookBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
+				error("HooksBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 		}
 		else { /* 32 bit */
 			if (!SendMessageToControlWindow(HookController64WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error("KeyboardHookBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
+				error("HooksBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
 			if (!SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_HOOK)) {
-				error("KeyboardHookBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
+				error("HooksBitness() - error in SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 		}
 

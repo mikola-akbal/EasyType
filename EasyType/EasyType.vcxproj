@@ -167,7 +167,7 @@
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="Events.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="KeyboardHook.h" />
+    <ClInclude Include="Hooks.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
@@ -178,7 +178,7 @@
     <ClCompile Include="AboutDialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="Events.cpp" />
-    <ClCompile Include="KeyboardHook.cpp" />
+    <ClCompile Include="Hooks.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />

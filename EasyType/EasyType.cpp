@@ -4,7 +4,7 @@
 #include "NotifyWindow.h"
 #include "TrayIcon.h"
 #include "Events.h"
-#include "KeyboardHook.h"
+#include "Hooks.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\crt\crt.h"
@@ -33,7 +33,7 @@ static bool Initialize() {
 
 static proc Release() {
 	EventsRelease();
-	KeyboardHookStop();
+	HooksStop();
 	TrayIconRelease();
 	NotifyWindowRelease();
 	UniqueInstanceRelease();
@@ -62,7 +62,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!TrayIconCreate()) break;
 
-		if (!KeyboardHookRun()) break;
+		if (!HooksRun()) break;
 
 		if (!EventsListen()) break;
 

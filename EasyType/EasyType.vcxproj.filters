@@ -22,9 +22,6 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KeyboardHook">
-      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="AboutDialog">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
@@ -36,6 +33,9 @@
     </Filter>
     <Filter Include="NotifyWindow">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Hooks">
+      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -60,14 +60,14 @@
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
     </ClInclude>
-    <ClInclude Include="KeyboardHook.h">
-      <Filter>KeyboardHook</Filter>
-    </ClInclude>
     <ClInclude Include="AboutDialog.h">
       <Filter>AboutDialog</Filter>
     </ClInclude>
     <ClInclude Include="Events.h">
       <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="Hooks.h">
+      <Filter>Hooks</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -83,14 +83,14 @@
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
     </ClCompile>
-    <ClCompile Include="KeyboardHook.cpp">
-      <Filter>KeyboardHook</Filter>
-    </ClCompile>
     <ClCompile Include="AboutDialog.cpp">
       <Filter>AboutDialog</Filter>
     </ClCompile>
     <ClCompile Include="Events.cpp">
       <Filter>Events</Filter>
+    </ClCompile>
+    <ClCompile Include="Hooks.cpp">
+      <Filter>Hooks</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

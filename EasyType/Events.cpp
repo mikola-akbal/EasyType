@@ -1,5 +1,5 @@
 #include "framework.h"
-#include "KeyboardHook.h"
+#include "Hooks.h"
 #include "TrayIcon.h"
 
 #include "..\common\generic.h"
@@ -78,10 +78,10 @@ static proc __stdcall ForegroundWindowChangeEventProcedure(
 	CloseHandle(ProcessHandle);
 
 	if (Wow64Process) {
-		KeyboardHookBitness(32);
+		HooksBitness(32);
 	}
 	else {
-		KeyboardHookBitness(64);
+		HooksBitness(64);
 	}
 
 	ForegroundWindowChangeEvent.LastThreadId = idEventThread;
