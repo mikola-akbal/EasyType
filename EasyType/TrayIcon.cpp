@@ -14,6 +14,11 @@ static struct {
 	HICON US = null;
 	HICON Russia = null;
 	HICON Ukraine = null;
+	HICON Portugal = null;
+	HICON Spain = null;
+	HICON France = null;
+	HICON Italy = null;
+	HICON Germany = null;
 	HICON Unknown = null;
 } Icons;
 
@@ -46,6 +51,31 @@ static HICON GetIcon(uint8 PrimaryLanguageId, uint8 SublanguageId) {
 		case LANG_UKRAINIAN:
 		{
 			return TakeOrLoadIcon(&Icons.Ukraine, IDI_UKRAINE);
+		}
+
+		case LANG_PORTUGUESE:
+		{
+			return TakeOrLoadIcon(&Icons.Portugal, IDI_PORTUGAL);
+		}
+
+		case LANG_SPANISH:
+		{
+			return TakeOrLoadIcon(&Icons.Spain, IDI_SPAIN);
+		}
+
+		case LANG_FRENCH:
+		{
+			return TakeOrLoadIcon(&Icons.France, IDI_FRANCE);
+		}
+
+		case LANG_ITALIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Italy, IDI_ITALY);
+		}
+
+		case LANG_GERMAN:
+		{
+			return TakeOrLoadIcon(&Icons.Germany, IDI_GERMANY);
 		}
 	}
 

@@ -188,7 +188,12 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="EasyType.ico" />
+    <Image Include="France.ico" />
+    <Image Include="Germany.ico" />
+    <Image Include="Italy.ico" />
+    <Image Include="Portugal.ico" />
     <Image Include="Russia.ico" />
+    <Image Include="Spain.ico" />
     <Image Include="Ukraine.ico" />
     <Image Include="Unknown.ico" />
     <Image Include="US.ico" />

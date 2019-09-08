@@ -13,9 +13,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="NotifyWindow">
-      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="TrayIcon">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
@@ -33,6 +30,12 @@
     </Filter>
     <Filter Include="Events">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\Иконки земель">
+      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NotifyWindow">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -99,17 +102,32 @@
     <Image Include="EasyType.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
-    <Image Include="US.ico">
-      <Filter>Файлы ресурсов</Filter>
+    <Image Include="France.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Germany.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Italy.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Portugal.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
     </Image>
     <Image Include="Russia.ico">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Spain.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
     </Image>
     <Image Include="Ukraine.ico">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="US.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
     </Image>
     <Image Include="Unknown.ico">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>
