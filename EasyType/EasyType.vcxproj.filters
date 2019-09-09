@@ -129,6 +129,36 @@
     <Image Include="Unknown.ico">
       <Filter>Файлы ресурсов\Иконки земель</Filter>
     </Image>
+    <Image Include="Belarus.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Estonia.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Finland.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Hungary.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Latvia.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Lithuania.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Poland.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Romania.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Slovakia.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
+    <Image Include="Sweden.ico">
+      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Описание.txt" />

@@ -19,6 +19,16 @@ static struct {
 	HICON France = null;
 	HICON Italy = null;
 	HICON Germany = null;
+	HICON Belarus = null;
+	HICON Estonia = null;
+	HICON Finland = null;
+	HICON Hungary = null;
+	HICON Latvia = null;
+	HICON Lithuania = null;
+	HICON Poland = null;
+	HICON Romania = null;
+	HICON Slovakia = null;
+	HICON Sweden = null;
 	HICON Unknown = null;
 } Icons;
 
@@ -76,6 +86,56 @@ static HICON GetIcon(uint8 PrimaryLanguageId, uint8 SublanguageId) {
 		case LANG_GERMAN:
 		{
 			return TakeOrLoadIcon(&Icons.Germany, IDI_GERMANY);
+		}
+
+		case LANG_BELARUSIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Belarus, IDI_BELARUS);
+		}
+
+		case LANG_ESTONIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Estonia, IDI_ESTONIA);
+		}
+
+		case LANG_FINNISH:
+		{
+			return TakeOrLoadIcon(&Icons.Finland, IDI_FINLAND);
+		}
+
+		case LANG_HUNGARIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Hungary, IDI_HUNGARY);
+		}
+
+		case LANG_LATVIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Latvia, IDI_LATVIA);
+		}
+
+		case LANG_LITHUANIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Lithuania, IDI_LITHUANIA);
+		}
+
+		case LANG_POLISH:
+		{
+			return TakeOrLoadIcon(&Icons.Poland, IDI_POLAND);
+		}
+
+		case LANG_ROMANIAN:
+		{
+			return TakeOrLoadIcon(&Icons.Romania, IDI_ROMANIA);
+		}
+
+		case LANG_SLOVAK:
+		{
+			return TakeOrLoadIcon(&Icons.Slovakia, IDI_SLOVAKIA);
+		}
+
+		case LANG_SWEDISH:
+		{
+			return TakeOrLoadIcon(&Icons.Sweden, IDI_SWEDEN);
 		}
 	}
 

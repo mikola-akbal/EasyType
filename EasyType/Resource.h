@@ -16,6 +16,16 @@
 #define IDI_ITALY                       138
 #define IDI_GERMANY                     139
 #define IDI_SPAIN                       140
+#define IDI_BELARUS                     141
+#define IDI_ESTONIA                     142
+#define IDI_FINLAND                     143
+#define IDI_HUNGARY                     144
+#define IDI_LATVIA                      145
+#define IDI_LITHUANIA                   146
+#define IDI_POLAND                      148
+#define IDI_ROMANIA                     149
+#define IDI_SLOVAKIA                    150
+#define IDI_SWEDEN                      151
 #define ID_MENU_ITEM_ABOUT              32772
 #define IDC_STATIC                      -1
 
@@ -24,7 +34,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        141
+#define _APS_NEXT_RESOURCE_VALUE        152
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1001
 #define _APS_NEXT_SYMED_VALUE           110
