@@ -233,6 +233,9 @@
     <ProjectReference Include="..\units\strings\strings.vcxproj">
       <Project>{c0ce08e3-e37d-4b69-9df8-5e2a26c71a69}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\units\threads\threads.vcxproj">
+      <Project>{3cbd8ef5-de3d-480d-bea0-6b8cd582d303}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\units\time\time.vcxproj">
       <Project>{85ec074b-3ed8-430a-a850-0ecba8154ee6}</Project>
     </ProjectReference>

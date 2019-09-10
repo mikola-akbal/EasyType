@@ -149,8 +149,9 @@ bool TrayIconCreate() {
 	memset(&TrayIconData, 0, sizeof(NOTIFYICONDATAW));
 
 	TrayIconData.cbSize = sizeof(NOTIFYICONDATAW);
-	TrayIconData.hWnd = NotifyWindowHandle;
 	TrayIconData.uFlags = NIF_MESSAGE | NIF_GUID | NIF_TIP | NIF_ICON;
+
+	TrayIconData.hWnd = NotifyWindowHandle;
 	TrayIconData.hIcon = ApplicationIcon;
 	TrayIconData.uCallbackMessage = WM_EASY_TYPE_CALLBACK_MESSAGE;
 

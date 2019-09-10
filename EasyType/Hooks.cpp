@@ -4,6 +4,9 @@
 #include "..\common\common.h"
 #include "..\units\execute\execute.h"
 #include "..\units\errors\errors.h"
+#include "..\units\threads\threads.h"
+#include "..\units\memory\memory.h"
+#include "..\units\time\time.h"
 
 static bool Started = false;
 
@@ -20,15 +23,75 @@ bool HooksRun() {
 	return Result;
 }
 
+typedef struct {
+	const wchar_t * WindowClassName;
+	UINT Message;
+} DelayedMessage;
+
+static uint32 DeliverControlMessage(generic * argument) {
+	DelayedMessage * delayedMessage = (DelayedMessage *)argument;
+
+	do {
+		uint64 TimeBegin;
+		if (!milliseconds_since_unix_epoch(&TimeBegin)) {
+			error("DeliverControlMessage() - error in milliseconds_since_unix_epoch(TimeBegin)");
+			break;
+		}
+
+		while(true) {
+			uint64 TimeNow;
+			if (!milliseconds_since_unix_epoch(&TimeNow)) {
+				error("DeliverControlMessage() - error in milliseconds_since_unix_epoch(TimeNow)");
+				break;
+			}
+
+			uint64 Elapsed = TimeNow - TimeBegin;
+
+			if (Elapsed > 5 * 1000) {
+				error(L"DeliverControlMessage() - окно с классом \"", delayedMessage->WindowClassName, L"\" так и не появилось");
+				break;
+			}
+
+			HWND ControlWindow = FindWindowW(delayedMessage->WindowClassName, null);
+			if (!ControlWindow) {
+				thread_sleep(50);
+				continue;
+			}
+
+			SendMessageW(ControlWindow, delayedMessage->Message, 0, 0);
+			break;
+		}
+	} while (0);
+
+	memory_free(delayedMessage);
+
+	return 0;
+}
+
 static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Message) {
 	HWND ControlWindow = FindWindowW(WindowClassName, null);
 	if (!ControlWindow) {
 		/* При запуске вызов этой функции происходит ДО ТОГО,
-		 * как HookController32/64.exe эти окна управления успевают создать
+		 * как HookController32/64.exe успевают создать контрольные окна
+		 *
+		 * Создаём поток, который доставит сообщение, как только окно будет создано
 		*/
-		error_last();
-		error(L"SendMessageToControlWindow() - не найдено окно с классом \"", WindowClassName, L"\"");
-		return false;
+
+		DelayedMessage * delayedMessage = (DelayedMessage *)memory_allocate(sizeof(DelayedMessage));
+		if (!delayedMessage) {
+			error("SendMessageToControlWindow() - error in memory_allocate()");
+			return false;
+		}
+
+		delayedMessage->WindowClassName = WindowClassName;
+		delayedMessage->Message = Message;
+
+		if (!thread_create(DeliverControlMessage, delayedMessage)) {
+			memory_free(delayedMessage);
+			return false;
+		}
+
+		return true;
 	}
 
 	SendMessageW(ControlWindow, Message, 0, 0);
