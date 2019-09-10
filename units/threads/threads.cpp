@@ -77,3 +77,8 @@ thread_set_priority(const thread_priority priority){
 	error("thread_set_priority() - error in Windows::SetThreadPriority()");
 	return false;
 }
+
+uint32
+thread_get_id() {
+	return Windows::GetCurrentThreadId();
+}

@@ -53,3 +53,6 @@ enum thread_priority {
 };
 
 bool thread_set_priority(const thread_priority priority);
+
+// Возвращает ID вызвавшего потока
+uint32 thread_get_id();
