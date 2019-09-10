@@ -16,6 +16,7 @@ namespace Windows {
 #include "..\files\files.h"
 #include "..\mutexes\mutexes.h"
 #include "..\executable\executable.h"
+#include "..\threads\threads.h"
 #include "errors.h"
 
 static
@@ -98,7 +99,9 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 		time_fields fields;
 		if(!seconds_to_local_time(current_time.seconds, &fields)) memset(&fields, 0, sizeof(fields));
 
-		snprintf(buffer, buffer_length, "%04u.%02u.%02u %02u:%02u:%02u.%03u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, current_time.milliseconds);
+		uint32 thread_id = thread_get_id();
+
+		snprintf(buffer, buffer_length, "%04u.%02u.%02u %02u:%02u:%02u.%03u - Thread %u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, current_time.milliseconds, thread_id);
 		buffer[buffer_length - 1] = 0;
 		normalize_char_to_utf8(buffer);
 		if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) break;
