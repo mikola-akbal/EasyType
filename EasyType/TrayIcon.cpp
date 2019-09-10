@@ -3,144 +3,13 @@
 #include "EasyType.h"
 #include "NotifyWindow.h"
 #include "TrayIcon.h"
+#include "LanguageIcon.h"
 
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
 
 static const GUID Guid = { 0x95a6b019, 0xd09b, 0x4537, { 0x88, 0x0b, 0x53, 0xef, 0x2b, 0x55, 0xac, 0x20 } };
 static bool Created = false;
-
-static struct {
-	HICON US = null;
-	HICON Russia = null;
-	HICON Ukraine = null;
-	HICON Portugal = null;
-	HICON Spain = null;
-	HICON France = null;
-	HICON Italy = null;
-	HICON Germany = null;
-	HICON Belarus = null;
-	HICON Estonia = null;
-	HICON Finland = null;
-	HICON Hungary = null;
-	HICON Latvia = null;
-	HICON Lithuania = null;
-	HICON Poland = null;
-	HICON Romania = null;
-	HICON Slovakia = null;
-	HICON Sweden = null;
-	HICON Unknown = null;
-} Icons;
-
-static HICON TakeOrLoadIcon(HICON * IconHandle, uint16 ResourceId) {
-	if (*IconHandle) {
-		return *IconHandle;
-	}
-
-	*IconHandle = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCEW(ResourceId));
-	if (*IconHandle == null) {
-		error_last();
-		error_uint64("TrayIcon.TakeOrLoadIcon() - error in LoadIconW(ResourceId). ResourceId = ", ResourceId);
-	}
-
-	return *IconHandle;
-}
-
-static HICON GetIcon(uint8 PrimaryLanguageId, uint8 SublanguageId) {
-	switch (PrimaryLanguageId) {
-		case LANG_ENGLISH:
-		{
-			return TakeOrLoadIcon(&Icons.US, IDI_US);
-		}
-
-		case LANG_RUSSIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Russia, IDI_RUSSIA);
-		}
-
-		case LANG_UKRAINIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Ukraine, IDI_UKRAINE);
-		}
-
-		case LANG_PORTUGUESE:
-		{
-			return TakeOrLoadIcon(&Icons.Portugal, IDI_PORTUGAL);
-		}
-
-		case LANG_SPANISH:
-		{
-			return TakeOrLoadIcon(&Icons.Spain, IDI_SPAIN);
-		}
-
-		case LANG_FRENCH:
-		{
-			return TakeOrLoadIcon(&Icons.France, IDI_FRANCE);
-		}
-
-		case LANG_ITALIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Italy, IDI_ITALY);
-		}
-
-		case LANG_GERMAN:
-		{
-			return TakeOrLoadIcon(&Icons.Germany, IDI_GERMANY);
-		}
-
-		case LANG_BELARUSIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Belarus, IDI_BELARUS);
-		}
-
-		case LANG_ESTONIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Estonia, IDI_ESTONIA);
-		}
-
-		case LANG_FINNISH:
-		{
-			return TakeOrLoadIcon(&Icons.Finland, IDI_FINLAND);
-		}
-
-		case LANG_HUNGARIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Hungary, IDI_HUNGARY);
-		}
-
-		case LANG_LATVIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Latvia, IDI_LATVIA);
-		}
-
-		case LANG_LITHUANIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Lithuania, IDI_LITHUANIA);
-		}
-
-		case LANG_POLISH:
-		{
-			return TakeOrLoadIcon(&Icons.Poland, IDI_POLAND);
-		}
-
-		case LANG_ROMANIAN:
-		{
-			return TakeOrLoadIcon(&Icons.Romania, IDI_ROMANIA);
-		}
-
-		case LANG_SLOVAK:
-		{
-			return TakeOrLoadIcon(&Icons.Slovakia, IDI_SLOVAKIA);
-		}
-
-		case LANG_SWEDISH:
-		{
-			return TakeOrLoadIcon(&Icons.Sweden, IDI_SWEDEN);
-		}
-	}
-
-	return TakeOrLoadIcon(&Icons.Unknown, IDI_UNKNOWN);
-}
 
 bool TrayIconCreate() {
 	if (Created) return true;
@@ -224,7 +93,7 @@ proc TrayIconUpdate() {
 	TrayIconData.uFlags = NIF_GUID | NIF_ICON;
 	memcpy(&TrayIconData.guidItem, &Guid, sizeof(GUID));
 
-	TrayIconData.hIcon = GetIcon(PrimaryLanguageId, SublanguageId);
+	TrayIconData.hIcon = LanguageIconGet(PrimaryLanguageId, SublanguageId);
 
 	if (!Shell_NotifyIconW(NIM_MODIFY, &TrayIconData)) {
 		error_last();

@@ -168,6 +168,7 @@
     <ClInclude Include="Events.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Hooks.h" />
+    <ClInclude Include="LanguageIcon.h" />
     <ClInclude Include="NotifyWindow.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
@@ -179,6 +180,7 @@
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="Hooks.cpp" />
+    <ClCompile Include="LanguageIcon.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />

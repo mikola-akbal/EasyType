@@ -37,6 +37,9 @@
     <Filter Include="Hooks">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="LanguageIcon">
+      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,6 +72,9 @@
     <ClInclude Include="Hooks.h">
       <Filter>Hooks</Filter>
     </ClInclude>
+    <ClInclude Include="LanguageIcon.h">
+      <Filter>LanguageIcon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -91,6 +97,9 @@
     </ClCompile>
     <ClCompile Include="Hooks.cpp">
       <Filter>Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="LanguageIcon.cpp">
+      <Filter>LanguageIcon</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
