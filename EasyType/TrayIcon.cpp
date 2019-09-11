@@ -8,17 +8,21 @@
 #include "..\units\errors\errors.h"
 #include "..\units\strings\strings.h"
 
-static const GUID Guid = { 0x95a6b019, 0xd09b, 0x4537, { 0x88, 0x0b, 0x53, 0xef, 0x2b, 0x55, 0xac, 0x20 } };
-
 static bool Created = false;
 
-/* sizeof(NOTIFYICONDATAW) = 976
+/* Длина структуры NOTIFYICONDATAW в разных версиях shell32.dll:
+ *
+ * sizeof(NOTIFYICONDATAW) = 976
  * NOTIFYICONDATAW_V3_SIZE = 968
  * NOTIFYICONDATAW_V2_SIZE = 952
  * NOTIFYICONDATAW_V1_SIZE = 168
 */
-#define StructureBufferLength (1200)
+#define StructureBufferLength (1000)
 
+/* MSDN говорит, что с разными версиями shell32.dll нужно
+ * указывать соотвецтвующую длину структуры NOTIFYICONDATAW,
+ * чтобы не иметь ошибок
+*/
 static uint32 StructureLength = 0;
 
 static uint32 GetStructureLength() {
@@ -98,12 +102,13 @@ bool TrayIconCreate() {
 	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
 
 	TrayIconData->cbSize = GetStructureLength();
-	TrayIconData->uFlags = NIF_MESSAGE | NIF_GUID | NIF_TIP;
 
 	TrayIconData->hWnd = NotifyWindowHandle;
-	TrayIconData->uCallbackMessage = WM_EASY_TYPE_CALLBACK_MESSAGE;
+	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
-	memcpy(&TrayIconData->guidItem, &Guid, sizeof(GUID));
+	TrayIconData->uFlags = NIF_MESSAGE | NIF_TIP;
+
+	TrayIconData->uCallbackMessage = WM_EASY_TYPE_CALLBACK_MESSAGE;
 
 	const wchar_t * Tip = L"EasyType";
 	TrayIconData->szTip[0] = 0;
@@ -131,8 +136,9 @@ proc TrayIconRelease() {
 	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
 
 	TrayIconData->cbSize = GetStructureLength();
-	TrayIconData->uFlags = NIF_GUID;
-	memcpy(&TrayIconData->guidItem, &Guid, sizeof(GUID));
+
+	TrayIconData->hWnd = NotifyWindowHandle;
+	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	if (!Shell_NotifyIconW(NIM_DELETE, TrayIconData)) {
 		error_last();
@@ -173,8 +179,11 @@ proc TrayIconUpdate() {
 	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
 
 	TrayIconData->cbSize = GetStructureLength();
-	TrayIconData->uFlags = NIF_GUID | NIF_ICON;
-	memcpy(&TrayIconData->guidItem, &Guid, sizeof(GUID));
+
+	TrayIconData->hWnd = NotifyWindowHandle;
+	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
+
+	TrayIconData->uFlags = NIF_ICON;
 
 	TrayIconData->hIcon = LanguageIconGet(PrimaryLanguageId, SublanguageId);
 
