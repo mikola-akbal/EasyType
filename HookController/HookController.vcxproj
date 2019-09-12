@@ -197,6 +197,9 @@
     <Image Include="HookController64.ico" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\units\critical.sections\critical.sections.vcxproj">
+      <Project>{9aec613b-88c2-4a6d-823d-3251b2f2b62a}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\..\units\crt\crt.vcxproj">
       <Project>{87f77e97-a867-4dda-b5a3-558a9b7beda5}</Project>
     </ProjectReference>
@@ -211,9 +214,6 @@
     </ProjectReference>
     <ProjectReference Include="..\..\units\memory\memory.vcxproj">
       <Project>{08a3ec83-1b8a-4f5c-a8b0-27d210b81fd4}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\units\mutexes\mutexes.vcxproj">
-      <Project>{05801566-39f5-4d34-9447-ea34e7fbcd9a}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\units\strings\strings.vcxproj">
       <Project>{c0ce08e3-e37d-4b69-9df8-5e2a26c71a69}</Project>
