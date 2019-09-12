@@ -9,6 +9,8 @@
 
 static critical_section_body critical_section;
 
+static HWND LastForegroundWindowHandle = null;
+
 proc UpdateInitialize() {
 	critical_section_initialize(&critical_section);
 }
@@ -39,6 +41,14 @@ proc Update() {
 		HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
 
 		TrayIconUpdate(KeyboardLayout);
+
+		/* Если окно переднего плана то же, что и перед этим,
+		 * то нет смысла открывать процесс и выяснять его разрядность -
+		 * битность хуков та же
+		*/
+		if (ForegroundWindowHandle == LastForegroundWindowHandle) {
+			break;
+		}
 
 		if (ProcessId == 0) {
 			error_last();
@@ -76,6 +86,8 @@ proc Update() {
 		else {
 			HooksSetBitness(64);
 		}
+
+		LastForegroundWindowHandle = ForegroundWindowHandle;
 	} while (0);
 
 	if (ProcessHandle) {
