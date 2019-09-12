@@ -2,9 +2,9 @@
 
 #include "Keyboard.h"
 
-#include "..\common\generic.h"
-#include "..\units\errors\errors.h"
-#include "..\units\memory\memory.h"
+#include "..\..\units\common\generic.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\memory\memory.h"
 
 /* Здесь сделан один BITMAP на процесс - конфликты должны быть редкими
  * Если делать по-человечески, то нужно один на поток

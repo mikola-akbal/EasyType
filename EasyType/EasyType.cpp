@@ -6,11 +6,11 @@
 #include "Events.h"
 #include "Hooks.h"
 
-#include "..\units\errors\errors.h"
-#include "..\units\crt\crt.h"
-#include "..\units\executable\executable.h"
-#include "..\units\window.functions\window.functions.h"
-#include "..\units\registry\registry.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\crt\crt.h"
+#include "..\..\units\executable\executable.h"
+#include "..\..\units\window.functions\window.functions.h"
+#include "..\..\units\registry\registry.h"
 
 HINSTANCE InstanceHandle = null;
 

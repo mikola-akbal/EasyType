@@ -3,9 +3,10 @@
 #include "HookController.h"
 #include "Hooks.h"
 
-#include "..\units\errors\errors.h"
-#include "..\units\strings\strings.h"
-#include "..\common\common.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\strings\strings.h"
+
+#include "..\communication\communication.h"
 
 #if defined(_WIN64)
 	#define WindowClassName HookController64WindowClassName

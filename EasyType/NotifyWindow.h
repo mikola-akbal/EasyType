@@ -2,7 +2,7 @@
 
 #include "framework.h"
 
-#include "..\common\generic.h"
+#include "..\..\units\common\generic.h"
 
 bool NotifyWindowCreate();
 proc NotifyWindowRelease();

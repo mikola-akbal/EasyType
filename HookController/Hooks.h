@@ -1,6 +1,6 @@
 #pragma once
 
-#include "..\common\generic.h"
+#include "..\..\units\common\generic.h"
 
 bool HooksSet();
 proc HooksRelease();

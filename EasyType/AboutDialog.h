@@ -1,5 +1,5 @@
 #pragma once
 
-#include "..\common\generic.h"
+#include "..\..\units\common\generic.h"
 
 proc AboutDialogShow();

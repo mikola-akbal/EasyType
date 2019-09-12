@@ -5,10 +5,10 @@
 #include "HookLibrary.h"
 #include "Hooks.h"
 
-#include "..\units\crt\crt.h"
-#include "..\units\errors\errors.h"
-#include "..\units\executable\executable.h"
-#include "..\units\strings\strings.h"
+#include "..\..\units\crt\crt.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\executable\executable.h"
+#include "..\..\units\strings\strings.h"
 
 HINSTANCE InstanceHandle = null;
 

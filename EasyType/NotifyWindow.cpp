@@ -5,10 +5,10 @@
 #include "AboutDialog.h"
 #include "TrayIcon.h"
 
-#include "..\common\common.h"
+#include "..\communication\communication.h"
 
-#include "..\units\errors\errors.h"
-#include "..\units\strings\strings.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\strings\strings.h"
 
 static ATOM WindowClassAtom = null;
 static HMENU TrayMenuHandle = null;

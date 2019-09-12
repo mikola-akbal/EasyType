@@ -1,12 +1,13 @@
 #include "framework.h"
 
-#include "..\common\generic.h"
-#include "..\common\common.h"
-#include "..\units\execute\execute.h"
-#include "..\units\errors\errors.h"
-#include "..\units\threads\threads.h"
-#include "..\units\memory\memory.h"
-#include "..\units\time\time.h"
+#include "..\..\units\common\generic.h"
+#include "..\..\units\execute\execute.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\threads\threads.h"
+#include "..\..\units\memory\memory.h"
+#include "..\..\units\time\time.h"
+
+#include "..\communication\communication.h"
 
 static bool Started = false;
 

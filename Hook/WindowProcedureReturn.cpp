@@ -2,9 +2,9 @@
 
 #include "Caret.h"
 
-#include "..\common\common.h"
+#include "..\..\units\errors\errors.h"
 
-#include "..\units\errors\errors.h"
+#include "..\communication\communication.h"
 
 static bool SendMessageToEasyTypeWindow(UINT Message) {
 	HWND EasyTypeWindow = FindWindowW(EasyTypeWindowClassName, null);

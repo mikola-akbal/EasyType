@@ -1,8 +1,8 @@
 ﻿#include "framework.h"
 
-#include "..\units\crt\crt.h"
-#include "..\units\errors\errors.h"
-#include "..\units\executable\executable.h"
+#include "..\..\units\crt\crt.h"
+#include "..\..\units\errors\errors.h"
+#include "..\..\units\executable\executable.h"
 
 #include "Keyboard.h"
 #include "Caret.h"

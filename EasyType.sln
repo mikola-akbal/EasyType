@@ -5,14 +5,6 @@ VisualStudioVersion = 16.0.29215.179
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType", "EasyType\EasyType.vcxproj", "{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{5B244703-4A75-4E94-8819-38548103CC45}"
-	ProjectSection(SolutionItems) = preProject
-		common\common.h = common\common.h
-		common\framework.h = common\framework.h
-		common\generic.h = common\generic.h
-		common\targetver.h = common\targetver.h
-	EndProjectSection
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "units", "units", "{4B6EA8F6-D249-46D4-A7C9-01C3C6EBB0FB}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Hook", "Hook\Hook.vcxproj", "{506E6008-117E-4F74-83C4-6DB0A63460C0}"
@@ -48,6 +40,18 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "time.stamp.counter", "..\units\time.stamp.counter\time.stamp.counter.vcxproj", "{54590672-6A46-4933-9811-DDF1BF6580A3}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "window.functions", "..\units\window.functions\window.functions.vcxproj", "{33A69985-9BA8-4246-AEE0-760AA641212E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "communication", "communication", "{EA2F5B0E-0A9D-4F37-83B5-E1FEEFFCDF92}"
+	ProjectSection(SolutionItems) = preProject
+		communication\communication.h = communication\communication.h
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{F5CCDAC9-8886-4D28-875D-511A65A08261}"
+	ProjectSection(SolutionItems) = preProject
+		..\units\common\framework.h = ..\units\common\framework.h
+		..\units\common\generic.h = ..\units\common\generic.h
+		..\units\common\targetver.h = ..\units\common\targetver.h
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -221,6 +225,7 @@ Global
 		{85EC074B-3ED8-430A-A850-0ECBA8154EE6} = {4B6EA8F6-D249-46D4-A7C9-01C3C6EBB0FB}
 		{54590672-6A46-4933-9811-DDF1BF6580A3} = {4B6EA8F6-D249-46D4-A7C9-01C3C6EBB0FB}
 		{33A69985-9BA8-4246-AEE0-760AA641212E} = {4B6EA8F6-D249-46D4-A7C9-01C3C6EBB0FB}
+		{F5CCDAC9-8886-4D28-875D-511A65A08261} = {4B6EA8F6-D249-46D4-A7C9-01C3C6EBB0FB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3458E825-C3CB-43C7-8E79-49C0BFA02510}

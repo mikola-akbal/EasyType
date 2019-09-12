@@ -2,8 +2,8 @@
 #include "Hooks.h"
 #include "TrayIcon.h"
 
-#include "..\common\generic.h"
-#include "..\units\errors\errors.h"
+#include "..\..\units\common\generic.h"
+#include "..\..\units\errors\errors.h"
 
 static struct {
 	HWINEVENTHOOK Hook = null;

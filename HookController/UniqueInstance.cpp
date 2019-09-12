@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "..\units\errors\errors.h"
+#include "..\..\units\errors\errors.h"
 
 /* ќбеспечение запуска только одного экземпл€ра приложени€
  * ƒл€ каждого приложени€ указывай уникальное им€ мьютекса
