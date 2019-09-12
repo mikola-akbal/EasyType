@@ -40,6 +40,9 @@
     <Filter Include="Файлы ресурсов\LanguageIcons">
       <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Update">
+      <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -75,6 +78,9 @@
     <ClInclude Include="LanguageIcon.h">
       <Filter>LanguageIcon</Filter>
     </ClInclude>
+    <ClInclude Include="Update.h">
+      <Filter>Update</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -100,6 +106,9 @@
     </ClCompile>
     <ClCompile Include="LanguageIcon.cpp">
       <Filter>LanguageIcon</Filter>
+    </ClCompile>
+    <ClCompile Include="Update.cpp">
+      <Filter>Update</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

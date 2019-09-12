@@ -5,6 +5,7 @@
 #include "TrayIcon.h"
 #include "Events.h"
 #include "Hooks.h"
+#include "Update.h"
 
 #include "..\..\units\errors\errors.h"
 #include "..\..\units\crt\crt.h"
@@ -36,6 +37,7 @@ static proc Release() {
 	HooksStop();
 	TrayIconRelease();
 	NotifyWindowRelease();
+	UpdateRelease();
 	UniqueInstanceRelease();
 
 	windows_release();
@@ -58,6 +60,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!UniqueInstanceAcquireMutex()) break;
 
+		UpdateInitialize();
+
 		if (!NotifyWindowCreate()) break;
 
 		if (!TrayIconCreate()) break;
@@ -66,7 +70,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!EventsListen()) break;
 
-		HooksUpdate();
+		Update();
 
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))

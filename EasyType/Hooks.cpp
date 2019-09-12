@@ -116,7 +116,7 @@ proc HooksStop() {
 
 static uint8 CurrentBitness = 0;
 
-static proc SetBitness(uint8 Bitness) {
+proc HooksSetBitness(uint8 Bitness) {
 	if (Bitness != CurrentBitness) {
 		if (Bitness == 64) {
 			if (!SendMessageToControlWindow(HookController32WindowClassName, WM_HOOK_CONTROLLER_UNHOOK)) {
@@ -138,59 +138,5 @@ static proc SetBitness(uint8 Bitness) {
 		}
 
 		CurrentBitness = Bitness;
-	}
-}
-
-proc HooksUpdate() {
-	HWND ForegroundWindowHandle = GetForegroundWindow();
-
-	/* The foreground window can be NULL in certain circumstances,
-	 * such as when a window is losing activation
-	*/
-	if (!ForegroundWindowHandle) {
-		return;
-	}
-
-	DWORD ProcessId = 0;
-	DWORD ThreadId = GetWindowThreadProcessId(ForegroundWindowHandle, &ProcessId);
-
-	if (ProcessId == 0) {
-		error_last();
-		error("HooksUpdate() - GetWindowThreadProcessId() returned ProcessId == 0");
-		return;
-	}
-
-	HANDLE ProcessHandle = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, ProcessId);
-	if (!ProcessHandle) {
-		/* Иногда возникает эта ошибка
-		 * Видимо, доступ к каким-то системным процессам
-		 * Не записываем
-		*/
-		if (GetLastError() == ERROR_ACCESS_DENIED) {
-			return;
-		}
-
-		error_last();
-		error("HooksUpdate() - error in OpenProcess()");
-		return;
-	}
-
-	/* Wow64 - Это 32-битный процесс, запущенный на 64-битной платформе
-	*/
-	BOOL Wow64Process;
-	if (!IsWow64Process(ProcessHandle, &Wow64Process)) {
-		error_last();
-		error("HooksUpdate() - error in IsWow64Process()");
-		CloseHandle(ProcessHandle);
-		return;
-	}
-
-	CloseHandle(ProcessHandle);
-
-	if (Wow64Process) {
-		SetBitness(32);
-	}
-	else {
-		SetBitness(64);
 	}
 }

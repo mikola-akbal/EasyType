@@ -5,4 +5,4 @@
 bool HooksRun();
 proc HooksStop();
 
-proc HooksUpdate();
+proc HooksSetBitness(uint8 Bitness);

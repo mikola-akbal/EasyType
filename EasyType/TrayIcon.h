@@ -4,4 +4,5 @@
 
 bool TrayIconCreate();
 proc TrayIconRelease();
-proc TrayIconUpdate();
+
+proc TrayIconUpdate(HKL KeyboardLayout);

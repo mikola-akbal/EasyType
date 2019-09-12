@@ -1,19 +1,12 @@
 #include "framework.h"
-#include "Hooks.h"
-#include "TrayIcon.h"
 
 #include "..\..\units\common\generic.h"
 #include "..\..\units\errors\errors.h"
 
-static struct {
-	HWINEVENTHOOK Hook = null;
-	DWORD LastThreadId = 0;
-} ForegroundWindowChangeEvent;
+#include "Update.h"
 
-static struct {
-	HWINEVENTHOOK Hook = null;
-	DWORD LastThreadId = 0;
-} ObjectFocusEvent;
+HWINEVENTHOOK ForegroundWindowChangeEventHook = null;
+HWINEVENTHOOK ObjectFocusEventHook = null;
 
 static proc __stdcall ForegroundWindowChangeEventProcedure(
 	HWINEVENTHOOK hWinEventHook,
@@ -24,17 +17,7 @@ static proc __stdcall ForegroundWindowChangeEventProcedure(
 	DWORD idEventThread,
 	DWORD dwmsEventTime
 ) {
-	/* ≈сли событие от того же потока, что и перед этим,
-	 * то не делаем ничего - событие от дочернего окна.
-	 * ѕоток тот же - процесс тот же - битность та же.
-	*/
-	if (idEventThread == ForegroundWindowChangeEvent.LastThreadId) {
-		return;
-	}
-
-	HooksUpdate();
-
-	ForegroundWindowChangeEvent.LastThreadId = idEventThread;
+	Update();
 }
 
 static proc __stdcall ObjectFocusEventProcedure(
@@ -46,21 +29,11 @@ static proc __stdcall ObjectFocusEventProcedure(
 	DWORD idEventThread,
 	DWORD dwmsEventTime
 ) {
-	/* ≈сли событие от того же потока, что и перед этим,
-	 * то не делаем ничего - событие от дочернего окна.
-	 * ѕоток тот же - €зык ввода тот же.
-	*/
-	if (idEventThread == ObjectFocusEvent.LastThreadId) {
-		return;
-	}
-
-	TrayIconUpdate();
-
-	ObjectFocusEvent.LastThreadId = idEventThread;
+	Update();
 }
 
 bool EventsListen() {
-	ForegroundWindowChangeEvent.Hook = SetWinEventHook(
+	ForegroundWindowChangeEventHook = SetWinEventHook(
 		EVENT_SYSTEM_FOREGROUND,				/* eventMin */
 		EVENT_SYSTEM_FOREGROUND,				/* eventMax */
 		NULL,									/* hmodWinEventProc */
@@ -70,13 +43,13 @@ bool EventsListen() {
 		WINEVENT_OUTOFCONTEXT					/* dwFlags */
 	);
 
-	if (!ForegroundWindowChangeEvent.Hook) {
+	if (!ForegroundWindowChangeEventHook) {
 		error_last();
 		error("EventsListen() - error in SetWinEventHook(ForegroundWindowChangeEvent)");
 		return false;
 	}
 
-	ObjectFocusEvent.Hook = SetWinEventHook(
+	ObjectFocusEventHook = SetWinEventHook(
 		EVENT_OBJECT_FOCUS,			/* eventMin */
 		EVENT_OBJECT_FOCUS,			/* eventMax */
 		NULL,						/* hmodWinEventProc */
@@ -86,7 +59,7 @@ bool EventsListen() {
 		WINEVENT_OUTOFCONTEXT		/* dwFlags */
 	);
 
-	if (!ObjectFocusEvent.Hook) {
+	if (!ObjectFocusEventHook) {
 		error_last();
 		error("EventsListen() - error in SetWinEventHook(ObjectFocusEvent)");
 		return false;
@@ -96,21 +69,21 @@ bool EventsListen() {
 }
 
 proc EventsRelease() {
-	if (ForegroundWindowChangeEvent.Hook) {
-		if (!UnhookWinEvent(ForegroundWindowChangeEvent.Hook)) {
+	if (ForegroundWindowChangeEventHook) {
+		if (!UnhookWinEvent(ForegroundWindowChangeEventHook)) {
 			error_last();
 			error("EventsRelease() - error in UnhookWinEvent(ForegroundWindowChangeEvent)");
 		}
 
-		ForegroundWindowChangeEvent.Hook = null;
+		ForegroundWindowChangeEventHook = null;
 	}
 
-	if (ObjectFocusEvent.Hook) {
-		if (!UnhookWinEvent(ObjectFocusEvent.Hook)) {
+	if (ObjectFocusEventHook) {
+		if (!UnhookWinEvent(ObjectFocusEventHook)) {
 			error_last();
 			error("EventsRelease() - error in UnhookWinEvent(ObjectFocusEvent)");
 		}
 
-		ObjectFocusEvent.Hook = null;
+		ObjectFocusEventHook = null;
 	}
 }

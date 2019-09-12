@@ -3,7 +3,7 @@
 #include "EasyType.h"
 #include "NotifyWindow.h"
 #include "AboutDialog.h"
-#include "TrayIcon.h"
+#include "Update.h"
 
 #include "..\communication\communication.h"
 
@@ -52,7 +52,7 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 
 		case WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE:
 		{
-			TrayIconUpdate();
+			Update();
 			break;
 		}
 

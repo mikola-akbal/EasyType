@@ -122,8 +122,6 @@ bool TrayIconCreate() {
 
 	Created = true;
 
-	TrayIconUpdate();
-
 	return true;
 }
 
@@ -151,21 +149,7 @@ proc TrayIconRelease() {
 static uint8 IconPrimaryLanguageId = LANG_NEUTRAL;
 static uint8 IconSublanguageId = SUBLANG_NEUTRAL;
 
-proc TrayIconUpdate() {
-	HWND ForegroundWindowHandle = GetForegroundWindow();
-
-	/* The foreground window can be NULL in certain circumstances,
-	 * such as when a window is losing activation
-	*/
-	if (!ForegroundWindowHandle) {
-		return;
-	}
-
-	DWORD ThreadId = GetWindowThreadProcessId(ForegroundWindowHandle, null);
-
-	/* Случаи ошибок в документации не указаны */
-	HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
-
+proc TrayIconUpdate(HKL KeyboardLayout) {
 	uint8 PrimaryLanguageId = (uint8)(uint)KeyboardLayout;
 	uint8 SublanguageId = (uint8)((uint)KeyboardLayout >> 8);
 
