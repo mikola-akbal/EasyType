@@ -170,6 +170,7 @@
     <ClInclude Include="Hooks.h" />
     <ClInclude Include="LanguageIcon.h" />
     <ClInclude Include="NotifyWindow.h" />
+    <ClInclude Include="PeriodicAsk.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TrayIcon.h" />
@@ -183,6 +184,7 @@
     <ClCompile Include="Hooks.cpp" />
     <ClCompile Include="LanguageIcon.cpp" />
     <ClCompile Include="NotifyWindow.cpp" />
+    <ClCompile Include="PeriodicAsk.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="UniqueInstance.cpp" />
     <ClCompile Include="Update.cpp" />
@@ -224,6 +226,9 @@
     </ProjectReference>
     <ProjectReference Include="..\..\units\errors\errors.vcxproj">
       <Project>{9ce3b9bc-5796-46ce-a085-597bdc054123}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\units\events\events.vcxproj">
+      <Project>{0595e0d3-cafa-4e7f-9414-791b7a565985}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\units\executable\executable.vcxproj">
       <Project>{08e0d63f-4505-4dca-8da6-4639d074a39f}</Project>

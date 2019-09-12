@@ -6,6 +6,7 @@
 #include "Events.h"
 #include "Hooks.h"
 #include "Update.h"
+#include "PeriodicAsk.h"
 
 #include "..\..\units\errors\errors.h"
 #include "..\..\units\crt\crt.h"
@@ -33,6 +34,7 @@ static bool Initialize() {
 }
 
 static proc Release() {
+	PeriodicAskStop();
 	EventsRelease();
 	HooksStop();
 	TrayIconRelease();
@@ -69,6 +71,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		if (!HooksRun()) break;
 
 		if (!EventsListen()) break;
+
+		if (!PeriodicAskRun()) break;
 
 		Update();
 

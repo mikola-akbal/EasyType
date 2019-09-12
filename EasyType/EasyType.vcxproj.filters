@@ -43,6 +43,9 @@
     <Filter Include="Update">
       <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
     </Filter>
+    <Filter Include="PeriodicAsk">
+      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -81,6 +84,9 @@
     <ClInclude Include="Update.h">
       <Filter>Update</Filter>
     </ClInclude>
+    <ClInclude Include="PeriodicAsk.h">
+      <Filter>PeriodicAsk</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -109,6 +115,9 @@
     </ClCompile>
     <ClCompile Include="Update.cpp">
       <Filter>Update</Filter>
+    </ClCompile>
+    <ClCompile Include="PeriodicAsk.cpp">
+      <Filter>PeriodicAsk</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
