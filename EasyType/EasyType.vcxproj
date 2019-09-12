@@ -189,26 +189,26 @@
     <ResourceCompile Include="EasyType.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Belarus.ico" />
     <Image Include="EasyType.ico" />
-    <Image Include="Estonia.ico" />
-    <Image Include="Finland.ico" />
-    <Image Include="France.ico" />
-    <Image Include="Germany.ico" />
-    <Image Include="Hungary.ico" />
-    <Image Include="Italy.ico" />
-    <Image Include="Latvia.ico" />
-    <Image Include="Lithuania.ico" />
-    <Image Include="Poland.ico" />
-    <Image Include="Portugal.ico" />
-    <Image Include="Romania.ico" />
-    <Image Include="Russia.ico" />
-    <Image Include="Slovakia.ico" />
-    <Image Include="Spain.ico" />
-    <Image Include="Sweden.ico" />
-    <Image Include="Ukraine.ico" />
-    <Image Include="Unknown.ico" />
-    <Image Include="US.ico" />
+    <Image Include="LanguageIcons\Belarus.ico" />
+    <Image Include="LanguageIcons\Estonia.ico" />
+    <Image Include="LanguageIcons\Finland.ico" />
+    <Image Include="LanguageIcons\France.ico" />
+    <Image Include="LanguageIcons\Germany.ico" />
+    <Image Include="LanguageIcons\Hungary.ico" />
+    <Image Include="LanguageIcons\Italy.ico" />
+    <Image Include="LanguageIcons\Latvia.ico" />
+    <Image Include="LanguageIcons\Lithuania.ico" />
+    <Image Include="LanguageIcons\Poland.ico" />
+    <Image Include="LanguageIcons\Portugal.ico" />
+    <Image Include="LanguageIcons\Romania.ico" />
+    <Image Include="LanguageIcons\Russia.ico" />
+    <Image Include="LanguageIcons\Slovakia.ico" />
+    <Image Include="LanguageIcons\Spain.ico" />
+    <Image Include="LanguageIcons\Sweden.ico" />
+    <Image Include="LanguageIcons\Ukraine.ico" />
+    <Image Include="LanguageIcons\Unknown.ico" />
+    <Image Include="LanguageIcons\US.ico" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Описание.txt" />

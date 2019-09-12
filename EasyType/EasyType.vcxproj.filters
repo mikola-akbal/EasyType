@@ -28,9 +28,6 @@
     <Filter Include="Events">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Файлы ресурсов\Иконки земель">
-      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
-    </Filter>
     <Filter Include="NotifyWindow">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
@@ -39,6 +36,9 @@
     </Filter>
     <Filter Include="LanguageIcon">
       <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\LanguageIcons">
+      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -111,62 +111,62 @@
     <Image Include="EasyType.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
-    <Image Include="France.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Belarus.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Germany.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Estonia.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Italy.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Finland.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Portugal.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\France.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Russia.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Germany.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Spain.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Hungary.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Ukraine.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Italy.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="US.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Latvia.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Unknown.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Lithuania.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Belarus.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Poland.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Estonia.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Portugal.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Finland.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Romania.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Hungary.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Russia.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Latvia.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Slovakia.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Lithuania.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Spain.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Poland.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Sweden.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Romania.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Ukraine.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Slovakia.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\Unknown.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
-    <Image Include="Sweden.ico">
-      <Filter>Файлы ресурсов\Иконки земель</Filter>
+    <Image Include="LanguageIcons\US.ico">
+      <Filter>Файлы ресурсов\LanguageIcons</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>
