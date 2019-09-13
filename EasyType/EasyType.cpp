@@ -1,6 +1,5 @@
 ﻿#include "framework.h"
 #include "EasyType.h"
-#include "UniqueInstance.h"
 #include "NotifyWindow.h"
 #include "TrayIcon.h"
 #include "Events.h"
@@ -12,7 +11,7 @@
 #include "..\..\units\crt\crt.h"
 #include "..\..\units\executable\executable.h"
 #include "..\..\units\window.functions\window.functions.h"
-#include "..\..\units\registry\registry.h"
+#include "..\..\units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 
@@ -40,7 +39,7 @@ static proc Release() {
 	TrayIconRelease();
 	NotifyWindowRelease();
 	UpdateRelease();
-	UniqueInstanceRelease();
+	unique_instance_release();
 
 	windows_release();
 	executable_release();
@@ -60,7 +59,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!UniqueInstanceAcquireMutex()) break;
+		if (!unique_instance_acquire(L"0422CAF20EA74969BA8997DEA182E60E", true)) break;
 
 		UpdateInitialize();
 

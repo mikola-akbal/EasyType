@@ -33,7 +33,7 @@ static HBITMAP GetBitmap(uint32 Width, uint32 Height, uint32 Color) {
 	uint32 * BitmapBits = null;
 
 	do {
-		BitmapBits = (uint32 *)memory_allocate_levelling(Width * Height * sizeof(uint32), 16);
+		BitmapBits = (uint32 *)memory_allocate(Width * Height * sizeof(uint32), 16);
 		if (!BitmapBits) break;
 
 		for (uint32 Index = 0; Index < Width * Height; Index++) {

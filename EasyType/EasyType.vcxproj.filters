@@ -16,9 +16,6 @@
     <Filter Include="TrayIcon">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
-    <Filter Include="UniqueInstance">
-      <UniqueIdentifier>{0eb075a3-49fa-4635-9645-b4f59c8868e2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
@@ -63,9 +60,6 @@
     <ClInclude Include="TrayIcon.h">
       <Filter>TrayIcon</Filter>
     </ClInclude>
-    <ClInclude Include="UniqueInstance.h">
-      <Filter>UniqueInstance</Filter>
-    </ClInclude>
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
     </ClInclude>
@@ -94,9 +88,6 @@
     </ClCompile>
     <ClCompile Include="TrayIcon.cpp">
       <Filter>TrayIcon</Filter>
-    </ClCompile>
-    <ClCompile Include="UniqueInstance.cpp">
-      <Filter>UniqueInstance</Filter>
     </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>

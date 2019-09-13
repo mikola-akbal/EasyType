@@ -174,7 +174,6 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TrayIcon.h" />
-    <ClInclude Include="UniqueInstance.h" />
     <ClInclude Include="Update.h" />
   </ItemGroup>
   <ItemGroup>
@@ -186,7 +185,6 @@
     <ClCompile Include="NotifyWindow.cpp" />
     <ClCompile Include="PeriodicAsk.cpp" />
     <ClCompile Include="TrayIcon.cpp" />
-    <ClCompile Include="UniqueInstance.cpp" />
     <ClCompile Include="Update.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -250,6 +248,9 @@
     </ProjectReference>
     <ProjectReference Include="..\..\units\time\time.vcxproj">
       <Project>{85ec074b-3ed8-430a-a850-0ecba8154ee6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\units\unique.instance\unique.instance.vcxproj">
+      <Project>{9bbbe980-fd6f-4889-867d-adc7d3b27be9}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\units\window.functions\window.functions.vcxproj">
       <Project>{33a69985-9ba8-4246-aee0-760aa641212e}</Project>
