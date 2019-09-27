@@ -1,6 +1,5 @@
 ﻿#include "framework.h"
 #include "HookController.h"
-#include "UniqueInstance.h"
 #include "ControlWindow.h"
 #include "HookLibrary.h"
 #include "Hooks.h"
@@ -9,6 +8,7 @@
 #include "..\..\units\errors\errors.h"
 #include "..\..\units\executable\executable.h"
 #include "..\..\units\strings\strings.h"
+#include "..\..\units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 
@@ -24,11 +24,17 @@ static proc Release() {
 	ControlWindowRelease();
 	HooksRelease();
 	HookLibraryRelease();
-	UniqueInstanceRelease();
+	unique_instance_release();
 
 	executable_release();
 	errors_release();
 }
+
+#if defined(_WIN64)
+	#define UniqueInstanceGuid (L"049C5476AB7C4551A9DBBA83009581CD")
+#else
+	#define UniqueInstanceGuid (L"8519493A6F3844109CE35BFF0C7DE92E")
+#endif
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 					 _In_opt_ HINSTANCE hPrevInstance,
@@ -43,7 +49,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!UniqueInstanceAcquireMutex()) break;
+		if (!unique_instance_acquire(UniqueInstanceGuid, true)) break;
 
 		if (!HookLibraryLoad()) break;
 

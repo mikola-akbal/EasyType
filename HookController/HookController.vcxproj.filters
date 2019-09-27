@@ -13,9 +13,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="UniqueInstance">
-      <UniqueIdentifier>{a18531f6-ba31-4be0-b913-9034c11f88ba}</UniqueIdentifier>
-    </Filter>
     <Filter Include="HookController">
       <UniqueIdentifier>{b662c49f-4b84-4437-926c-1bfa4919778a}</UniqueIdentifier>
     </Filter>
@@ -39,9 +36,6 @@
     <ClInclude Include="Resource.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="UniqueInstance.h">
-      <Filter>UniqueInstance</Filter>
-    </ClInclude>
     <ClInclude Include="HookController.h">
       <Filter>HookController</Filter>
     </ClInclude>
@@ -56,9 +50,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="UniqueInstance.cpp">
-      <Filter>UniqueInstance</Filter>
-    </ClCompile>
     <ClCompile Include="HookController.cpp">
       <Filter>HookController</Filter>
     </ClCompile>
