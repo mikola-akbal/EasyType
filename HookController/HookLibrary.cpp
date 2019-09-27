@@ -26,7 +26,7 @@ bool HookLibraryLoad() {
 	HookLibraryHandle = LoadLibraryW(HookLibraryFileName);
 	if (HookLibraryHandle == null) {
 		error_last();
-		error(L"HookLibraryLoad() - error in LoadLibraryW(", HookLibraryFileName, L")");
+		error(L"HookLibraryLoad() - error in LoadLibraryW(\"", HookLibraryFileName, L"\")");
 		return false;
 	}
 

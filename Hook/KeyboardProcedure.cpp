@@ -28,7 +28,7 @@ KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			return TRUE;
 		}
 
-		case VK_F10:
+		case VK_F8:
 		{
 			/* Bit 31 - The transition state
 			 * The value is 0 if the key is being pressed and 1 if it is being released
@@ -43,7 +43,7 @@ KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			return TRUE;
 		}
 
-		case VK_F11:
+		case VK_F9:
 		{
 			/* Bit 31 - The transition state
 			 * The value is 0 if the key is being pressed and 1 if it is being released
