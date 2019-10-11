@@ -1,6 +1,5 @@
 ﻿#include "framework.h"
 
-#include "..\..\units\crt\crt.h"
 #include "..\..\units\errors\errors.h"
 #include "..\..\units\executable\executable.h"
 
@@ -14,7 +13,6 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 	switch (ul_reason_for_call) {
 		case DLL_PROCESS_ATTACH:
 		{
-			crt_initialize();
 			errors_initialize();
 			executable_initialize();
 

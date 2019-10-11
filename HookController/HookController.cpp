@@ -4,7 +4,6 @@
 #include "HookLibrary.h"
 #include "Hooks.h"
 
-#include "..\..\units\crt\crt.h"
 #include "..\..\units\errors\errors.h"
 #include "..\..\units\executable\executable.h"
 #include "..\..\units\strings\strings.h"
@@ -13,7 +12,6 @@
 HINSTANCE InstanceHandle = null;
 
 static bool Initialize() {
-	crt_initialize();
 	errors_initialize();
 	if (!executable_initialize()) return false;
 

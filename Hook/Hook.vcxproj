@@ -187,9 +187,6 @@
     <ProjectReference Include="..\..\units\critical.sections\critical.sections.vcxproj">
       <Project>{9aec613b-88c2-4a6d-823d-3251b2f2b62a}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\..\units\crt\crt.vcxproj">
-      <Project>{87f77e97-a867-4dda-b5a3-558a9b7beda5}</Project>
-    </ProjectReference>
     <ProjectReference Include="..\..\units\errors\errors.vcxproj">
       <Project>{9ce3b9bc-5796-46ce-a085-597bdc054123}</Project>
     </ProjectReference>
@@ -198,6 +195,9 @@
     </ProjectReference>
     <ProjectReference Include="..\..\units\files\files.vcxproj">
       <Project>{77363845-04df-4b5b-8413-0d2b4ff456b2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\units\heap\heap.vcxproj">
+      <Project>{58266c1b-81a7-41f6-97f8-a96868263713}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\units\memory\memory.vcxproj">
       <Project>{08a3ec83-1b8a-4f5c-a8b0-27d210b81fd4}</Project>

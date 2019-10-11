@@ -8,7 +8,6 @@
 #include "PeriodicAsk.h"
 
 #include "..\..\units\errors\errors.h"
-#include "..\..\units\crt\crt.h"
 #include "..\..\units\executable\executable.h"
 #include "..\..\units\window.functions\window.functions.h"
 #include "..\..\units\unique.instance\unique.instance.h"
@@ -18,7 +17,6 @@ HINSTANCE InstanceHandle = null;
 HICON ApplicationIcon = null;
 
 static bool Initialize() {
-	crt_initialize();
 	errors_initialize();
 	if (!executable_initialize()) return false;
 	windows_initialize();
@@ -59,7 +57,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!unique_instance_acquire(L"0422CAF20EA74969BA8997DEA182E60E", true)) break;
+		if (!unique_instance_in_logon_session_acquire(L"0422CAF20EA74969BA8997DEA182E60E")) break;
 
 		UpdateInitialize();
 
