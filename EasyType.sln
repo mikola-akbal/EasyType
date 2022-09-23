@@ -11,31 +11,31 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Hook", "Hook\Hook.vcxproj",
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "HookController", "HookController\HookController.vcxproj", "{34967AFB-2236-42D7-8574-5A6595EE0AA4}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cpuid", "..\units\cpuid\cpuid.vcxproj", "{13D53782-FBE7-467A-8593-76770458B7AF}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cpuid", "..\M.low.level\units\cpuid\cpuid.vcxproj", "{13D53782-FBE7-467A-8593-76770458B7AF}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "errors", "..\units\errors\errors.vcxproj", "{9CE3B9BC-5796-46CE-A085-597BDC054123}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "errors", "..\M.low.level\units\errors\errors.vcxproj", "{9CE3B9BC-5796-46CE-A085-597BDC054123}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "executable", "..\units\executable\executable.vcxproj", "{08E0D63F-4505-4DCA-8DA6-4639D074A39F}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "executable", "..\M.low.level\units\executable\executable.vcxproj", "{08E0D63F-4505-4DCA-8DA6-4639D074A39F}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "execute", "..\units\execute\execute.vcxproj", "{58969B50-F079-4DE5-B4D2-648247E24B8C}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "execute", "..\M.low.level\units\execute\execute.vcxproj", "{58969B50-F079-4DE5-B4D2-648247E24B8C}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "files", "..\units\files\files.vcxproj", "{77363845-04DF-4B5B-8413-0D2B4FF456B2}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "files", "..\M.low.level\units\files\files.vcxproj", "{77363845-04DF-4B5B-8413-0D2B4FF456B2}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "memory", "..\units\memory\memory.vcxproj", "{08A3EC83-1B8A-4F5C-A8B0-27D210B81FD4}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "memory", "..\M.low.level\units\memory\memory.vcxproj", "{08A3EC83-1B8A-4F5C-A8B0-27D210B81FD4}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "random", "..\units\random\random.vcxproj", "{473836D8-000F-4C70-BD22-AE7446FF3A91}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "random", "..\M.low.level\units\random\random.vcxproj", "{473836D8-000F-4C70-BD22-AE7446FF3A91}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "registry", "..\units\registry\registry.vcxproj", "{B7B3586C-0F03-4128-A9F7-43AEA5EEC8C8}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "registry", "..\M.low.level\units\registry\registry.vcxproj", "{B7B3586C-0F03-4128-A9F7-43AEA5EEC8C8}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "strings", "..\units\strings\strings.vcxproj", "{C0CE08E3-E37D-4B69-9DF8-5E2A26C71A69}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "strings", "..\M.low.level\units\strings\strings.vcxproj", "{C0CE08E3-E37D-4B69-9DF8-5E2A26C71A69}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "threads", "..\units\threads\threads.vcxproj", "{3CBD8EF5-DE3D-480D-BEA0-6B8CD582D303}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "threads", "..\M.low.level\units\threads\threads.vcxproj", "{3CBD8EF5-DE3D-480D-BEA0-6B8CD582D303}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "time", "..\units\time\time.vcxproj", "{85EC074B-3ED8-430A-A850-0ECBA8154EE6}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "time", "..\M.low.level\units\time\time.vcxproj", "{85EC074B-3ED8-430A-A850-0ECBA8154EE6}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "time.stamp.counter", "..\units\time.stamp.counter\time.stamp.counter.vcxproj", "{54590672-6A46-4933-9811-DDF1BF6580A3}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "time.stamp.counter", "..\M.low.level\units\time.stamp.counter\time.stamp.counter.vcxproj", "{54590672-6A46-4933-9811-DDF1BF6580A3}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "window.functions", "..\units\window.functions\window.functions.vcxproj", "{33A69985-9BA8-4246-AEE0-760AA641212E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "window.functions", "..\M.low.level\units\window.functions\window.functions.vcxproj", "{33A69985-9BA8-4246-AEE0-760AA641212E}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "communication", "communication", "{EA2F5B0E-0A9D-4F37-83B5-E1FEEFFCDF92}"
 	ProjectSection(SolutionItems) = preProject
@@ -49,13 +49,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{F5CCDA
 		..\units\common\targetver.h = ..\units\common\targetver.h
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "critical.sections", "..\units\critical.sections\critical.sections.vcxproj", "{9AEC613B-88C2-4A6D-823D-3251B2F2B62A}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "critical.sections", "..\M.low.level\units\critical.sections\critical.sections.vcxproj", "{9AEC613B-88C2-4A6D-823D-3251B2F2B62A}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "events", "..\units\events\events.vcxproj", "{0595E0D3-CAFA-4E7F-9414-791B7A565985}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "events", "..\M.low.level\units\events\events.vcxproj", "{0595E0D3-CAFA-4E7F-9414-791B7A565985}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "unique.instance", "..\units\unique.instance\unique.instance.vcxproj", "{9BBBE980-FD6F-4889-867D-ADC7D3B27BE9}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "unique.instance", "..\M.low.level\units\unique.instance\unique.instance.vcxproj", "{9BBBE980-FD6F-4889-867D-ADC7D3B27BE9}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "heap", "..\units\heap\heap.vcxproj", "{58266C1B-81A7-41F6-97F8-A96868263713}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "heap", "..\M.low.level\units\heap\heap.vcxproj", "{58266C1B-81A7-41F6-97F8-A96868263713}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
