@@ -5,19 +5,16 @@
 #if defined(_WIN64)
 	#define HookLibraryFileName (L"Hook64.dll")
 	#define KeyboardProcedureName ("KeyboardProcedure")
-	#define WindowProcedureName ("WindowProcedure")
 	#define WindowProcedureReturnName ("WindowProcedureReturn")
 #else
 	#define HookLibraryFileName (L"Hook32.dll")
 	#define KeyboardProcedureName ("_KeyboardProcedure@12")
-	#define WindowProcedureName ("_WindowProcedure@12")
 	#define WindowProcedureReturnName ("_WindowProcedureReturn@12")
 #endif
 
 HMODULE HookLibraryHandle = null;
 
 HOOKPROC KeyboardProcedure = null;
-HOOKPROC WindowProcedure = null;
 HOOKPROC WindowProcedureReturn = null;
 
 bool HookLibraryLoad() {
@@ -34,13 +31,6 @@ bool HookLibraryLoad() {
 	if (KeyboardProcedure == null) {
 		error_last();
 		error("HookLibraryLoad() - error in GetProcAddress(HookLibraryHandle, ", KeyboardProcedureName, ")");
-		return false;
-	}
-
-	WindowProcedure = (HOOKPROC)GetProcAddress(HookLibraryHandle, WindowProcedureName);
-	if (WindowProcedure == null) {
-		error_last();
-		error("HookLibraryLoad() - error in GetProcAddress(HookLibraryHandle, ", WindowProcedureName, ")");
 		return false;
 	}
 

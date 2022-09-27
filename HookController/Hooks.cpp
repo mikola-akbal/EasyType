@@ -5,7 +5,6 @@
 #include "units\errors.h"
 
 static HHOOK KeyboardHook = null;
-static HHOOK WindowProcedureHook = null;
 static HHOOK WindowProcedureReturnHook = null;
 
 bool HooksSet() {
@@ -14,15 +13,6 @@ bool HooksSet() {
 		if (KeyboardHook == null) {
 			error_last();
 			error("HooksSet() - error in SetWindowsHookExW(WH_KEYBOARD, KeyboardProcedure, HookLibraryHandle, 0)");
-			return false;
-		}
-	}
-
-	if (!WindowProcedureHook) {
-		WindowProcedureHook = SetWindowsHookExW(WH_CALLWNDPROC, WindowProcedure, HookLibraryHandle, 0);
-		if (WindowProcedureHook == null) {
-			error_last();
-			error("HooksSet() - error in SetWindowsHookExW(WH_CALLWNDPROC, WindowProcedure, HookLibraryHandle, 0)");
 			return false;
 		}
 	}
@@ -47,15 +37,6 @@ proc HooksRelease() {
 		}
 
 		KeyboardHook = null;
-	}
-
-	if (WindowProcedureHook) {
-		if (!UnhookWindowsHookEx(WindowProcedureHook)) {
-			error_last();
-			error("HooksRelease() - error in UnhookWindowsHookEx(WindowProcedureHook)");
-		}
-
-		WindowProcedureHook = null;
 	}
 
 	if (WindowProcedureReturnHook) {
