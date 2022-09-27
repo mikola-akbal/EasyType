@@ -7,12 +7,12 @@
 #include "Update.h"
 #include "PeriodicAsk.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\executable\executable.h"
-#include "..\..\M.low.level\units\window.functions\window.functions.h"
+#include "units\errors.h"
+#include "units\executable.h"
+#include "units\window.functions.h"
 
 //TODO: утерянный код
-//#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
+//#include "units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 

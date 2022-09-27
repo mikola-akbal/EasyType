@@ -1,9 +1,9 @@
 #include "framework.h"
 #include "EasyType.h"
 
-#include "..\..\M.low.level\common\generic.h"
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\window.functions\window.functions.h"
+#include "units\generic.h"
+#include "units\errors.h"
+#include "units\window.functions.h"
 
 static HWND DialogHandle = null;
 

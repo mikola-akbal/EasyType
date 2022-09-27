@@ -1,11 +1,11 @@
 #include "framework.h"
 
-#include "..\..\M.low.level\common\generic.h"
-#include "..\..\M.low.level\units\execute\execute.h"
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\threads\threads.h"
-#include "..\..\M.low.level\units\memory\memory.h"
-#include "..\..\M.low.level\units\time\time.h"
+#include "units\generic.h"
+#include "units\execute.h"
+#include "units\errors.h"
+#include "units\threads.h"
+#include "units\memory.h"
+#include "units\time.h"
 
 #include "..\communication\communication.h"
 

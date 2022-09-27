@@ -43,6 +43,9 @@
     <Filter Include="PeriodicAsk">
       <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="units">
+      <UniqueIdentifier>{a308abcb-70e5-47bd-9469-86cbfae4f863}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -81,6 +84,51 @@
     <ClInclude Include="PeriodicAsk.h">
       <Filter>PeriodicAsk</Filter>
     </ClInclude>
+    <ClInclude Include="units\errors.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\files.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\framework.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\generic.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\memory.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\strings.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\targetver.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\time.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\window.functions.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\executable.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\execute.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\threads.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\events.2.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\critical.sections.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutexes.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="NotifyWindow.cpp">
@@ -109,6 +157,42 @@
     </ClCompile>
     <ClCompile Include="PeriodicAsk.cpp">
       <Filter>PeriodicAsk</Filter>
+    </ClCompile>
+    <ClCompile Include="units\errors.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\files.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\memory.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\strings.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\time.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\window.functions.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\executable.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\execute.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\threads.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\events.2.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\critical.sections.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutexes.cpp">
+      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

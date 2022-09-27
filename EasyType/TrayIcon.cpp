@@ -5,8 +5,8 @@
 #include "TrayIcon.h"
 #include "LanguageIcon.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\strings\strings.h"
+#include "units\errors.h"
+#include "units\strings.h"
 
 static bool Created = false;
 
