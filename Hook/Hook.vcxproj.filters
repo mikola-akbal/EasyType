@@ -31,6 +31,9 @@
     <Filter Include="KeyboardProcedure">
       <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
     </Filter>
+    <Filter Include="units">
+      <UniqueIdentifier>{b8a9cce0-651a-4ea5-b6bf-721002b89038}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -41,6 +44,39 @@
     </ClInclude>
     <ClInclude Include="Keyboard.h">
       <Filter>Keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="units\errors.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\executable.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\files.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\memory.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\strings.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\threads.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\framework.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\generic.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\targetver.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutexes.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\time.h">
+      <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -61,6 +97,30 @@
     </ClCompile>
     <ClCompile Include="KeyboardProcedure.cpp">
       <Filter>KeyboardProcedure</Filter>
+    </ClCompile>
+    <ClCompile Include="units\errors.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\executable.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\files.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\memory.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\strings.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\threads.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutexes.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\time.cpp">
+      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

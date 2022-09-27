@@ -1,7 +1,7 @@
 ﻿#include "framework.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\executable\executable.h"
+#include "units\errors.h"
+#include "units\executable.h"
 
 #include "Keyboard.h"
 #include "Caret.h"
