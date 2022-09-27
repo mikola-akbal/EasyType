@@ -180,12 +180,31 @@
     <ClInclude Include="HookLibrary.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="units\errors.h" />
+    <ClInclude Include="units\executable.h" />
+    <ClInclude Include="units\files.h" />
+    <ClInclude Include="units\framework.h" />
+    <ClInclude Include="units\generic.h" />
+    <ClInclude Include="units\memory.h" />
+    <ClInclude Include="units\mutexes.h" />
+    <ClInclude Include="units\strings.h" />
+    <ClInclude Include="units\targetver.h" />
+    <ClInclude Include="units\threads.h" />
+    <ClInclude Include="units\time.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ControlWindow.cpp" />
     <ClCompile Include="Hooks.cpp" />
     <ClCompile Include="HookController.cpp" />
     <ClCompile Include="HookLibrary.cpp" />
+    <ClCompile Include="units\errors.cpp" />
+    <ClCompile Include="units\executable.cpp" />
+    <ClCompile Include="units\files.cpp" />
+    <ClCompile Include="units\memory.cpp" />
+    <ClCompile Include="units\mutexes.cpp" />
+    <ClCompile Include="units\strings.cpp" />
+    <ClCompile Include="units\threads.cpp" />
+    <ClCompile Include="units\time.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="HookController.rc" />
@@ -193,38 +212,6 @@
   <ItemGroup>
     <Image Include="HookController32.ico" />
     <Image Include="HookController64.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\M.low.level\units\critical.sections\critical.sections.vcxproj">
-      <Project>{9aec613b-88c2-4a6d-823d-3251b2f2b62a}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\errors\errors.vcxproj">
-      <Project>{9ce3b9bc-5796-46ce-a085-597bdc054123}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\executable\executable.vcxproj">
-      <Project>{08e0d63f-4505-4dca-8da6-4639d074a39f}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\files\files.vcxproj">
-      <Project>{77363845-04df-4b5b-8413-0d2b4ff456b2}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\heap\heap.vcxproj">
-      <Project>{58266c1b-81a7-41f6-97f8-a96868263713}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\memory\memory.vcxproj">
-      <Project>{08a3ec83-1b8a-4f5c-a8b0-27d210b81fd4}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\strings\strings.vcxproj">
-      <Project>{c0ce08e3-e37d-4b69-9df8-5e2a26c71a69}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\threads\threads.vcxproj">
-      <Project>{3cbd8ef5-de3d-480d-bea0-6b8cd582d303}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\time\time.vcxproj">
-      <Project>{85ec074b-3ed8-430a-a850-0ecba8154ee6}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\M.low.level\units\unique.instance\unique.instance.vcxproj">
-      <Project>{9bbbe980-fd6f-4889-867d-adc7d3b27be9}</Project>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

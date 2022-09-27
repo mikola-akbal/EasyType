@@ -4,9 +4,9 @@
 #include "HookLibrary.h"
 #include "Hooks.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\executable\executable.h"
-#include "..\..\M.low.level\units\strings\strings.h"
+#include "units\errors.h"
+#include "units\executable.h"
+#include "units\strings.h"
 
 //TODO: утерянный код
 //#include "..\..\M.low.level\units\unique.instance\unique.instance.h"

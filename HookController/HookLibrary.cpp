@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
+#include "units\errors.h"
 
 #if defined(_WIN64)
 	#define HookLibraryFileName (L"Hook64.dll")

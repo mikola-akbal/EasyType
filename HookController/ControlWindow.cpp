@@ -3,8 +3,8 @@
 #include "HookController.h"
 #include "Hooks.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
-#include "..\..\M.low.level\units\strings\strings.h"
+#include "units\errors.h"
+#include "units\strings.h"
 
 #include "..\communication\communication.h"
 

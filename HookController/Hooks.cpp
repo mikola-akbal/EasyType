@@ -2,7 +2,7 @@
 
 #include "HookLibrary.h"
 
-#include "..\..\M.low.level\units\errors\errors.h"
+#include "units\errors.h"
 
 static HHOOK KeyboardHook = null;
 static HHOOK WindowProcedureHook = null;
