@@ -7,7 +7,9 @@
 #include "..\..\M.low.level\units\errors\errors.h"
 #include "..\..\M.low.level\units\executable\executable.h"
 #include "..\..\M.low.level\units\strings\strings.h"
-#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
+
+//TODO: утерянный код
+//#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 
@@ -22,7 +24,9 @@ static proc Release() {
 	ControlWindowRelease();
 	HooksRelease();
 	HookLibraryRelease();
-	unique_instance_release();
+
+	//TODO: утерянный код
+	//unique_instance_release();
 
 	executable_release();
 	errors_release();
@@ -47,7 +51,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!unique_instance_acquire(UniqueInstanceGuid, true)) break;
+		//TODO: утерянный код
+		//if (!unique_instance_acquire(UniqueInstanceGuid, true)) break;
 
 		if (!HookLibraryLoad()) break;
 

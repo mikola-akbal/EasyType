@@ -10,7 +10,9 @@
 #include "..\..\M.low.level\units\errors\errors.h"
 #include "..\..\M.low.level\units\executable\executable.h"
 #include "..\..\M.low.level\units\window.functions\window.functions.h"
-#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
+
+//TODO: утерянный код
+//#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 
@@ -37,7 +39,9 @@ static proc Release() {
 	TrayIconRelease();
 	NotifyWindowRelease();
 	UpdateRelease();
-	unique_instance_release();
+
+	//TODO: утерянный код
+	//unique_instance_release();
 
 	windows_release();
 	executable_release();
@@ -57,7 +61,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!unique_instance_in_logon_session_acquire(L"0422CAF20EA74969BA8997DEA182E60E")) break;
+		//TODO: утерянный код
+		//if (!unique_instance_in_logon_session_acquire(L"0422CAF20EA74969BA8997DEA182E60E")) break;
 
 		UpdateInitialize();
 
