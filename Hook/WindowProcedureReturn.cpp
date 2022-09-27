@@ -1,7 +1,5 @@
 #include "framework.h"
 
-#include "Caret.h"
-
 #include "units\errors.h"
 
 #include "..\communication\communication.h"
@@ -35,7 +33,6 @@ WindowProcedureReturn(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			switch (Structure->message) {
 				case WM_INPUTLANGCHANGE:
 				{
-					CaretSet(Structure->hwnd);
 					SendMessageToEasyTypeWindow(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
 					break;
 				}

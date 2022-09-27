@@ -171,7 +171,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Caret.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Keyboard.h" />
     <ClInclude Include="units\errors.h" />
@@ -187,7 +186,6 @@
     <ClInclude Include="units\time.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Caret.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Keyboard.cpp" />
     <ClCompile Include="KeyboardProcedure.cpp" />
@@ -199,7 +197,6 @@
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="WindowProcedure.cpp" />
     <ClCompile Include="WindowProcedureReturn.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

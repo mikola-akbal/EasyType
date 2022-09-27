@@ -4,7 +4,6 @@
 #include "units\executable.h"
 
 #include "Keyboard.h"
-#include "Caret.h"
 
 BOOL APIENTRY DllMain( HMODULE hModule,
 					   DWORD ul_reason_for_call,
@@ -23,8 +22,6 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 
 		case DLL_PROCESS_DETACH:
 		{
-			CaretRelease();
-
 			executable_release();
 			errors_release();
 
