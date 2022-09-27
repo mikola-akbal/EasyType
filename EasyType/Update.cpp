@@ -20,7 +20,7 @@ proc UpdateRelease() {
 }
 
 proc Update() {
-	critical_section_enter(&critical_section);
+	critical_section_lock(&critical_section);
 
 	HANDLE ProcessHandle = null;
 
@@ -97,5 +97,5 @@ proc Update() {
 		}
 	}
 
-	critical_section_leave(&critical_section);
+	critical_section_unlock(&critical_section);
 }
