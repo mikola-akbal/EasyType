@@ -4,10 +4,10 @@
 #include "HookLibrary.h"
 #include "Hooks.h"
 
-#include "..\..\units\errors\errors.h"
-#include "..\..\units\executable\executable.h"
-#include "..\..\units\strings\strings.h"
-#include "..\..\units\unique.instance\unique.instance.h"
+#include "..\..\M.low.level\units\errors\errors.h"
+#include "..\..\M.low.level\units\executable\executable.h"
+#include "..\..\M.low.level\units\strings\strings.h"
+#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
 
 HINSTANCE InstanceHandle = null;
 

@@ -1,8 +1,8 @@
 #include "framework.h"
 
-#include "..\..\units\common\generic.h"
-#include "..\..\units\errors\errors.h"
-#include "..\..\units\critical.sections\critical.sections.h"
+#include "..\..\M.low.level\common\generic.h"
+#include "..\..\M.low.level\units\errors\errors.h"
+#include "..\..\M.low.level\units\critical.sections\critical.sections.h"
 
 #include "Hooks.h"
 #include "TrayIcon.h"

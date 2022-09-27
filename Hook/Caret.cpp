@@ -2,9 +2,9 @@
 
 #include "Keyboard.h"
 
-#include "..\..\units\common\generic.h"
-#include "..\..\units\errors\errors.h"
-#include "..\..\units\memory\memory.h"
+#include "..\..\M.low.level\common\generic.h"
+#include "..\..\M.low.level\units\errors\errors.h"
+#include "..\..\M.low.level\units\memory\memory.h"
 
 /* Здесь сделан один BITMAP на процесс - конфликты должны быть редкими
  * Если делать по-человечески, то нужно один на поток
@@ -33,7 +33,7 @@ static HBITMAP GetBitmap(uint32 Width, uint32 Height, uint32 Color) {
 	uint32 * BitmapBits = null;
 
 	do {
-		BitmapBits = (uint32 *)memory_allocate(Width * Height * sizeof(uint32), 16);
+		BitmapBits = (uint32 *)memory_allocate_levelling(Width * Height * sizeof(uint32), 16);
 		if (!BitmapBits) break;
 
 		for (uint32 Index = 0; Index < Width * Height; Index++) {

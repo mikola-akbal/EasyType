@@ -1,6 +1,6 @@
 #pragma once
 
-#include "..\..\units\common\generic.h"
+#include "..\..\M.low.level\common\generic.h"
 
 bool ControlWindowCreate();
 proc ControlWindowRelease();

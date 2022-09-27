@@ -1,7 +1,7 @@
 #include "framework.h"
 
-#include "..\..\units\common\generic.h"
-#include "..\..\units\errors\errors.h"
+#include "..\..\M.low.level\common\generic.h"
+#include "..\..\M.low.level\units\errors\errors.h"
 
 #include "Update.h"
 

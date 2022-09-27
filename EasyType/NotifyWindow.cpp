@@ -7,8 +7,8 @@
 
 #include "..\communication\communication.h"
 
-#include "..\..\units\errors\errors.h"
-#include "..\..\units\strings\strings.h"
+#include "..\..\M.low.level\units\errors\errors.h"
+#include "..\..\M.low.level\units\strings\strings.h"
 
 static ATOM WindowClassAtom = null;
 static HMENU TrayMenuHandle = null;
