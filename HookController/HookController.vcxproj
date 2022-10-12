@@ -24,6 +24,7 @@
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>HookController</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Hook.Controller</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -73,26 +74,26 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
-    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)$(PlatformArchitecture)\</IntDir>
-    <TargetName>$(ProjectName)$(PlatformArchitecture)</TargetName>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName).$(PlatformArchitecture)\</IntDir>
+    <TargetName>$(ProjectName).$(PlatformArchitecture)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
-    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)$(PlatformArchitecture)\</IntDir>
-    <TargetName>$(ProjectName)$(PlatformArchitecture)</TargetName>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName).$(PlatformArchitecture)\</IntDir>
+    <TargetName>$(ProjectName).$(PlatformArchitecture)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
-    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)$(PlatformArchitecture)\</IntDir>
-    <TargetName>$(ProjectName)$(PlatformArchitecture)</TargetName>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName).$(PlatformArchitecture)\</IntDir>
+    <TargetName>$(ProjectName).$(PlatformArchitecture)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
-    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)$(PlatformArchitecture)\</IntDir>
-    <TargetName>$(ProjectName)$(PlatformArchitecture)</TargetName>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName).$(PlatformArchitecture)\</IntDir>
+    <TargetName>$(ProjectName).$(PlatformArchitecture)</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -176,7 +177,7 @@
     <ClInclude Include="ControlWindow.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Hooks.h" />
-    <ClInclude Include="HookController.h" />
+    <ClInclude Include="Hook.Controller.h" />
     <ClInclude Include="HookLibrary.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
@@ -195,7 +196,7 @@
   <ItemGroup>
     <ClCompile Include="ControlWindow.cpp" />
     <ClCompile Include="Hooks.cpp" />
-    <ClCompile Include="HookController.cpp" />
+    <ClCompile Include="Hook.Controller.cpp" />
     <ClCompile Include="HookLibrary.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
@@ -207,11 +208,11 @@
     <ClCompile Include="units\time.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="HookController.rc" />
+    <ResourceCompile Include="Hook.Controller.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="HookController32.ico" />
-    <Image Include="HookController64.ico" />
+    <Image Include="Hook.Controller.32.ico" />
+    <Image Include="Hook.Controller.64.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

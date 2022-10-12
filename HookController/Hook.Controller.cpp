@@ -1,5 +1,5 @@
 ﻿#include "framework.h"
-#include "HookController.h"
+#include "Hook.Controller.h"
 #include "ControlWindow.h"
 #include "HookLibrary.h"
 #include "Hooks.h"

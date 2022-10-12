@@ -1,15 +1,15 @@
 ﻿//{{NO_DEPENDENCIES}}
 // Включаемый файл, созданный в Microsoft Visual C++.
-// Используется HookController.rc
+// Используется Hook.Controller.rc
 //
 #define IDC_MYICON                      2
-#define IDD_HOOKCONTROLLER_DIALOG       102
+#define IDD_HOOK_CONTROLLER_DIALOG       102
 #define IDS_APP_TITLE                   103
 #define IDD_ABOUTBOX                    103
 #define IDM_ABOUT                       104
 #define IDM_EXIT                        105
-#define IDI_HOOKCONTROLLER              107
-#define IDC_HOOKCONTROLLER              109
+#define IDI_HOOK_CONTROLLER              107
+#define IDC_HOOK_CONTROLLER              109
 #define IDR_MAINFRAME                   128
 #define IDC_STATIC                      -1
 

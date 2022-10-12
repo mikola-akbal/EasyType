@@ -16,8 +16,8 @@ bool HooksRun() {
 
 	bool Result = true;
 
-	if (!execute(L"HookController64.exe")) { Result = false; }
-	if (!execute(L"HookController32.exe")) { Result = false; }
+	if (!execute(L"Hook.Controller.64.exe")) { Result = false; }
+	if (!execute(L"Hook.Controller.32.exe")) { Result = false; }
 
 	Started = true;
 
@@ -73,7 +73,7 @@ static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Mes
 	HWND ControlWindow = FindWindowW(WindowClassName, null);
 	if (!ControlWindow) {
 		/* При запуске вызов этой функции происходит ДО ТОГО,
-		 * как HookController32/64.exe успевают создать контрольные окна
+		 * как Hook.Controller.32/64.exe успевают создать контрольные окна
 		 *
 		 * Создаём поток, который доставит сообщение, как только окно будет создано
 		*/

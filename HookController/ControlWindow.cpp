@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "HookController.h"
+#include "Hook.Controller.h"
 #include "Hooks.h"
 
 #include "units\errors.h"

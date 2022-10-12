@@ -3,11 +3,11 @@
 #include "units\errors.h"
 
 #if defined(_WIN64)
-	#define HookLibraryFileName (L"Hook64.dll")
+	#define HookLibraryFileName (L"Hook.64.dll")
 	#define KeyboardProcedureName ("KeyboardProcedure")
 	#define WindowProcedureReturnName ("WindowProcedureReturn")
 #else
-	#define HookLibraryFileName (L"Hook32.dll")
+	#define HookLibraryFileName (L"Hook.32.dll")
 	#define KeyboardProcedureName ("_KeyboardProcedure@12")
 	#define WindowProcedureReturnName ("_WindowProcedureReturn@12")
 #endif

@@ -9,9 +9,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="HookController">
-      <UniqueIdentifier>{b662c49f-4b84-4437-926c-1bfa4919778a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ControlWindow">
       <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
     </Filter>
@@ -24,6 +21,9 @@
     <Filter Include="units">
       <UniqueIdentifier>{eec4fe20-e6b3-4037-a8fc-822ff54049a0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Hook.Controller">
+      <UniqueIdentifier>{b662c49f-4b84-4437-926c-1bfa4919778a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -35,8 +35,8 @@
     <ClInclude Include="Resource.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="HookController.h">
-      <Filter>HookController</Filter>
+    <ClInclude Include="Hook.Controller.h">
+      <Filter>Hook.Controller</Filter>
     </ClInclude>
     <ClInclude Include="ControlWindow.h">
       <Filter>ControlWindow</Filter>
@@ -82,8 +82,8 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="HookController.cpp">
-      <Filter>HookController</Filter>
+    <ClCompile Include="Hook.Controller.cpp">
+      <Filter>Hook.Controller</Filter>
     </ClCompile>
     <ClCompile Include="ControlWindow.cpp">
       <Filter>ControlWindow</Filter>
@@ -120,15 +120,15 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="HookController.rc">
+    <ResourceCompile Include="Hook.Controller.rc">
       <Filter>Файлы ресурсов</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="HookController32.ico">
+    <Image Include="Hook.Controller.32.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
-    <Image Include="HookController64.ico">
+    <Image Include="Hook.Controller.64.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
