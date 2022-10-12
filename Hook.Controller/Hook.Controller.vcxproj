@@ -22,7 +22,7 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <ProjectGuid>{34967AFB-2236-42D7-8574-5A6595EE0AA4}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>HookController</RootNamespace>
+    <RootNamespace>Hook_Controller</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Hook.Controller</ProjectName>
   </PropertyGroup>
