@@ -5,7 +5,7 @@
 #include "AboutDialog.h"
 #include "Update.h"
 
-#include "..\communication\communication.h"
+#include "..\Communication.2\Communication.2.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -108,7 +108,7 @@ static bool RegisterWindowClass()
 	WindowClassEx.lpfnWndProc = WindowProcedure;
 	WindowClassEx.hInstance = InstanceHandle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-	WindowClassEx.lpszClassName = EasyTypeWindowClassName;
+	WindowClassEx.lpszClassName = Easy_Type_Window_Class_Name;
 
 	WindowClassAtom = RegisterClassExW(&WindowClassEx);
 	if (!WindowClassAtom) {
@@ -141,7 +141,7 @@ static proc TrayMenuRelease() {
 bool NotifyWindowCreate() {
 	if (!RegisterWindowClass()) return false;
 
-	NotifyWindowHandle = CreateWindowW(EasyTypeWindowClassName, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
+	NotifyWindowHandle = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
 
 	if (!NotifyWindowHandle) {
 		error_last();
@@ -163,7 +163,7 @@ proc NotifyWindowRelease() {
 	}
 
 	if (WindowClassAtom) {
-		if (!UnregisterClassW(EasyTypeWindowClassName, InstanceHandle)) {
+		if (!UnregisterClassW(Easy_Type_Window_Class_Name, InstanceHandle)) {
 			error_last();
 			error("NotifyWindowRelease() - error in UnregisterClassW(WindowClassName, InstanceHandle)");
 		}

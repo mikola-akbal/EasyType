@@ -2,13 +2,13 @@
 
 #include "units\errors.h"
 
-#include "..\communication\communication.h"
+#include "..\Communication.2\Communication.2.h"
 
 static bool SendMessageToEasyTypeWindow(UINT Message) {
-	HWND EasyTypeWindow = FindWindowW(EasyTypeWindowClassName, null);
+	HWND EasyTypeWindow = FindWindowW(Easy_Type_Window_Class_Name, null);
 	if (!EasyTypeWindow) {
 		error_last();
-		error(L"SendMessageToEasyTypeWindow() - не найдено окно с классом \"", EasyTypeWindowClassName, L"\"");
+		error(L"SendMessageToEasyTypeWindow() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
 		return false;
 	}
 

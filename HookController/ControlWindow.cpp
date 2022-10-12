@@ -6,12 +6,12 @@
 #include "units\errors.h"
 #include "units\strings.h"
 
-#include "..\communication\communication.h"
+#include "..\Communication.2\Communication.2.h"
 
 #if defined(_WIN64)
-	#define WindowClassName HookController64WindowClassName
+	#define WindowClassName Hook_Controller_64_Window_Class_Name
 #else
-	#define WindowClassName HookController32WindowClassName
+	#define WindowClassName Hook_Controller_32_Window_Class_Name
 #endif
 
 static ATOM WindowClassAtom = null;
