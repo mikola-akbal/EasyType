@@ -122,9 +122,6 @@
     <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\mutexes.h">
-      <Filter>units</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Notify.Window.cpp">
@@ -185,9 +182,6 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\critical.sections.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\mutexes.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

@@ -1,9 +1,11 @@
 ﻿#pragma once
 
+// То же, что и mutexes
+
 #include "generic.h"
 
 /*	Wrapping of Windows critical sections.
-	These mutexes can be used only by the threads of single process.
+	Critical sections can be used only by the threads of single process.
 
 	****************************************************************************
 	WinBase.h: typedef RTL_CRITICAL_SECTION CRITICAL_SECTION;
@@ -32,11 +34,11 @@
 #if defined(_WIN64)
 	typedef struct {
 		byte filler[40];
-	} mutex_body;
+	} critical_section_body;
 #else
 	typedef struct {
 		byte filler[24];
-	} mutex_body;
+	} critical_section_body;
 #endif
 
 /*	The spin count is useful for critical sections of short duration that can experience high levels of contention.
@@ -48,9 +50,9 @@
 	The heap manager uses a spin count of roughly 4000 for its per-heap critical sections.
 	This gives great performance and scalability in almost all worst-case scenarios.
 */
-proc mutex_initialize(mutex_body * mutex, const uint32 spin_count = 4000);
+proc critical_section_initialize(critical_section_body * critical_section, const uint32 spin_count = 4000);
 
-proc mutex_release(mutex_body * mutex);
+proc critical_section_release(critical_section_body * critical_section);
 
-proc mutex_lock(mutex_body * mutex);
-proc mutex_unlock(mutex_body * mutex);
+proc critical_section_lock(critical_section_body * critical_section);
+proc critical_section_unlock(critical_section_body * critical_section);

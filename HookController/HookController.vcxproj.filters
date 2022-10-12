@@ -65,9 +65,6 @@
     <ClInclude Include="units\memory.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\mutexes.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\strings.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -78,6 +75,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\time.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -106,9 +106,6 @@
     <ClCompile Include="units\memory.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\mutexes.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="units\strings.cpp">
       <Filter>units</Filter>
     </ClCompile>
@@ -116,6 +113,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\time.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\critical.sections.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

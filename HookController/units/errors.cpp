@@ -20,14 +20,14 @@ namespace Windows {
 #include "time.h"
 #include "strings.h"
 #include "files.h"
-#include "mutexes.h"
+#include "critical.sections.h"
 #include "executable.h"
 #include "threads.h"
 #include "errors.h"
 
 static
-mutex_body
-mutex;
+critical_section_body
+critical_section;
 
 static
 bool
@@ -40,7 +40,7 @@ proc
 errors_initialize(){
 	if(initialized) return;
 
-	mutex_initialize(&mutex);
+	critical_section_initialize(&critical_section);
 	initialized = true;
 }
 
@@ -48,14 +48,14 @@ proc
 errors_release(){
 	if(!initialized) return;
 
-	mutex_release(&mutex);
+	critical_section_release(&critical_section);
 	initialized = false;
 }
 
 static
 proc
 error(const symbol_encoding encoding, const uint32 count, ...){
-	if(initialized) mutex_lock(&mutex);
+	if(initialized) critical_section_lock(&critical_section);
 
 	execution_of_error = true;
 
@@ -140,7 +140,7 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 
 	execution_of_error = false;
 
-	if(initialized) mutex_unlock(&mutex);
+	if(initialized) critical_section_unlock(&critical_section);
 }
 
 extern "C"

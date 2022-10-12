@@ -181,13 +181,13 @@
     <ClInclude Include="Hook.Library.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\files.h" />
     <ClInclude Include="units\framework.h" />
     <ClInclude Include="units\generic.h" />
     <ClInclude Include="units\memory.h" />
-    <ClInclude Include="units\mutexes.h" />
     <ClInclude Include="units\strings.h" />
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
@@ -198,11 +198,11 @@
     <ClCompile Include="Hooks.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
     <ClCompile Include="Hook.Library.cpp" />
+    <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
     <ClCompile Include="units\files.cpp" />
     <ClCompile Include="units\memory.cpp" />
-    <ClCompile Include="units\mutexes.cpp" />
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />

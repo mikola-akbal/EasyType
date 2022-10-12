@@ -55,10 +55,10 @@
     <ClInclude Include="units\targetver.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\mutexes.h">
+    <ClInclude Include="units\time.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\time.h">
+    <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -93,10 +93,10 @@
     <ClCompile Include="units\threads.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\mutexes.cpp">
+    <ClCompile Include="units\time.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\time.cpp">
+    <ClCompile Include="units\critical.sections.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
