@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "HookLibrary.h"
+#include "Hook.Library.h"
 
 #include "units\errors.h"
 
@@ -9,19 +9,19 @@ static HHOOK WindowProcedureReturnHook = null;
 
 bool HooksSet() {
 	if (!KeyboardHook) {
-		KeyboardHook = SetWindowsHookExW(WH_KEYBOARD, KeyboardProcedure, HookLibraryHandle, 0);
+		KeyboardHook = SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Hook_Library_Handle, 0);
 		if (KeyboardHook == null) {
 			error_last();
-			error("HooksSet() - error in SetWindowsHookExW(WH_KEYBOARD, KeyboardProcedure, HookLibraryHandle, 0)");
+			error("HooksSet() - error in SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Hook_Library_Handle, 0)");
 			return false;
 		}
 	}
 
 	if (!WindowProcedureReturnHook) {
-		WindowProcedureReturnHook = SetWindowsHookExW(WH_CALLWNDPROCRET, WindowProcedureReturn, HookLibraryHandle, 0);
+		WindowProcedureReturnHook = SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Hook_Library_Handle, 0);
 		if (WindowProcedureReturnHook == null) {
 			error_last();
-			error("HooksSet() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, WindowProcedureReturn, HookLibraryHandle, 0)");
+			error("HooksSet() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Hook_Library_Handle, 0)");
 			return false;
 		}
 	}
@@ -29,11 +29,11 @@ bool HooksSet() {
 	return true;
 }
 
-proc HooksRelease() {
+proc Hooks_Release() {
 	if (KeyboardHook) {
 		if (!UnhookWindowsHookEx(KeyboardHook)) {
 			error_last();
-			error("HooksRelease() - error in UnhookWindowsHookEx(KeyboardHook)");
+			error("Hooks_Release() - error in UnhookWindowsHookEx(KeyboardHook)");
 		}
 
 		KeyboardHook = null;
@@ -42,7 +42,7 @@ proc HooksRelease() {
 	if (WindowProcedureReturnHook) {
 		if (!UnhookWindowsHookEx(WindowProcedureReturnHook)) {
 			error_last();
-			error("HooksRelease() - error in UnhookWindowsHookEx(WindowProcedureReturnHook)");
+			error("Hooks_Release() - error in UnhookWindowsHookEx(WindowProcedureReturnHook)");
 		}
 
 		WindowProcedureReturnHook = null;

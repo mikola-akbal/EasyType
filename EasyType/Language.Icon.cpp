@@ -32,7 +32,7 @@ static HICON Take(HICON * IconHandle, uint16 ResourceId) {
 		return *IconHandle;
 	}
 
-	*IconHandle = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCEW(ResourceId));
+	*IconHandle = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCEW(ResourceId));
 	if (*IconHandle == null) {
 		error_last();
 		error_uint64("TrayIcon.Take() - error in LoadIconW(ResourceId). ResourceId = ", ResourceId);
@@ -41,11 +41,11 @@ static HICON Take(HICON * IconHandle, uint16 ResourceId) {
 	return *IconHandle;
 }
 
-HICON LanguageIconGet(uint8 PrimaryLanguageId, uint8 SublanguageId) {
+HICON Language_Icon_Get(uint8 PrimaryLanguageId, uint8 SublanguageId) {
 	switch (PrimaryLanguageId) {
 		case LANG_ENGLISH:
 		{
-			return Take(&Icons.US, IDI_US);
+			return Take(&Icons.US, IDI_USA);
 		}
 
 		case LANG_RUSSIAN:

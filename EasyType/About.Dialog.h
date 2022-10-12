@@ -2,4 +2,4 @@
 
 #include "units\generic.h"
 
-proc AboutDialogShow();
+proc About_Dialog_Show();

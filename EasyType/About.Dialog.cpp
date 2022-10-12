@@ -40,16 +40,16 @@ static INT_PTR __stdcall DialogProcedure(HWND hDlg, UINT Message, WPARAM wParam,
 	return (INT_PTR)FALSE;
 }
 
-proc AboutDialogShow() {
+proc About_Dialog_Show() {
 	if (DialogHandle) {
 		if (!SetForegroundWindow(DialogHandle)) {
 			error_last();
-			error("AboutDialogShow() - error in SetForegroundWindow()");
+			error("About_Dialog_Show() - error in SetForegroundWindow()");
 		}
 	}
 	else {
 		HWND dialog_handle = CreateDialogParamW(
-			InstanceHandle,
+			Instance_Handle,
 			MAKEINTRESOURCE(IDD_ABOUT),
 			null,
 			DialogProcedure,
@@ -58,7 +58,7 @@ proc AboutDialogShow() {
 
 		if (!dialog_handle) {
 			error_last();
-			error("AboutDialogShow() - error in CreateDialogParamW()");
+			error("About_Dialog_Show() - error in CreateDialogParamW()");
 			return;
 		}
 

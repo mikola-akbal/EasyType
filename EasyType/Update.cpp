@@ -5,19 +5,28 @@
 #include "units\critical.sections.h"
 
 #include "Hooks.h"
-#include "TrayIcon.h"
+#include "Tray.Icon.h"
 
 static critical_section_body critical_section;
 
-static HWND LastForegroundWindowHandle = null;
+static HWND Last_Foreground_Window_Handle = null;
 
-proc UpdateInitialize() {
+
+
+
+proc Update_Initialize() {
 	critical_section_initialize(&critical_section);
 }
 
-proc UpdateRelease() {
+
+
+
+proc Update_Release() {
 	critical_section_release(&critical_section);
 }
+
+
+
 
 proc Update() {
 	critical_section_lock(&critical_section);
@@ -25,28 +34,28 @@ proc Update() {
 	HANDLE ProcessHandle = null;
 
 	do {
-		HWND ForegroundWindowHandle = GetForegroundWindow();
+		HWND Foreground_Window_Handle = GetForegroundWindow();
 
 		/* The foreground window can be NULL in certain circumstances,
 		 * such as when a window is losing activation
 		*/
-		if (!ForegroundWindowHandle) {
+		if (!Foreground_Window_Handle) {
 			break;
 		}
 
 		DWORD ProcessId = 0;
-		DWORD ThreadId = GetWindowThreadProcessId(ForegroundWindowHandle, &ProcessId);
+		DWORD ThreadId = GetWindowThreadProcessId(Foreground_Window_Handle, &ProcessId);
 
 		/* Случаи ошибок в документации не указаны */
-		HKL KeyboardLayout = GetKeyboardLayout(ThreadId);
+		HKL Keyboard_Layout = GetKeyboardLayout(ThreadId);
 
-		TrayIconUpdate(KeyboardLayout);
+		Tray_Icon_Update(Keyboard_Layout);
 
 		/* Если окно переднего плана то же, что и перед этим,
 		 * то нет смысла открывать процесс и выяснять его разрядность -
 		 * битность хуков та же
 		*/
-		if (ForegroundWindowHandle == LastForegroundWindowHandle) {
+		if (Foreground_Window_Handle == Last_Foreground_Window_Handle) {
 			break;
 		}
 
@@ -73,21 +82,21 @@ proc Update() {
 
 		/* Wow64 - Это 32-битный процесс, запущенный на 64-битной платформе
 		*/
-		BOOL Wow64Process;
-		if (!IsWow64Process(ProcessHandle, &Wow64Process)) {
+		BOOL Wow_64_Process;
+		if (!IsWow64Process(ProcessHandle, &Wow_64_Process)) {
 			error_last();
 			error("Update() - error in IsWow64Process()");
 			break;
 		}
 
-		if (Wow64Process) {
-			HooksSetBitness(32);
+		if (Wow_64_Process) {
+			Hooks_Set_Bitness(32);
 		}
 		else {
-			HooksSetBitness(64);
+			Hooks_Set_Bitness(64);
 		}
 
-		LastForegroundWindowHandle = ForegroundWindowHandle;
+		Last_Foreground_Window_Handle = Foreground_Window_Handle;
 	} while (0);
 
 	if (ProcessHandle) {

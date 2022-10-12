@@ -2,7 +2,7 @@
 
 #include "units\generic.h"
 
-proc UpdateInitialize();
-proc UpdateRelease();
+proc Update_Initialize();
+proc Update_Release();
 
 proc Update();

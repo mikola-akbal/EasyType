@@ -1,11 +1,11 @@
 #include "framework.h"
 
 #include "EasyType.h"
-#include "NotifyWindow.h"
-#include "AboutDialog.h"
+#include "Notify.Window.h"
+#include "About.Dialog.h"
 #include "Update.h"
 
-#include "..\Communication.2\Communication.2.h"
+#include "..\Communication\Communication.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -13,7 +13,7 @@
 static ATOM WindowClassAtom = null;
 static HMENU TrayMenuHandle = null;
 
-HWND NotifyWindowHandle = null;
+HWND Notify_Window_Handle = null;
 
 static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 {
@@ -39,12 +39,12 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 				/* Если не сделать окном переднего плана,
 				 * менюшка не будет исчезать при клике вне её
 				*/
-				if (!SetForegroundWindow(NotifyWindowHandle)) {
+				if (!SetForegroundWindow(Notify_Window_Handle)) {
 					error_last();
 					error("WindowProcedure() - error in SetForegroundWindow()");
 				}
 
-				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, NotifyWindowHandle, NULL);
+				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Notify_Window_Handle, NULL);
 			}
 
 			break;
@@ -69,7 +69,7 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 
 				case ID_MENU_ITEM_ABOUT:
 				{
-					AboutDialogShow();
+					About_Dialog_Show();
 					break;
 				}
 
@@ -106,7 +106,7 @@ static bool RegisterWindowClass()
 
 	WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
 	WindowClassEx.lpfnWndProc = WindowProcedure;
-	WindowClassEx.hInstance = InstanceHandle;
+	WindowClassEx.hInstance = Instance_Handle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 	WindowClassEx.lpszClassName = Easy_Type_Window_Class_Name;
 
@@ -121,7 +121,7 @@ static bool RegisterWindowClass()
 }
 
 static bool TrayMenuPrepare() {
-	TrayMenuHandle = LoadMenuW(InstanceHandle, MAKEINTRESOURCE(IDR_TRAYMENU));
+	TrayMenuHandle = LoadMenuW(Instance_Handle, MAKEINTRESOURCE(IDR_TRAYMENU));
 	if (!TrayMenuHandle) {
 		error_last();
 		error("TrayMenuPrepare() - error in LoadMenuW(IDR_TRAYMENU)");
@@ -138,14 +138,14 @@ static proc TrayMenuRelease() {
 	}
 }
 
-bool NotifyWindowCreate() {
+bool Notify_Window_Create() {
 	if (!RegisterWindowClass()) return false;
 
-	NotifyWindowHandle = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
+	Notify_Window_Handle = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
 
-	if (!NotifyWindowHandle) {
+	if (!Notify_Window_Handle) {
 		error_last();
-		error("NotifyWindowCreate() - error in CreateWindowW(WindowClassName, ...)");
+		error("Notify_Window_Create() - error in CreateWindowW(WindowClassName, ...)");
 		return false;
 	}
 
@@ -154,18 +154,18 @@ bool NotifyWindowCreate() {
 	return true;
 }
 
-proc NotifyWindowRelease() {
+proc Notify_Window_Release() {
 	TrayMenuRelease();
 
-	if (NotifyWindowHandle) {
-		DestroyWindow(NotifyWindowHandle);
-		NotifyWindowHandle = null;
+	if (Notify_Window_Handle) {
+		DestroyWindow(Notify_Window_Handle);
+		Notify_Window_Handle = null;
 	}
 
 	if (WindowClassAtom) {
-		if (!UnregisterClassW(Easy_Type_Window_Class_Name, InstanceHandle)) {
+		if (!UnregisterClassW(Easy_Type_Window_Class_Name, Instance_Handle)) {
 			error_last();
-			error("NotifyWindowRelease() - error in UnregisterClassW(WindowClassName, InstanceHandle)");
+			error("Notify_Window_Release() - error in UnregisterClassW(WindowClassName, Instance_Handle)");
 		}
 
 		WindowClassAtom = null;

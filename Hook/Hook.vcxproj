@@ -188,7 +188,7 @@
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Keyboard.cpp" />
-    <ClCompile Include="KeyboardProcedure.cpp" />
+    <ClCompile Include="Keyboard.Procedure.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
     <ClCompile Include="units\files.cpp" />
@@ -197,7 +197,7 @@
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="WindowProcedureReturn.cpp" />
+    <ClCompile Include="Window.Procedure.Return.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

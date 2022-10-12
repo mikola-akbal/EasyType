@@ -2,13 +2,16 @@
 
 #include "units\errors.h"
 
-#include "..\Communication.2\Communication.2.h"
+#include "..\Communication\Communication.h"
 
-static bool SendMessageToEasyTypeWindow(UINT Message) {
+
+
+
+static bool Send_Message_To_EasyType_Window(UINT Message) {
 	HWND EasyTypeWindow = FindWindowW(Easy_Type_Window_Class_Name, null);
 	if (!EasyTypeWindow) {
 		error_last();
-		error(L"SendMessageToEasyTypeWindow() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
+		error(L"Send_Message_To_EasyType_Window() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
 		return false;
 	}
 
@@ -17,11 +20,14 @@ static bool SendMessageToEasyTypeWindow(UINT Message) {
 	return true;
 }
 
+
+
+
 extern "C"
 __declspec(dllexport)
 LRESULT
 CALLBACK
-WindowProcedureReturn(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
+Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 	if (code < 0) {
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
@@ -33,7 +39,7 @@ WindowProcedureReturn(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			switch (Structure->message) {
 				case WM_INPUTLANGCHANGE:
 				{
-					SendMessageToEasyTypeWindow(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
+					Send_Message_To_EasyType_Window(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
 					break;
 				}
 			}

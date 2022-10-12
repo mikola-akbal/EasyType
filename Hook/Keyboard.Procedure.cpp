@@ -2,11 +2,14 @@
 
 #include "Keyboard.h"
 
+
+
+
 extern "C"
 __declspec(dllexport)
 LRESULT
 CALLBACK
-KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
+Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 	if (code < 0) {
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
@@ -34,7 +37,7 @@ KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(KeyboardLayouts.EnglishUS, 0);
+				ActivateKeyboardLayout(Keyboard_Layouts.English_US, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
@@ -49,7 +52,7 @@ KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(KeyboardLayouts.RussianRU, 0);
+				ActivateKeyboardLayout(Keyboard_Layouts.Russian_RU, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки
@@ -64,7 +67,7 @@ KeyboardProcedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(KeyboardLayouts.UkrainianUA, 0);
+				ActivateKeyboardLayout(Keyboard_Layouts.Ukrainian_UA, 0);
 			}
 
 			/* Исключаем обработку нажатия этой кнопки

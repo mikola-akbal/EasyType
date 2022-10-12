@@ -2,12 +2,12 @@
 
 #include "units\generic.h"
 
-proc KeyboardInitialize();
+proc Keyboard_Initialize();
 
 typedef struct {
-	HKL EnglishUS;
-	HKL RussianRU;
-	HKL UkrainianUA;
-} KeyboardLayouts_;
+	HKL English_US;
+	HKL Russian_RU;
+	HKL Ukrainian_UA;
+} Keyboard_Layouts_;
 
-extern KeyboardLayouts_ KeyboardLayouts;
+extern Keyboard_Layouts_ Keyboard_Layouts;

@@ -1,7 +1,7 @@
 ﻿#include "framework.h"
 #include "Hook.Controller.h"
-#include "ControlWindow.h"
-#include "HookLibrary.h"
+#include "Control.Window.h"
+#include "Hook.Library.h"
 #include "Hooks.h"
 
 #include "units\errors.h"
@@ -11,7 +11,7 @@
 //TODO: утерянный код
 //#include "..\..\M.low.level\units\unique.instance\unique.instance.h"
 
-HINSTANCE InstanceHandle = null;
+HINSTANCE Instance_Handle = null;
 
 static bool Initialize() {
 	errors_initialize();
@@ -21,9 +21,9 @@ static bool Initialize() {
 }
 
 static proc Release() {
-	ControlWindowRelease();
-	HooksRelease();
-	HookLibraryRelease();
+	Control_Window_Release();
+	Hooks_Release();
+	Hook_Library_Release();
 
 	//TODO: утерянный код
 	//unique_instance_release();
@@ -46,7 +46,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	InstanceHandle = hInstance;
+	Instance_Handle = hInstance;
 
 	do {
 		if (!Initialize()) break;
@@ -54,9 +54,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		//TODO: утерянный код
 		//if (!unique_instance_acquire(UniqueInstanceGuid, true)) break;
 
-		if (!HookLibraryLoad()) break;
+		if (!Hook_Library_Load()) break;
 
-		if (!ControlWindowCreate()) break;
+		if (!Control_Window_Create()) break;
 
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))

@@ -1,14 +1,17 @@
 #include "framework.h"
 
 #include "EasyType.h"
-#include "NotifyWindow.h"
-#include "TrayIcon.h"
-#include "LanguageIcon.h"
+#include "Notify.Window.h"
+#include "Tray.Icon.h"
+#include "Language.Icon.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
 
 static bool Created = false;
+
+
+
 
 /* Длина структуры NOTIFYICONDATAW в разных версиях shell32.dll:
  *
@@ -19,11 +22,17 @@ static bool Created = false;
 */
 #define StructureBufferLength (1000)
 
+
+
+
 /* MSDN говорит, что с разными версиями shell32.dll нужно
  * указывать соотвецтвующую длину структуры NOTIFYICONDATAW,
  * чтобы не иметь ошибок
 */
 static uint32 StructureLength = 0;
+
+
+
 
 static uint32 GetStructureLength() {
 	if (StructureLength) {
@@ -93,7 +102,10 @@ static uint32 GetStructureLength() {
 	return StructureLength;
 }
 
-bool TrayIconCreate() {
+
+
+
+bool Tray_Icon_Create() {
 	if (Created) return true;
 
 	byte StructureBuffer[StructureBufferLength];
@@ -103,7 +115,7 @@ bool TrayIconCreate() {
 
 	TrayIconData->cbSize = GetStructureLength();
 
-	TrayIconData->hWnd = NotifyWindowHandle;
+	TrayIconData->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	TrayIconData->uFlags = NIF_MESSAGE | NIF_TIP;
@@ -116,7 +128,7 @@ bool TrayIconCreate() {
 
 	if (!Shell_NotifyIconW(NIM_ADD, TrayIconData)) {
 		error_last();
-		error("TrayIconCreate() - error in Shell_NotifyIconW(NIM_ADD)");
+		error("Tray_Icon_Create() - error in Shell_NotifyIconW(NIM_ADD)");
 		return false;
 	}
 
@@ -125,7 +137,10 @@ bool TrayIconCreate() {
 	return true;
 }
 
-proc TrayIconRelease() {
+
+
+
+proc Tray_Icon_Release() {
 	if (!Created) return;
 
 	byte StructureBuffer[StructureBufferLength];
@@ -135,25 +150,31 @@ proc TrayIconRelease() {
 
 	TrayIconData->cbSize = GetStructureLength();
 
-	TrayIconData->hWnd = NotifyWindowHandle;
+	TrayIconData->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	if (!Shell_NotifyIconW(NIM_DELETE, TrayIconData)) {
 		error_last();
-		error("TrayIconRelease() - error in Shell_NotifyIconW(NIM_DELETE)");
+		error("Tray_Icon_Release() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}
 
 	Created = false;
 }
 
-static uint8 IconPrimaryLanguageId = LANG_NEUTRAL;
-static uint8 IconSublanguageId = SUBLANG_NEUTRAL;
 
-proc TrayIconUpdate(HKL KeyboardLayout) {
-	uint8 PrimaryLanguageId = (uint8)(uint)KeyboardLayout;
-	uint8 SublanguageId = (uint8)((uint)KeyboardLayout >> 8);
 
-	if (PrimaryLanguageId == IconPrimaryLanguageId && SublanguageId == IconSublanguageId) {
+
+static uint8 Icon_Primary_Language_Id = LANG_NEUTRAL;
+static uint8 Icon_Sublanguage_Id = SUBLANG_NEUTRAL;
+
+
+
+
+proc Tray_Icon_Update(HKL Keyboard_Layout) {
+	uint8 PrimaryLanguageId = (uint8)(uint)Keyboard_Layout;
+	uint8 SublanguageId = (uint8)((uint)Keyboard_Layout >> 8);
+
+	if (PrimaryLanguageId == Icon_Primary_Language_Id && SublanguageId == Icon_Sublanguage_Id) {
 		return;
 	}
 
@@ -164,19 +185,19 @@ proc TrayIconUpdate(HKL KeyboardLayout) {
 
 	TrayIconData->cbSize = GetStructureLength();
 
-	TrayIconData->hWnd = NotifyWindowHandle;
+	TrayIconData->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	TrayIconData->uFlags = NIF_ICON;
 
-	TrayIconData->hIcon = LanguageIconGet(PrimaryLanguageId, SublanguageId);
+	TrayIconData->hIcon = Language_Icon_Get(PrimaryLanguageId, SublanguageId);
 
 	if (!Shell_NotifyIconW(NIM_MODIFY, TrayIconData)) {
 		error_last();
-		error("TrayIconUpdate() - error in Shell_NotifyIconW(NIM_MODIFY)");
+		error("Tray_Icon_Update() - error in Shell_NotifyIconW(NIM_MODIFY)");
 		return;
 	}
 
-	IconPrimaryLanguageId = PrimaryLanguageId;
-	IconSublanguageId = SublanguageId;
+	Icon_Primary_Language_Id = PrimaryLanguageId;
+	Icon_Sublanguage_Id = SublanguageId;
 }

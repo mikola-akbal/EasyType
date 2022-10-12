@@ -9,38 +9,38 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="TrayIcon">
-      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
-    </Filter>
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="AboutDialog">
-      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
     <Filter Include="Events">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="NotifyWindow">
-      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Hooks">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="LanguageIcon">
-      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Файлы ресурсов\LanguageIcons">
-      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
     </Filter>
     <Filter Include="Update">
       <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
     </Filter>
-    <Filter Include="PeriodicAsk">
-      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units">
       <UniqueIdentifier>{a308abcb-70e5-47bd-9469-86cbfae4f863}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Notify.Window">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="About.Dialog">
+      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Language.Icon">
+      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tray.Icon">
+      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Periodic.Ask">
+      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\Language.Icons">
+      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -53,17 +53,17 @@
     <ClInclude Include="Resource.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="NotifyWindow.h">
-      <Filter>NotifyWindow</Filter>
+    <ClInclude Include="Notify.Window.h">
+      <Filter>Notify.Window</Filter>
     </ClInclude>
-    <ClInclude Include="TrayIcon.h">
-      <Filter>TrayIcon</Filter>
+    <ClInclude Include="Tray.Icon.h">
+      <Filter>Tray.Icon</Filter>
     </ClInclude>
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
     </ClInclude>
-    <ClInclude Include="AboutDialog.h">
-      <Filter>AboutDialog</Filter>
+    <ClInclude Include="About.Dialog.h">
+      <Filter>About.Dialog</Filter>
     </ClInclude>
     <ClInclude Include="Events.h">
       <Filter>Events</Filter>
@@ -71,14 +71,14 @@
     <ClInclude Include="Hooks.h">
       <Filter>Hooks</Filter>
     </ClInclude>
-    <ClInclude Include="LanguageIcon.h">
-      <Filter>LanguageIcon</Filter>
+    <ClInclude Include="Language.Icon.h">
+      <Filter>Language.Icon</Filter>
     </ClInclude>
     <ClInclude Include="Update.h">
       <Filter>Update</Filter>
     </ClInclude>
-    <ClInclude Include="PeriodicAsk.h">
-      <Filter>PeriodicAsk</Filter>
+    <ClInclude Include="Periodic.Ask.h">
+      <Filter>Periodic.Ask</Filter>
     </ClInclude>
     <ClInclude Include="units\errors.h">
       <Filter>units</Filter>
@@ -127,17 +127,17 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="NotifyWindow.cpp">
-      <Filter>NotifyWindow</Filter>
+    <ClCompile Include="Notify.Window.cpp">
+      <Filter>Notify.Window</Filter>
     </ClCompile>
-    <ClCompile Include="TrayIcon.cpp">
-      <Filter>TrayIcon</Filter>
+    <ClCompile Include="Tray.Icon.cpp">
+      <Filter>Tray.Icon</Filter>
     </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
     </ClCompile>
-    <ClCompile Include="AboutDialog.cpp">
-      <Filter>AboutDialog</Filter>
+    <ClCompile Include="About.Dialog.cpp">
+      <Filter>About.Dialog</Filter>
     </ClCompile>
     <ClCompile Include="Events.cpp">
       <Filter>Events</Filter>
@@ -145,14 +145,14 @@
     <ClCompile Include="Hooks.cpp">
       <Filter>Hooks</Filter>
     </ClCompile>
-    <ClCompile Include="LanguageIcon.cpp">
-      <Filter>LanguageIcon</Filter>
+    <ClCompile Include="Language.Icon.cpp">
+      <Filter>Language.Icon</Filter>
     </ClCompile>
     <ClCompile Include="Update.cpp">
       <Filter>Update</Filter>
     </ClCompile>
-    <ClCompile Include="PeriodicAsk.cpp">
-      <Filter>PeriodicAsk</Filter>
+    <ClCompile Include="Periodic.Ask.cpp">
+      <Filter>Periodic.Ask</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>
@@ -200,62 +200,62 @@
     <Image Include="EasyType.ico">
       <Filter>Файлы ресурсов</Filter>
     </Image>
-    <Image Include="LanguageIcons\Belarus.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Belarus.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Estonia.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Estonia.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Finland.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Finland.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\France.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\France.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Germany.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Germany.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Hungary.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Hungary.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Italy.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Italy.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Latvia.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Latvia.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Lithuania.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Lithuania.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Poland.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Poland.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Portugal.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Portugal.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Romania.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Romania.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Russia.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Russia.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Slovakia.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Slovakia.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Spain.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Spain.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Sweden.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Sweden.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Ukraine.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Ukraine.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\Unknown.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\Unknown.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
-    <Image Include="LanguageIcons\US.ico">
-      <Filter>Файлы ресурсов\LanguageIcons</Filter>
+    <Image Include="Language.Icons\USA.ico">
+      <Filter>Файлы ресурсов\Language.Icons</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>

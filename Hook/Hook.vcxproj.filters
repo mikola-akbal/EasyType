@@ -8,17 +8,17 @@
     <Filter Include="dllmain">
       <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="WindowProcedureReturn">
-      <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Keyboard">
       <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KeyboardProcedure">
-      <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units">
       <UniqueIdentifier>{b8a9cce0-651a-4ea5-b6bf-721002b89038}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Keyboard.Procedure">
+      <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Window.Procedure.Return">
+      <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -66,14 +66,14 @@
     <ClCompile Include="dllmain.cpp">
       <Filter>dllmain</Filter>
     </ClCompile>
-    <ClCompile Include="WindowProcedureReturn.cpp">
-      <Filter>WindowProcedureReturn</Filter>
+    <ClCompile Include="Window.Procedure.Return.cpp">
+      <Filter>Window.Procedure.Return</Filter>
     </ClCompile>
     <ClCompile Include="Keyboard.cpp">
       <Filter>Keyboard</Filter>
     </ClCompile>
-    <ClCompile Include="KeyboardProcedure.cpp">
-      <Filter>KeyboardProcedure</Filter>
+    <ClCompile Include="Keyboard.Procedure.cpp">
+      <Filter>Keyboard.Procedure</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>

@@ -7,11 +7,14 @@
 #include "units\memory.h"
 #include "units\time.h"
 
-#include "..\Communication.2\Communication.2.h"
+#include "..\Communication\Communication.h"
 
 static bool Started = false;
 
-bool HooksRun() {
+
+
+
+bool Hooks_Run() {
 	if (Started) return true;
 
 	bool Result = true;
@@ -24,10 +27,16 @@ bool HooksRun() {
 	return Result;
 }
 
+
+
+
 typedef struct {
 	const wchar_t * WindowClassName;
 	UINT Message;
 } DelayedMessage;
+
+
+
 
 static uint32 DeliverControlMessage(generic * argument) {
 	DelayedMessage * delayedMessage = (DelayedMessage *)argument;
@@ -69,7 +78,10 @@ static uint32 DeliverControlMessage(generic * argument) {
 	return 0;
 }
 
-static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Message) {
+
+
+
+static bool Send_Message_To_Control_Window(const wchar_t * WindowClassName, UINT Message) {
 	HWND ControlWindow = FindWindowW(WindowClassName, null);
 	if (!ControlWindow) {
 		/* При запуске вызов этой функции происходит ДО ТОГО,
@@ -80,7 +92,7 @@ static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Mes
 
 		DelayedMessage * delayedMessage = (DelayedMessage *)memory_allocate(sizeof(DelayedMessage));
 		if (!delayedMessage) {
-			error("SendMessageToControlWindow() - error in memory_allocate()");
+			error("Send_Message_To_Control_Window() - error in memory_allocate()");
 			return false;
 		}
 
@@ -100,43 +112,52 @@ static bool SendMessageToControlWindow(const wchar_t * WindowClassName, UINT Mes
 	return true;
 }
 
-proc HooksStop() {
+
+
+
+proc Hooks_Stop() {
 	if (!Started) return;
 
-	if (!SendMessageToControlWindow(Hook_Controller_64_Window_Class_Name, WM_CLOSE)) {
-		error("HooksStop() - error in SendMessageToControlWindow(Hook_Controller_64_Window_Class_Name, WM_CLOSE)");
+	if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_CLOSE)) {
+		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_CLOSE)");
 	}
 
-	if (!SendMessageToControlWindow(Hook_Controller_32_Window_Class_Name, WM_CLOSE)) {
-		error("HooksStop() - error in SendMessageToControlWindow(Hook_Controller_32_Window_Class_Name, WM_CLOSE)");
+	if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_CLOSE)) {
+		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_CLOSE)");
 	}
 
 	Started = false;
 }
 
-static uint8 CurrentBitness = 0;
 
-proc HooksSetBitness(uint8 Bitness) {
-	if (Bitness != CurrentBitness) {
+
+
+static uint8 Current_Bitness = 0;
+
+
+
+
+proc Hooks_Set_Bitness(uint8 Bitness) {
+	if (Bitness != Current_Bitness) {
 		if (Bitness == 64) {
-			if (!SendMessageToControlWindow(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error(L"SetBitness() - error in SendMessageToControlWindow(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
-			if (!SendMessageToControlWindow(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
-				error(L"SetBitness() - error in SendMessageToControlWindow(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
 			}
 		}
 		else { /* 32 bit */
-			if (!SendMessageToControlWindow(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error(L"SetBitness() - error in SendMessageToControlWindow(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
-			if (!SendMessageToControlWindow(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
-				error(L"SetBitness() - error in SendMessageToControlWindow(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
 			}
 		}
 
-		CurrentBitness = Bitness;
+		Current_Bitness = Bitness;
 	}
 }

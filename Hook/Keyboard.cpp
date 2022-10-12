@@ -4,10 +4,10 @@
 
 #include "units\generic.h"
 
-KeyboardLayouts_ KeyboardLayouts = { null, null, null };
+Keyboard_Layouts_ Keyboard_Layouts = { null, null, null };
 
-proc KeyboardInitialize() {
-	KeyboardLayouts.EnglishUS   = LoadKeyboardLayoutW(L"00000409", 0);
-	KeyboardLayouts.RussianRU   = LoadKeyboardLayoutW(L"00000419", 0);
-	KeyboardLayouts.UkrainianUA = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
+proc Keyboard_Initialize() {
+	Keyboard_Layouts.English_US   = LoadKeyboardLayoutW(L"00000409", 0);
+	Keyboard_Layouts.Russian_RU   = LoadKeyboardLayoutW(L"00000419", 0);
+	Keyboard_Layouts.Ukrainian_UA = LoadKeyboardLayoutW(L"00020422", 0); /* Украинская расширенная */
 }

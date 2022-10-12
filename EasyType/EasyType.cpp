@@ -1,11 +1,11 @@
 ﻿#include "framework.h"
 #include "EasyType.h"
-#include "NotifyWindow.h"
-#include "TrayIcon.h"
+#include "Notify.Window.h"
+#include "Tray.Icon.h"
 #include "Events.h"
 #include "Hooks.h"
 #include "Update.h"
-#include "PeriodicAsk.h"
+#include "Periodic.Ask.h"
 
 #include "units\errors.h"
 #include "units\executable.h"
@@ -14,7 +14,7 @@
 //TODO: утерянный код
 //#include "units\unique.instance\unique.instance.h"
 
-HINSTANCE InstanceHandle = null;
+HINSTANCE Instance_Handle = null;
 
 HICON ApplicationIcon = null;
 
@@ -23,7 +23,7 @@ static bool Initialize() {
 	if (!executable_initialize()) return false;
 	windows_initialize();
 
-	ApplicationIcon = LoadIconW((HINSTANCE)InstanceHandle, MAKEINTRESOURCE(IDI_EASYTYPE));
+	ApplicationIcon = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCE(IDI_EASYTYPE));
 	if (!ApplicationIcon) {
 		error_last();
 		error("Initialize() - error in LoadIconW()");
@@ -33,12 +33,12 @@ static bool Initialize() {
 }
 
 static proc Release() {
-	PeriodicAskStop();
+	Periodic_Ask_Stop();
 	EventsRelease();
-	HooksStop();
-	TrayIconRelease();
-	NotifyWindowRelease();
-	UpdateRelease();
+	Hooks_Stop();
+	Tray_Icon_Release();
+	Notify_Window_Release();
+	Update_Release();
 
 	//TODO: утерянный код
 	//unique_instance_release();
@@ -56,7 +56,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	InstanceHandle = hInstance;
+	Instance_Handle = hInstance;
 
 	do {
 		if (!Initialize()) break;
@@ -64,17 +64,17 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		//TODO: утерянный код
 		//if (!unique_instance_in_logon_session_acquire(L"0422CAF20EA74969BA8997DEA182E60E")) break;
 
-		UpdateInitialize();
+		Update_Initialize();
 
-		if (!NotifyWindowCreate()) break;
+		if (!Notify_Window_Create()) break;
 
-		if (!TrayIconCreate()) break;
+		if (!Tray_Icon_Create()) break;
 
-		if (!HooksRun()) break;
+		if (!Hooks_Run()) break;
 
 		if (!EventsListen()) break;
 
-		if (!PeriodicAskRun()) break;
+		if (!Periodic_Ask_Run()) break;
 
 		Update();
 

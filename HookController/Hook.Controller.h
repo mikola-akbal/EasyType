@@ -2,4 +2,4 @@
 
 #include "resource.h"
 
-extern HINSTANCE InstanceHandle;
+extern HINSTANCE Instance_Handle;

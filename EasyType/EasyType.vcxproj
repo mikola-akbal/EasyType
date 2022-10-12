@@ -164,17 +164,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="AboutDialog.h" />
+    <ClInclude Include="About.Dialog.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="Events.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Hooks.h" />
-    <ClInclude Include="LanguageIcon.h" />
-    <ClInclude Include="NotifyWindow.h" />
-    <ClInclude Include="PeriodicAsk.h" />
+    <ClInclude Include="Language.Icon.h" />
+    <ClInclude Include="Notify.Window.h" />
+    <ClInclude Include="Periodic.Ask.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="TrayIcon.h" />
+    <ClInclude Include="Tray.Icon.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\events.2.h" />
@@ -193,14 +193,14 @@
     <ClInclude Include="Update.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AboutDialog.cpp" />
+    <ClCompile Include="About.Dialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="Hooks.cpp" />
-    <ClCompile Include="LanguageIcon.cpp" />
-    <ClCompile Include="NotifyWindow.cpp" />
-    <ClCompile Include="PeriodicAsk.cpp" />
-    <ClCompile Include="TrayIcon.cpp" />
+    <ClCompile Include="Language.Icon.cpp" />
+    <ClCompile Include="Notify.Window.cpp" />
+    <ClCompile Include="Periodic.Ask.cpp" />
+    <ClCompile Include="Tray.Icon.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\events.2.cpp" />
@@ -220,25 +220,25 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="EasyType.ico" />
-    <Image Include="LanguageIcons\Belarus.ico" />
-    <Image Include="LanguageIcons\Estonia.ico" />
-    <Image Include="LanguageIcons\Finland.ico" />
-    <Image Include="LanguageIcons\France.ico" />
-    <Image Include="LanguageIcons\Germany.ico" />
-    <Image Include="LanguageIcons\Hungary.ico" />
-    <Image Include="LanguageIcons\Italy.ico" />
-    <Image Include="LanguageIcons\Latvia.ico" />
-    <Image Include="LanguageIcons\Lithuania.ico" />
-    <Image Include="LanguageIcons\Poland.ico" />
-    <Image Include="LanguageIcons\Portugal.ico" />
-    <Image Include="LanguageIcons\Romania.ico" />
-    <Image Include="LanguageIcons\Russia.ico" />
-    <Image Include="LanguageIcons\Slovakia.ico" />
-    <Image Include="LanguageIcons\Spain.ico" />
-    <Image Include="LanguageIcons\Sweden.ico" />
-    <Image Include="LanguageIcons\Ukraine.ico" />
-    <Image Include="LanguageIcons\Unknown.ico" />
-    <Image Include="LanguageIcons\US.ico" />
+    <Image Include="Language.Icons\Belarus.ico" />
+    <Image Include="Language.Icons\Estonia.ico" />
+    <Image Include="Language.Icons\Finland.ico" />
+    <Image Include="Language.Icons\France.ico" />
+    <Image Include="Language.Icons\Germany.ico" />
+    <Image Include="Language.Icons\Hungary.ico" />
+    <Image Include="Language.Icons\Italy.ico" />
+    <Image Include="Language.Icons\Latvia.ico" />
+    <Image Include="Language.Icons\Lithuania.ico" />
+    <Image Include="Language.Icons\Poland.ico" />
+    <Image Include="Language.Icons\Portugal.ico" />
+    <Image Include="Language.Icons\Romania.ico" />
+    <Image Include="Language.Icons\Russia.ico" />
+    <Image Include="Language.Icons\Slovakia.ico" />
+    <Image Include="Language.Icons\Spain.ico" />
+    <Image Include="Language.Icons\Sweden.ico" />
+    <Image Include="Language.Icons\Ukraine.ico" />
+    <Image Include="Language.Icons\Unknown.ico" />
+    <Image Include="Language.Icons\USA.ico" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Описание.txt" />

@@ -2,7 +2,7 @@
 
 #include "units\generic.h"
 
-bool HooksRun();
-proc HooksStop();
+bool Hooks_Run();
+proc Hooks_Stop();
 
-proc HooksSetBitness(uint8 Bitness);
+proc Hooks_Set_Bitness(uint8 Bitness);

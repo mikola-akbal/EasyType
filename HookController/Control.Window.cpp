@@ -6,18 +6,21 @@
 #include "units\errors.h"
 #include "units\strings.h"
 
-#include "..\Communication.2\Communication.2.h"
+#include "..\Communication\Communication.h"
 
 #if defined(_WIN64)
-	#define WindowClassName Hook_Controller_64_Window_Class_Name
+	#define Window_Class_Name Hook_Controller_64_Window_Class_Name
 #else
-	#define WindowClassName Hook_Controller_32_Window_Class_Name
+	#define Window_Class_Name Hook_Controller_32_Window_Class_Name
 #endif
 
 static ATOM WindowClassAtom = null;
 static HWND ControlWindowHandle = null;
 
-static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+
+
+
+static LRESULT CALLBACK Window_Procedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 {
 	switch (Message)
 	{
@@ -29,7 +32,7 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 
 		case WM_HOOK_CONTROLLER_UNHOOK:
 		{
-			HooksRelease();
+			Hooks_Release();
 			break;
 		}
 
@@ -48,6 +51,9 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 	return 0;
 }
 
+
+
+
 static bool RegisterWindowClass()
 {
 	WNDCLASSEXW WindowClassEx;
@@ -56,10 +62,10 @@ static bool RegisterWindowClass()
 	WindowClassEx.cbSize = sizeof(WNDCLASSEX);
 
 	WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
-	WindowClassEx.lpfnWndProc = WindowProcedure;
-	WindowClassEx.hInstance = InstanceHandle;
+	WindowClassEx.lpfnWndProc = Window_Procedure;
+	WindowClassEx.hInstance = Instance_Handle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-	WindowClassEx.lpszClassName = WindowClassName;
+	WindowClassEx.lpszClassName = Window_Class_Name;
 
 	WindowClassAtom = RegisterClassExW(&WindowClassEx);
 	if (!WindowClassAtom) {
@@ -71,30 +77,36 @@ static bool RegisterWindowClass()
 	return true;
 }
 
-bool ControlWindowCreate() {
+
+
+
+bool Control_Window_Create() {
 	if (!RegisterWindowClass()) return false;
 
-	ControlWindowHandle = CreateWindowW(WindowClassName, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, InstanceHandle, nullptr);
+	ControlWindowHandle = CreateWindowW(Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
 
 	if (!ControlWindowHandle) {
 		error_last();
-		error("ControlWindowCreate() - error in CreateWindowW(WindowClassName, ...)");
+		error("Control_Window_Create() - error in CreateWindowW(Window_Class_Name, ...)");
 		return false;
 	}
 
 	return true;
 }
 
-proc ControlWindowRelease() {
+
+
+
+proc Control_Window_Release() {
 	if (ControlWindowHandle) {
 		DestroyWindow(ControlWindowHandle);
 		ControlWindowHandle = null;
 	}
 
 	if (WindowClassAtom) {
-		if (!UnregisterClassW(WindowClassName, InstanceHandle)) {
+		if (!UnregisterClassW(Window_Class_Name, Instance_Handle)) {
 			error_last();
-			error("ControlWindowRelease() - error in UnregisterClassW(WindowClassName, InstanceHandle)");
+			error("Control_Window_Release() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
 		}
 
 		WindowClassAtom = null;

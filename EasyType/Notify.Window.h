@@ -4,9 +4,9 @@
 
 #include "units\generic.h"
 
-bool NotifyWindowCreate();
-proc NotifyWindowRelease();
+bool Notify_Window_Create();
+proc Notify_Window_Release();
 
-extern HWND NotifyWindowHandle;
+extern HWND Notify_Window_Handle;
 
 #define WM_EASY_TYPE_CALLBACK_MESSAGE (WM_APP + 12)

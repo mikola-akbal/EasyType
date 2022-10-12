@@ -2,5 +2,5 @@
 
 #include "resource.h"
 
-extern HINSTANCE InstanceHandle;
+extern HINSTANCE Instance_Handle;
 extern HICON ApplicationIcon;

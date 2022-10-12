@@ -7,7 +7,7 @@
 #define IDI_EASYTYPE                    107
 #define IDR_MAINFRAME                   128
 #define IDR_TRAYMENU                    129
-#define IDI_US                          131
+#define IDI_USA                         131
 #define IDI_RUSSIA                      132
 #define IDI_UKRAINE                     133
 #define IDI_UNKNOWN                     134

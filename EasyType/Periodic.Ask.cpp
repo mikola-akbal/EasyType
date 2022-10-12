@@ -8,7 +8,10 @@ static event_handle EventHandle = null;
 static thread_handle ThreadHandle = null;
 static bool Exit = false;
 
-static uint32 ThreadProcedure(generic * argument) {
+
+
+
+static uint32 Thread_Procedure(generic * argument) {
 	while (true) {
 		if (Exit) {
 			return 0;
@@ -17,13 +20,16 @@ static uint32 ThreadProcedure(generic * argument) {
 		Update();
 
 		if (!event_wait(EventHandle, 250)) {
-			error("PeriodicAsk.ThreadProcedure() - error in event_wait()");
+			error("PeriodicAsk.Thread_Procedure() - error in event_wait()");
 			thread_sleep(50);
 		}
 	}
 }
 
-bool PeriodicAskRun() {
+
+
+
+bool Periodic_Ask_Run() {
 	if (!EventHandle) {
 		EventHandle = event_create();
 		if (!EventHandle) {
@@ -32,7 +38,7 @@ bool PeriodicAskRun() {
 	}
 
 	if (!ThreadHandle) {
-		ThreadHandle = thread_create(ThreadProcedure);
+		ThreadHandle = thread_create(Thread_Procedure);
 		if (!ThreadHandle) {
 			return false;
 		}
@@ -43,24 +49,27 @@ bool PeriodicAskRun() {
 	return true;
 }
 
-proc PeriodicAskStop() {
+
+
+
+proc Periodic_Ask_Stop() {
 	Exit = true;
 
 	if (EventHandle) {
 		if (!event_set(EventHandle)) {
-			error("PeriodicAskStop() - error in event_set()");
+			error("Periodic_Ask_Stop() - error in event_set()");
 		}
 	}
 
 	if (ThreadHandle) {
 		if (!thread_wait(ThreadHandle)) {
-			error("PeriodicAskStop() - error in thread_wait()");
+			error("Periodic_Ask_Stop() - error in thread_wait()");
 		}
 	}
 
 	if (ThreadHandle) {
 		if (!thread_release(ThreadHandle)) {
-			error("PeriodicAskStop() - error in thread_release()");
+			error("Periodic_Ask_Stop() - error in thread_release()");
 		}
 
 		ThreadHandle = null;
@@ -68,7 +77,7 @@ proc PeriodicAskStop() {
 
 	if (EventHandle) {
 		if (!event_release(EventHandle)) {
-			error("PeriodicAskStop() - error in event_release()");
+			error("Periodic_Ask_Stop() - error in event_release()");
 		}
 
 		EventHandle = null;

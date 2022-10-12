@@ -5,6 +5,9 @@
 
 #include "Keyboard.h"
 
+
+
+
 BOOL APIENTRY DllMain( HMODULE hModule,
 					   DWORD ul_reason_for_call,
 					   LPVOID lpReserved)
@@ -15,7 +18,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 			errors_initialize();
 			executable_initialize();
 
-			KeyboardInitialize();
+			Keyboard_Initialize();
 
 			break;
 		}
