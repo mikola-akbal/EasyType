@@ -8,6 +8,9 @@
 HWINEVENTHOOK ForegroundWindowChangeEventHook = null;
 HWINEVENTHOOK ObjectFocusEventHook = null;
 
+
+
+
 static proc __stdcall ForegroundWindowChangeEventProcedure(
 	HWINEVENTHOOK hWinEventHook,
 	DWORD event,
@@ -20,6 +23,9 @@ static proc __stdcall ForegroundWindowChangeEventProcedure(
 	Update();
 }
 
+
+
+
 static proc __stdcall ObjectFocusEventProcedure(
 	HWINEVENTHOOK hWinEventHook,
 	DWORD event,
@@ -31,6 +37,9 @@ static proc __stdcall ObjectFocusEventProcedure(
 ) {
 	Update();
 }
+
+
+
 
 bool Events_Listen() {
 	ForegroundWindowChangeEventHook = SetWinEventHook(
@@ -67,6 +76,9 @@ bool Events_Listen() {
 
 	return true;
 }
+
+
+
 
 proc Events_Release() {
 	if (ForegroundWindowChangeEventHook) {
