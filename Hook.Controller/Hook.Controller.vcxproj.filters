@@ -80,6 +80,12 @@
     <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="units\Единственный_Экземпляр.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\Исключение.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -116,6 +122,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\critical.sections.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\Единственный_Экземпляр.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

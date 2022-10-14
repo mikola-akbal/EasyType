@@ -17,6 +17,9 @@ HINSTANCE Instance_Handle = null;
 
 HICON Application_Icon = null;
 
+
+
+
 static bool Initialize() {
 	errors_initialize();
 	if (!executable_initialize()) return false;
@@ -31,6 +34,9 @@ static bool Initialize() {
 	return true;
 }
 
+
+
+
 static proc Release() {
 	Periodic_Ask_Stop();
 	Events_Release();
@@ -39,13 +45,13 @@ static proc Release() {
 	Notify_Window_Release();
 	Update_Release();
 
-	//TODO: утерянный код
-	//unique_instance_release();
-
 	windows_release();
 	executable_release();
 	errors_release();
 }
+
+
+
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 					 _In_opt_ HINSTANCE hPrevInstance,

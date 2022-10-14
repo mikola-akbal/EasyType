@@ -192,6 +192,8 @@
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
     <ClInclude Include="units\time.h" />
+    <ClInclude Include="units\Единственный_Экземпляр.h" />
+    <ClInclude Include="units\Исключение.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Control.Window.cpp" />
@@ -206,6 +208,7 @@
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
+    <ClCompile Include="units\Единственный_Экземпляр.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc" />
