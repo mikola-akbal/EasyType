@@ -31,49 +31,49 @@ bool Hooks_Run() {
 
 
 typedef struct {
-	const wchar_t * WindowClassName;
+	const wchar_t * Window_Class_Name;
 	UINT Message;
-} DelayedMessage;
+} Delayed_Message;
 
 
 
 
-static uint32 DeliverControlMessage(generic * argument) {
-	DelayedMessage * delayedMessage = (DelayedMessage *)argument;
+static uint32 Deliver_Control_Message(generic * argument) {
+	Delayed_Message * delayed_Message = (Delayed_Message *)argument;
 
 	do {
-		uint64 TimeBegin;
-		if (!milliseconds_since_unix_epoch(&TimeBegin)) {
-			error("DeliverControlMessage() - error in milliseconds_since_unix_epoch(TimeBegin)");
+		uint64 Time_Begin;
+		if (!milliseconds_since_unix_epoch(&Time_Begin)) {
+			error("Deliver_Control_Message() - error in milliseconds_since_unix_epoch(Time_Begin)");
 			break;
 		}
 
 		while(true) {
-			uint64 TimeNow;
-			if (!milliseconds_since_unix_epoch(&TimeNow)) {
-				error("DeliverControlMessage() - error in milliseconds_since_unix_epoch(TimeNow)");
+			uint64 Time_Now;
+			if (!milliseconds_since_unix_epoch(&Time_Now)) {
+				error("Deliver_Control_Message() - error in milliseconds_since_unix_epoch(Time_Now)");
 				break;
 			}
 
-			uint64 Elapsed = TimeNow - TimeBegin;
+			uint64 Elapsed = Time_Now - Time_Begin;
 
 			if (Elapsed > 5 * 1000) {
-				error(L"DeliverControlMessage() - окно с классом \"", delayedMessage->WindowClassName, L"\" так и не появилось");
+				error(L"Deliver_Control_Message() - окно с классом \"", delayed_Message->Window_Class_Name, L"\" так и не появилось");
 				break;
 			}
 
-			HWND ControlWindow = FindWindowW(delayedMessage->WindowClassName, null);
-			if (!ControlWindow) {
+			HWND Control_Window = FindWindowW(delayed_Message->Window_Class_Name, null);
+			if (!Control_Window) {
 				thread_sleep(50);
 				continue;
 			}
 
-			SendMessageW(ControlWindow, delayedMessage->Message, 0, 0);
+			SendMessageW(Control_Window, delayed_Message->Message, 0, 0);
 			break;
 		}
 	} while (0);
 
-	memory_free(delayedMessage);
+	memory_free(delayed_Message);
 
 	return 0;
 }
@@ -81,8 +81,8 @@ static uint32 DeliverControlMessage(generic * argument) {
 
 
 
-static bool Send_Message_To_Control_Window(const wchar_t * WindowClassName, UINT Message) {
-	HWND ControlWindow = FindWindowW(WindowClassName, null);
+static bool Send_Message_To_Control_Window(const wchar_t * Window_Class_Name, UINT Message) {
+	HWND ControlWindow = FindWindowW(Window_Class_Name, null);
 	if (!ControlWindow) {
 		/* При запуске вызов этой функции происходит ДО ТОГО,
 		 * как Hook.Controller.32/64.exe успевают создать контрольные окна
@@ -90,16 +90,16 @@ static bool Send_Message_To_Control_Window(const wchar_t * WindowClassName, UINT
 		 * Создаём поток, который доставит сообщение, как только окно будет создано
 		*/
 
-		DelayedMessage * delayedMessage = (DelayedMessage *)memory_allocate(sizeof(DelayedMessage));
+		Delayed_Message * delayedMessage = (Delayed_Message *)memory_allocate(sizeof(Delayed_Message));
 		if (!delayedMessage) {
 			error("Send_Message_To_Control_Window() - error in memory_allocate()");
 			return false;
 		}
 
-		delayedMessage->WindowClassName = WindowClassName;
+		delayedMessage->Window_Class_Name = Window_Class_Name;
 		delayedMessage->Message = Message;
 
-		if (!thread_create(DeliverControlMessage, delayedMessage)) {
+		if (!thread_create(Deliver_Control_Message, delayedMessage)) {
 			memory_free(delayedMessage);
 			return false;
 		}

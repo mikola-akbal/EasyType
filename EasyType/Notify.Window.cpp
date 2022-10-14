@@ -145,7 +145,7 @@ bool Notify_Window_Create() {
 
 	if (!Notify_Window_Handle) {
 		error_last();
-		error("Notify_Window_Create() - error in CreateWindowW(WindowClassName, ...)");
+		error("Notify_Window_Create() - error in CreateWindowW(Window_Class_Name, ...)");
 		return false;
 	}
 
@@ -165,7 +165,7 @@ proc Notify_Window_Release() {
 	if (WindowClassAtom) {
 		if (!UnregisterClassW(Easy_Type_Window_Class_Name, Instance_Handle)) {
 			error_last();
-			error("Notify_Window_Release() - error in UnregisterClassW(WindowClassName, Instance_Handle)");
+			error("Notify_Window_Release() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
 		}
 
 		WindowClassAtom = null;
