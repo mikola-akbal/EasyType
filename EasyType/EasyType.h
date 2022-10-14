@@ -3,4 +3,4 @@
 #include "resource.h"
 
 extern HINSTANCE Instance_Handle;
-extern HICON ApplicationIcon;
+extern HICON Application_Icon;

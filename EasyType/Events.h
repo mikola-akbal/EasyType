@@ -2,5 +2,5 @@
 
 #include "units\generic.h"
 
-bool EventsListen();
-proc EventsRelease();
+bool Events_Listen();
+proc Events_Release();

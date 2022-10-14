@@ -32,7 +32,7 @@ static proc __stdcall ObjectFocusEventProcedure(
 	Update();
 }
 
-bool EventsListen() {
+bool Events_Listen() {
 	ForegroundWindowChangeEventHook = SetWinEventHook(
 		EVENT_SYSTEM_FOREGROUND,				/* eventMin */
 		EVENT_SYSTEM_FOREGROUND,				/* eventMax */
@@ -45,7 +45,7 @@ bool EventsListen() {
 
 	if (!ForegroundWindowChangeEventHook) {
 		error_last();
-		error("EventsListen() - error in SetWinEventHook(ForegroundWindowChangeEvent)");
+		error("Events_Listen() - error in SetWinEventHook(ForegroundWindowChangeEvent)");
 		return false;
 	}
 
@@ -61,18 +61,18 @@ bool EventsListen() {
 
 	if (!ObjectFocusEventHook) {
 		error_last();
-		error("EventsListen() - error in SetWinEventHook(ObjectFocusEvent)");
+		error("Events_Listen() - error in SetWinEventHook(ObjectFocusEvent)");
 		return false;
 	}
 
 	return true;
 }
 
-proc EventsRelease() {
+proc Events_Release() {
 	if (ForegroundWindowChangeEventHook) {
 		if (!UnhookWinEvent(ForegroundWindowChangeEventHook)) {
 			error_last();
-			error("EventsRelease() - error in UnhookWinEvent(ForegroundWindowChangeEvent)");
+			error("Events_Release() - error in UnhookWinEvent(ForegroundWindowChangeEvent)");
 		}
 
 		ForegroundWindowChangeEventHook = null;
@@ -81,7 +81,7 @@ proc EventsRelease() {
 	if (ObjectFocusEventHook) {
 		if (!UnhookWinEvent(ObjectFocusEventHook)) {
 			error_last();
-			error("EventsRelease() - error in UnhookWinEvent(ObjectFocusEvent)");
+			error("Events_Release() - error in UnhookWinEvent(ObjectFocusEvent)");
 		}
 
 		ObjectFocusEventHook = null;

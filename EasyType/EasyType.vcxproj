@@ -189,6 +189,8 @@
     <ClInclude Include="units\threads.h" />
     <ClInclude Include="units\time.h" />
     <ClInclude Include="units\window.functions.h" />
+    <ClInclude Include="units\Единственный_Экземпляр.h" />
+    <ClInclude Include="units\Исключение.h" />
     <ClInclude Include="Update.h" />
   </ItemGroup>
   <ItemGroup>
@@ -211,6 +213,7 @@
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
     <ClCompile Include="units\window.functions.cpp" />
+    <ClCompile Include="units\Единственный_Экземпляр.cpp" />
     <ClCompile Include="Update.cpp" />
   </ItemGroup>
   <ItemGroup>

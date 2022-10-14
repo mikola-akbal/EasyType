@@ -11,20 +11,19 @@
 #include "units\executable.h"
 #include "units\window.functions.h"
 
-//TODO: утерянный код
-//#include "units\unique.instance\unique.instance.h"
+#include "units\Единственный_Экземпляр.h"
 
 HINSTANCE Instance_Handle = null;
 
-HICON ApplicationIcon = null;
+HICON Application_Icon = null;
 
 static bool Initialize() {
 	errors_initialize();
 	if (!executable_initialize()) return false;
 	windows_initialize();
 
-	ApplicationIcon = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCE(IDI_EASYTYPE));
-	if (!ApplicationIcon) {
+	Application_Icon = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCE(IDI_EASYTYPE));
+	if (!Application_Icon) {
 		error_last();
 		error("Initialize() - error in LoadIconW()");
 	}
@@ -34,7 +33,7 @@ static bool Initialize() {
 
 static proc Release() {
 	Periodic_Ask_Stop();
-	EventsRelease();
+	Events_Release();
 	Hooks_Stop();
 	Tray_Icon_Release();
 	Notify_Window_Release();
@@ -61,8 +60,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		//TODO: утерянный код
-		//if (!unique_instance_in_logon_session_acquire(L"0422CAF20EA74969BA8997DEA182E60E")) break;
+		if (!Единственный_Экземпляр_Занять(L"0422CAF20EA74969BA8997DEA182E60E")) break;
 
 		Update_Initialize();
 
@@ -72,7 +70,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Hooks_Run()) break;
 
-		if (!EventsListen()) break;
+		if (!Events_Listen()) break;
 
 		if (!Periodic_Ask_Run()) break;
 

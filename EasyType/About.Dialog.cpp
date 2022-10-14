@@ -17,8 +17,8 @@ static INT_PTR __stdcall DialogProcedure(HWND hDlg, UINT Message, WPARAM wParam,
 			DialogHandle = hDlg;
 			window_set_standard_font(DialogHandle);
 
-			SendMessageW(DialogHandle, WM_SETICON, ICON_BIG, (LPARAM)ApplicationIcon);
-			SendMessageW(DialogHandle, WM_SETICON, ICON_SMALL, (LPARAM)ApplicationIcon);
+			SendMessageW(DialogHandle, WM_SETICON, ICON_BIG, (LPARAM)Application_Icon);
+			SendMessageW(DialogHandle, WM_SETICON, ICON_SMALL, (LPARAM)Application_Icon);
 
 			return (INT_PTR)TRUE;
 		}
