@@ -44,7 +44,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!Единственный_Экземпляр_Занять()) break;
+		if (!Единственный_Экземпляр_В_Сессии_Занять()) break;
 
 		if (!Hook_Library_Load()) break;
 
