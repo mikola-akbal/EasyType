@@ -28,11 +28,8 @@ static proc Release() {
 	errors_release();
 }
 
-#if defined(_WIN64)
-	#define Guid_Приложения (L"449C5476AB7C4551A9DBBA83009581CD")
-#else
-	#define Guid_Приложения (L"8519493A6F3844109CE35BFF0C7DE92E")
-#endif
+
+
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 					 _In_opt_ HINSTANCE hPrevInstance,
@@ -47,7 +44,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!Единственный_Экземпляр_Занять(Guid_Приложения)) break;
+		if (!Единственный_Экземпляр_Занять()) break;
 
 		if (!Hook_Library_Load()) break;
 

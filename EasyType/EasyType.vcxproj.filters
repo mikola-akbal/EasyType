@@ -128,6 +128,9 @@
     <ClInclude Include="units\Исключение.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="units\sha256.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Notify.Window.cpp">
@@ -191,6 +194,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\Единственный_Экземпляр.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\sha256.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

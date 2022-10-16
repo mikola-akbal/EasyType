@@ -184,6 +184,7 @@
     <ClInclude Include="units\framework.h" />
     <ClInclude Include="units\generic.h" />
     <ClInclude Include="units\memory.h" />
+    <ClInclude Include="units\sha256.h" />
     <ClInclude Include="units\strings.h" />
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
@@ -209,6 +210,7 @@
     <ClCompile Include="units\execute.cpp" />
     <ClCompile Include="units\files.cpp" />
     <ClCompile Include="units\memory.cpp" />
+    <ClCompile Include="units\sha256.cpp" />
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />

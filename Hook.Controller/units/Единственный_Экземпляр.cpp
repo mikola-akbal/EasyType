@@ -1,6 +1,9 @@
-﻿#include "errors.h"
+﻿#include <string.h>
+
+#include "errors.h"
 #include "executable.h"
 #include "strings.h"
+#include "sha256.h"
 #include "Единственный_Экземпляр.h"
 #include "Исключение.h"
 
@@ -12,12 +15,47 @@ namespace Windows {
 
 
 
-static Windows::HANDLE Описатель_Файла = null;
+// Использование в качестве маркера временного ФАЙЛА (FILE_FLAG_DELETE_ON_CLOSE) - не подходит.
+// Если процесс завершается с помощью диспетчера задач - Windows такой временный файл удаляет,
+// но если случается BSOD - файл остаётся на диске, и приложение не может запуститься -
+// приходится вручную удалять эти файлы-маркеры
 
 
 
 
-bool Единственный_Экземпляр_Занять(const wchar_t * Guid_Приложения)
+static Windows::HANDLE Описатель_Мьютекса = null;
+
+
+
+
+/// <summary>
+/// Возвращает код ASCII Значения шестнадцатеричной цифры.
+/// Значение должно быть в пределах 0 ... 15.
+/// </summary>
+char Значение_Шестнадцатеричной_Цифры_В_Код_ASCII(byte Значение)
+{
+	char Шестнадцатеричная_Цифра;
+
+	if (Значение >= 0 && Значение <= 9)
+	{
+		Шестнадцатеричная_Цифра = 48 /* ASCII - 0 */ + Значение;
+	}
+	else if (Значение >= 10 && Значение <= 15)
+	{
+		Шестнадцатеричная_Цифра = 65 /* ASCII - A */ + Значение - 10;
+	}
+	else
+	{
+		throw new Исключение(L"Значение > 15");
+	}
+
+	return Шестнадцатеричная_Цифра;
+}
+
+
+
+
+bool Единственный_Экземпляр_Занять()
 {
 	if (!executable_initialize()) throw new Исключение(L"!executable_initialize()");
 
@@ -26,7 +64,9 @@ bool Единственный_Экземпляр_Занять(const wchar_t * Gu
 
 
 
-	const uint Длина_Буфера = 1024;
+	// Копируем путь исполнимого файла в буфер - чтобы не оперировать в общем буфере
+
+	const uint Длина_Буфера = 4096;
 
 	wchar_t Буфер[Длина_Буфера];
 
@@ -34,61 +74,109 @@ bool Единственный_Экземпляр_Занять(const wchar_t * Gu
 
 	if (!wchar_t_append(Буфер, Длина_Буфера, executable->path)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
 
-	if (!wchar_t_append(Буфер, Длина_Буфера, L".")) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, L\".\")");
-
-	if (!wchar_t_append(Буфер, Длина_Буфера, Guid_Приложения)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, Guid_Приложения)");
-
-	const wchar_t * Имя_Файла = Буфер;
+	uint32 Длина_Пути_В_Знаках_wchar_t = (uint32)wcslen(Буфер);
 
 
 
 
-	Описатель_Файла = Windows::CreateFileW(
-		Имя_Файла,                                         // LPCWSTR lpFileName,
+	// Вычисляем хэш SHA256 пути
 
-		GENERIC_READ | GENERIC_WRITE,                      // DWORD dwDesiredAccess,
+	const uint Длина_Буфера_Хэша = 32;
 
-		// 0 - Prevents subsequent open operations
-		// on a file or device if they request delete,
-		// read, or write access.
-		0,                                                 // DWORD dwShareMode,
+	byte Буфер_Хэша[Длина_Буфера_Хэша];
 
-		null,                                              // LPSECURITY_ATTRIBUTES lpSecurityAttributes,
-
-		// Creates a new file,
-		// only if it does not already exist.
-		// If the specified file exists,
-		// the function failsand the last -
-		// error code is set to ERROR_FILE_EXISTS(80).
-		CREATE_NEW,                                        // DWORD dwCreationDisposition,
-
-		FILE_ATTRIBUTE_HIDDEN | FILE_FLAG_DELETE_ON_CLOSE, // DWORD dwFlagsAndAttributes,
-
-		null                                               // HANDLE hTemplateFile
-	);
+	sha256_hash((byte *)Буфер, Длина_Пути_В_Знаках_wchar_t * sizeof(wchar_t), Буфер_Хэша);
 
 
 
 
-	if(Описатель_Файла == (Windows::HANDLE)(Windows::LONG_PTR)(-1)) // INVALID_HANDLE_VALUE
+	// Формируем в Буфере имя мьютекса
+
+	Буфер[0] = 0x0000;
+
+	if (!wchar_t_append(Буфер, Длина_Буфера, L"Global.")) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, L\"Global.\")");
+
+	for (int Индекс = 0; Индекс < 32; Индекс++)
 	{
-		Windows::DWORD Последняя_Ошибка = Windows::GetLastError();
+		byte Байт = Буфер_Хэша[Индекс];
 
-		if(Последняя_Ошибка == ERROR_FILE_EXISTS)
-		{
-			return false;
-		}
+		byte Старшие_4_Бита = (Байт >> 4) & 0x0F;
 
+		byte Младшие_4_Бита =  Байт       & 0x0F;
 
 
 
-		error_last();
 
-		return false;
+		char Старшая_Шестнадцатеричная_Цифра = Значение_Шестнадцатеричной_Цифры_В_Код_ASCII(Старшие_4_Бита);
+
+		char Младшая_Шестнадцатеричная_Цифра = Значение_Шестнадцатеричной_Цифры_В_Код_ASCII(Младшие_4_Бита);
+
+
+
+
+		const uint Длина_Шестнадцатеричного_Буфера = 3;
+
+		wchar_t Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера];
+
+		Шестнадцатеричный_Буфер[0] = Старшая_Шестнадцатеричная_Цифра;
+
+		Шестнадцатеричный_Буфер[1] = Младшая_Шестнадцатеричная_Цифра;
+
+		Шестнадцатеричный_Буфер[2] = 0x0000;
+
+
+
+
+		if (!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)");
 	}
 
 
 
 
-	return true;
+	Описатель_Мьютекса = Windows::CreateMutexExW(
+		null,            // [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes,
+		Буфер,           // [in, optional] LPCWSTR lpName,
+		0,               // [in] DWORD dwFlags,
+		MUTEX_ALL_ACCESS // [in] DWORD dwDesiredAccess
+	);
+
+
+
+
+	if(Описатель_Мьютекса == null)
+	{
+		error_last();
+
+		error(L"CreateMutexExW() - вызов не удался. Ошибка - выше.");
+
+		throw new Исключение(L"Описатель_Мьютекса == null");
+	}
+
+
+
+
+	Windows::DWORD Результат = Windows::WaitForSingleObject(
+		Описатель_Мьютекса, // [in] HANDLE hHandle,
+		0                   // [in] DWORD  dwMilliseconds - без ожидания
+	);
+
+	if (Результат == 0x00000000L) // WAIT_OBJECT_0 == 0x00000000L
+	{
+		return true;
+	}
+	// Мьютекс оказался занят
+	else if (Результат == WAIT_TIMEOUT)
+	{
+		Windows::CloseHandle(Описатель_Мьютекса);
+
+		return false;
+	}
+	else
+	{
+		error_last();
+
+		error(L"Ошибка в WaitForSingleObject(). Последняя ошибка - выше.");
+
+		throw new Исключение(L"Ошибка в WaitForSingleObject()");
+	}
 }

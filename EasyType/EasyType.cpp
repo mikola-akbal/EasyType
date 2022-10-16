@@ -13,6 +13,9 @@
 
 #include "units\Единственный_Экземпляр.h"
 
+
+
+
 HINSTANCE Instance_Handle = null;
 
 HICON Application_Icon = null;
@@ -66,7 +69,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!Единственный_Экземпляр_Занять(L"0422CAF20EA74969BA8997DEA182E60E")) break;
+		if (!Единственный_Экземпляр_Занять()) break;
 
 		Update_Initialize();
 
