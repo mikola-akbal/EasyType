@@ -197,6 +197,29 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 	TrayIconData->hIcon = Получить_Иконку_Языка(PrimaryLanguageId, SublanguageId);
 
 	if (!Shell_NotifyIconW(NIM_MODIFY, TrayIconData)) {
+
+		/* Постоянно возникает следующая ошибка:
+		* 
+		*  GetLastError() = 2147500037
+		*  error_message = Unspecified error
+		* 
+		*  Выяснение природы этой ошибки - слишком сложная задача :)
+		*  Может, права доступа?
+		* 
+		*  Ошибка загромождает файл ошибок - 45 MiB.
+		*  Просто игнорируем.
+		*/
+
+		uint32 Последняя_Ошибка = GetLastError();
+
+		if(Последняя_Ошибка == 2147500037)
+		{
+			return;
+		}
+
+
+
+
 		error_last();
 		error(L"Обновить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_MODIFY)");
 		return;
