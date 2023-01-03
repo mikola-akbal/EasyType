@@ -169,12 +169,12 @@
     <ClInclude Include="Events.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Hooks.h" />
-    <ClInclude Include="Language.Icon.h" />
+    <ClInclude Include="Иконка_Языка.h" />
     <ClInclude Include="Notify.Window.h" />
     <ClInclude Include="Periodic.Ask.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="Tray.Icon.h" />
+    <ClInclude Include="Иконка_В_Трее.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\events.2.h" />
@@ -199,10 +199,10 @@
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="Hooks.cpp" />
-    <ClCompile Include="Language.Icon.cpp" />
+    <ClCompile Include="Иконка_Языка.cpp" />
     <ClCompile Include="Notify.Window.cpp" />
     <ClCompile Include="Periodic.Ask.cpp" />
-    <ClCompile Include="Tray.Icon.cpp" />
+    <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\events.2.cpp" />

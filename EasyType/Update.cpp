@@ -5,7 +5,7 @@
 #include "units\critical.sections.h"
 
 #include "Hooks.h"
-#include "Tray.Icon.h"
+#include "Иконка_В_Трее.h"
 
 static critical_section_body critical_section;
 
@@ -49,7 +49,7 @@ proc Update() {
 		/* Случаи ошибок в документации не указаны */
 		HKL Keyboard_Layout = GetKeyboardLayout(ThreadId);
 
-		Tray_Icon_Update(Keyboard_Layout);
+		Обновить_Иконку_В_Трее(Keyboard_Layout);
 
 		/* Если окно переднего плана то же, что и перед этим,
 		 * то нет смысла открывать процесс и выяснять его разрядность -

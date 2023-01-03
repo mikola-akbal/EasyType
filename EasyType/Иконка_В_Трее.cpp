@@ -2,13 +2,16 @@
 
 #include "EasyType.h"
 #include "Notify.Window.h"
-#include "Tray.Icon.h"
-#include "Language.Icon.h"
+#include "Иконка_В_Трее.h"
+#include "Иконка_Языка.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
 
-static bool Created = false;
+
+
+
+static bool Создана = false;
 
 
 
@@ -20,7 +23,7 @@ static bool Created = false;
  * NOTIFYICONDATAW_V2_SIZE = 952
  * NOTIFYICONDATAW_V1_SIZE = 168
 */
-#define StructureBufferLength (1000)
+#define Длина_Буфера_Структуры (1000)
 
 
 
@@ -29,27 +32,27 @@ static bool Created = false;
  * указывать соотвецтвующую длину структуры NOTIFYICONDATAW,
  * чтобы не иметь ошибок
 */
-static uint32 StructureLength = 0;
+static uint32 Длина_Структуры = 0;
 
 
 
 
-static uint32 GetStructureLength() {
-	if (StructureLength) {
-		return StructureLength;
+static uint32 Получить_Длину_Структуры() {
+	if (Длина_Структуры) {
+		return Длина_Структуры;
 	}
 
 	HMODULE ModuleHandle = GetModuleHandleW(L"shell32.dll");
 	if (!ModuleHandle) {
 		error_last();
-		error("GetStructureLength() - error in GetModuleHandleW(L\"shell32.dll\")");
+		error(L"Получить_Длину_Структуры() - error in GetModuleHandleW(L\"shell32.dll\")");
 		return 0;
 	}
 
 	DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(ModuleHandle, "DllGetVersion");
 	if (!DllGetVersion) {
 		error_last();
-		error("GetStructureLength() - error in GetProcAddress(\"DllGetVersion\")");
+		error(L"Получить_Длину_Структуры() - error in GetProcAddress(\"DllGetVersion\")");
 		return 0;
 	}
 
@@ -60,60 +63,60 @@ static uint32 GetStructureLength() {
 	HRESULT Result = DllGetVersion(&DllVersionInfo);
 	if (Result != S_OK) {
 		error_code(Result);
-		error("GetStructureLength() - error in DllGetVersion()");
+		error(L"Получить_Длину_Структуры() - error in DllGetVersion()");
 		return 0;
 	}
 
-	/*  |             Shell32.dll Version           |         cbSize         |
-		----------------------------------------------------------------------
-		| 6.0.6 or higher (Windows Vista and later)	| sizeof(NOTIFYICONDATA) |
+	/*  |             Shell32.dll Version           |         cbSize          |
+		-----------------------------------------------------------------------
+		| 6.0.6 or higher (Windows Vista and later)	| sizeof(NOTIFYICONDATAW) |
 		| 6.0 (Windows XP)	                        | NOTIFYICONDATAW_V3_SIZE |
 		| 5.0 (Windows 2000)                        | NOTIFYICONDATAW_V2_SIZE |
 		| Versions lower than 5.0                   | NOTIFYICONDATAW_V1_SIZE |
 	*/
 
 	if (DllVersionInfo.dwMajorVersion > 6) {
-		StructureLength = sizeof(NOTIFYICONDATAW);
+		Длина_Структуры = sizeof(NOTIFYICONDATAW);
 	}
 	else if (DllVersionInfo.dwMajorVersion == 6) {
 		if (DllVersionInfo.dwMinorVersion > 0) {
-			StructureLength = sizeof(NOTIFYICONDATAW);
+			Длина_Структуры = sizeof(NOTIFYICONDATAW);
 		}
 		// dwMinorVersion == 0
 		else {
 			if (DllVersionInfo.dwBuildNumber >= 6) {
-				StructureLength = sizeof(NOTIFYICONDATAW);
+				Длина_Структуры = sizeof(NOTIFYICONDATAW);
 			}
 			// Windows XP
 			else {
-				StructureLength = NOTIFYICONDATAW_V3_SIZE;
+				Длина_Структуры = NOTIFYICONDATAW_V3_SIZE;
 			}
 		}
 	}
 	// Windows 2000
 	else if (DllVersionInfo.dwMajorVersion == 5) {
-		StructureLength = NOTIFYICONDATAW_V2_SIZE;
+		Длина_Структуры = NOTIFYICONDATAW_V2_SIZE;
 	}
 	// Versions lower than 5.0
 	else {
-		StructureLength = NOTIFYICONDATAW_V1_SIZE;
+		Длина_Структуры = NOTIFYICONDATAW_V1_SIZE;
 	}
 
-	return StructureLength;
+	return Длина_Структуры;
 }
 
 
 
 
-bool Tray_Icon_Create() {
-	if (Created) return true;
+bool Создать_Иконку_В_Трее() {
+	if (Создана) return true;
 
-	byte StructureBuffer[StructureBufferLength];
-	memset(StructureBuffer, 0, StructureBufferLength);
+	byte Буфер_Структуры[Длина_Буфера_Структуры];
+	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
+	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = GetStructureLength();
+	TrayIconData->cbSize = Получить_Длину_Структуры();
 
 	TrayIconData->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
@@ -128,11 +131,11 @@ bool Tray_Icon_Create() {
 
 	if (!Shell_NotifyIconW(NIM_ADD, TrayIconData)) {
 		error_last();
-		error("Tray_Icon_Create() - error in Shell_NotifyIconW(NIM_ADD)");
+		error(L"Создать_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_ADD)");
 		return false;
 	}
 
-	Created = true;
+	Создана = true;
 
 	return true;
 }
@@ -140,25 +143,25 @@ bool Tray_Icon_Create() {
 
 
 
-proc Tray_Icon_Release() {
-	if (!Created) return;
+proc Освободить_Иконку_В_Трее() {
+	if (!Создана) return;
 
-	byte StructureBuffer[StructureBufferLength];
-	memset(StructureBuffer, 0, StructureBufferLength);
+	byte Буфер_Структуры[Длина_Буфера_Структуры];
+	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
+	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = GetStructureLength();
+	TrayIconData->cbSize = Получить_Длину_Структуры();
 
 	TrayIconData->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	if (!Shell_NotifyIconW(NIM_DELETE, TrayIconData)) {
 		error_last();
-		error("Tray_Icon_Release() - error in Shell_NotifyIconW(NIM_DELETE)");
+		error(L"Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}
 
-	Created = false;
+	Создана = false;
 }
 
 
@@ -170,31 +173,32 @@ static uint8 Icon_Sublanguage_Id = SUBLANG_NEUTRAL;
 
 
 
-proc Tray_Icon_Update(HKL Keyboard_Layout) {
-	uint8 PrimaryLanguageId = (uint8)(uint)Keyboard_Layout;
-	uint8 SublanguageId = (uint8)((uint)Keyboard_Layout >> 8);
+proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
+	uint8 PrimaryLanguageId = (uint8)(uint)Раскладка_Клавиатуры;
+	uint8 SublanguageId = (uint8)((uint)Раскладка_Клавиатуры >> 8);
 
 	if (PrimaryLanguageId == Icon_Primary_Language_Id && SublanguageId == Icon_Sublanguage_Id) {
 		return;
 	}
 
-	byte StructureBuffer[StructureBufferLength];
-	memset(StructureBuffer, 0, StructureBufferLength);
+	byte Буфер_Структуры[Длина_Буфера_Структуры];
+	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)StructureBuffer;
+	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = GetStructureLength();
+	TrayIconData->cbSize = Получить_Длину_Структуры();
 
 	TrayIconData->hWnd = Notify_Window_Handle;
+
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	TrayIconData->uFlags = NIF_ICON;
 
-	TrayIconData->hIcon = Language_Icon_Get(PrimaryLanguageId, SublanguageId);
+	TrayIconData->hIcon = Получить_Иконку_Языка(PrimaryLanguageId, SublanguageId);
 
 	if (!Shell_NotifyIconW(NIM_MODIFY, TrayIconData)) {
 		error_last();
-		error("Tray_Icon_Update() - error in Shell_NotifyIconW(NIM_MODIFY)");
+		error(L"Обновить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_MODIFY)");
 		return;
 	}
 

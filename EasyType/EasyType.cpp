@@ -1,7 +1,7 @@
 ﻿#include "framework.h"
 #include "EasyType.h"
 #include "Notify.Window.h"
-#include "Tray.Icon.h"
+#include "Иконка_В_Трее.h"
 #include "Events.h"
 #include "Hooks.h"
 #include "Update.h"
@@ -44,7 +44,7 @@ static proc Release() {
 	Periodic_Ask_Stop();
 	Events_Release();
 	Hooks_Stop();
-	Tray_Icon_Release();
+	Освободить_Иконку_В_Трее();
 	Notify_Window_Release();
 	Update_Release();
 
@@ -75,7 +75,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Notify_Window_Create()) break;
 
-		if (!Tray_Icon_Create()) break;
+		if (!Создать_Иконку_В_Трее()) break;
 
 		if (!Hooks_Run()) break;
 

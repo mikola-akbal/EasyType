@@ -30,17 +30,17 @@
     <Filter Include="About.Dialog">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Language.Icon">
-      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Tray.Icon">
-      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Periodic.Ask">
       <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Файлы ресурсов\Language.Icons">
       <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Иконка_Языка">
+      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Иконка_В_Трее">
+      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -56,8 +56,8 @@
     <ClInclude Include="Notify.Window.h">
       <Filter>Notify.Window</Filter>
     </ClInclude>
-    <ClInclude Include="Tray.Icon.h">
-      <Filter>Tray.Icon</Filter>
+    <ClInclude Include="Иконка_В_Трее.h">
+      <Filter>Иконка_В_Трее</Filter>
     </ClInclude>
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
@@ -71,8 +71,8 @@
     <ClInclude Include="Hooks.h">
       <Filter>Hooks</Filter>
     </ClInclude>
-    <ClInclude Include="Language.Icon.h">
-      <Filter>Language.Icon</Filter>
+    <ClInclude Include="Иконка_Языка.h">
+      <Filter>Иконка_Языка</Filter>
     </ClInclude>
     <ClInclude Include="Update.h">
       <Filter>Update</Filter>
@@ -136,8 +136,8 @@
     <ClCompile Include="Notify.Window.cpp">
       <Filter>Notify.Window</Filter>
     </ClCompile>
-    <ClCompile Include="Tray.Icon.cpp">
-      <Filter>Tray.Icon</Filter>
+    <ClCompile Include="Иконка_В_Трее.cpp">
+      <Filter>Иконка_В_Трее</Filter>
     </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
@@ -151,8 +151,8 @@
     <ClCompile Include="Hooks.cpp">
       <Filter>Hooks</Filter>
     </ClCompile>
-    <ClCompile Include="Language.Icon.cpp">
-      <Filter>Language.Icon</Filter>
+    <ClCompile Include="Иконка_Языка.cpp">
+      <Filter>Иконка_Языка</Filter>
     </ClCompile>
     <ClCompile Include="Update.cpp">
       <Filter>Update</Filter>
