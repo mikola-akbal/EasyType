@@ -183,6 +183,7 @@
     <ClInclude Include="targetver.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
+    <ClInclude Include="units\exception.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\files.h" />
     <ClInclude Include="units\framework.h" />
@@ -193,8 +194,7 @@
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
     <ClInclude Include="units\time.h" />
-    <ClInclude Include="units\Единственный_Экземпляр.h" />
-    <ClInclude Include="units\Исключение.h" />
+    <ClInclude Include="units\unique.instance.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Control.Window.cpp" />
@@ -210,7 +210,7 @@
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="units\Единственный_Экземпляр.cpp" />
+    <ClCompile Include="units\unique.instance.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc" />

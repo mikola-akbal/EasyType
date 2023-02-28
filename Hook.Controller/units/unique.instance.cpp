@@ -4,8 +4,8 @@
 #include "executable.h"
 #include "strings.h"
 #include "sha256.h"
-#include "Единственный_Экземпляр.h"
-#include "Исключение.h"
+#include "unique.instance.h"
+#include "exception.h"
 
 namespace Windows {
 	#include "targetver.h"
@@ -46,7 +46,7 @@ char Значение_Шестнадцатеричной_Цифры_В_Код_AS
 	}
 	else
 	{
-		throw new Исключение(L"Значение > 15");
+		throw new exception(L"Значение > 15");
 	}
 
 	return Шестнадцатеричная_Цифра;
@@ -60,7 +60,7 @@ static
 bool
 Мьютекс_Занять(const wchar_t * Префикс_Мьютекса)
 {
-	if (!executable_initialize()) throw new Исключение(L"!executable_initialize()");
+	if (!executable_initialize()) throw new exception(L"!executable_initialize()");
 
 	errors_initialize();
 
@@ -75,7 +75,7 @@ bool
 
 	Буфер[0] = 0x0000;
 
-	if (!wchar_t_append(Буфер, Длина_Буфера, executable->path)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
+	if (!wchar_t_append(Буфер, Длина_Буфера, executable->path)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
 
 	uint32 Длина_Пути_В_Знаках_wchar_t = (uint32)wcslen(Буфер);
 
@@ -97,8 +97,8 @@ bool
 
 	Буфер[0] = 0x0000;
 
-	if (!wchar_t_append(Буфер, Длина_Буфера, Префикс_Мьютекса)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, Префикс_Мьютекса)");
-	if (!wchar_t_append(Буфер, Длина_Буфера, L".")) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, L\".\")");
+	if (!wchar_t_append(Буфер, Длина_Буфера, Префикс_Мьютекса)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, Префикс_Мьютекса)");
+	if (!wchar_t_append(Буфер, Длина_Буфера, L".")) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, L\".\")");
 
 	for (int Индекс = 0; Индекс < 32; Индекс++)
 	{
@@ -131,7 +131,7 @@ bool
 
 
 
-		if (!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)) throw new Исключение(L"!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)");
+		if (!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, Шестнадцатеричный_Буфер)");
 	}
 
 
@@ -153,7 +153,7 @@ bool
 
 		error(L"CreateMutexExW() - вызов не удался. Ошибка - выше.");
 
-		throw new Исключение(L"Описатель_Мьютекса == null");
+		throw new exception(L"Описатель_Мьютекса == null");
 	}
 
 
@@ -181,14 +181,14 @@ bool
 
 		error(L"Ошибка в WaitForSingleObject(). Последняя ошибка - выше.");
 
-		throw new Исключение(L"Ошибка в WaitForSingleObject()");
+		throw new exception(L"Ошибка в WaitForSingleObject()");
 	}
 }
 
 
 
 
-bool Единственный_Экземпляр_Занять()
+bool unique_instance_acquire()
 {
 	return Мьютекс_Занять(L"Global");
 }
@@ -196,7 +196,7 @@ bool Единственный_Экземпляр_Занять()
 
 
 
-bool Единственный_Экземпляр_В_Сессии_Занять()
+bool unique_instance_in_logon_session_acquire()
 {
 	return Мьютекс_Занять(L"Local");
 }

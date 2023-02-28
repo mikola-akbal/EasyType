@@ -3,7 +3,7 @@
 #include "generic.h"
 #include "errors.h"
 #include "sha256.h"
-#include "Исключение.h"
+#include "exception.h"
 
 namespace Windows {
 	#include "targetver.h"
@@ -31,7 +31,7 @@ proc sha256_hash(byte * Сообщение, const uint32 Длина, byte * Хэ
 	{
 		error_uint64(L"BCryptOpenAlgorithmProvider() - Результат != STATUS_SUCCESS. Результат = ", Результат);
 
-		throw new Исключение(L"Результат != STATUS_SUCCESS");
+		throw new exception(L"Результат != STATUS_SUCCESS");
 	}
 
 
@@ -62,6 +62,6 @@ proc sha256_hash(byte * Сообщение, const uint32 Длина, byte * Хэ
 	{
 		error_uint64(L"BCryptHash() - Результат != STATUS_SUCCESS. Результат = ", Результат);
 
-		throw new Исключение(L"Результат != STATUS_SUCCESS");
+		throw new exception(L"Результат != STATUS_SUCCESS");
 	}
 }

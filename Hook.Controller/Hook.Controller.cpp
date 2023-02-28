@@ -8,7 +8,7 @@
 #include "units\executable.h"
 #include "units\strings.h"
 
-#include "units\Единственный_Экземпляр.h"
+#include "units\unique.instance.h"
 
 HINSTANCE Instance_Handle = null;
 
@@ -44,7 +44,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!Единственный_Экземпляр_В_Сессии_Занять()) break;
+		if (!unique_instance_in_logon_session_acquire()) break;
 
 		if (!Hook_Library_Load()) break;
 
