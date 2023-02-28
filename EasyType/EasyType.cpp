@@ -11,7 +11,7 @@
 #include "units\executable.h"
 #include "units\window.functions.h"
 
-#include "units\Единственный_Экземпляр.h"
+#include "units\unique.instance.h"
 
 
 
@@ -69,7 +69,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	do {
 		if (!Initialize()) break;
 
-		if (!Единственный_Экземпляр_В_Сессии_Занять()) break;
+		if (!unique_instance_in_logon_session_acquire()) break;
 
 		Update_Initialize();
 

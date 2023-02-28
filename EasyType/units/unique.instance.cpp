@@ -4,7 +4,7 @@
 #include "executable.h"
 #include "strings.h"
 #include "sha256.h"
-#include "Единственный_Экземпляр.h"
+#include "unique.instance.h"
 #include "Исключение.h"
 
 namespace Windows {
@@ -188,7 +188,7 @@ bool
 
 
 
-bool Единственный_Экземпляр_Занять()
+bool unique_instance_acquire()
 {
 	return Мьютекс_Занять(L"Global");
 }
@@ -196,7 +196,7 @@ bool Единственный_Экземпляр_Занять()
 
 
 
-bool Единственный_Экземпляр_В_Сессии_Занять()
+bool unique_instance_in_logon_session_acquire()
 {
 	return Мьютекс_Занять(L"Local");
 }

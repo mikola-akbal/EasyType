@@ -122,7 +122,7 @@
     <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\Единственный_Экземпляр.h">
+    <ClInclude Include="units\unique.instance.h">
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\Исключение.h">
@@ -193,7 +193,7 @@
     <ClCompile Include="units\critical.sections.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\Единственный_Экземпляр.cpp">
+    <ClCompile Include="units\unique.instance.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\sha256.cpp">
