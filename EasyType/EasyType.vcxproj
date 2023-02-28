@@ -191,7 +191,7 @@
     <ClInclude Include="units\time.h" />
     <ClInclude Include="units\window.functions.h" />
     <ClInclude Include="units\unique.instance.h" />
-    <ClInclude Include="units\Исключение.h" />
+    <ClInclude Include="units\exception.h" />
     <ClInclude Include="Update.h" />
   </ItemGroup>
   <ItemGroup>

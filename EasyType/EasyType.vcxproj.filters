@@ -125,7 +125,7 @@
     <ClInclude Include="units\unique.instance.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\Исключение.h">
+    <ClInclude Include="units\exception.h">
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\sha256.h">
