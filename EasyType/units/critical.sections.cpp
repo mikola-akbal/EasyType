@@ -1,6 +1,4 @@
-﻿// То же, что и mutexes
-
-#include "generic.h"
+﻿#include "generic.h"
 #include "critical.sections.h"
 
 namespace Windows {

@@ -16,6 +16,9 @@ namespace Windows {
 	#include <stdlib.h>
 }
 
+
+
+
 #include "generic.h"
 #include "time.h"
 #include "strings.h"
@@ -25,16 +28,28 @@ namespace Windows {
 #include "threads.h"
 #include "errors.h"
 
+
+
+
 static
 critical_section_body
 critical_section;
+
+
+
 
 static
 bool
 initialized = false;
 
+
+
+
 bool
 execution_of_error = false;
+
+
+
 
 proc
 errors_initialize(){
@@ -44,6 +59,9 @@ errors_initialize(){
 	initialized = true;
 }
 
+
+
+
 proc
 errors_release(){
 	if(!initialized) return;
@@ -51,6 +69,9 @@ errors_release(){
 	critical_section_release(&critical_section);
 	initialized = false;
 }
+
+
+
 
 static
 proc
@@ -143,24 +164,45 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 	if(initialized) critical_section_unlock(&critical_section);
 }
 
+
+
+
 extern "C"
 proc
 error(const char * message) { error(encoding_char, 1, message); }
 
+
+
+
 proc
 error(const char * message0, const char * message1) { error(encoding_char, 2, message0, message1); }
+
+
+
 
 proc
 error(const char * message0, const char * message1, const char * message2) { error(encoding_char, 3, message0, message1, message2); }
 
+
+
+
 proc
 error(const wchar_t * message) { error(encoding_microsoft_wchar_t, 1, message); }
+
+
+
 
 proc
 error(const wchar_t * message0, const wchar_t * message1) { error(encoding_microsoft_wchar_t, 2, message0, message1); }
 
+
+
+
 proc
 error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2) { error(encoding_microsoft_wchar_t, 3, message0, message1, message2); }
+
+
+
 
 proc
 error_uint64(const char * string, const uint64 value){
@@ -171,6 +213,9 @@ error_uint64(const char * string, const uint64 value){
 	error(string, buffer);
 }
 
+
+
+
 proc
 error_uint64(const wchar_t * string, const uint64 value){
 	const uint32 buffer_length = 50;
@@ -179,6 +224,9 @@ error_uint64(const wchar_t * string, const uint64 value){
 	buffer[buffer_length - 1] = 0;
 	error(string, buffer);
 }
+
+
+
 
 proc
 error_hexadecimal(const char * string, const uint64 value){
@@ -189,6 +237,9 @@ error_hexadecimal(const char * string, const uint64 value){
 	error(string, buffer);
 }
 
+
+
+
 proc
 error_real64(const char * string, const real64 value){
 	const uint32 buffer_length = 400;
@@ -197,6 +248,9 @@ error_real64(const char * string, const real64 value){
 	buffer[buffer_length - 1] = 0;
 	error(string, buffer);
 }
+
+
+
 
 proc
 error_memory(const char * string, const byte * memory, const uint length){
@@ -219,6 +273,9 @@ error_memory(const char * string, const byte * memory, const uint length){
 
 	error(string, buffer);
 }
+
+
+
 
 static
 const char *
@@ -268,9 +325,15 @@ errno_names_0_42[] = {
 "EILSEQ"			//[42]
 };
 
+
+
+
 static
 const char *
 errno_name_80 = "STRUNCATE";
+
+
+
 
 static
 const char *
@@ -317,6 +380,9 @@ errno_names_100_140[] = {
 "ETXTBSY",			//[139]
 "EWOULDBLOCK"		//[140]
 };
+
+
+
 
 static
 const char *
@@ -366,6 +432,9 @@ errno_messages[] = {
 "Illegal byte sequence"					//[42]
 };
 
+
+
+
 extern "C"
 proc
 error_errno(){
@@ -382,6 +451,9 @@ error_errno(){
 	if(saved_errno >= 0 && saved_errno <= 42) errno_message = errno_messages[saved_errno];
 	error("errno_message = ", errno_message);
 }
+
+
+
 
 static
 proc
@@ -403,6 +475,9 @@ error_format_message(const uint32 error_code){
 	error(L"error_message = ", buffer);
 }
 
+
+
+
 proc
 error_last(){
 	uint32 last_error = Windows::GetLastError();
@@ -410,11 +485,17 @@ error_last(){
 	error_format_message(last_error);
 }
 
+
+
+
 proc
 error_code(uint32 code) {
 	error_uint64("error code = ", code);
 	error_format_message(code);
 }
+
+
+
 
 extern "C"
 proc
@@ -424,6 +505,9 @@ error_wsa(){
 	error_uint64("WSAGetLastError() = ", wsa_last_error);
 	error_format_message(wsa_last_error);
 }
+
+
+
 
 static
 const char *
@@ -441,6 +525,9 @@ common_dialog_error_names_0001_000C[] = {
 	"CDERR_NOHOOK",				/* [0x000B] */
 	"CDERR_REGISTERMSGFAIL"		/* [0x000C] */
 };
+
+
+
 
 static
 const char *
@@ -471,6 +558,9 @@ common_dialog_error_messages_0001_000C[] = {
 	"The RegisterWindowMessage function returned an error code when it was called by the common dialog box function."
 };
 
+
+
+
 static
 const char *
 common_dialog_error_names_1001_100C[] = {
@@ -487,6 +577,9 @@ common_dialog_error_names_1001_100C[] = {
 	"PDERR_PRINTERNOTFOUND",	/* [0x100B] */
 	"PDERR_DEFAULTDIFFERENT"	/* [0x100C] */
 };
+
+
+
 
 static
 const char *
@@ -517,12 +610,18 @@ common_dialog_error_messages_1001_100C[] = {
 	"You called the PrintDlg function with the DN_DEFAULTPRN flag specified in the wDefault member of the DEVNAMES structure, but the printer described by the other structure members did not match the current default printer. This error occurs when you store the DEVNAMES structure, and the user changes the default printer by using the Control Panel.	To use the printer described by the DEVNAMES structure, clear the DN_DEFAULTPRN flag and call PrintDlg again. To use the default printer, replace the DEVNAMES structure(and the structure, if one exists) with NULL; and call PrintDlg again."
 };
 
+
+
+
 static
 const char *
 common_dialog_error_names_2001_2002[] = {
 	"CFERR_NOFONTS",			/* [0x2001] */
 	"CFERR_MAXLESSTHANMIN"		/* [0x2002] */
 };
+
+
+
 
 static
 const char *
@@ -533,6 +632,9 @@ common_dialog_error_messages_2001_2002[] = {
 	"The size specified in the nSizeMax member of the CHOOSEFONT structure is less than the size specified in the nSizeMin member."
 };
 
+
+
+
 static
 const char *
 common_dialog_error_names_3001_3003[] = {
@@ -540,6 +642,9 @@ common_dialog_error_names_3001_3003[] = {
 	"FNERR_INVALIDFILENAME",	/* [0x3002] */
 	"FNERR_BUFFERTOOSMALL"		/* [0x3003] */
 };
+
+
+
 
 static
 const char *
@@ -552,21 +657,36 @@ common_dialog_error_messages_3001_3003[] = {
 	"The buffer pointed to by the lpstrFile member of the OPENFILENAME structure is too small for the file name specified by the user. The first two bytes of the lpstrFile buffer contain an integer value specifying the size required to receive the full name, in characters."
 };
 
+
+
+
 static
 const char *
 common_dialog_error_name_4001 = "FRERR_BUFFERLENGTHZERO";
+
+
+
 
 static
 const char *
 common_dialog_error_message_4001 = "A member of the FINDREPLACE structure points to an invalid buffer.";
 
+
+
+
 static
 const char *
 common_dialog_error_name_FFFF = "CDERR_DIALOGFAILURE";
 
+
+
+
 static
 const char *
 common_dialog_error_message_FFFF = "The dialog box could not be created. The common dialog box function's call to the DialogBox function failed. For example, this error occurs if the common dialog box call specifies an invalid window handle.";
+
+
+
 
 proc
 error_common_dialog(){

@@ -1,7 +1,5 @@
 ﻿#pragma once
 
-// То же, что и mutexes
-
 #include "generic.h"
 
 /*	Wrapping of Windows critical sections.
