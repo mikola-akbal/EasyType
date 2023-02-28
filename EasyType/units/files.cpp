@@ -17,6 +17,9 @@ namespace Windows {
 	#include <windows.h>
 }
 
+
+
+
 /* The same with Windows::INVALID_HANDLE_VALUE that can not be used because of type HANDLE inside macro */
 #define invalid_handle_value ((file_handle)(-1))
 
@@ -27,6 +30,9 @@ namespace Windows {
 	Realization of functions becomes a little bit more complicated, but other modules will use
 	more friendly interface.
 */
+
+
+
 
 /*	I am not sure about return value of CreateFile() - can it be null or not.
 	It seems, not - because type HANDLE is a pointer.
@@ -45,6 +51,9 @@ swap_handle(const file_handle file){
 	if(file == invalid_handle_value) return null;
 	return file;
 }
+
+
+
 
 file_handle
 file_open(const wchar_t * path, const uint32 access, const uint32 share){
@@ -74,35 +83,50 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share){
 	return swap_handle(file);
 }
 
+
+
+
 bool
 file_get_length(const wchar_t * path, uint64 * length){
-	Windows::WIN32_FILE_ATTRIBUTE_DATA attributes;
-	Windows::BOOL result = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
-	if(!result){
-		error_last();
-		error(L"file_get_length(wchar_t *) - error in Windows::GetFileAttributesExW(). path = \"", path, L"\"");
+	Windows::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
+
+	Windows::BOOL Результат = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &Атрибуты);
+
+	if(!Результат){
+		if (!execution_of_error)
+		{
+			error_last();
+			error(L"file_get_length(wchar_t *) - error in Windows::GetFileAttributesExW(). path = \"", path, L"\"");
+		}
+
 		return false;
 	}
 
-	*((uint32 *)length + 0) = attributes.nFileSizeLow;
-	*((uint32 *)length + 1) = attributes.nFileSizeHigh;
+
+
+
+	*((uint32 *)length + 0) = Атрибуты.nFileSizeLow;
+	*((uint32 *)length + 1) = Атрибуты.nFileSizeHigh;
 
 	return true;
 }
 
+
+
+
 bool
 does_file_exist(const wchar_t * path, bool * exist){
 	Windows::WIN32_FILE_ATTRIBUTE_DATA attributes;
-	Windows::BOOL result = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
-	if(result){
+	Windows::BOOL Результат = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
+	if(Результат){
 		if(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) *exist = false;
 		else *exist = true;
 
 		return true;
 	}
 
-	Windows::DWORD last_error = Windows::GetLastError();
-	if(last_error == ERROR_FILE_NOT_FOUND || last_error == ERROR_PATH_NOT_FOUND){
+	Windows::DWORD Последняя_Ошибка = Windows::GetLastError();
+	if(Последняя_Ошибка == ERROR_FILE_NOT_FOUND || Последняя_Ошибка == ERROR_PATH_NOT_FOUND){
 		*exist = false;
 		return true;
 	}
@@ -115,19 +139,22 @@ does_file_exist(const wchar_t * path, bool * exist){
 	return false;
 }
 
+
+
+
 bool
 does_folder_exist(const wchar_t * path, bool * exist){
 	Windows::WIN32_FILE_ATTRIBUTE_DATA attributes;
-	Windows::BOOL result = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
-	if(result){
+	Windows::BOOL Результат = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
+	if(Результат){
 		if(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) *exist = true;
 		else *exist = false;
 
 		return true;
 	}
 
-	Windows::DWORD last_error = Windows::GetLastError();
-	if(last_error == ERROR_FILE_NOT_FOUND || last_error == ERROR_PATH_NOT_FOUND){
+	Windows::DWORD Последняя_Ошибка = Windows::GetLastError();
+	if(Последняя_Ошибка == ERROR_FILE_NOT_FOUND || Последняя_Ошибка == ERROR_PATH_NOT_FOUND){
 		*exist = false;
 		return true;
 	}
@@ -138,28 +165,74 @@ does_folder_exist(const wchar_t * path, bool * exist){
 	return false;
 }
 
+
+
+
 bool
 file_remove(const wchar_t * path){
-	Windows::BOOL result = Windows::DeleteFileW(path);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::DeleteFileW(path);
 
-	Windows::DWORD last_error = Windows::GetLastError();
-	if(last_error == ERROR_FILE_NOT_FOUND || last_error == ERROR_PATH_NOT_FOUND) return true;
+	if(Результат) return true;
 
-	error_last();
-	error(L"file_remove() - error in Windows::DeleteFileW(). path = \"", path, L"\"");
+
+
+
+	Windows::DWORD Последняя_Ошибка = Windows::GetLastError();
+
+	if(Последняя_Ошибка == ERROR_FILE_NOT_FOUND || Последняя_Ошибка == ERROR_PATH_NOT_FOUND) return true;
+
+
+
+
+	if (!execution_of_error)
+	{
+		error_last();
+		error(L"file_remove() - error in Windows::DeleteFileW(). path = \"", path, L"\"");
+	}
+
 	return false;
 }
 
+
+
+
+/// <summary>
+/// Moves an existing file or a directory, including its children
+/// </summary>
+bool
+file_move(const wchar_t * existing_path, const wchar_t * new_path) {
+	Windows::BOOL Результат = Windows::MoveFile(
+		existing_path,
+		new_path
+	);
+
+	if (Результат) return true;
+
+
+
+
+	if (!execution_of_error)
+	{
+		error_last();
+
+		error(L"file_move() - error in Windows::MoveFile(). existing_path = \"", existing_path, L"\". new_path = \"", new_path, L"\".");
+	}
+
+	return false;
+}
+
+
+
+
 bool
 folder_create_if_doesnt_exist(const wchar_t * path){
-	Windows::BOOL result = Windows::CreateDirectoryW(path, null);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::CreateDirectoryW(path, null);
+	if(Результат) return true;
 
 	if(Windows::GetLastError() == ERROR_ALREADY_EXISTS){
 		Windows::WIN32_FILE_ATTRIBUTE_DATA attributes;
-		Windows::BOOL result = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
-		if(!result){
+		Windows::BOOL Результат = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &attributes);
+		if(!Результат){
 			error_last();
 			error(L"folder_create_if_doesnt_exist() - error in Windows::GetFileAttributesExW(). path = \"", path, L"\"");
 			return false;
@@ -176,19 +249,25 @@ folder_create_if_doesnt_exist(const wchar_t * path){
 	return false;
 }
 
+
+
+
 bool
 set_current_folder(const wchar_t * path){
-	Windows::BOOL result = Windows::SetCurrentDirectoryW(path);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::SetCurrentDirectoryW(path);
+	if(Результат) return true;
 
 	error_last();
 	error(L"set_current_folder() - error in Windows::SetCurrentDirectoryW(). path = \"", path, L"\"");
 	return false;
 }
 
+
+
+
 bool
 files_find(const wchar_t * folder, const wchar_t * filter, const file_information_callback callback){
-	bool result = false;
+	bool Результат = false;
 
 	wchar_t * buffer = null;
 	Windows::HANDLE find_handle = invalid_handle_value;
@@ -210,7 +289,7 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 		find_handle = FindFirstFileW(buffer, &find_data);
 		if(find_handle == invalid_handle_value){
 			if(Windows::GetLastError() == ERROR_FILE_NOT_FOUND){
-				result = true;
+				Результат = true;
 				break;
 			}
 
@@ -236,8 +315,8 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 				break;
 			}
 
-			Windows::BOOL result = FindNextFileW(find_handle, &find_data);
-			if(!result){
+			Windows::BOOL Результат = FindNextFileW(find_handle, &find_data);
+			if(!Результат){
 				if(Windows::GetLastError() == ERROR_NO_MORE_FILES) break;
 
 				error_last();
@@ -248,7 +327,7 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 		}
 		if(nested_break) break;
 
-		result = true;
+		Результат = true;
 	} while(null);
 
 	memory_free(buffer);
@@ -257,12 +336,15 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 		if(!Windows::FindClose(find_handle)){
 			error_last();
 			error("files_find() - error in FindClose()");
-			result = false;
+			Результат = false;
 		}
 	}
 
-	return result;
+	return Результат;
 }
+
+
+
 
 bool
 file_set_position(file_handle file, const file_position position, const int64 offset){
@@ -271,8 +353,8 @@ file_set_position(file_handle file, const file_position position, const int64 of
 	Windows::LARGE_INTEGER distance;
 	distance.QuadPart = offset;
 
-	Windows::BOOL result = Windows::SetFilePointerEx(file, distance, null, position);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::SetFilePointerEx(file, distance, null, position);
+	if(Результат) return true;
 
 	if(!execution_of_error){
 		error_last();
@@ -282,21 +364,37 @@ file_set_position(file_handle file, const file_position position, const int64 of
 	return false;
 }
 
+
+
+
 bool
 file_get_length(file_handle file, uint64 * length){
 	file = swap_handle(file);
 
 	Windows::LARGE_INTEGER file_length;
-	Windows::BOOL result = Windows::GetFileSizeEx(file, &file_length);
-	if(result){
+
+	Windows::BOOL Результат = Windows::GetFileSizeEx(file, &file_length);
+
+	if(Результат){
 		*length = (uint64)file_length.QuadPart;
+
 		return true;
 	}
 
-	error_last();
-	error("file_get_length(file_handle) - error in Windows::GetFileSizeEx()");
+
+
+
+	if (!execution_of_error)
+	{
+		error_last();
+		error("file_get_length(file_handle) - error in Windows::GetFileSizeEx()");
+	}
+
 	return false;
 }
+
+
+
 
 bool
 file_set_length(file_handle file, const uint64 length){
@@ -308,21 +406,24 @@ file_set_length(file_handle file, const uint64 length){
 	/* Do it after call to file_set_position() for avoiding doubled swapping of handle */
 	file = swap_handle(file);
 
-	Windows::BOOL result = Windows::SetEndOfFile(file);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::SetEndOfFile(file);
+	if(Результат) return true;
 
 	error_last();
 	error("file_set_length() - error in Windows::SetEndOfFile()");
 	return false;
 }
 
+
+
+
 bool
 file_read(file_handle file, byte * buffer, const uint32 length, uint32 * bytes_read){
 	file = swap_handle(file);
 
 	Windows::DWORD number_of_bytes_read;
-	Windows::BOOL result = Windows::ReadFile(file, buffer, length, &number_of_bytes_read, null);
-	if(result){
+	Windows::BOOL Результат = Windows::ReadFile(file, buffer, length, &number_of_bytes_read, null);
+	if(Результат){
 		*bytes_read = number_of_bytes_read;
 		return true;
 	}
@@ -332,14 +433,17 @@ file_read(file_handle file, byte * buffer, const uint32 length, uint32 * bytes_r
 	return false;
 }
 
+
+
+
 bool
 file_write(file_handle file, const byte * buffer, const uint32 length){
 	file = swap_handle(file);
 
 	Windows::DWORD number_of_bytes_written;
-	Windows::BOOL result = Windows::WriteFile(file, buffer, length, &number_of_bytes_written, null);
+	Windows::BOOL Результат = Windows::WriteFile(file, buffer, length, &number_of_bytes_written, null);
 
-	if(!result){
+	if(!Результат){
 		if(!execution_of_error){
 			error_last();
 			error("file_write() - error in Windows::WriteFile()");
@@ -356,6 +460,9 @@ file_write(file_handle file, const byte * buffer, const uint32 length){
 	return true;
 }
 
+
+
+
 bool
 file_close(file_handle file){
 	if(!file) return true;
@@ -363,8 +470,8 @@ file_close(file_handle file){
 	/* Do it after checking of handle by interface rules */
 	file = swap_handle(file);
 
-	Windows::BOOL result = Windows::CloseHandle(file);
-	if(result) return true;
+	Windows::BOOL Результат = Windows::CloseHandle(file);
+	if(Результат) return true;
 
 	if(!execution_of_error){
 		error_last();
@@ -373,6 +480,9 @@ file_close(file_handle file){
 
 	return false;
 }
+
+
+
 
 bool
 comm_set_state(file_handle comm, const comm_control_block * control_block){
@@ -420,8 +530,8 @@ comm_set_state(file_handle comm, const comm_control_block * control_block){
 	/* "wReserved1" is set to zero by memset() */
 	/* windows_control_block.wReserved1 = 0; */
 
-	Windows::BOOL result = Windows::SetCommState(comm, &windows_control_block);
-	if(!result){
+	Windows::BOOL Результат = Windows::SetCommState(comm, &windows_control_block);
+	if(!Результат){
 		error_last();
 		error("comm_set_state() - error in Windows::SetCommState()");
 		return false;
@@ -429,6 +539,9 @@ comm_set_state(file_handle comm, const comm_control_block * control_block){
 
 	return true;
 }
+
+
+
 
 bool
 comm_set_timeouts(file_handle comm, const uint32 read_interval, const uint32 read_total_multiplier, const uint32 read_total_constant, const uint32 write_total_multiplier, const uint32 write_total_constant){
@@ -441,8 +554,8 @@ comm_set_timeouts(file_handle comm, const uint32 read_interval, const uint32 rea
 	timeouts.WriteTotalTimeoutMultiplier = write_total_multiplier;
 	timeouts.WriteTotalTimeoutConstant = write_total_constant;
 
-	Windows::BOOL result = Windows::SetCommTimeouts(comm, &timeouts);
-	if(!result){
+	Windows::BOOL Результат = Windows::SetCommTimeouts(comm, &timeouts);
+	if(!Результат){
 		error_last();
 		error("comm_set_timeouts() - error in Windows::SetCommTimeouts()");
 		return false;
@@ -451,12 +564,15 @@ comm_set_timeouts(file_handle comm, const uint32 read_interval, const uint32 rea
 	return true;
 }
 
+
+
+
 bool
 comm_setup_buffers(file_handle comm, const uint32 input, const uint32 output){
 	comm = swap_handle(comm);
 
-	Windows::BOOL result = Windows::SetupComm(comm, input, output);
-	if(!result){
+	Windows::BOOL Результат = Windows::SetupComm(comm, input, output);
+	if(!Результат){
 		error_last();
 		error("comm_setup_buffers() - error in Windows::SetupComm()");
 		return false;
@@ -465,12 +581,15 @@ comm_setup_buffers(file_handle comm, const uint32 input, const uint32 output){
 	return true;
 }
 
+
+
+
 bool
 comm_purge(file_handle comm, const uint32 flags){
 	comm = swap_handle(comm);
 
-	Windows::BOOL result = Windows::PurgeComm(comm, flags);
-	if(!result){
+	Windows::BOOL Результат = Windows::PurgeComm(comm, flags);
+	if(!Результат){
 		error_last();
 		error("comm_purge() - error in Windows::PurgeComm()");
 		return false;
