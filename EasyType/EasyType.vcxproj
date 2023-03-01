@@ -166,7 +166,7 @@
   <ItemGroup>
     <ClInclude Include="About.Dialog.h" />
     <ClInclude Include="EasyType.h" />
-    <ClInclude Include="Events.h" />
+    <ClInclude Include="События_Windows.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Hooks.h" />
     <ClInclude Include="Иконка_Языка.h" />
@@ -177,7 +177,7 @@
     <ClInclude Include="Иконка_В_Трее.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
-    <ClInclude Include="units\events.2.h" />
+    <ClInclude Include="units\events.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\execute.h" />
     <ClInclude Include="units\files.h" />
@@ -197,7 +197,7 @@
   <ItemGroup>
     <ClCompile Include="About.Dialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
-    <ClCompile Include="Events.cpp" />
+    <ClCompile Include="События_Windows.cpp" />
     <ClCompile Include="Hooks.cpp" />
     <ClCompile Include="Иконка_Языка.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
@@ -205,7 +205,7 @@
     <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
-    <ClCompile Include="units\events.2.cpp" />
+    <ClCompile Include="units\events.cpp" />
     <ClCompile Include="units\executable.cpp" />
     <ClCompile Include="units\execute.cpp" />
     <ClCompile Include="units\files.cpp" />

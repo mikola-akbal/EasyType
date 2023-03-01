@@ -2,4 +2,4 @@
 
 #include "resource.h"
 
-extern HINSTANCE Instance_Handle;
+extern HINSTANCE ќписатель_Ёкземпл€ра;

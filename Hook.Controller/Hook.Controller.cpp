@@ -1,7 +1,7 @@
 ﻿#include "framework.h"
 #include "Hook.Controller.h"
-#include "Control.Window.h"
-#include "Hook.Library.h"
+#include "Окно_Коммуникации.h"
+#include "Dll_С_Перехватчиками.h"
 #include "Перехватчики.h"
 
 #include "units\errors.h"
@@ -10,21 +10,40 @@
 
 #include "units\unique.instance.h"
 
-HINSTANCE Instance_Handle = null;
 
-static bool Initialize() {
+
+
+HINSTANCE Описатель_Экземпляра = null;
+
+
+
+
+static bool Инициализировать() {
 	errors_initialize();
+
 	if (!executable_initialize()) return false;
+
+
+
 
 	return true;
 }
 
-static proc Release() {
-	Control_Window_Release();
+
+
+
+static proc Освободить() {
+	Окно_Коммуникации_Закрыть();
+
 	Перехватчики_Убрать();
-	Hook_Library_Release();
+
+	Dll_С_Перехватчиками_Освободить();
+
+
+
 
 	executable_release();
+
 	errors_release();
 }
 
@@ -39,26 +58,33 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	Instance_Handle = hInstance;
+	Описатель_Экземпляра = hInstance;
 
 	do {
-		if (!Initialize()) break;
+		if (!Инициализировать()) break;
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 
-		if (!Hook_Library_Load()) break;
+		if (!Dll_С_Перехватчиками_Загрузить()) break;
 
-		if (!Control_Window_Create()) break;
+		if (!Окно_Коммуникации_Создать()) break;
+
+
+
 
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))
 		{
 			TranslateMessage(&Message);
+
 			DispatchMessageW(&Message);
 		}
-	} while (0);
+	} while (false);
 
-	Release();
+
+
+
+	Освободить();
 
 	return 0;
 }

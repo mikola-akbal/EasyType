@@ -15,14 +15,14 @@
     <Filter Include="Hook.Controller">
       <UniqueIdentifier>{b662c49f-4b84-4437-926c-1bfa4919778a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Hook.Library">
-      <UniqueIdentifier>{61b47749-143a-4810-b1b8-5b5ee07b2295}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Control.Window">
-      <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Перехватчики">
       <UniqueIdentifier>{2dd5d60f-8009-472d-9ee5-7d6153d503f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Окно_Коммуникации">
+      <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dll_С_Перехватчиками">
+      <UniqueIdentifier>{61b47749-143a-4810-b1b8-5b5ee07b2295}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -38,11 +38,11 @@
     <ClInclude Include="Hook.Controller.h">
       <Filter>Hook.Controller</Filter>
     </ClInclude>
-    <ClInclude Include="Control.Window.h">
-      <Filter>Control.Window</Filter>
+    <ClInclude Include="Окно_Коммуникации.h">
+      <Filter>Окно_Коммуникации</Filter>
     </ClInclude>
-    <ClInclude Include="Hook.Library.h">
-      <Filter>Hook.Library</Filter>
+    <ClInclude Include="Dll_С_Перехватчиками.h">
+      <Filter>Dll_С_Перехватчиками</Filter>
     </ClInclude>
     <ClInclude Include="Перехватчики.h">
       <Filter>Перехватчики</Filter>
@@ -94,11 +94,11 @@
     <ClCompile Include="Hook.Controller.cpp">
       <Filter>Hook.Controller</Filter>
     </ClCompile>
-    <ClCompile Include="Control.Window.cpp">
-      <Filter>Control.Window</Filter>
+    <ClCompile Include="Окно_Коммуникации.cpp">
+      <Filter>Окно_Коммуникации</Filter>
     </ClCompile>
-    <ClCompile Include="Hook.Library.cpp">
-      <Filter>Hook.Library</Filter>
+    <ClCompile Include="Dll_С_Перехватчиками.cpp">
+      <Filter>Dll_С_Перехватчиками</Filter>
     </ClCompile>
     <ClCompile Include="Перехватчики.cpp">
       <Filter>Перехватчики</Filter>

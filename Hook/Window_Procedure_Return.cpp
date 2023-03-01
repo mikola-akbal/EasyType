@@ -8,12 +8,12 @@
 
 
 static bool Отправить_Сообщение_Окну_EasyType(UINT Message) {
-	HWND Окно_EasyType = FindWindowW(Easy_Type_Window_Class_Name, null);
+	HWND Окно_EasyType = FindWindowW(Easy_Type_Имя_Оконного_Класса, null);
 
 	if (!Окно_EasyType) {
 		error_last();
 
-		error(L"Отправить_Сообщение_Окну_EasyType() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
+		error(L"Отправить_Сообщение_Окну_EasyType() - не найдено окно с классом \"", Easy_Type_Имя_Оконного_Класса, L"\"");
 
 		return false;
 	}

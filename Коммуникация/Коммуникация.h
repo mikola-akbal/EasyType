@@ -1,8 +1,8 @@
 /// Общее, необходимое для передачи управляющих оконных сообщений
 
-#define Hook_Controller_64_Window_Class_Name (L"Window.Class.9C9A63F636E54685887172BEC782F064")
+#define Hook_Controller_64_Имя_Оконного_Класса (L"Window.Class.9C9A63F636E54685887172BEC782F064")
 
-#define Hook_Controller_32_Window_Class_Name (L"Window.Class.CB2CD06E8EBB483BA105CDDF172B5A32")
+#define Hook_Controller_32_Имя_Оконного_Класса (L"Window.Class.CB2CD06E8EBB483BA105CDDF172B5A32")
 
 
 
@@ -14,7 +14,7 @@
 
 
 
-#define Easy_Type_Window_Class_Name (L"Window.Class.EAA37DFE85B344BC8E35834635235179")
+#define Easy_Type_Имя_Оконного_Класса (L"Window.Class.EAA37DFE85B344BC8E35834635235179")
 
 
 

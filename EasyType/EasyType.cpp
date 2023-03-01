@@ -2,7 +2,7 @@
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
-#include "Events.h"
+#include "События_Windows.h"
 #include "Hooks.h"
 #include "Update.h"
 #include "Periodic.Ask.h"
@@ -42,7 +42,7 @@ static bool Initialize() {
 
 static proc Release() {
 	Periodic_Ask_Stop();
-	Events_Release();
+	События_Windows_Прекратить_Прослушивание();
 	Hooks_Stop();
 	Освободить_Иконку_В_Трее();
 	Окно_Коммуникации_Закрыть();
@@ -79,7 +79,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Hooks_Run()) break;
 
-		if (!Events_Listen()) break;
+		if (!События_Windows_Прослушивать()) break;
 
 		if (!Periodic_Ask_Run()) break;
 

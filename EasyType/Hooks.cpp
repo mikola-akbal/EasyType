@@ -121,12 +121,12 @@ static bool Send_Message_To_Control_Window(const wchar_t * Window_Class_Name, UI
 proc Hooks_Stop() {
 	if (!Started) return;
 
-	if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_CLOSE)) {
-		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_CLOSE)");
+	if (!Send_Message_To_Control_Window(Hook_Controller_64_Имя_Оконного_Класса, WM_CLOSE)) {
+		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_64_Имя_Оконного_Класса, WM_CLOSE)");
 	}
 
-	if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_CLOSE)) {
-		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_CLOSE)");
+	if (!Send_Message_To_Control_Window(Hook_Controller_32_Имя_Оконного_Класса, WM_CLOSE)) {
+		error("Hooks_Stop() - error in Send_Message_To_Control_Window(Hook_Controller_32_Имя_Оконного_Класса, WM_CLOSE)");
 	}
 
 	Started = false;
@@ -143,21 +143,21 @@ static uint8 Current_Bitness = 0;
 proc Hooks_Set_Bitness(uint8 Bitness) {
 	if (Bitness != Current_Bitness) {
 		if (Bitness == 64) {
-			if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_32_Имя_Оконного_Класса, WM_HOOK_CONTROLLER_UNHOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Имя_Оконного_Класса, L", WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
-			if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
-				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_64_Имя_Оконного_Класса, WM_HOOK_CONTROLLER_HOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Имя_Оконного_Класса, L", WM_HOOK_CONTROLLER_HOOK)");
 			}
 		}
 		else { /* 32 bit */
-			if (!Send_Message_To_Control_Window(Hook_Controller_64_Window_Class_Name, WM_HOOK_CONTROLLER_UNHOOK)) {
-				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Window_Class_Name, L", WM_HOOK_CONTROLLER_UNHOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_64_Имя_Оконного_Класса, WM_HOOK_CONTROLLER_UNHOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_64_Имя_Оконного_Класса, L", WM_HOOK_CONTROLLER_UNHOOK)");
 			}
 
-			if (!Send_Message_To_Control_Window(Hook_Controller_32_Window_Class_Name, WM_HOOK_CONTROLLER_HOOK)) {
-				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Window_Class_Name, L", WM_HOOK_CONTROLLER_HOOK)");
+			if (!Send_Message_To_Control_Window(Hook_Controller_32_Имя_Оконного_Класса, WM_HOOK_CONTROLLER_HOOK)) {
+				error(L"SetBitness() - error in Send_Message_To_Control_Window(", Hook_Controller_32_Имя_Оконного_Класса, L", WM_HOOK_CONTROLLER_HOOK)");
 			}
 		}
 

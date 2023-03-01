@@ -174,11 +174,11 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Control.Window.h" />
+    <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Перехватчики.h" />
     <ClInclude Include="Hook.Controller.h" />
-    <ClInclude Include="Hook.Library.h" />
+    <ClInclude Include="Dll_С_Перехватчиками.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="units\critical.sections.h" />
@@ -197,10 +197,10 @@
     <ClInclude Include="units\unique.instance.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Control.Window.cpp" />
+    <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Перехватчики.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
-    <ClCompile Include="Hook.Library.cpp" />
+    <ClCompile Include="Dll_С_Перехватчиками.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />

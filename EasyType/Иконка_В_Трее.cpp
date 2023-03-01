@@ -42,30 +42,56 @@ static uint32 Получить_Длину_Структуры() {
 		return Длина_Структуры;
 	}
 
+
+
+
 	HMODULE ModuleHandle = GetModuleHandleW(L"shell32.dll");
+
 	if (!ModuleHandle) {
 		error_last();
+
 		error(L"Получить_Длину_Структуры() - error in GetModuleHandleW(L\"shell32.dll\")");
+
 		return 0;
 	}
+
+
+
 
 	DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(ModuleHandle, "DllGetVersion");
+
 	if (!DllGetVersion) {
 		error_last();
+
 		error(L"Получить_Длину_Структуры() - error in GetProcAddress(\"DllGetVersion\")");
+
 		return 0;
 	}
+
+
+
 
 	DLLVERSIONINFO DllVersionInfo;
+
 	memset(&DllVersionInfo, 0, sizeof(DLLVERSIONINFO));
+
 	DllVersionInfo.cbSize = sizeof(DLLVERSIONINFO);
 
+
+
+
 	HRESULT Result = DllGetVersion(&DllVersionInfo);
+
 	if (Result != S_OK) {
 		error_code(Result);
+
 		error(L"Получить_Длину_Структуры() - error in DllGetVersion()");
+
 		return 0;
 	}
+
+
+
 
 	/*  |             Shell32.dll Version           |         cbSize          |
 		-----------------------------------------------------------------------
@@ -102,6 +128,9 @@ static uint32 Получить_Длину_Структуры() {
 		Длина_Структуры = NOTIFYICONDATAW_V1_SIZE;
 	}
 
+
+
+
 	return Длина_Структуры;
 }
 
@@ -126,12 +155,16 @@ bool Создать_Иконку_В_Трее() {
 	TrayIconData->uCallbackMessage = WM_EASY_TYPE_CALLBACK_MESSAGE;
 
 	const wchar_t * Tip = L"EasyType";
+
 	TrayIconData->szTip[0] = 0;
+
 	wchar_t_append(TrayIconData->szTip, sizeof(TrayIconData->szTip) / sizeof(wchar_t), Tip);
 
 	if (!Shell_NotifyIconW(NIM_ADD, TrayIconData)) {
 		error_last();
+
 		error(L"Создать_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_ADD)");
+
 		return false;
 	}
 
@@ -147,6 +180,7 @@ proc Освободить_Иконку_В_Трее() {
 	if (!Создана) return;
 
 	byte Буфер_Структуры[Длина_Буфера_Структуры];
+
 	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
 	NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
@@ -166,6 +200,7 @@ proc Освободить_Иконку_В_Трее() {
 		*/
 
 		error_last();
+
 		error(L"Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}
 
@@ -176,6 +211,7 @@ proc Освободить_Иконку_В_Трее() {
 
 
 static uint8 Icon_Primary_Language_Id = LANG_NEUTRAL;
+
 static uint8 Icon_Sublanguage_Id = SUBLANG_NEUTRAL;
 
 
@@ -183,13 +219,18 @@ static uint8 Icon_Sublanguage_Id = SUBLANG_NEUTRAL;
 
 proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 	uint8 PrimaryLanguageId = (uint8)(uint)Раскладка_Клавиатуры;
+
 	uint8 SublanguageId = (uint8)((uint)Раскладка_Клавиатуры >> 8);
 
 	if (PrimaryLanguageId == Icon_Primary_Language_Id && SublanguageId == Icon_Sublanguage_Id) {
 		return;
 	}
 
+
+
+
 	byte Буфер_Структуры[Длина_Буфера_Структуры];
+
 	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
 	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
@@ -229,10 +270,16 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 
 		error_last();
+
 		error(L"Обновить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_MODIFY)");
+
 		return;
 	}
 
+
+
+
 	Icon_Primary_Language_Id = PrimaryLanguageId;
+
 	Icon_Sublanguage_Id = SublanguageId;
 }

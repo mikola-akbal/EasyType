@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "Hook.Library.h"
+#include "Dll_С_Перехватчиками.h"
 
 #include "units\errors.h"
 
@@ -16,24 +16,24 @@ static HHOOK Перехватчик_Возврата_Из_Оконной_Процедуры = null;
 
 bool Перехватчики_Установить() {
 	if (!Перехватчик_Клавиатуры) {
-		Перехватчик_Клавиатуры = SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Hook_Library_Handle, 0);
+		Перехватчик_Клавиатуры = SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Описатель_Dll_С_Перехватчиками, 0);
 
 		if (Перехватчик_Клавиатуры == null) {
 			error_last();
 
-			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Hook_Library_Handle, 0)");
+			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Keyboard_Procedure, Описатель_Dll_С_Перехватчиками, 0)");
 
 			return false;
 		}
 	}
 
 	if (!Перехватчик_Возврата_Из_Оконной_Процедуры) {
-		Перехватчик_Возврата_Из_Оконной_Процедуры = SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Hook_Library_Handle, 0);
+		Перехватчик_Возврата_Из_Оконной_Процедуры = SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Описатель_Dll_С_Перехватчиками, 0);
 
 		if (Перехватчик_Возврата_Из_Оконной_Процедуры == null) {
 			error_last();
 
-			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Hook_Library_Handle, 0)");
+			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Window_Procedure_Return, Описатель_Dll_С_Перехватчиками, 0)");
 
 			return false;
 		}

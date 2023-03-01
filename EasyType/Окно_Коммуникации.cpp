@@ -135,7 +135,7 @@ bool
 	WindowClassEx.lpfnWndProc = WindowProcedure;
 	WindowClassEx.hInstance = Instance_Handle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-	WindowClassEx.lpszClassName = Easy_Type_Window_Class_Name;
+	WindowClassEx.lpszClassName = Easy_Type_Имя_Оконного_Класса;
 
 	WindowClassAtom = RegisterClassExW(&WindowClassEx);
 	if (!WindowClassAtom) {
@@ -177,7 +177,7 @@ static proc TrayMenuRelease() {
 bool Окно_Коммуникации_Создать() {
 	if (!Зарегистрировать_Оконный_Класс()) return false;
 
-	Описатель_Окна_Коммуникации = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
+	Описатель_Окна_Коммуникации = CreateWindowW(Easy_Type_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
 
 	if (!Описатель_Окна_Коммуникации) {
 		error_last();
@@ -202,7 +202,7 @@ proc Окно_Коммуникации_Закрыть() {
 	}
 
 	if (WindowClassAtom) {
-		if (!UnregisterClassW(Easy_Type_Window_Class_Name, Instance_Handle)) {
+		if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, Instance_Handle)) {
 			error_last();
 			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
 		}

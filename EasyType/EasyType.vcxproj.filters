@@ -12,9 +12,6 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Events">
-      <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Hooks">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
@@ -42,6 +39,9 @@
     <Filter Include="Окно_Коммуникации">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="События_Windows">
+      <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -65,8 +65,8 @@
     <ClInclude Include="About.Dialog.h">
       <Filter>About.Dialog</Filter>
     </ClInclude>
-    <ClInclude Include="Events.h">
-      <Filter>Events</Filter>
+    <ClInclude Include="События_Windows.h">
+      <Filter>События_Windows</Filter>
     </ClInclude>
     <ClInclude Include="Hooks.h">
       <Filter>Hooks</Filter>
@@ -116,7 +116,7 @@
     <ClInclude Include="units\threads.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\events.2.h">
+    <ClInclude Include="units\events.h">
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\critical.sections.h">
@@ -145,8 +145,8 @@
     <ClCompile Include="About.Dialog.cpp">
       <Filter>About.Dialog</Filter>
     </ClCompile>
-    <ClCompile Include="Events.cpp">
-      <Filter>Events</Filter>
+    <ClCompile Include="События_Windows.cpp">
+      <Filter>События_Windows</Filter>
     </ClCompile>
     <ClCompile Include="Hooks.cpp">
       <Filter>Hooks</Filter>
@@ -187,7 +187,7 @@
     <ClCompile Include="units\threads.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\events.2.cpp">
+    <ClCompile Include="units\events.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\critical.sections.cpp">
