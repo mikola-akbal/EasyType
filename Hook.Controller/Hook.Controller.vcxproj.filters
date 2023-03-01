@@ -9,9 +9,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Hooks">
-      <UniqueIdentifier>{2dd5d60f-8009-472d-9ee5-7d6153d503f1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units">
       <UniqueIdentifier>{eec4fe20-e6b3-4037-a8fc-822ff54049a0}</UniqueIdentifier>
     </Filter>
@@ -23,6 +20,9 @@
     </Filter>
     <Filter Include="Control.Window">
       <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Перехватчики">
+      <UniqueIdentifier>{2dd5d60f-8009-472d-9ee5-7d6153d503f1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -44,8 +44,8 @@
     <ClInclude Include="Hook.Library.h">
       <Filter>Hook.Library</Filter>
     </ClInclude>
-    <ClInclude Include="Hooks.h">
-      <Filter>Hooks</Filter>
+    <ClInclude Include="Перехватчики.h">
+      <Filter>Перехватчики</Filter>
     </ClInclude>
     <ClInclude Include="units\errors.h">
       <Filter>units</Filter>
@@ -100,8 +100,8 @@
     <ClCompile Include="Hook.Library.cpp">
       <Filter>Hook.Library</Filter>
     </ClCompile>
-    <ClCompile Include="Hooks.cpp">
-      <Filter>Hooks</Filter>
+    <ClCompile Include="Перехватчики.cpp">
+      <Filter>Перехватчики</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>

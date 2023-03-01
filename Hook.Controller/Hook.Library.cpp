@@ -2,6 +2,9 @@
 
 #include "units\errors.h"
 
+
+
+
 #if defined(_WIN64)
 	#define Hook_Library_File_Name (L"Hook.64.dll")
 	#define Keyboard_Procedure_Name ("Keyboard_Procedure")
@@ -12,10 +15,17 @@
 	#define Window_Procedure_Return_Name ("_Window_Procedure_Return@12")
 #endif
 
+
+
+
 HMODULE Hook_Library_Handle = null;
 
 HOOKPROC Keyboard_Procedure = null;
+
 HOOKPROC Window_Procedure_Return = null;
+
+
+
 
 bool Hook_Library_Load() {
 	if (Hook_Library_Handle) return true;
@@ -43,6 +53,9 @@ bool Hook_Library_Load() {
 
 	return true;
 }
+
+
+
 
 proc Hook_Library_Release() {
 	if (!Hook_Library_Handle) return;

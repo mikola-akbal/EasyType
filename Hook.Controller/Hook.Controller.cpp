@@ -2,7 +2,7 @@
 #include "Hook.Controller.h"
 #include "Control.Window.h"
 #include "Hook.Library.h"
-#include "Hooks.h"
+#include "Перехватчики.h"
 
 #include "units\errors.h"
 #include "units\executable.h"
@@ -21,7 +21,7 @@ static bool Initialize() {
 
 static proc Release() {
 	Control_Window_Release();
-	Hooks_Release();
+	Перехватчики_Убрать();
 	Hook_Library_Release();
 
 	executable_release();

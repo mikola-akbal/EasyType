@@ -14,6 +14,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
+
+
+
 	/* wParam = Virtual Key Code */
 	switch (wParam) {
 		case VK_PAUSE:
@@ -31,6 +34,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			return TRUE;
 		}
 
+
+
+
 		case VK_F8:
 		{
 			/* Bit 31 - The transition state
@@ -45,6 +51,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			*/
 			return TRUE;
 		}
+
+
+
 
 		case VK_F9:
 		{
@@ -61,6 +70,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			return TRUE;
 		}
 
+
+
+
 		case VK_F6:
 		{
 			/* Bit 31 - The transition state
@@ -76,6 +88,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			return TRUE;
 		}
 	}
+
+
+
 
 	return CallNextHookEx(NULL, code, wParam, lParam);
 }

@@ -149,14 +149,22 @@ proc Освободить_Иконку_В_Трее() {
 	byte Буфер_Структуры[Длина_Буфера_Структуры];
 	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
+	NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = Получить_Длину_Структуры();
+	Tray_Icon_Data->cbSize = Получить_Длину_Структуры();
 
-	TrayIconData->hWnd = Notify_Window_Handle;
+	Tray_Icon_Data->hWnd = Notify_Window_Handle;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
-	if (!Shell_NotifyIconW(NIM_DELETE, TrayIconData)) {
+	if (!Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data)) {
+
+		/* Однажды возникла такая ошибка
+		 * 
+		 * GetLastError() = 2147500037
+		 * error_message = Unspecified error
+		 * Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)
+		*/
+
 		error_last();
 		error(L"Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)");
 	}

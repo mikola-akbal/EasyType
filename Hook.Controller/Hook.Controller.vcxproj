@@ -176,7 +176,7 @@
   <ItemGroup>
     <ClInclude Include="Control.Window.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Hooks.h" />
+    <ClInclude Include="Перехватчики.h" />
     <ClInclude Include="Hook.Controller.h" />
     <ClInclude Include="Hook.Library.h" />
     <ClInclude Include="Resource.h" />
@@ -198,7 +198,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Control.Window.cpp" />
-    <ClCompile Include="Hooks.cpp" />
+    <ClCompile Include="Перехватчики.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
     <ClCompile Include="Hook.Library.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />

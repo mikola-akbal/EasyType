@@ -7,15 +7,21 @@
 
 
 
-static bool Send_Message_To_EasyType_Window(UINT Message) {
-	HWND EasyTypeWindow = FindWindowW(Easy_Type_Window_Class_Name, null);
-	if (!EasyTypeWindow) {
+static bool Отправить_Сообщение_Окну_EasyType(UINT Message) {
+	HWND Окно_EasyType = FindWindowW(Easy_Type_Window_Class_Name, null);
+
+	if (!Окно_EasyType) {
 		error_last();
-		error(L"Send_Message_To_EasyType_Window() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
+
+		error(L"Отправить_Сообщение_Окну_EasyType() - не найдено окно с классом \"", Easy_Type_Window_Class_Name, L"\"");
+
 		return false;
 	}
 
-	SendMessageW(EasyTypeWindow, Message, 0, 0);
+
+
+
+	SendMessageW(Окно_EasyType, Message, 0, 0);
 
 	return true;
 }
@@ -32,19 +38,25 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
+
+
+
 	if (code == HC_ACTION) {
 		if (lParam) {
-			CWPRETSTRUCT * Structure = (CWPRETSTRUCT *)lParam;
+			CWPRETSTRUCT * Структура = (CWPRETSTRUCT *)lParam;
 
-			switch (Structure->message) {
+			switch (Структура->message) {
 				case WM_INPUTLANGCHANGE:
 				{
-					Send_Message_To_EasyType_Window(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
+					Отправить_Сообщение_Окну_EasyType(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
 					break;
 				}
 			}
 		}
 	}
+
+
+
 
 	return CallNextHookEx(NULL, code, wParam, lParam);
 }

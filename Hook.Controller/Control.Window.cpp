@@ -1,7 +1,7 @@
 #include "framework.h"
 
 #include "Hook.Controller.h"
-#include "Hooks.h"
+#include "Перехватчики.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -26,13 +26,13 @@ static LRESULT CALLBACK Window_Procedure(HWND hWnd, UINT Message, WPARAM wParam,
 	{
 		case WM_HOOK_CONTROLLER_HOOK:
 		{
-			HooksSet();
+			Перехватчики_Установить();
 			break;
 		}
 
 		case WM_HOOK_CONTROLLER_UNHOOK:
 		{
-			Hooks_Release();
+			Перехватчики_Убрать();
 			break;
 		}
 
