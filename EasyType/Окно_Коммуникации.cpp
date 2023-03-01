@@ -177,7 +177,7 @@ bool
 
 	WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
 	WindowClassEx.lpfnWndProc = Оконная_Процедура;
-	WindowClassEx.hInstance = Instance_Handle;
+	WindowClassEx.hInstance = Описатель_Экземпляра;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 	WindowClassEx.lpszClassName = Easy_Type_Имя_Оконного_Класса;
 
@@ -198,7 +198,7 @@ bool
 
 
 static bool Меню_В_Трее_Подготовить() {
-	Описатель_Меню_В_Трее = LoadMenuW(Instance_Handle, MAKEINTRESOURCE(IDR_TRAYMENU));
+	Описатель_Меню_В_Трее = LoadMenuW(Описатель_Экземпляра, MAKEINTRESOURCE(IDR_TRAYMENU));
 
 	if (!Описатель_Меню_В_Трее) {
 		error_last();
@@ -228,7 +228,7 @@ static proc Меню_В_Трее_Освободить() {
 bool Окно_Коммуникации_Создать() {
 	if (!Зарегистрировать_Оконный_Класс()) return false;
 
-	Описатель_Окна_Коммуникации = CreateWindowW(Easy_Type_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
+	Описатель_Окна_Коммуникации = CreateWindowW(Easy_Type_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Описатель_Экземпляра, nullptr);
 
 	if (!Описатель_Окна_Коммуникации) {
 		error_last();
@@ -262,10 +262,10 @@ proc Окно_Коммуникации_Закрыть() {
 
 
 	if (Window_Class_Atom) {
-		if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, Instance_Handle)) {
+		if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, Описатель_Экземпляра)) {
 			error_last();
 
-			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Instance_Handle)");
+			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
 		}
 
 		Window_Class_Atom = null;

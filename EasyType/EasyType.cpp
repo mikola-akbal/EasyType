@@ -16,23 +16,32 @@
 
 
 
-HINSTANCE Instance_Handle = null;
+HINSTANCE Описатель_Экземпляра = null;
 
-HICON Application_Icon = null;
-
-
+HICON Иконка_Приложения = null;
 
 
-static bool Initialize() {
+
+
+static bool Инициализировать() {
 	errors_initialize();
+
 	if (!executable_initialize()) return false;
+
 	windows_initialize();
 
-	Application_Icon = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCE(IDI_EASYTYPE));
-	if (!Application_Icon) {
+
+
+
+	Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
+
+	if (!Иконка_Приложения) {
 		error_last();
-		error("Initialize() - error in LoadIconW()");
+		error("Инициализировать() - error in LoadIconW()");
 	}
+
+
+
 
 	return true;
 }
@@ -64,10 +73,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	Instance_Handle = hInstance;
+	Описатель_Экземпляра = hInstance;
 
 	do {
-		if (!Initialize()) break;
+		if (!Инициализировать()) break;
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 

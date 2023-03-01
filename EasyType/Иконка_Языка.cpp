@@ -38,7 +38,7 @@ static HICON ¬з€ть(HICON * ќписатель_»конки, uint16 Id_–есурса) {
 		return *ќписатель_»конки;
 	}
 
-	*ќписатель_»конки = LoadIconW((HINSTANCE)Instance_Handle, MAKEINTRESOURCEW(Id_–есурса));
+	*ќписатель_»конки = LoadIconW((HINSTANCE)ќписатель_Ёкземпл€ра, MAKEINTRESOURCEW(Id_–есурса));
 	if (*ќписатель_»конки == null) {
 		error_last();
 		error_uint64(L"»конка_языка.¬з€ть() - error in LoadIconW(Id_–есурса). Id_–есурса = ", Id_–есурса);

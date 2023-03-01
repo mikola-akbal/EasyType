@@ -24,9 +24,9 @@ static INT_PTR __stdcall Оконная_Процедура_Диалога(HWND hDlg, UINT Message, WPAR
 
 			window_set_standard_font(Описатель_Диалога);
 
-			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_BIG, (LPARAM)Application_Icon);
+			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_BIG, (LPARAM)Иконка_Приложения);
 
-			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_SMALL, (LPARAM)Application_Icon);
+			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_SMALL, (LPARAM)Иконка_Приложения);
 
 			return (INT_PTR)TRUE;
 		}
@@ -70,7 +70,7 @@ proc Диалог_О_Программе_Показать() {
 	}
 	else {
 		HWND dialog_handle = CreateDialogParamW(
-			Instance_Handle,
+			Описатель_Экземпляра,
 			MAKEINTRESOURCE(IDD_ABOUT),
 			null,
 			Оконная_Процедура_Диалога,
