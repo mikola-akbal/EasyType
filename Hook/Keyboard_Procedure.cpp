@@ -38,14 +38,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 				if (Предыдущая_Раскладка)
 				{
-					HKL Текущая_Раскладка = GetKeyboardLayout(
-						0 // [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
-					);
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					if (Текущая_Раскладка)
-					{
-						Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Текущая_Раскладка, 0);
-					}
+					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -77,7 +72,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 				if (Предыдущая_Раскладка)
 				{
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Раскладки_Клавиатур.English_US, 0);
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -109,7 +106,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 				if (Предыдущая_Раскладка)
 				{
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Раскладки_Клавиатур.Russian_RU, 0);
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -141,7 +140,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 				if (Предыдущая_Раскладка)
 				{
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Раскладки_Клавиатур.Ukrainian_UA, 0);
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
