@@ -4,32 +4,7 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
-
-
-
-static bool Отправить_Сообщение_Окну_EasyType(UINT Message) {
-	HWND Окно_EasyType = FindWindowW(Easy_Type_Имя_Оконного_Класса, null);
-
-	if (!Окно_EasyType) {
-		error_last();
-
-		error(L"Отправить_Сообщение_Окну_EasyType() - не найдено окно с классом \"", Easy_Type_Имя_Оконного_Класса, L"\"");
-
-		return false;
-	}
-
-
-
-
-	SendNotifyMessageA(
-		Окно_EasyType,	// [in] HWND   hWnd,
-		Message,		// [in] UINT   Msg,
-		0,				// [in] WPARAM wParam,
-		0				// [in] LPARAM lParam
-	);
-
-	return true;
-}
+#include "Сообщения.h"
 
 
 
