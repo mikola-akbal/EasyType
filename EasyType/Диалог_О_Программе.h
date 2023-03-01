@@ -2,4 +2,7 @@
 
 #include "units\generic.h"
 
-proc About_Dialog_Show();
+
+
+
+proc Диалог_О_Программе_Показать();

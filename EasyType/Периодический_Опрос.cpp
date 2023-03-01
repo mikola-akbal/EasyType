@@ -2,7 +2,7 @@
 #include "units\errors.h"
 #include "units\events.h"
 
-#include "Update.h"
+#include "Обновление_Индикации.h"
 
 
 
@@ -22,7 +22,7 @@ static uint32 Процедура_Потока(generic * argument) {
 			return 0;
 		}
 
-		Update();
+		Обновить_Индикацию();
 
 		if (!event_wait(Описатель_События, 250)) {
 			error("Периодический_Опрос.Процедура_Потока() - error in event_wait()");

@@ -4,7 +4,7 @@
 #include "Иконка_В_Трее.h"
 #include "События_Windows.h"
 #include "Контроллеры_Перехватчиков.h"
-#include "Update.h"
+#include "Обновление_Индикации.h"
 #include "Периодический_Опрос.h"
 
 #include "units\errors.h"
@@ -46,7 +46,7 @@ static proc Release() {
 	Контроллеры_Перехватчиков_Остановить();
 	Освободить_Иконку_В_Трее();
 	Окно_Коммуникации_Закрыть();
-	Update_Release();
+	Обновление_Индикации_Освободить();
 
 	windows_release();
 	executable_release();
@@ -71,7 +71,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 
-		Update_Initialize();
+		Обновление_Индикации_Инициализировать();
 
 		if (!Окно_Коммуникации_Создать()) break;
 
@@ -83,7 +83,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Периодический_Опрос_Запустить()) break;
 
-		Update();
+		Обновить_Индикацию();
 
 		MSG Message;
 		while (GetMessageW(&Message, nullptr, 0, 0))

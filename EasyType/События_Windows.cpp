@@ -3,7 +3,7 @@
 #include "units\generic.h"
 #include "units\errors.h"
 
-#include "Update.h"
+#include "Обновление_Индикации.h"
 
 
 
@@ -25,7 +25,7 @@ static proc __stdcall Процедура_События_Foreground_Window_Change(
 	DWORD dwmsEventTime
 )
 {
-	Update();
+	Обновить_Индикацию();
 }
 
 
@@ -41,7 +41,7 @@ static proc __stdcall Процедура_События_Object_Focus(
 	DWORD dwmsEventTime
 )
 {
-	Update();
+	Обновить_Индикацию();
 }
 
 

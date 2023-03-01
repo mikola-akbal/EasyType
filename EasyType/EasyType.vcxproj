@@ -164,7 +164,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="About.Dialog.h" />
+    <ClInclude Include="Диалог_О_Программе.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
     <ClInclude Include="framework.h" />
@@ -192,10 +192,10 @@
     <ClInclude Include="units\window.functions.h" />
     <ClInclude Include="units\unique.instance.h" />
     <ClInclude Include="units\exception.h" />
-    <ClInclude Include="Update.h" />
+    <ClInclude Include="Обновление_Индикации.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="About.Dialog.cpp" />
+    <ClCompile Include="Диалог_О_Программе.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />
     <ClCompile Include="Контроллеры_Перехватчиков.cpp" />
@@ -216,7 +216,7 @@
     <ClCompile Include="units\time.cpp" />
     <ClCompile Include="units\window.functions.cpp" />
     <ClCompile Include="units\unique.instance.cpp" />
-    <ClCompile Include="Update.cpp" />
+    <ClCompile Include="Обновление_Индикации.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EasyType.rc" />

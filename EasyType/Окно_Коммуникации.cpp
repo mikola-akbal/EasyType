@@ -2,8 +2,8 @@
 
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
-#include "About.Dialog.h"
-#include "Update.h"
+#include "Диалог_О_Программе.h"
+#include "Обновление_Индикации.h"
 
 #include "..\Коммуникация\Коммуникация.h"
 
@@ -13,9 +13,9 @@
 
 
 
-static ATOM WindowClassAtom = null;
+static ATOM Window_Class_Atom = null;
 
-static HMENU TrayMenuHandle = null;
+static HMENU Описатель_Меню_В_Трее = null;
 
 HWND Описатель_Окна_Коммуникации = null;
 
@@ -25,34 +25,48 @@ HWND Описатель_Окна_Коммуникации = null;
 static
 LRESULT
 CALLBACK
-WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+Оконная_Процедура(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 {
 	switch (Message)
 	{
 		case  WM_EASY_TYPE_CALLBACK_MESSAGE:
 		{
 			if (lParam == WM_RBUTTONUP) {
-				HMENU SubMenu = GetSubMenu(TrayMenuHandle, 0);
+				HMENU SubMenu = GetSubMenu(Описатель_Меню_В_Трее, 0);
 				if (!SubMenu) {
 					error_last();
-					error("WindowProcedure() - error in GetSubMenu()");
+
+					error("Оконная_Процедура() - error in GetSubMenu()");
+
 					break;
 				}
+
+
+
 
 				POINT Point;
 				if (!GetCursorPos(&Point)) {
 					error_last();
-					error("WindowProcedure() - error in GetCursorPos()");
+
+					error("Оконная_Процедура() - error in GetCursorPos()");
+
 					break;
 				}
+
+
+
 
 				/* Если не сделать окном переднего плана,
 				 * менюшка не будет исчезать при клике вне её
 				*/
 				if (!SetForegroundWindow(Описатель_Окна_Коммуникации)) {
 					error_last();
-					error("WindowProcedure() - error in SetForegroundWindow()");
+
+					error("Оконная_Процедура() - error in SetForegroundWindow()");
 				}
+
+
+
 
 				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Описатель_Окна_Коммуникации, NULL);
 			}
@@ -65,7 +79,8 @@ WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 
 		case WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE:
 		{
-			Update();
+			Обновить_Индикацию();
+
 			break;
 		}
 
@@ -83,17 +98,26 @@ WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 					break;
 				}
 
+
+
+
 				case ID_MENU_ITEM_ABOUT:
 				{
-					About_Dialog_Show();
+					Диалог_О_Программе_Показать();
 					break;
 				}
+
+
+
 
 				default:
 				{
 					return DefWindowProc(hWnd, Message, wParam, lParam);
 				}
 			}
+
+
+
 
 			break;
 		}
@@ -104,6 +128,7 @@ WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 		case WM_DESTROY:
 		{
 			PostQuitMessage(0);
+
 			break;
 		}
 
@@ -132,15 +157,18 @@ bool
 	WindowClassEx.cbSize = sizeof(WNDCLASSEX);
 
 	WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
-	WindowClassEx.lpfnWndProc = WindowProcedure;
+	WindowClassEx.lpfnWndProc = Оконная_Процедура;
 	WindowClassEx.hInstance = Instance_Handle;
 	WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 	WindowClassEx.lpszClassName = Easy_Type_Имя_Оконного_Класса;
 
-	WindowClassAtom = RegisterClassExW(&WindowClassEx);
-	if (!WindowClassAtom) {
+	Window_Class_Atom = RegisterClassExW(&WindowClassEx);
+
+	if (!Window_Class_Atom) {
 		error_last();
+
 		error("Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
+
 		return false;
 	}
 
@@ -150,11 +178,14 @@ bool
 
 
 
-static bool TrayMenuPrepare() {
-	TrayMenuHandle = LoadMenuW(Instance_Handle, MAKEINTRESOURCE(IDR_TRAYMENU));
-	if (!TrayMenuHandle) {
+static bool Меню_В_Трее_Подготовить() {
+	Описатель_Меню_В_Трее = LoadMenuW(Instance_Handle, MAKEINTRESOURCE(IDR_TRAYMENU));
+
+	if (!Описатель_Меню_В_Трее) {
 		error_last();
-		error("TrayMenuPrepare() - error in LoadMenuW(IDR_TRAYMENU)");
+
+		error("Меню_В_Трее_Подготовить() - error in LoadMenuW(IDR_TRAYMENU)");
+
 		return false;
 	}
 
@@ -164,10 +195,11 @@ static bool TrayMenuPrepare() {
 
 
 
-static proc TrayMenuRelease() {
-	if (TrayMenuHandle) {
-		DestroyMenu(TrayMenuHandle);
-		TrayMenuHandle = null;
+static proc Меню_В_Трее_Освободить() {
+	if (Описатель_Меню_В_Трее) {
+		DestroyMenu(Описатель_Меню_В_Трее);
+
+		Описатель_Меню_В_Трее = null;
 	}
 }
 
@@ -181,11 +213,13 @@ bool Окно_Коммуникации_Создать() {
 
 	if (!Описатель_Окна_Коммуникации) {
 		error_last();
+
 		error("Окно_Коммуникации_Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+
 		return false;
 	}
 
-	if (!TrayMenuPrepare()) return false;
+	if (!Меню_В_Трее_Подготовить()) return false;
 
 	return true;
 }
@@ -194,19 +228,27 @@ bool Окно_Коммуникации_Создать() {
 
 
 proc Окно_Коммуникации_Закрыть() {
-	TrayMenuRelease();
+	Меню_В_Трее_Освободить();
+
+
+
 
 	if (Описатель_Окна_Коммуникации) {
 		DestroyWindow(Описатель_Окна_Коммуникации);
+
 		Описатель_Окна_Коммуникации = null;
 	}
 
-	if (WindowClassAtom) {
+
+
+
+	if (Window_Class_Atom) {
 		if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, Instance_Handle)) {
 			error_last();
+
 			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Instance_Handle)");
 		}
 
-		WindowClassAtom = null;
+		Window_Class_Atom = null;
 	}
 }

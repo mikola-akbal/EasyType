@@ -12,14 +12,8 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Update">
-      <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units">
       <UniqueIdentifier>{a308abcb-70e5-47bd-9469-86cbfae4f863}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="About.Dialog">
-      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
     <Filter Include="Файлы ресурсов\Language.Icons">
       <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
@@ -42,6 +36,12 @@
     <Filter Include="Контроллеры_Перехватчиков">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Диалог_О_Программе">
+      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Обновление_Индикации">
+      <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -62,8 +62,8 @@
     <ClInclude Include="EasyType.h">
       <Filter>EasyType</Filter>
     </ClInclude>
-    <ClInclude Include="About.Dialog.h">
-      <Filter>About.Dialog</Filter>
+    <ClInclude Include="Диалог_О_Программе.h">
+      <Filter>Диалог_О_Программе</Filter>
     </ClInclude>
     <ClInclude Include="События_Windows.h">
       <Filter>События_Windows</Filter>
@@ -74,8 +74,8 @@
     <ClInclude Include="Иконка_Языка.h">
       <Filter>Иконка_Языка</Filter>
     </ClInclude>
-    <ClInclude Include="Update.h">
-      <Filter>Update</Filter>
+    <ClInclude Include="Обновление_Индикации.h">
+      <Filter>Обновление_Индикации</Filter>
     </ClInclude>
     <ClInclude Include="Периодический_Опрос.h">
       <Filter>Периодический_Опрос</Filter>
@@ -142,8 +142,8 @@
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
     </ClCompile>
-    <ClCompile Include="About.Dialog.cpp">
-      <Filter>About.Dialog</Filter>
+    <ClCompile Include="Диалог_О_Программе.cpp">
+      <Filter>Диалог_О_Программе</Filter>
     </ClCompile>
     <ClCompile Include="События_Windows.cpp">
       <Filter>События_Windows</Filter>
@@ -154,8 +154,8 @@
     <ClCompile Include="Иконка_Языка.cpp">
       <Filter>Иконка_Языка</Filter>
     </ClCompile>
-    <ClCompile Include="Update.cpp">
-      <Filter>Update</Filter>
+    <ClCompile Include="Обновление_Индикации.cpp">
+      <Filter>Обновление_Индикации</Filter>
     </ClCompile>
     <ClCompile Include="Периодический_Опрос.cpp">
       <Filter>Периодический_Опрос</Filter>
