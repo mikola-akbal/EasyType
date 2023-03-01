@@ -40,16 +40,18 @@ static uint32 Длина_Структуры = 0;
 
 
 static uint32 Получить_Длину_Структуры() {
-	if (Длина_Структуры) {
+	if (Длина_Структуры)
+	{
 		return Длина_Структуры;
 	}
 
 
 
 
-	HMODULE ModuleHandle = GetModuleHandleW(L"shell32.dll");
+	HMODULE Описатель_Модуля = GetModuleHandleW(L"shell32.dll");
 
-	if (!ModuleHandle) {
+	if (!Описатель_Модуля)
+	{
 		error_last();
 
 		error(L"Получить_Длину_Структуры() - error in GetModuleHandleW(L\"shell32.dll\")");
@@ -60,9 +62,10 @@ static uint32 Получить_Длину_Структуры() {
 
 
 
-	DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(ModuleHandle, "DllGetVersion");
+	DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(Описатель_Модуля, "DllGetVersion");
 
-	if (!DllGetVersion) {
+	if (!DllGetVersion)
+	{
 		error_last();
 
 		error(L"Получить_Длину_Структуры() - error in GetProcAddress(\"DllGetVersion\")");
@@ -82,10 +85,11 @@ static uint32 Получить_Длину_Структуры() {
 
 
 
-	HRESULT Result = DllGetVersion(&DllVersionInfo);
+	HRESULT Результат = DllGetVersion(&DllVersionInfo);
 
-	if (Result != S_OK) {
-		error_code(Result);
+	if (Результат != S_OK)
+	{
+		error_code(Результат);
 
 		error(L"Получить_Длину_Структуры() - error in DllGetVersion()");
 
@@ -212,9 +216,18 @@ proc Освободить_Иконку_В_Трее() {
 
 
 
-static uint8 Id_Первичного_Языка_Иконки = LANG_NEUTRAL;
+/// <summary>
+/// Id текущего первичного языка иконки
+/// </summary>
+static uint8 Id_Текущего_Первичного_Языка_Иконки = LANG_NEUTRAL;
 
-static uint8 Id_Подъязыка_Иконки = SUBLANG_NEUTRAL;
+
+
+
+/// <summary>
+/// Id текущего подъязыка иконки
+/// </summary>
+static uint8 Id_Текущего_Подъязыка_Иконки = SUBLANG_NEUTRAL;
 
 
 
@@ -224,8 +237,8 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 	uint8 Id_Подъязыка = (uint8)((uint)Раскладка_Клавиатуры >> 8);
 
-	if (Id_Первичного_Языка == Id_Первичного_Языка_Иконки &&
-		Id_Подъязыка == Id_Подъязыка_Иконки)
+	if (Id_Первичного_Языка == Id_Текущего_Первичного_Языка_Иконки &&
+		Id_Подъязыка == Id_Текущего_Подъязыка_Иконки)
 	{
 		return;
 	}
@@ -283,7 +296,7 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 
 
-	Id_Первичного_Языка_Иконки = Id_Первичного_Языка;
+	Id_Текущего_Первичного_Языка_Иконки = Id_Первичного_Языка;
 
-	Id_Подъязыка_Иконки = Id_Подъязыка;
+	Id_Текущего_Подъязыка_Иконки = Id_Подъязыка;
 }

@@ -164,6 +164,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Активация_Раскладки_Клавиатуры.h" />
     <ClInclude Include="Диалог_О_Программе.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
@@ -195,6 +196,7 @@
     <ClInclude Include="Обновление_Индикации.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Активация_Раскладки_Клавиатуры.cpp" />
     <ClCompile Include="Диалог_О_Программе.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />

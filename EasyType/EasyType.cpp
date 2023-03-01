@@ -108,13 +108,21 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		Обновить_Индикацию();
 
-		MSG Message;
-		while (GetMessageW(&Message, nullptr, 0, 0))
+
+
+
+		MSG Сообщение;
+
+		while (GetMessageW(&Сообщение, nullptr, 0, 0))
 		{
-			TranslateMessage(&Message);
-			DispatchMessageW(&Message);
+			TranslateMessage(&Сообщение);
+
+			DispatchMessageW(&Сообщение);
 		}
 	} while (0);
+
+
+
 
 	Освободить();
 

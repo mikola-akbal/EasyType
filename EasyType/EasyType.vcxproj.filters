@@ -42,6 +42,9 @@
     <Filter Include="Обновление_Индикации">
       <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Активация_Раскладки_Клавиатуры">
+      <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -131,6 +134,9 @@
     <ClInclude Include="units\sha256.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="Активация_Раскладки_Клавиатуры.h">
+      <Filter>Активация_Раскладки_Клавиатуры</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -198,6 +204,9 @@
     </ClCompile>
     <ClCompile Include="units\sha256.cpp">
       <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="Активация_Раскладки_Клавиатуры.cpp">
+      <Filter>Активация_Раскладки_Клавиатуры</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
