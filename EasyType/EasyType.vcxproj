@@ -168,10 +168,10 @@
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Hooks.h" />
+    <ClInclude Include="Контроллеры_Перехватчиков.h" />
     <ClInclude Include="Иконка_Языка.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
-    <ClInclude Include="Periodic.Ask.h" />
+    <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Иконка_В_Трее.h" />
@@ -198,10 +198,10 @@
     <ClCompile Include="About.Dialog.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />
-    <ClCompile Include="Hooks.cpp" />
+    <ClCompile Include="Контроллеры_Перехватчиков.cpp" />
     <ClCompile Include="Иконка_Языка.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
-    <ClCompile Include="Periodic.Ask.cpp" />
+    <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />

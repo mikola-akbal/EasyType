@@ -181,7 +181,7 @@ bool Окно_Коммуникации_Создать() {
 
 	if (!Описатель_Окна_Коммуникации) {
 		error_last();
-		error("Окно_Коммуникации_Создать() - error in CreateWindowW(Window_Class_Name, ...)");
+		error("Окно_Коммуникации_Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
 		return false;
 	}
 
@@ -204,7 +204,7 @@ proc Окно_Коммуникации_Закрыть() {
 	if (WindowClassAtom) {
 		if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, Instance_Handle)) {
 			error_last();
-			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
+			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Instance_Handle)");
 		}
 
 		WindowClassAtom = null;

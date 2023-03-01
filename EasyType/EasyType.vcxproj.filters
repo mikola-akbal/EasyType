@@ -12,9 +12,6 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Hooks">
-      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Update">
       <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
     </Filter>
@@ -23,9 +20,6 @@
     </Filter>
     <Filter Include="About.Dialog">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Periodic.Ask">
-      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Файлы ресурсов\Language.Icons">
       <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
@@ -41,6 +35,12 @@
     </Filter>
     <Filter Include="События_Windows">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Периодический_Опрос">
+      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Контроллеры_Перехватчиков">
+      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -68,8 +68,8 @@
     <ClInclude Include="События_Windows.h">
       <Filter>События_Windows</Filter>
     </ClInclude>
-    <ClInclude Include="Hooks.h">
-      <Filter>Hooks</Filter>
+    <ClInclude Include="Контроллеры_Перехватчиков.h">
+      <Filter>Контроллеры_Перехватчиков</Filter>
     </ClInclude>
     <ClInclude Include="Иконка_Языка.h">
       <Filter>Иконка_Языка</Filter>
@@ -77,8 +77,8 @@
     <ClInclude Include="Update.h">
       <Filter>Update</Filter>
     </ClInclude>
-    <ClInclude Include="Periodic.Ask.h">
-      <Filter>Periodic.Ask</Filter>
+    <ClInclude Include="Периодический_Опрос.h">
+      <Filter>Периодический_Опрос</Filter>
     </ClInclude>
     <ClInclude Include="units\errors.h">
       <Filter>units</Filter>
@@ -148,8 +148,8 @@
     <ClCompile Include="События_Windows.cpp">
       <Filter>События_Windows</Filter>
     </ClCompile>
-    <ClCompile Include="Hooks.cpp">
-      <Filter>Hooks</Filter>
+    <ClCompile Include="Контроллеры_Перехватчиков.cpp">
+      <Filter>Контроллеры_Перехватчиков</Filter>
     </ClCompile>
     <ClCompile Include="Иконка_Языка.cpp">
       <Filter>Иконка_Языка</Filter>
@@ -157,8 +157,8 @@
     <ClCompile Include="Update.cpp">
       <Filter>Update</Filter>
     </ClCompile>
-    <ClCompile Include="Periodic.Ask.cpp">
-      <Filter>Periodic.Ask</Filter>
+    <ClCompile Include="Периодический_Опрос.cpp">
+      <Filter>Периодический_Опрос</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>

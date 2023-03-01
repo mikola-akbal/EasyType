@@ -4,7 +4,7 @@
 #include "units\errors.h"
 #include "units\critical.sections.h"
 
-#include "Hooks.h"
+#include "Контроллеры_Перехватчиков.h"
 #include "Иконка_В_Трее.h"
 
 static critical_section_body critical_section;
@@ -90,10 +90,10 @@ proc Update() {
 		}
 
 		if (Wow_64_Process) {
-			Hooks_Set_Bitness(32);
+			Контроллеры_Перехватчиков_Установить_Битность(32);
 		}
 		else {
-			Hooks_Set_Bitness(64);
+			Контроллеры_Перехватчиков_Установить_Битность(64);
 		}
 
 		Last_Foreground_Window_Handle = Foreground_Window_Handle;

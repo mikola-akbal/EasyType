@@ -3,9 +3,9 @@
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
 #include "События_Windows.h"
-#include "Hooks.h"
+#include "Контроллеры_Перехватчиков.h"
 #include "Update.h"
-#include "Periodic.Ask.h"
+#include "Периодический_Опрос.h"
 
 #include "units\errors.h"
 #include "units\executable.h"
@@ -41,9 +41,9 @@ static bool Initialize() {
 
 
 static proc Release() {
-	Periodic_Ask_Stop();
+	Периодический_Опрос_Остановить();
 	События_Windows_Прекратить_Прослушивание();
-	Hooks_Stop();
+	Контроллеры_Перехватчиков_Остановить();
 	Освободить_Иконку_В_Трее();
 	Окно_Коммуникации_Закрыть();
 	Update_Release();
@@ -77,11 +77,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Создать_Иконку_В_Трее()) break;
 
-		if (!Hooks_Run()) break;
+		if (!Контроллеры_Перехватчиков_Запустить()) break;
 
 		if (!События_Windows_Прослушивать()) break;
 
-		if (!Periodic_Ask_Run()) break;
+		if (!Периодический_Опрос_Запустить()) break;
 
 		Update();
 
