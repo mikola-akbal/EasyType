@@ -33,14 +33,14 @@ namespace Windows {
 
 static
 critical_section_body
-critical_section;
+Критическая_Секция;
 
 
 
 
 static
 bool
-initialized = false;
+Инициализировано = false;
 
 
 
@@ -51,12 +51,22 @@ execution_of_error = false;
 
 
 
+/// <summary>
+/// Максимальная длина файла ошибки
+/// </summary>
+const
+uint64
+Максимальная_Длина = 1024 * 1024;
+
+
+
+
 proc
 errors_initialize(){
-	if(initialized) return;
+	if(Инициализировано) return;
 
-	critical_section_initialize(&critical_section);
-	initialized = true;
+	critical_section_initialize(&Критическая_Секция);
+	Инициализировано = true;
 }
 
 
@@ -64,10 +74,10 @@ errors_initialize(){
 
 proc
 errors_release(){
-	if(!initialized) return;
+	if(!Инициализировано) return;
 
-	critical_section_release(&critical_section);
-	initialized = false;
+	critical_section_release(&Критическая_Секция);
+	Инициализировано = false;
 }
 
 
@@ -76,92 +86,169 @@ errors_release(){
 static
 proc
 error(const symbol_encoding encoding, const uint32 count, ...){
-	if(initialized) critical_section_lock(&critical_section);
+	if(Инициализировано) critical_section_lock(&Критическая_Секция);
 
 	execution_of_error = true;
 
-	va_list strings;
-	va_start(strings, count);
+	va_list Строки;
+	va_start(Строки, count);
 
-	file_handle file = null;
+	file_handle Описатель_Файла = null;
+
+
+
 
 	do {
-		const uint32 file_name_length = 4 * 1024;
+		const uint32 Длина_Буфера_Имени_Файла = 4 * 1024;
 
-		wchar_t file_name[file_name_length];
+		wchar_t Имя_Файла[Длина_Буфера_Имени_Файла];
 
-		file_name[0] = 0;
+		Имя_Файла[0] = 0;
+
 		if (executable) {
-			if (!wchar_t_append(file_name, file_name_length, executable->folder)) break;
-			if (!wchar_t_append(file_name, file_name_length, executable->name_without_extension)) break;
-			if (!wchar_t_append(file_name, file_name_length, L".")) break;
+			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, executable->folder)) break;
+
+			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, executable->name_without_extension)) break;
+
+			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, L".")) break;
 		}
-		if(!wchar_t_append(file_name, file_name_length, L"errors.txt")) break;
 
-		bool PlaceByteOrderMark = false;
+		if(!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, L"errors.txt")) break;
 
-		bool FileExists;
-		if (does_file_exist(file_name, &FileExists)) {
-			if (!FileExists) {
-				PlaceByteOrderMark = true;
+
+
+
+		uint64 Длина_Файла;
+
+		// Если удалось получить длину файла
+		// Если не удалось - этот пункт пропускаем
+		if (file_get_length(Имя_Файла, &Длина_Файла))
+		{
+			if (Длина_Файла >= Максимальная_Длина)
+			{
+				wchar_t Имя_Предыдущего_Файла[Длина_Буфера_Имени_Файла];
+
+				Имя_Предыдущего_Файла[0] = 0;
+
+				if (!wchar_t_append(Имя_Предыдущего_Файла, Длина_Буфера_Имени_Файла, Имя_Файла)) break;
+
+				if (!wchar_t_append(Имя_Предыдущего_Файла, Длина_Буфера_Имени_Файла, L".previous")) break;
+
+				file_remove(Имя_Предыдущего_Файла);
+
+				file_move(Имя_Файла, Имя_Предыдущего_Файла);
 			}
 		}
 
-		file = file_open(file_name, access_write, share_read);
-		if(!file) break;
 
-		if (PlaceByteOrderMark) {
-			byte ByteOrderMark[3] = { 0xEF, 0xBB, 0xBF };
-			if (!file_write(file, ByteOrderMark, 3)) break;
+
+
+		bool Поместить_Маркер_Кодировки = false;
+
+		bool Файл_Существует;
+
+		if (does_file_exist(Имя_Файла, &Файл_Существует)) {
+			if (!Файл_Существует) {
+				Поместить_Маркер_Кодировки = true;
+			}
 		}
 
-		if(!file_set_position(file, file_end, 0)) break;
 
-		const uint32 buffer_length = 1024;
-		char buffer[buffer_length];
 
-		milli_seconds current_time;
-		if(!milliseconds_since_unix_epoch(&current_time)) { current_time.seconds = 0; current_time.milliseconds = 0; }
+
+		Описатель_Файла = file_open(Имя_Файла, access_write, share_read);
+
+		if(!Описатель_Файла) break;
+
+
+
+
+		if (Поместить_Маркер_Кодировки) {
+			byte Маркер_Кодировки_UTF_8[3] = { 0xEF, 0xBB, 0xBF };
+
+			if (!file_write(Описатель_Файла, Маркер_Кодировки_UTF_8, 3)) break;
+		}
+
+
+
+
+		if(!file_set_position(Описатель_Файла, file_end, 0)) break;
+
+
+
+
+		const uint32 Длина_Буфера = 1024;
+
+		char Буфер[Длина_Буфера];
+
+		milli_seconds Текущее_Время;
+
+		if(!milliseconds_since_unix_epoch(&Текущее_Время)) { Текущее_Время.seconds = 0; Текущее_Время.milliseconds = 0; }
 
 		time_fields fields;
-		if(!seconds_to_local_time(current_time.seconds, &fields)) memset(&fields, 0, sizeof(fields));
+
+		if(!seconds_to_local_time(Текущее_Время.seconds, &fields)) memset(&fields, 0, sizeof(fields));
 
 		uint32 thread_id = thread_get_id();
 
-		snprintf(buffer, buffer_length, "%04u.%02u.%02u %02u:%02u:%02u.%03u - Thread %u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, current_time.milliseconds, thread_id);
-		buffer[buffer_length - 1] = 0;
-		normalize_char_to_utf8(buffer);
-		if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) break;
+		snprintf(Буфер, Длина_Буфера, "%04u.%02u.%02u %02u:%02u:%02u.%03u - Thread %u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, Текущее_Время.milliseconds, thread_id);
 
-		bool nested_break = false;
-		for(uint32 i = 0; i < count; i++){
+		Буфер[Длина_Буфера - 1] = 0;
+
+		normalize_char_to_utf8(Буфер);
+
+		if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) break;
+
+
+
+
+		bool Вложенный_Break = false;
+
+		for(uint32 Индекс = 0; Индекс < count; Индекс++){
 			if(encoding == encoding_char){
-				const char * string = va_arg(strings, const char *);
-				buffer[0] = 0;
-				char_append(buffer, buffer_length, string);
-				normalize_char_to_utf8(buffer);
-				if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) { nested_break = true; break; }
+				const char * Строка = va_arg(Строки, const char *);
+
+				Буфер[0] = 0;
+
+				char_append(Буфер, Длина_Буфера, Строка);
+
+				normalize_char_to_utf8(Буфер);
+
+				if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) { Вложенный_Break = true; break; }
 			}
 			else if(encoding == encoding_microsoft_wchar_t){
-				const wchar_t * string = va_arg(strings, const wchar_t *);
-				convert_utf_16_le_to_utf8(string, (byte *)buffer, buffer_length);
-				if(!file_write(file, (byte *)buffer, (uint32)utf8_length_in_bytes(buffer))) { nested_break = true; break; }
+				const wchar_t * Строка = va_arg(Строки, const wchar_t *);
+
+				convert_utf_16_le_to_utf8(Строка, (byte *)Буфер, Длина_Буфера);
+
+				if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) { Вложенный_Break = true; break; }
 			}
 		}
-		if(nested_break) break;
 
-		const char * new_line = "\r\n";
-		if(!file_write(file, (byte *)new_line, (uint32)utf8_length_in_bytes(new_line))) break;
+		if(Вложенный_Break) break;
 
-		break;
-	} while(true);
 
-	file_close(file);
-	va_end(strings);
+
+
+		const char * Новая_Строка = "\r\n";
+
+		if(!file_write(Описатель_Файла, (byte *)Новая_Строка, (uint32)utf8_length_in_bytes(Новая_Строка))) break;
+
+
+
+
+	} while(false);
+
+
+
+
+	file_close(Описатель_Файла);
+
+	va_end(Строки);
 
 	execution_of_error = false;
 
-	if(initialized) critical_section_unlock(&critical_section);
+	if(Инициализировано) critical_section_unlock(&Критическая_Секция);
 }
 
 
@@ -200,6 +287,24 @@ error(const wchar_t * message0, const wchar_t * message1) { error(encoding_micro
 
 proc
 error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2) { error(encoding_microsoft_wchar_t, 3, message0, message1, message2); }
+
+
+
+
+proc
+error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3) { error(encoding_microsoft_wchar_t, 4, message0, message1, message2, message3); }
+
+
+
+
+proc
+error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3, const wchar_t * message4) { error(encoding_microsoft_wchar_t, 5, message0, message1, message2, message3, message4); }
+
+
+
+
+proc
+error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3, const wchar_t * message4, const wchar_t * message5) { error(encoding_microsoft_wchar_t, 6, message0, message1, message2, message3, message4, message5); }
 
 
 

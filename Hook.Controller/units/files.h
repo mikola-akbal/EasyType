@@ -2,8 +2,14 @@
 
 #include "generic.h"
 
+
+
+
 /* WinNT.h: typedef PVOID HANDLE; */
 typedef generic * file_handle;
+
+
+
 
 /*	WinNT.h: #define GENERIC_READ  (0x80000000L)
 			 #define GENERIC_WRITE (0x40000000L)
@@ -11,6 +17,9 @@ typedef generic * file_handle;
 #define access_read  (0x80000000)
 #define access_write (0x40000000)
 #define access_read_write (access_read | access_write)
+
+
+
 
 /*	WinNT.h: #define FILE_SHARE_READ   0x00000001
 			 #define FILE_SHARE_WRITE  0x00000002
@@ -21,15 +30,42 @@ typedef generic * file_handle;
 #define share_write  (0x00000002)
 #define share_delete (0x00000004)
 
+
+
+
 file_handle file_open(const wchar_t * path, const uint32 access, const uint32 share);
+
 bool file_get_length(const wchar_t * path, uint64 * length);
 
+
+
+
 bool does_file_exist(const wchar_t * path, bool * exist);
+
 bool does_folder_exist(const wchar_t * path, bool * exist);
 
+
+
+
 bool file_remove(const wchar_t * path);
+
+
+
+
+/// <summary>
+/// Moves an existing file or a directory, including its children
+/// </summary>
+bool file_move(const wchar_t * existing_path, const wchar_t * new_path);
+
+
+
+
 bool folder_create_if_doesnt_exist(const wchar_t * path);
+
 bool set_current_folder(const wchar_t * path);
+
+
+
 
 typedef struct {
 	wchar_t * file_name;
@@ -41,6 +77,9 @@ typedef bool (*file_information_callback)(const file_information_structure * fil
 /* folder - with terminating slash, filter - "*" or another, callback is called for every matching file in the folder */
 bool files_find(const wchar_t * folder, const wchar_t * filter, const file_information_callback callback);
 
+
+
+
 /*	WinBase.h: #define FILE_BEGIN   0
 			   #define FILE_CURRENT 1
 			   #define FILE_END     2
@@ -49,13 +88,27 @@ enum file_position { file_begin = 0, file_current = 1, file_end = 2 };
 
 bool file_set_position(file_handle file, const file_position position, const int64 offset);
 
+
+
+
 bool file_get_length(file_handle file, uint64 * length);
+
 bool file_set_length(file_handle file, const uint64 length);
 
+
+
+
 bool file_read(file_handle file, byte * buffer, const uint32 length, uint32 * bytes_read);
+
 bool file_write(file_handle file, const byte * buffer, const uint32 length);
 
+
+
+
 bool file_close(file_handle file);
+
+
+
 
 /*************************************************************************************************************************/
 /********************************************* Communication ports *******************************************************/
