@@ -1,14 +1,15 @@
 #include "framework.h"
 
+#include "units\errors.h"
+#include "units\strings.h"
+
+#include "..\Коммуникация\Коммуникация.h"
+
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Диалог_О_Программе.h"
 #include "Обновление_Индикации.h"
-
-#include "..\Коммуникация\Коммуникация.h"
-
-#include "units\errors.h"
-#include "units\strings.h"
+#include "Иконка_В_Трее.h"
 
 
 
@@ -29,11 +30,14 @@ CALLBACK
 {
 	switch (Message)
 	{
-		case  WM_EASY_TYPE_CALLBACK_MESSAGE:
+		case WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ:
 		{
-			if (lParam == WM_RBUTTONUP) {
+			if (lParam == WM_RBUTTONUP)
+			{
 				HMENU SubMenu = GetSubMenu(Описатель_Меню_В_Трее, 0);
-				if (!SubMenu) {
+
+				if (!SubMenu)
+				{
 					error_last();
 
 					error("Оконная_Процедура() - error in GetSubMenu()");
@@ -45,7 +49,9 @@ CALLBACK
 
 
 				POINT Point;
-				if (!GetCursorPos(&Point)) {
+
+				if (!GetCursorPos(&Point))
+				{
 					error_last();
 
 					error("Оконная_Процедура() - error in GetCursorPos()");
@@ -59,7 +65,8 @@ CALLBACK
 				/* Если не сделать окном переднего плана,
 				 * менюшка не будет исчезать при клике вне её
 				*/
-				if (!SetForegroundWindow(Описатель_Окна_Коммуникации)) {
+				if (!SetForegroundWindow(Описатель_Окна_Коммуникации))
+				{
 					error_last();
 
 					error("Оконная_Процедура() - error in SetForegroundWindow()");
@@ -70,6 +77,18 @@ CALLBACK
 
 				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Описатель_Окна_Коммуникации, NULL);
 			}
+
+			break;
+		}
+
+
+
+
+		case WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ:
+		{
+			HKL Раскладка_Клавиатуры = (HKL)wParam;
+
+			Обновить_Иконку_В_Трее(Раскладка_Клавиатуры);
 
 			break;
 		}

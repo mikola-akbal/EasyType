@@ -1,5 +1,7 @@
 #include "framework.h"
 
+#include "..\Коммуникация\Коммуникация.h"
+
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
@@ -143,24 +145,24 @@ bool Создать_Иконку_В_Трее() {
 	byte Буфер_Структуры[Длина_Буфера_Структуры];
 	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
+	NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = Получить_Длину_Структуры();
+	Tray_Icon_Data->cbSize = Получить_Длину_Структуры();
 
-	TrayIconData->hWnd = Описатель_Окна_Коммуникации;
-	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
+	Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
+	/* Tray_Icon_Data->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
-	TrayIconData->uFlags = NIF_MESSAGE | NIF_TIP;
+	Tray_Icon_Data->uFlags = NIF_MESSAGE | NIF_TIP;
 
-	TrayIconData->uCallbackMessage = WM_EASY_TYPE_CALLBACK_MESSAGE;
+	Tray_Icon_Data->uCallbackMessage = WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ;
 
 	const wchar_t * Tip = L"EasyType";
 
-	TrayIconData->szTip[0] = 0;
+	Tray_Icon_Data->szTip[0] = 0;
 
-	wchar_t_append(TrayIconData->szTip, sizeof(TrayIconData->szTip) / sizeof(wchar_t), Tip);
+	wchar_t_append(Tray_Icon_Data->szTip, sizeof(Tray_Icon_Data->szTip) / sizeof(wchar_t), Tip);
 
-	if (!Shell_NotifyIconW(NIM_ADD, TrayIconData)) {
+	if (!Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data)) {
 		error_last();
 
 		error(L"Создать_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_ADD)");
@@ -188,7 +190,7 @@ proc Освободить_Иконку_В_Трее() {
 	Tray_Icon_Data->cbSize = Получить_Длину_Структуры();
 
 	Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
-	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
+	/* Tray_Icon_Data->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	if (!Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data)) {
 
@@ -210,19 +212,21 @@ proc Освободить_Иконку_В_Трее() {
 
 
 
-static uint8 Icon_Primary_Language_Id = LANG_NEUTRAL;
+static uint8 Id_Первичного_Языка_Иконки = LANG_NEUTRAL;
 
-static uint8 Icon_Sublanguage_Id = SUBLANG_NEUTRAL;
+static uint8 Id_Подъязыка_Иконки = SUBLANG_NEUTRAL;
 
 
 
 
 proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
-	uint8 PrimaryLanguageId = (uint8)(uint)Раскладка_Клавиатуры;
+	uint8 Id_Первичного_Языка = (uint8)(uint)Раскладка_Клавиатуры;
 
-	uint8 SublanguageId = (uint8)((uint)Раскладка_Клавиатуры >> 8);
+	uint8 Id_Подъязыка = (uint8)((uint)Раскладка_Клавиатуры >> 8);
 
-	if (PrimaryLanguageId == Icon_Primary_Language_Id && SublanguageId == Icon_Sublanguage_Id) {
+	if (Id_Первичного_Языка == Id_Первичного_Языка_Иконки &&
+		Id_Подъязыка == Id_Подъязыка_Иконки)
+	{
 		return;
 	}
 
@@ -233,19 +237,19 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 	memset(Буфер_Структуры, 0, Длина_Буфера_Структуры);
 
-	NOTIFYICONDATAW * TrayIconData = (NOTIFYICONDATAW *)Буфер_Структуры;
+	NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-	TrayIconData->cbSize = Получить_Длину_Структуры();
+	Tray_Icon_Data->cbSize = Получить_Длину_Структуры();
 
-	TrayIconData->hWnd = Описатель_Окна_Коммуникации;
+	Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
 
-	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
+	/* Tray_Icon_Data->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
-	TrayIconData->uFlags = NIF_ICON;
+	Tray_Icon_Data->uFlags = NIF_ICON;
 
-	TrayIconData->hIcon = Получить_Иконку_Языка(PrimaryLanguageId, SublanguageId);
+	Tray_Icon_Data->hIcon = Получить_Иконку_Языка(Id_Первичного_Языка, Id_Подъязыка);
 
-	if (!Shell_NotifyIconW(NIM_MODIFY, TrayIconData)) {
+	if (!Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data)) {
 
 		/* Постоянно возникает следующая ошибка:
 		* 
@@ -279,7 +283,7 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 
 
-	Icon_Primary_Language_Id = PrimaryLanguageId;
+	Id_Первичного_Языка_Иконки = Id_Первичного_Языка;
 
-	Icon_Sublanguage_Id = SublanguageId;
+	Id_Подъязыка_Иконки = Id_Подъязыка;
 }
