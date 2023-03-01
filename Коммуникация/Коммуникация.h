@@ -7,9 +7,9 @@
 
 
 
-#define WM_HOOK_CONTROLLER_HOOK (WM_APP + 22)
+#define WM_сярюмнбхрэ_оепеубюрвхй (WM_APP + 22)
 
-#define WM_HOOK_CONTROLLER_UNHOOK (WM_APP + 24)
+#define WM_сапюрэ_оепеубюрвхй (WM_APP + 24)
 
 
 
@@ -19,4 +19,4 @@
 
 
 
-#define WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE (WM_APP + 27)
+#define WM_хглемхкяъ_ъгшй_ббндю (WM_APP + 27)

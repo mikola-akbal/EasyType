@@ -77,7 +77,7 @@ CALLBACK
 
 
 
-		case WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE:
+		case WM_»«ћ≈Ќ»Ћ—я_я«џ _¬¬ќƒј:
 		{
 			ќбновить_»ндикацию();
 

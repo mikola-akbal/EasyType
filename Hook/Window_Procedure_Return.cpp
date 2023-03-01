@@ -55,7 +55,7 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
-				Отправить_Сообщение_Окну_EasyType(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
+				Отправить_Сообщение_Окну_EasyType(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА);
 			}
 		}
 	}

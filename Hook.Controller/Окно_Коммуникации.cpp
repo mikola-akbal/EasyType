@@ -34,7 +34,7 @@ CALLBACK
 {
 	switch (Message)
 	{
-		case WM_HOOK_CONTROLLER_HOOK:
+		case WM_УСТАНОВИТЬ_ПЕРЕХВАТЧИК:
 		{
 			Перехватчики_Установить();
 
@@ -44,7 +44,7 @@ CALLBACK
 
 
 
-		case WM_HOOK_CONTROLLER_UNHOOK:
+		case WM_УБРАТЬ_ПЕРЕХВАТЧИК:
 		{
 			Перехватчики_Убрать();
 
