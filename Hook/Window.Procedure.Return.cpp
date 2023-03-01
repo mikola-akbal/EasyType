@@ -21,7 +21,12 @@ static bool Отправить_Сообщение_Окну_EasyType(UINT Message) {
 
 
 
-	SendMessageW(Окно_EasyType, Message, 0, 0);
+	SendNotifyMessageA(
+		Окно_EasyType,	// [in] HWND   hWnd,
+		Message,		// [in] UINT   Msg,
+		0,				// [in] WPARAM wParam,
+		0				// [in] LPARAM lParam
+	);
 
 	return true;
 }
@@ -34,23 +39,23 @@ __declspec(dllexport)
 LRESULT
 CALLBACK
 Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
-	if (code < 0) {
+	if (code < 0)
+	{
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
 
 
-	if (code == HC_ACTION) {
-		if (lParam) {
+	if (code == HC_ACTION)
+	{
+		if (lParam)
+		{
 			CWPRETSTRUCT * Структура = (CWPRETSTRUCT *)lParam;
 
-			switch (Структура->message) {
-				case WM_INPUTLANGCHANGE:
-				{
-					Отправить_Сообщение_Окну_EasyType(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
-					break;
-				}
+			if (Структура->message == WM_INPUTLANGCHANGE)
+			{
+				Отправить_Сообщение_Окну_EasyType(WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE);
 			}
 		}
 	}
