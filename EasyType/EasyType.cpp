@@ -23,7 +23,8 @@ HICON Иконка_Приложения = null;
 
 
 
-static bool Инициализировать() {
+static bool Инициализировать()
+{
 	errors_initialize();
 
 	if (!executable_initialize()) return false;
@@ -35,8 +36,10 @@ static bool Инициализировать() {
 
 	Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
 
-	if (!Иконка_Приложения) {
+	if (!Иконка_Приложения)
+	{
 		error_last();
+
 		error("Инициализировать() - error in LoadIconW()");
 	}
 
@@ -49,16 +52,27 @@ static bool Инициализировать() {
 
 
 
-static proc Release() {
-	Периодический_Опрос_Остановить();
-	События_Windows_Прекратить_Прослушивание();
+static proc Освободить()
+{
+//	Периодический_Опрос_Остановить();
+
+//	События_Windows_Прекратить_Прослушивание();
+
 	Контроллеры_Перехватчиков_Остановить();
+
 	Освободить_Иконку_В_Трее();
+
 	Окно_Коммуникации_Закрыть();
+
 	Обновление_Индикации_Освободить();
 
+
+
+
 	windows_release();
+
 	executable_release();
+
 	errors_release();
 }
 
@@ -88,9 +102,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!Контроллеры_Перехватчиков_Запустить()) break;
 
-		if (!События_Windows_Прослушивать()) break;
+//		if (!События_Windows_Прослушивать()) break;
 
-		if (!Периодический_Опрос_Запустить()) break;
+//		if (!Периодический_Опрос_Запустить()) break;
 
 		Обновить_Индикацию();
 
@@ -102,7 +116,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 		}
 	} while (0);
 
-	Release();
+	Освободить();
 
 	return 0;
 }
