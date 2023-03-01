@@ -1,21 +1,31 @@
 #include "framework.h"
 
 #include "EasyType.h"
-#include "Notify.Window.h"
+#include "Окно_Коммуникации.h"
 #include "About.Dialog.h"
 #include "Update.h"
 
-#include "..\Communication\Communication.h"
+#include "..\Коммуникация\Коммуникация.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
 
+
+
+
 static ATOM WindowClassAtom = null;
+
 static HMENU TrayMenuHandle = null;
 
-HWND Notify_Window_Handle = null;
+HWND Описатель_Окна_Коммуникации = null;
 
-static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+
+
+
+static
+LRESULT
+CALLBACK
+WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 {
 	switch (Message)
 	{
@@ -39,22 +49,28 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 				/* Если не сделать окном переднего плана,
 				 * менюшка не будет исчезать при клике вне её
 				*/
-				if (!SetForegroundWindow(Notify_Window_Handle)) {
+				if (!SetForegroundWindow(Описатель_Окна_Коммуникации)) {
 					error_last();
 					error("WindowProcedure() - error in SetForegroundWindow()");
 				}
 
-				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Notify_Window_Handle, NULL);
+				TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Описатель_Окна_Коммуникации, NULL);
 			}
 
 			break;
 		}
+
+
+
 
 		case WM_EASY_TYPE_INPUT_LANGUAGE_CHANGE:
 		{
 			Update();
 			break;
 		}
+
+
+
 
 		case WM_COMMAND:
 		{
@@ -82,11 +98,17 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 			break;
 		}
 
+
+
+
 		case WM_DESTROY:
 		{
 			PostQuitMessage(0);
 			break;
 		}
+
+
+
 
 		default:
 		{
@@ -97,7 +119,12 @@ static LRESULT CALLBACK WindowProcedure(HWND hWnd, UINT Message, WPARAM wParam, 
 	return 0;
 }
 
-static bool RegisterWindowClass()
+
+
+
+static
+bool
+Зарегистрировать_Оконный_Класс()
 {
 	WNDCLASSEXW WindowClassEx;
 	memset(&WindowClassEx, 0, sizeof(WNDCLASSEX));
@@ -113,12 +140,15 @@ static bool RegisterWindowClass()
 	WindowClassAtom = RegisterClassExW(&WindowClassEx);
 	if (!WindowClassAtom) {
 		error_last();
-		error("RegisterWindowClass() - error in RegisterClassExW(&WindowClassEx)");
+		error("Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
 		return false;
 	}
 
 	return true;
 }
+
+
+
 
 static bool TrayMenuPrepare() {
 	TrayMenuHandle = LoadMenuW(Instance_Handle, MAKEINTRESOURCE(IDR_TRAYMENU));
@@ -131,6 +161,9 @@ static bool TrayMenuPrepare() {
 	return true;
 }
 
+
+
+
 static proc TrayMenuRelease() {
 	if (TrayMenuHandle) {
 		DestroyMenu(TrayMenuHandle);
@@ -138,14 +171,17 @@ static proc TrayMenuRelease() {
 	}
 }
 
-bool Notify_Window_Create() {
-	if (!RegisterWindowClass()) return false;
 
-	Notify_Window_Handle = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
 
-	if (!Notify_Window_Handle) {
+
+bool Окно_Коммуникации_Создать() {
+	if (!Зарегистрировать_Оконный_Класс()) return false;
+
+	Описатель_Окна_Коммуникации = CreateWindowW(Easy_Type_Window_Class_Name, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Instance_Handle, nullptr);
+
+	if (!Описатель_Окна_Коммуникации) {
 		error_last();
-		error("Notify_Window_Create() - error in CreateWindowW(Window_Class_Name, ...)");
+		error("Окно_Коммуникации_Создать() - error in CreateWindowW(Window_Class_Name, ...)");
 		return false;
 	}
 
@@ -154,18 +190,21 @@ bool Notify_Window_Create() {
 	return true;
 }
 
-proc Notify_Window_Release() {
+
+
+
+proc Окно_Коммуникации_Закрыть() {
 	TrayMenuRelease();
 
-	if (Notify_Window_Handle) {
-		DestroyWindow(Notify_Window_Handle);
-		Notify_Window_Handle = null;
+	if (Описатель_Окна_Коммуникации) {
+		DestroyWindow(Описатель_Окна_Коммуникации);
+		Описатель_Окна_Коммуникации = null;
 	}
 
 	if (WindowClassAtom) {
 		if (!UnregisterClassW(Easy_Type_Window_Class_Name, Instance_Handle)) {
 			error_last();
-			error("Notify_Window_Release() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
+			error("Окно_Коммуникации_Закрыть() - error in UnregisterClassW(Window_Class_Name, Instance_Handle)");
 		}
 
 		WindowClassAtom = null;

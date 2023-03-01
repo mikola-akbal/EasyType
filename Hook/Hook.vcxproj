@@ -172,7 +172,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Keyboard.h" />
+    <ClInclude Include="Клавиатура.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\executable.h" />
@@ -187,8 +187,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="Keyboard.cpp" />
-    <ClCompile Include="Keyboard.Procedure.cpp" />
+    <ClCompile Include="Клавиатура.cpp" />
+    <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
@@ -197,7 +197,7 @@
     <ClCompile Include="units\strings.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="Window.Procedure.Return.cpp" />
+    <ClCompile Include="Window_Procedure_Return.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -7,7 +7,7 @@
 #include "units\memory.h"
 #include "units\time.h"
 
-#include "..\Communication\Communication.h"
+#include "..\Коммуникация\Коммуникация.h"
 
 
 

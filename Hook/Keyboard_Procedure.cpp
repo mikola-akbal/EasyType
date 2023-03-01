@@ -1,6 +1,6 @@
 #include "framework.h"
 
-#include "Keyboard.h"
+#include "Клавиатура.h"
 
 
 
@@ -28,6 +28,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				ActivateKeyboardLayout((HKL)HKL_NEXT, 0);
 			}
 
+
+
+
 			/* Исключаем обработку нажатия этой кнопки
 			 * другими хуками и оконными процедурами
 			*/
@@ -43,8 +46,11 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(Keyboard_Layouts.English_US, 0);
+				ActivateKeyboardLayout(Раскладки_Клавиатур.English_US, 0);
 			}
+
+
+
 
 			/* Исключаем обработку нажатия этой кнопки
 			 * другими хуками и оконными процедурами
@@ -61,8 +67,11 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(Keyboard_Layouts.Russian_RU, 0);
+				ActivateKeyboardLayout(Раскладки_Клавиатур.Russian_RU, 0);
 			}
+
+
+
 
 			/* Исключаем обработку нажатия этой кнопки
 			 * другими хуками и оконными процедурами
@@ -79,8 +88,11 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			 * The value is 0 if the key is being pressed and 1 if it is being released
 			*/
 			if (!(lParam & 0x80000000)) {
-				ActivateKeyboardLayout(Keyboard_Layouts.Ukrainian_UA, 0);
+				ActivateKeyboardLayout(Раскладки_Клавиатур.Ukrainian_UA, 0);
 			}
+
+
+
 
 			/* Исключаем обработку нажатия этой кнопки
 			 * другими хуками и оконными процедурами

@@ -6,7 +6,7 @@
 #include "units\errors.h"
 #include "units\strings.h"
 
-#include "..\Communication\Communication.h"
+#include "..\Коммуникация\Коммуникация.h"
 
 #if defined(_WIN64)
 	#define Window_Class_Name Hook_Controller_64_Window_Class_Name

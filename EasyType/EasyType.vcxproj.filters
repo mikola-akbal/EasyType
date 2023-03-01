@@ -24,9 +24,6 @@
     <Filter Include="units">
       <UniqueIdentifier>{a308abcb-70e5-47bd-9469-86cbfae4f863}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Notify.Window">
-      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="About.Dialog">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
@@ -42,6 +39,9 @@
     <Filter Include="Иконка_В_Трее">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Окно_Коммуникации">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -53,8 +53,8 @@
     <ClInclude Include="Resource.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Notify.Window.h">
-      <Filter>Notify.Window</Filter>
+    <ClInclude Include="Окно_Коммуникации.h">
+      <Filter>Окно_Коммуникации</Filter>
     </ClInclude>
     <ClInclude Include="Иконка_В_Трее.h">
       <Filter>Иконка_В_Трее</Filter>
@@ -133,8 +133,8 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Notify.Window.cpp">
-      <Filter>Notify.Window</Filter>
+    <ClCompile Include="Окно_Коммуникации.cpp">
+      <Filter>Окно_Коммуникации</Filter>
     </ClCompile>
     <ClCompile Include="Иконка_В_Трее.cpp">
       <Filter>Иконка_В_Трее</Filter>

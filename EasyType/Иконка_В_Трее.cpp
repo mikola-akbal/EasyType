@@ -1,7 +1,7 @@
 #include "framework.h"
 
 #include "EasyType.h"
-#include "Notify.Window.h"
+#include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
 #include "Иконка_Языка.h"
 
@@ -118,7 +118,7 @@ bool Создать_Иконку_В_Трее() {
 
 	TrayIconData->cbSize = Получить_Длину_Структуры();
 
-	TrayIconData->hWnd = Notify_Window_Handle;
+	TrayIconData->hWnd = Описатель_Окна_Коммуникации;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	TrayIconData->uFlags = NIF_MESSAGE | NIF_TIP;
@@ -153,7 +153,7 @@ proc Освободить_Иконку_В_Трее() {
 
 	Tray_Icon_Data->cbSize = Получить_Длину_Структуры();
 
-	Tray_Icon_Data->hWnd = Notify_Window_Handle;
+	Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
 	if (!Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data)) {
@@ -196,7 +196,7 @@ proc Обновить_Иконку_В_Трее(HKL Раскладка_Клавиатуры) {
 
 	TrayIconData->cbSize = Получить_Длину_Структуры();
 
-	TrayIconData->hWnd = Notify_Window_Handle;
+	TrayIconData->hWnd = Описатель_Окна_Коммуникации;
 
 	/* TrayIconData->uID = 0; */ /* Уже 0 - установлено memset-ом */
 
