@@ -137,6 +137,9 @@
     <ClInclude Include="Активация_Раскладки_Клавиатуры.h">
       <Filter>Активация_Раскладки_Клавиатуры</Filter>
     </ClInclude>
+    <ClInclude Include="units\mutex.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -207,6 +210,9 @@
     </ClCompile>
     <ClCompile Include="Иконка_В_Трее.cpp">
       <Filter>Иконка_В_Трее</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutex.cpp">
+      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

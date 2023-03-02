@@ -9,6 +9,7 @@
 
 #include "units\errors.h"
 #include "units\strings.h"
+#include "units\mutex.h"
 
 
 
@@ -160,11 +161,31 @@ namespace Иконка_В_Трее
 
 
 
+	/// <summary>
+	/// Мьютекс для установки иконки только одним потоком
+	/// </summary>
+	static mutex_handle Мьютекс = null;
+
+
+
+
 	bool Создать()
 	{
-		if (Создана)
+		if (Создана == true)
 		{
 			return true;
+		}
+
+
+
+
+		Мьютекс = mutex_create();
+
+		if (Мьютекс == null)
+		{
+			error(L"Иконка_В_Трее::Создать() - error in mutex_create()");
+
+			return false;
 		}
 
 
@@ -220,10 +241,20 @@ namespace Иконка_В_Трее
 
 	proc Освободить()
 	{
-		if (!Создана)
+		if (Создана == false)
 		{
 			return;
 		}
+
+
+
+
+		if (!mutex_close(Мьютекс))
+		{
+			error(L"Иконка_В_Трее::Освободить() - error in mutex_close(Мьютекс)");
+		}
+
+		Мьютекс = null;
 
 
 
@@ -257,7 +288,7 @@ namespace Иконка_В_Трее
 
 			error_last();
 
-			error(L"Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)");
+			error(L"Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)");
 		}
 
 
@@ -293,78 +324,101 @@ namespace Иконка_В_Трее
 
 	proc Установить(HKL Раскладка_Клавиатуры)
 	{
-		uint8 Id_Первичного_Языка_Раскладки = (uint8)(uint)Раскладка_Клавиатуры;
+		bool Результат = mutex_acquire(	Мьютекс,
+										5 * 1000 // Таймаут в миллисекундах
+									  );
 
-		uint8 Id_Подъязыка_Раскладки = (uint8)((uint)Раскладка_Клавиатуры >> 8);
-
-		// Язык тот же самый - устанавливать иконку не нужно
-		if (Id_Первичного_Языка_Раскладки == Текущая_Иконка::Id_Первичного_Языка &&
-			Id_Подъязыка_Раскладки        == Текущая_Иконка::Id_Подъязыка)
+		if (Результат == false)
 		{
+			error(L"Иконка_В_Трее::Установить() - mutex_acquire() возвратила false");
+
 			return;
 		}
 
 
 
 
-		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+		do
+		{
+			uint8 Id_Первичного_Языка_Раскладки = (uint8)(uint)Раскладка_Клавиатуры;
 
-		memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
+			uint8 Id_Подъязыка_Раскладки = (uint8)((uint)Раскладка_Клавиатуры >> 8);
 
-
-
-
-		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
-
-		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
-
-		Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
-
-		Tray_Icon_Data->uID = 0;
-
-		Tray_Icon_Data->uFlags = NIF_ICON;
-
-		Tray_Icon_Data->hIcon = Получить_Иконку_Языка(Id_Первичного_Языка_Раскладки, Id_Подъязыка_Раскладки);
-
-
-
-
-		if (!Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data)) {
-
-			/* Постоянно возникает следующая ошибка:
-			* 
-			*  GetLastError() = 2147500037
-			*  error_message = Unspecified error
-			* 
-			*  Выяснение природы этой ошибки - слишком сложная задача :)
-			*  Может, права доступа?
-			* 
-			*  Ошибка загромождает файл ошибок - 45 MiB.
-			*  Просто игнорируем.
-			*/
-
-			uint32 Последняя_Ошибка = GetLastError();
-
-			if (Последняя_Ошибка == 2147500037)
+			// Язык тот же самый - устанавливать иконку не нужно
+			if (Id_Первичного_Языка_Раскладки == Текущая_Иконка::Id_Первичного_Языка &&
+				Id_Подъязыка_Раскладки        == Текущая_Иконка::Id_Подъязыка)
 			{
-				return;
+				break;
 			}
 
 
 
 
-			error_last();
+			byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
-			error(L"Иконка_В_Трее::Установить() - error in Shell_NotifyIconW(NIM_MODIFY)");
-
-			return;
-		}
+			memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
 
 
 
 
-		Текущая_Иконка::Id_Первичного_Языка = Id_Первичного_Языка_Раскладки;
+			NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-		Текущая_Иконка::Id_Подъязыка = Id_Подъязыка_Раскладки;
+			Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
+
+			Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
+
+			Tray_Icon_Data->uID = 0;
+
+			Tray_Icon_Data->uFlags = NIF_ICON;
+
+			Tray_Icon_Data->hIcon = Получить_Иконку_Языка(Id_Первичного_Языка_Раскладки, Id_Подъязыка_Раскладки);
+
+
+
+
+			if (!Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data)) {
+
+				/* Постоянно возникает следующая ошибка:
+				*
+				*  GetLastError() = 2147500037
+				*  error_message = Unspecified error
+				*
+				*  Выяснение природы этой ошибки - слишком сложная задача :)
+				*  Может, права доступа?
+				*
+				*  Ошибка загромождает файл ошибок - 45 MiB.
+				*  Просто игнорируем.
+				*/
+
+				uint32 Последняя_Ошибка = GetLastError();
+
+				if (Последняя_Ошибка == 2147500037)
+				{
+					break;
+				}
+
+
+
+
+				error_last();
+
+				error(L"Иконка_В_Трее::Установить() - error in Shell_NotifyIconW(NIM_MODIFY)");
+
+				break;
+			}
+
+
+
+
+			Текущая_Иконка::Id_Первичного_Языка = Id_Первичного_Языка_Раскладки;
+
+			Текущая_Иконка::Id_Подъязыка = Id_Подъязыка_Раскладки;
+
+		} while (false);
+
+
+
+
+		mutex_release(Мьютекс);
 	}
 }

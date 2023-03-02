@@ -6,7 +6,7 @@
 typedef generic * event_handle;
 
 event_handle event_create();
-bool event_release(event_handle event);
+bool event_close(event_handle event);
 
 bool event_set(event_handle event);
 bool event_unset(event_handle event);

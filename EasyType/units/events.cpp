@@ -7,8 +7,12 @@ namespace Windows {
 	#include <windows.h>
 }
 
+
+
+
 event_handle
-event_create(){
+event_create()
+{
 	Windows::HANDLE result = Windows::CreateEventW(
 		null,	/* Default security attributes */
 		TRUE,	/* Manual reset */
@@ -23,20 +27,40 @@ event_create(){
 	return null;
 }
 
+
+
+
 bool
-event_release(event_handle event){
+event_close(event_handle event)
+{
 	if(!event) return true;
 
+
+
+
 	Windows::BOOL result = Windows::CloseHandle(event);
-	if(result) return true;
+
+	if (result)
+	{
+		return true;
+	}
+
+
+
 
 	error_last();
-	error("event_release() - error in Windows::CloseHandle()");
+
+	error("event_close() - error in Windows::CloseHandle()");
+
 	return false;
 }
 
+
+
+
 bool
-event_set(event_handle event){
+event_set(event_handle event)
+{
 	Windows::BOOL result = Windows::SetEvent(event);
 	if(result) return true;
 
@@ -45,8 +69,12 @@ event_set(event_handle event){
 	return false;
 }
 
+
+
+
 bool
-event_unset(event_handle event){
+event_unset(event_handle event)
+{
 	Windows::BOOL result = Windows::ResetEvent(event);
 	if(result) return true;
 
@@ -55,8 +83,12 @@ event_unset(event_handle event){
 	return false;
 }
 
+
+
+
 bool
-event_pulse(event_handle event){
+event_pulse(event_handle event)
+{
 	if(!event_set(event)){
 		error("event_pulse() - error in event_set(event)");
 		return false;
@@ -70,14 +102,21 @@ event_pulse(event_handle event){
 	return true;
 }
 
+
+
+
 /*	The same with WAIT_OBJECT_0 that can not be used because of type DWORD inside macro.
 	WinBase.h: #define WAIT_OBJECT_0 ((STATUS_WAIT_0 ) + 0 )
 	WinNT.h: #define STATUS_WAIT_0 ((DWORD)0x00000000L)
 */
 #define wait_object_0 (0)
 
+
+
+
 bool
-event_wait(event_handle event, const uint32 millis, bool * timeout){
+event_wait(event_handle event, const uint32 millis, bool * timeout)
+{
 	Windows::DWORD result = Windows::WaitForSingleObject(event, millis);
 
 	if(result == wait_object_0){
