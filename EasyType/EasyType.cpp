@@ -1,4 +1,5 @@
 ﻿#include "framework.h"
+
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
@@ -37,9 +38,9 @@ namespace EasyType
 
 
 
-		Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
+		EasyType::Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
 
-		if (!Иконка_Приложения)
+		if (!EasyType::Иконка_Приложения)
 		{
 			error_last();
 
@@ -80,6 +81,58 @@ namespace EasyType
 
 		errors_release();
 	}
+
+
+
+
+	static proc WinMain(HINSTANCE hInstance)
+	{
+		EasyType::Описатель_Экземпляра = hInstance;
+
+
+
+
+		do
+		{
+			if (!EasyType::Инициализировать()) break;
+
+			if (!unique_instance_in_logon_session_acquire()) break;
+
+			Обновление_Индикации_Инициализировать();
+
+			if (!Окно_Коммуникации::Создать()) break;
+
+			if (!Иконка_В_Трее::Создать()) break;
+
+			if (!Активация_Раскладки::Инициализировать()) break;
+
+			if (!Контроллеры_Перехватчиков::Запустить()) break;
+
+//			if (!События_Windows_Прослушивать()) break;
+
+//			if (!Периодический_Опрос_Запустить()) break;
+
+			Обновить_Индикацию();
+
+
+
+
+			MSG Сообщение;
+
+			while (GetMessageW(&Сообщение, nullptr, 0, 0))
+			{
+				TranslateMessage(&Сообщение);
+
+				DispatchMessageW(&Сообщение);
+			}
+
+		} while (false);
+
+
+
+
+		EasyType::Освободить();
+	}
 }
 
 
@@ -92,53 +145,15 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
+	UNREFERENCED_PARAMETER(nCmdShow);
 
 
 
 
-	EasyType::Описатель_Экземпляра = hInstance;
+	EasyType::WinMain(hInstance);
 
 
 
-
-	do {
-		if (!EasyType::Инициализировать()) break;
-
-		if (!unique_instance_in_logon_session_acquire()) break;
-
-		Обновление_Индикации_Инициализировать();
-
-		if (!Окно_Коммуникации::Создать()) break;
-
-		if (!Иконка_В_Трее::Создать()) break;
-
-		if (!Активация_Раскладки::Инициализировать()) break;
-
-		if (!Контроллеры_Перехватчиков::Запустить()) break;
-
-//		if (!События_Windows_Прослушивать()) break;
-
-//		if (!Периодический_Опрос_Запустить()) break;
-
-		Обновить_Индикацию();
-
-
-
-
-		MSG Сообщение;
-
-		while (GetMessageW(&Сообщение, nullptr, 0, 0))
-		{
-			TranslateMessage(&Сообщение);
-
-			DispatchMessageW(&Сообщение);
-		}
-	} while (0);
-
-
-
-
-	EasyType::Освободить();
 
 	return 0;
 }
