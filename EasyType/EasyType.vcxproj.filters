@@ -18,9 +18,6 @@
     <Filter Include="Файлы ресурсов\Language.Icons">
       <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Иконка_Языка">
-      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Иконка_В_Трее">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
@@ -44,6 +41,9 @@
     </Filter>
     <Filter Include="Активация_Раскладки">
       <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Иконка_Раскладки">
+      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -74,8 +74,8 @@
     <ClInclude Include="Контроллеры_Перехватчиков.h">
       <Filter>Контроллеры_Перехватчиков</Filter>
     </ClInclude>
-    <ClInclude Include="Иконка_Языка.h">
-      <Filter>Иконка_Языка</Filter>
+    <ClInclude Include="Иконка_Раскладки.h">
+      <Filter>Иконка_Раскладки</Filter>
     </ClInclude>
     <ClInclude Include="Обновление_Индикации.h">
       <Filter>Обновление_Индикации</Filter>
@@ -157,8 +157,8 @@
     <ClCompile Include="Контроллеры_Перехватчиков.cpp">
       <Filter>Контроллеры_Перехватчиков</Filter>
     </ClCompile>
-    <ClCompile Include="Иконка_Языка.cpp">
-      <Filter>Иконка_Языка</Filter>
+    <ClCompile Include="Иконка_Раскладки.cpp">
+      <Filter>Иконка_Раскладки</Filter>
     </ClCompile>
     <ClCompile Include="Обновление_Индикации.cpp">
       <Filter>Обновление_Индикации</Filter>

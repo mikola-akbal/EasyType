@@ -171,7 +171,7 @@
     <ClInclude Include="События_Windows.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Контроллеры_Перехватчиков.h" />
-    <ClInclude Include="Иконка_Языка.h" />
+    <ClInclude Include="Иконка_Раскладки.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="Resource.h" />
@@ -204,7 +204,7 @@
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />
     <ClCompile Include="Контроллеры_Перехватчиков.cpp" />
-    <ClCompile Include="Иконка_Языка.cpp" />
+    <ClCompile Include="Иконка_Раскладки.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />

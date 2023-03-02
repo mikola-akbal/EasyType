@@ -5,7 +5,7 @@
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
-#include "Иконка_Языка.h"
+#include "Иконка_Раскладки.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -371,7 +371,7 @@ namespace Иконка_В_Трее
 
 			Tray_Icon_Data->uFlags = NIF_ICON;
 
-			Tray_Icon_Data->hIcon = Получить_Иконку_Языка(Id_Первичного_Языка_Раскладки, Id_Подъязыка_Раскладки);
+			Tray_Icon_Data->hIcon = Иконка_Раскладки::Получить(Id_Первичного_Языка_Раскладки, Id_Подъязыка_Раскладки);
 
 
 
