@@ -44,7 +44,7 @@ namespace »конка_–аскладки
 
 
 
-		*ќписатель_»конки = LoadIconW((HINSTANCE)ќписатель_Ёкземпл€ра, MAKEINTRESOURCEW(Id_–есурса));
+		*ќписатель_»конки = LoadIconW(EasyType::ќписатель_Ёкземпл€ра, MAKEINTRESOURCEW(Id_–есурса));
 
 		if (*ќписатель_»конки == null)
 		{

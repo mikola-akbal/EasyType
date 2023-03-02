@@ -16,64 +16,67 @@
 
 
 
-HINSTANCE Описатель_Экземпляра = null;
-
-HICON Иконка_Приложения = null;
-
-
-
-
-static bool Инициализировать()
+namespace EasyType
 {
-	errors_initialize();
+	HINSTANCE Описатель_Экземпляра = null;
 
-	if (!executable_initialize()) return false;
-
-	windows_initialize();
+	HICON Иконка_Приложения = null;
 
 
 
 
-	Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
-
-	if (!Иконка_Приложения)
+	static bool Инициализировать()
 	{
-		error_last();
+		errors_initialize();
 
-		error("Инициализировать() - error in LoadIconW()");
+		if (!executable_initialize()) return false;
+
+		windows_initialize();
+
+
+
+
+		Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
+
+		if (!Иконка_Приложения)
+		{
+			error_last();
+
+			error("EasyType::Инициализировать() - error in LoadIconW()");
+		}
+
+
+
+
+		return true;
 	}
 
 
 
 
-	return true;
-}
+	static proc Освободить()
+	{
+//		Периодический_Опрос_Остановить();
+
+//		События_Windows_Прекратить_Прослушивание();
+
+		Контроллеры_Перехватчиков::Остановить();
+
+		Иконка_В_Трее::Освободить();
+
+		Окно_Коммуникации::Закрыть();
+
+		Обновление_Индикации_Освободить();
 
 
 
 
-static proc Освободить()
-{
-//	Периодический_Опрос_Остановить();
+		windows_release();
 
-//	События_Windows_Прекратить_Прослушивание();
+		executable_release();
 
-	Контроллеры_Перехватчиков::Остановить();
-
-	Иконка_В_Трее::Освободить();
-
-	Окно_Коммуникации::Закрыть();
-
-	Обновление_Индикации_Освободить();
-
-
-
-
-	windows_release();
-
-	executable_release();
-
-	errors_release();
+		errors_release();
+	}
 }
 
 
@@ -87,10 +90,16 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
-	Описатель_Экземпляра = hInstance;
+
+
+
+	EasyType::Описатель_Экземпляра = hInstance;
+
+
+
 
 	do {
-		if (!Инициализировать()) break;
+		if (!EasyType::Инициализировать()) break;
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 
@@ -124,7 +133,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
 
-	Освободить();
+	EasyType::Освободить();
 
 	return 0;
 }

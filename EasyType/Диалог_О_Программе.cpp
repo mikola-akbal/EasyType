@@ -30,9 +30,9 @@ namespace Диалог_О_Программе
 
 				window_set_standard_font(Диалог_О_Программе::Описатель);
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (LPARAM)Иконка_Приложения);
+				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (LPARAM)EasyType::Иконка_Приложения);
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (LPARAM)Иконка_Приложения);
+				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (LPARAM)EasyType::Иконка_Приложения);
 
 				return (INT_PTR)TRUE;
 			}
@@ -80,7 +80,7 @@ namespace Диалог_О_Программе
 		else
 		{
 			HWND описатель_диалога = CreateDialogParamW(
-				Описатель_Экземпляра,
+				EasyType::Описатель_Экземпляра,
 				MAKEINTRESOURCE(IDD_ABOUT),
 				null,
 				Оконная_Процедура_Диалога,
