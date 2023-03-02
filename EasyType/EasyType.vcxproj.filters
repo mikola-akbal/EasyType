@@ -42,7 +42,7 @@
     <Filter Include="Обновление_Индикации">
       <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Активация_Раскладки_Клавиатуры">
+    <Filter Include="Активация_Раскладки">
       <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -134,8 +134,8 @@
     <ClInclude Include="units\sha256.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="Активация_Раскладки_Клавиатуры.h">
-      <Filter>Активация_Раскладки_Клавиатуры</Filter>
+    <ClInclude Include="Активация_Раскладки.h">
+      <Filter>Активация_Раскладки</Filter>
     </ClInclude>
     <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
@@ -205,8 +205,8 @@
     <ClCompile Include="units\sha256.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="Активация_Раскладки_Клавиатуры.cpp">
-      <Filter>Активация_Раскладки_Клавиатуры</Filter>
+    <ClCompile Include="Активация_Раскладки.cpp">
+      <Filter>Активация_Раскладки</Filter>
     </ClCompile>
     <ClCompile Include="Иконка_В_Трее.cpp">
       <Filter>Иконка_В_Трее</Filter>
