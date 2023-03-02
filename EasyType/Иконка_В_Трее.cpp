@@ -202,7 +202,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
+		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
 
 		Tray_Icon_Data->uID = 0;
 
@@ -270,7 +270,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
+		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
 
 		Tray_Icon_Data->uID = 0;
 
@@ -365,7 +365,7 @@ namespace Иконка_В_Трее
 
 			Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-			Tray_Icon_Data->hWnd = Описатель_Окна_Коммуникации;
+			Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
 
 			Tray_Icon_Data->uID = 0;
 
