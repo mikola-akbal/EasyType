@@ -8,86 +8,98 @@
 
 
 
-static HWND Описатель_Диалога = null;
+namespace Диалог_О_Программе
+{
+	static HWND Описатель = null;
 
 
 
 
-static INT_PTR __stdcall Оконная_Процедура_Диалога(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam) {
-	UNREFERENCED_PARAMETER(lParam);
-
-	switch (Message)
+	static
+	INT_PTR
+	__stdcall
+	Оконная_Процедура_Диалога(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam)
 	{
-		case WM_INITDIALOG:
+		UNREFERENCED_PARAMETER(lParam);
+
+		switch (Message)
 		{
-			Описатель_Диалога = hDlg;
-
-			window_set_standard_font(Описатель_Диалога);
-
-			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_BIG, (LPARAM)Иконка_Приложения);
-
-			SendMessageW(Описатель_Диалога, WM_SETICON, ICON_SMALL, (LPARAM)Иконка_Приложения);
-
-			return (INT_PTR)TRUE;
-		}
-
-
-
-
-		case WM_COMMAND:
-		{
-			WORD Command = LOWORD(wParam);
-
-			if (Command == IDOK || Command == IDCANCEL)
+			case WM_INITDIALOG:
 			{
-				EndDialog(Описатель_Диалога, Command);
+				Диалог_О_Программе::Описатель = hDlg;
 
-				Описатель_Диалога = null;
+				window_set_standard_font(Диалог_О_Программе::Описатель);
+
+				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (LPARAM)Иконка_Приложения);
+
+				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (LPARAM)Иконка_Приложения);
 
 				return (INT_PTR)TRUE;
 			}
 
-			break;
+
+
+
+			case WM_COMMAND:
+			{
+				WORD Command = LOWORD(wParam);
+
+				if (Command == IDOK || Command == IDCANCEL)
+				{
+					EndDialog(Диалог_О_Программе::Описатель, Command);
+
+					Диалог_О_Программе::Описатель = null;
+
+					return (INT_PTR)TRUE;
+				}
+
+				break;
+			}
 		}
+
+
+
+
+		return (INT_PTR)FALSE;
 	}
 
 
 
 
-	return (INT_PTR)FALSE;
-}
+	proc Показать()
+	{
+		if (Диалог_О_Программе::Описатель)
+		{
+			if (!SetForegroundWindow(Диалог_О_Программе::Описатель))
+			{
+				error_last();
 
-
-
-
-proc Диалог_О_Программе_Показать() {
-	if (Описатель_Диалога) {
-		if (!SetForegroundWindow(Описатель_Диалога)) {
-			error_last();
-
-			error("Диалог_О_Программе_Показать() - error in SetForegroundWindow()");
+				error("Диалог_О_Программе::Показать() - error in SetForegroundWindow()");
+			}
 		}
-	}
-	else {
-		HWND dialog_handle = CreateDialogParamW(
-			Описатель_Экземпляра,
-			MAKEINTRESOURCE(IDD_ABOUT),
-			null,
-			Оконная_Процедура_Диалога,
-			0
-		);
+		else
+		{
+			HWND описатель_диалога = CreateDialogParamW(
+				Описатель_Экземпляра,
+				MAKEINTRESOURCE(IDD_ABOUT),
+				null,
+				Оконная_Процедура_Диалога,
+				0
+			);
 
-		if (!dialog_handle) {
-			error_last();
+			if (!описатель_диалога)
+			{
+				error_last();
 
-			error("Диалог_О_Программе_Показать() - error in CreateDialogParamW()");
+				error("Диалог_О_Программе::Показать() - error in CreateDialogParamW()");
 
-			return;
+				return;
+			}
+
+
+
+
+			ShowWindow(описатель_диалога, SW_SHOWNORMAL);
 		}
-
-
-
-
-		ShowWindow(dialog_handle, SW_SHOWNORMAL);
 	}
 }
