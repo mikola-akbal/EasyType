@@ -142,9 +142,6 @@
     <ClCompile Include="Окно_Коммуникации.cpp">
       <Filter>Окно_Коммуникации</Filter>
     </ClCompile>
-    <ClCompile Include="Иконка_В_Трее.cpp">
-      <Filter>Иконка_В_Трее</Filter>
-    </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>
     </ClCompile>
@@ -207,6 +204,9 @@
     </ClCompile>
     <ClCompile Include="Активация_Раскладки_Клавиатуры.cpp">
       <Filter>Активация_Раскладки_Клавиатуры</Filter>
+    </ClCompile>
+    <ClCompile Include="Иконка_В_Трее.cpp">
+      <Filter>Иконка_В_Трее</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

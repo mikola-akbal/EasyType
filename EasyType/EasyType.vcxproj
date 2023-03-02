@@ -196,6 +196,7 @@
     <ClInclude Include="Обновление_Индикации.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="Активация_Раскладки_Клавиатуры.cpp" />
     <ClCompile Include="Диалог_О_Программе.cpp" />
     <ClCompile Include="EasyType.cpp" />
@@ -204,7 +205,6 @@
     <ClCompile Include="Иконка_Языка.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Периодический_Опрос.cpp" />
-    <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\events.cpp" />
