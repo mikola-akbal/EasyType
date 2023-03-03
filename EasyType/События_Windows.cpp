@@ -35,7 +35,8 @@ namespace События_Windows
 			DWORD dwmsEventTime
 		)
 		{
-			DWORD Id_Потока = GetWindowThreadProcessId(
+			DWORD Id_Потока = GetWindowThreadProcessId
+			(
 				hwnd,	// [in] HWND hWnd
 				null	// [out, optional] LPDWORD lpdwProcessId
 			);
@@ -72,7 +73,8 @@ namespace События_Windows
 			DWORD dwmsEventTime
 		)
 		{
-			DWORD Id_Потока = GetWindowThreadProcessId(
+			DWORD Id_Потока = GetWindowThreadProcessId
+			(
 				hwnd,	// [in] HWND hWnd
 				null	// [out, optional] LPDWORD lpdwProcessId
 			);

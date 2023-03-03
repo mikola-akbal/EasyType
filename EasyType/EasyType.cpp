@@ -70,7 +70,7 @@ namespace EasyType
 
 		Активация_Раскладки::Освободить();
 
-		Обновление_Индикации_Освободить();
+//		Обновление_Индикации_Освободить();
 
 
 
@@ -80,6 +80,40 @@ namespace EasyType
 		executable_release();
 
 		errors_release();
+	}
+
+
+
+
+	static
+	proc
+	Первичное_Отображение_Иконки()
+	{
+		HWND Окно_Переднего_Плана = GetForegroundWindow();
+
+		/* The foreground window can be NULL in certain circumstances,
+		 * such as when a window is losing activation
+		*/
+		if (Окно_Переднего_Плана == null)
+		{
+			Иконка_В_Трее::Установить_Неизвестную();
+
+			return;
+		}
+
+
+
+
+		DWORD Id_Потока = GetWindowThreadProcessId
+		(
+			Окно_Переднего_Плана,	// [in] HWND hWnd
+			null					// [out, optional] LPDWORD lpdwProcessId
+		);
+
+
+
+
+		Активация_Раскладки::Произошла(Id_Потока);
 	}
 
 
@@ -98,7 +132,7 @@ namespace EasyType
 
 			if (!unique_instance_in_logon_session_acquire()) break;
 
-			Обновление_Индикации_Инициализировать();
+//			Обновление_Индикации_Инициализировать();
 
 			if (!Окно_Коммуникации::Создать()) break;
 
@@ -112,7 +146,7 @@ namespace EasyType
 
 //			if (!Периодический_Опрос_Запустить()) break;
 
-			Обновить_Индикацию();
+			Первичное_Отображение_Иконки();
 
 
 
