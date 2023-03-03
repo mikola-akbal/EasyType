@@ -91,7 +91,7 @@ namespace Окно_Коммуникации
 
 		WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
 		WindowClassEx.lpfnWndProc = Оконная_Процедура;
-		WindowClassEx.hInstance = Описатель_Экземпляра;
+		WindowClassEx.hInstance = Контроллер_Перехватчиков::Описатель_Экземпляра;
 		WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 		WindowClassEx.lpszClassName = Имя_Оконного_Класса;
 
@@ -128,7 +128,7 @@ namespace Окно_Коммуникации
 
 
 
-		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Описатель_Экземпляра, nullptr);
+		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Контроллер_Перехватчиков::Описатель_Экземпляра, nullptr);
 
 		if (!Описатель)
 		{
@@ -162,7 +162,7 @@ namespace Окно_Коммуникации
 
 		if (Window_Class_Atom)
 		{
-			if (!UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра))
+			if (!UnregisterClassW(Имя_Оконного_Класса, Контроллер_Перехватчиков::Описатель_Экземпляра))
 			{
 				error_last();
 

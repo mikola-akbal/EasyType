@@ -2,4 +2,16 @@
 
 #include "resource.h"
 
-extern HINSTANCE ќписатель_Ёкземпл€ра;
+
+
+
+/// <summary>
+///  онтроллер перехватчиков
+/// </summary>
+namespace  онтроллер_ѕерехватчиков
+{
+	/// <summary>
+	/// ќписатель экземпл€ра контроллера перехватчиков
+	/// </summary>
+	extern HINSTANCE ќписатель_Ёкземпл€ра;
+}

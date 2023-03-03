@@ -13,40 +13,86 @@
 
 
 
-HINSTANCE Описатель_Экземпляра = null;
-
-
-
-
-static bool Инициализировать() {
-	errors_initialize();
-
-	if (!executable_initialize()) return false;
-
-
-
-
-	return true;
-}
-
-
-
-
-static proc Освободить()
+namespace Контроллер_Перехватчиков
 {
-	Окно_Коммуникации::Закрыть();
-
-	Перехватчики_Убрать();
-
-	Dll_С_Перехватчиками::Освободить();
+	HINSTANCE Описатель_Экземпляра = null;
 
 
 
 
-	executable_release();
+	static bool Инициализировать()
+	{
+		errors_initialize();
 
-	errors_release();
+		if (!executable_initialize()) return false;
+
+
+
+
+		return true;
+	}
+
+
+
+
+	static proc Освободить()
+	{
+		Окно_Коммуникации::Закрыть();
+
+		Перехватчики_Убрать();
+
+		Dll_С_Перехватчиками::Освободить();
+
+
+
+
+		executable_release();
+
+		errors_release();
+	}
+
+
+
+
+	proc WinMain(HINSTANCE hInstance)
+	{
+		Описатель_Экземпляра = hInstance;
+
+
+
+
+		do
+		{
+			if (!Инициализировать()) break;
+
+			if (!unique_instance_in_logon_session_acquire()) break;
+
+			if (!Dll_С_Перехватчиками::Загрузить()) break;
+
+			if (!Окно_Коммуникации::Создать()) break;
+
+
+
+
+			MSG Сообщение;
+
+			while (GetMessageW(&Сообщение, nullptr, 0, 0))
+			{
+				TranslateMessage(&Сообщение);
+
+				DispatchMessageW(&Сообщение);
+			}
+
+		} while (false);
+
+
+
+
+		Освободить();
+	}
 }
+
+
 
 
 
@@ -63,39 +109,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
 
-	Описатель_Экземпляра = hInstance;
+	Контроллер_Перехватчиков::WinMain(hInstance);
 
 
 
-
-	do
-	{
-		if (!Инициализировать()) break;
-
-		if (!unique_instance_in_logon_session_acquire()) break;
-
-		if (!Dll_С_Перехватчиками::Загрузить()) break;
-
-		if (!Окно_Коммуникации::Создать()) break;
-
-
-
-
-		MSG Message;
-
-		while (GetMessageW(&Message, nullptr, 0, 0))
-		{
-			TranslateMessage(&Message);
-
-			DispatchMessageW(&Message);
-		}
-
-	} while (false);
-
-
-
-
-	Освободить();
 
 	return 0;
 }
