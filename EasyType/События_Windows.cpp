@@ -11,76 +11,68 @@
 namespace События_Windows
 {
 	/// <summary>
-	/// Событие EVENT_SYSTEM_FOREGROUND
+	/// Описатели обработчиков
 	/// </summary>
-	namespace System_Foreground
+	namespace Описатели
 	{
+		/// <summary>
+		/// Описатель обработчика EVENT_SYSTEM_FOREGROUND
+		/// </summary>
 		static
 		HWINEVENTHOOK
-		Описатель = null;
+		System_Foreground = null;
 
 
 
 
+		/// <summary>
+		/// Описатель обработчика EVENT_OBJECT_FOCUS
+		/// </summary>
 		static
-		proc
-		__stdcall
-		Обработчик(
-			HWINEVENTHOOK hWinEventHook,
-			DWORD event,
-			HWND hwnd,
-			LONG idObject,
-			LONG idChild,
-			DWORD idEventThread,
-			DWORD dwmsEventTime
-		)
-		{
-			DWORD Id_Потока = GetWindowThreadProcessId
-			(
-				hwnd,	// [in] HWND hWnd
-				null	// [out, optional] LPDWORD lpdwProcessId
-			);
+		HWINEVENTHOOK
+		Object_Focus = null;
 
-			Активация_Раскладки::Произошла(Id_Потока);
-		}
+
+
+
+		/// <summary>
+		/// Описатель обработчика EVENT_SYSTEM_MINIMIZEEND
+		/// </summary>
+		static
+		HWINEVENTHOOK
+		System_Minimize_End = null;
 	}
 
 
 
 
 	/// <summary>
-	/// Событие EVENT_OBJECT_FOCUS
+	/// Обработчик событий Windows
 	/// </summary>
-	namespace Object_Focus
+	static
+	proc
+	__stdcall
+	Обработчик
+	(
+		HWINEVENTHOOK hWinEventHook,
+		DWORD event,
+		HWND hwnd,
+		LONG idObject,
+		LONG idChild,
+		DWORD idEventThread,
+		DWORD dwmsEventTime
+	)
 	{
-		static
-		HWINEVENTHOOK
-		Описатель = null;
+		DWORD Id_Потока = GetWindowThreadProcessId
+		(
+			hwnd,	// [in] HWND hWnd
+			null	// [out, optional] LPDWORD lpdwProcessId
+		);
 
 
 
 
-		static
-		proc
-		__stdcall
-		Обработчик(
-			HWINEVENTHOOK hWinEventHook,
-			DWORD event,
-			HWND hwnd,
-			LONG idObject,
-			LONG idChild,
-			DWORD idEventThread,
-			DWORD dwmsEventTime
-		)
-		{
-			DWORD Id_Потока = GetWindowThreadProcessId
-			(
-				hwnd,	// [in] HWND hWnd
-				null	// [out, optional] LPDWORD lpdwProcessId
-			);
-
-			Активация_Раскладки::Произошла(Id_Потока);
-		}
+		Активация_Раскладки::Произошла(Id_Потока);
 	}
 
 
@@ -88,22 +80,22 @@ namespace События_Windows
 
 	bool Прослушивать()
 	{
-		System_Foreground::Описатель = SetWinEventHook
+		Описатели::System_Foreground = SetWinEventHook
 		(
-			EVENT_SYSTEM_FOREGROUND,		// eventMin
-			EVENT_SYSTEM_FOREGROUND,		// eventMax
-			NULL,							// hmodWinEventProc
-			System_Foreground::Обработчик,	// pfnWinEventProc
-			0,								// idProcess - 0 - events from all processes on the current desktop
-			0,								// idThread - 0 - associated with all existing threads on the current desktop
-			WINEVENT_OUTOFCONTEXT			// dwFlags
+			EVENT_SYSTEM_FOREGROUND,	// eventMin
+			EVENT_SYSTEM_FOREGROUND,	// eventMax
+			NULL,						// hmodWinEventProc
+			Обработчик,					// pfnWinEventProc
+			0,							// idProcess - 0 - events from all processes on the current desktop
+			0,							// idThread - 0 - associated with all existing threads on the current desktop
+			WINEVENT_OUTOFCONTEXT		// dwFlags
 		);
 
-		if (System_Foreground::Описатель == null)
+		if (Описатели::System_Foreground == null)
 		{
 			error_last();
 
-			error("События_Windows::Прослушивать() - error in SetWinEventHook(ForegroundWindowChangeEvent)");
+			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_FOREGROUND)");
 
 			return false;
 		}
@@ -111,22 +103,45 @@ namespace События_Windows
 
 
 
-		Object_Focus::Описатель = SetWinEventHook
+		Описатели::Object_Focus = SetWinEventHook
 		(
-			EVENT_OBJECT_FOCUS,			// eventMin
-			EVENT_OBJECT_FOCUS,			// eventMax
+			EVENT_OBJECT_FOCUS,		// eventMin
+			EVENT_OBJECT_FOCUS,		// eventMax
+			NULL,					// hmodWinEventProc
+			Обработчик,				// pfnWinEventProc
+			0,						// idProcess - 0 - events from all processes on the current desktop
+			0,						// idThread - 0 - associated with all existing threads on the current desktop
+			WINEVENT_OUTOFCONTEXT	// dwFlags
+		);
+
+		if (Описатели::Object_Focus == null)
+		{
+			error_last();
+
+			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_OBJECT_FOCUS)");
+
+			return false;
+		}
+
+
+
+
+		Описатели::System_Minimize_End = SetWinEventHook
+		(
+			EVENT_SYSTEM_MINIMIZEEND,	// eventMin
+			EVENT_SYSTEM_MINIMIZEEND,	// eventMax
 			NULL,						// hmodWinEventProc
-			Object_Focus::Обработчик,	// pfnWinEventProc
+			Обработчик,					// pfnWinEventProc
 			0,							// idProcess - 0 - events from all processes on the current desktop
 			0,							// idThread - 0 - associated with all existing threads on the current desktop
 			WINEVENT_OUTOFCONTEXT		// dwFlags
 		);
 
-		if (Object_Focus::Описатель == null)
+		if (Описатели::System_Minimize_End == null)
 		{
 			error_last();
 
-			error("События_Windows::Прослушивать() - error in SetWinEventHook(ObjectFocusEvent)");
+			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)");
 
 			return false;
 		}
@@ -142,37 +157,55 @@ namespace События_Windows
 
 	proc Остановить_Прослушивание()
 	{
-		if (System_Foreground::Описатель != null)
+		if (Описатели::System_Foreground != null)
 		{
-			if (!UnhookWinEvent(System_Foreground::Описатель))
+			if (!UnhookWinEvent(Описатели::System_Foreground))
 			{
 				error_last();
 
-				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(ForegroundWindowChangeEvent)");
+				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Foreground)");
 			}
 
 
 
 
-			System_Foreground::Описатель = null;
+			Описатели::System_Foreground = null;
 		}
 
 
 
 
-		if (Object_Focus::Описатель)
+		if (Описатели::Object_Focus != null)
 		{
-			if (!UnhookWinEvent(Object_Focus::Описатель))
+			if (!UnhookWinEvent(Описатели::Object_Focus))
 			{
 				error_last();
 
-				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(ObjectFocusEvent)");
+				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(Object_Focus)");
 			}
 
 
 
 
-			Object_Focus::Описатель = null;
+			Описатели::Object_Focus = null;
+		}
+
+
+
+
+		if (Описатели::System_Minimize_End != null)
+		{
+			if (!UnhookWinEvent(Описатели::System_Minimize_End))
+			{
+				error_last();
+
+				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Minimize_End)");
+			}
+
+
+
+
+			Описатели::System_Minimize_End = null;
 		}
 	}
 }
