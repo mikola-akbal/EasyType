@@ -37,7 +37,7 @@ static proc Освободить() {
 
 	Перехватчики_Убрать();
 
-	Dll_С_Перехватчиками_Освободить();
+	Dll_С_Перехватчиками::Освободить();
 
 
 
@@ -65,7 +65,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 
-		if (!Dll_С_Перехватчиками_Загрузить()) break;
+		if (!Dll_С_Перехватчиками::Загрузить()) break;
 
 		if (!Окно_Коммуникации_Создать()) break;
 
