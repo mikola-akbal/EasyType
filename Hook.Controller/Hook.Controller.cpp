@@ -32,8 +32,9 @@ static bool Инициализировать() {
 
 
 
-static proc Освободить() {
-	Окно_Коммуникации_Закрыть();
+static proc Освободить()
+{
+	Окно_Коммуникации::Закрыть();
 
 	Перехватчики_Убрать();
 
@@ -57,28 +58,38 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
+	UNREFERENCED_PARAMETER(nCmdShow);
+
+
+
 
 	Описатель_Экземпляра = hInstance;
 
-	do {
+
+
+
+	do
+	{
 		if (!Инициализировать()) break;
 
 		if (!unique_instance_in_logon_session_acquire()) break;
 
 		if (!Dll_С_Перехватчиками::Загрузить()) break;
 
-		if (!Окно_Коммуникации_Создать()) break;
+		if (!Окно_Коммуникации::Создать()) break;
 
 
 
 
 		MSG Message;
+
 		while (GetMessageW(&Message, nullptr, 0, 0))
 		{
 			TranslateMessage(&Message);
 
 			DispatchMessageW(&Message);
 		}
+
 	} while (false);
 
 
