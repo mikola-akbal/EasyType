@@ -92,8 +92,8 @@ namespace Активация_Раскладки
 	proc
 	Произошла(DWORD Id_Потока)
 	{
-		bool Результат = mutex_acquire( Мьютекс,
-										5 * 1000 // Таймаут в миллисекундах
+		bool Результат = mutex_acquire(Мьютекс,
+									   5 * 1000 // Таймаут в миллисекундах
 									  );
 
 		if (Результат == false)
@@ -184,19 +184,22 @@ namespace Активация_Раскладки
 
 
 
-			Описатель_Процесса = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, Id_Процесса);
+			Описатель_Процесса = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, Id_Процесса);
 
 			if (!Описатель_Процесса)
 			{
-				DWORD Последняя_Ошибка = GetLastError();
+				// Закомментировано для проверки исправят ли проблему права доступа PROCESS_QUERY_LIMITED_INFORMATION
+				// Прежде было PROCESS_QUERY_INFORMATION
 
-				/* Иногда возникает эта ошибка
-				 * Видимо, доступ к каким-то системным процессам
-				 * Не записываем
-				*/
-				if (Последняя_Ошибка == ERROR_ACCESS_DENIED) {
-					break;
-				}
+				//DWORD Последняя_Ошибка = GetLastError();
+
+				///* Иногда возникает эта ошибка
+				// * Видимо, доступ к каким-то системным процессам
+				// * Не записываем
+				//*/
+				//if (Последняя_Ошибка == ERROR_ACCESS_DENIED) {
+				//	break;
+				//}
 
 
 

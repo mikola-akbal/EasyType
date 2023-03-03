@@ -30,7 +30,9 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА);
+				DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА, (WPARAM)Id_Текущего_Потока, 0);
 			}
 		}
 	}
