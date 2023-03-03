@@ -8,7 +8,6 @@
 #include "EasyType.h"
 #include "Окно_Коммуникации.h"
 #include "Диалог_О_Программе.h"
-#include "Обновление_Индикации.h"
 #include "Иконка_В_Трее.h"
 #include "Активация_Раскладки.h"
 

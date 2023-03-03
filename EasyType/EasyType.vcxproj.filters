@@ -36,9 +36,6 @@
     <Filter Include="Диалог_О_Программе">
       <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Обновление_Индикации">
-      <UniqueIdentifier>{d4df7eb0-a655-4900-a740-434256b7ce23}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Активация_Раскладки">
       <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
     </Filter>
@@ -76,9 +73,6 @@
     </ClInclude>
     <ClInclude Include="Иконка_Раскладки.h">
       <Filter>Иконка_Раскладки</Filter>
-    </ClInclude>
-    <ClInclude Include="Обновление_Индикации.h">
-      <Filter>Обновление_Индикации</Filter>
     </ClInclude>
     <ClInclude Include="Периодический_Опрос.h">
       <Filter>Периодический_Опрос</Filter>
@@ -159,9 +153,6 @@
     </ClCompile>
     <ClCompile Include="Иконка_Раскладки.cpp">
       <Filter>Иконка_Раскладки</Filter>
-    </ClCompile>
-    <ClCompile Include="Обновление_Индикации.cpp">
-      <Filter>Обновление_Индикации</Filter>
     </ClCompile>
     <ClCompile Include="Периодический_Опрос.cpp">
       <Filter>Периодический_Опрос</Filter>

@@ -5,7 +5,6 @@
 #include "Иконка_В_Трее.h"
 #include "События_Windows.h"
 #include "Контроллеры_Перехватчиков.h"
-#include "Обновление_Индикации.h"
 #include "Периодический_Опрос.h"
 #include "Активация_Раскладки.h"
 
@@ -70,8 +69,6 @@ namespace EasyType
 
 		Активация_Раскладки::Освободить();
 
-//		Обновление_Индикации_Освободить();
-
 
 
 
@@ -131,8 +128,6 @@ namespace EasyType
 			if (!EasyType::Инициализировать()) break;
 
 			if (!unique_instance_in_logon_session_acquire()) break;
-
-//			Обновление_Индикации_Инициализировать();
 
 			if (!Окно_Коммуникации::Создать()) break;
 

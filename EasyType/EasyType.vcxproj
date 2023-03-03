@@ -194,7 +194,6 @@
     <ClInclude Include="units\window.functions.h" />
     <ClInclude Include="units\unique.instance.h" />
     <ClInclude Include="units\exception.h" />
-    <ClInclude Include="Обновление_Индикации.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="units\mutex.cpp" />
@@ -220,7 +219,6 @@
     <ClCompile Include="units\time.cpp" />
     <ClCompile Include="units\window.functions.cpp" />
     <ClCompile Include="units\unique.instance.cpp" />
-    <ClCompile Include="Обновление_Индикации.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EasyType.rc" />
