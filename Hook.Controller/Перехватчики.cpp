@@ -7,81 +7,196 @@
 
 
 
-static HHOOK Перехватчик_Клавиатуры = null;
-
-static HHOOK Перехватчик_Возврата_Из_Оконной_Процедуры = null;
-
-
-
-
-bool Перехватчики_Установить()
+/// <summary>
+/// Перехватчик клавиатуры
+/// </summary>
+namespace Перехватчик_Клавиатуры
 {
-	if (!Перехватчик_Клавиатуры)
-	{
-		Перехватчик_Клавиатуры = SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0);
+	static HHOOK Описатель = null;
 
-		if (Перехватчик_Клавиатуры == null)
+
+
+
+	static bool Установить()
+	{
+		if (Описатель != null)
+		{
+			return true;
+		}
+
+
+
+
+		Описатель = SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0);
+
+		if (Описатель == null)
 		{
 			error_last();
 
-			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
+			error("Перехватчик_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
 
 			return false;
 		}
+
+
+
+
+		return true;
 	}
 
 
 
 
-	if (!Перехватчик_Возврата_Из_Оконной_Процедуры)
+	static bool Убрать()
 	{
-		Перехватчик_Возврата_Из_Оконной_Процедуры = SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0);
+		if (Описатель == null)
+		{
+			return true;
+		}
 
-		if (Перехватчик_Возврата_Из_Оконной_Процедуры == null)
+
+
+
+		if (!UnhookWindowsHookEx(Описатель))
 		{
 			error_last();
 
-			error("Перехватчики_Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0)");
+			error("Перехватчик_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
 
 			return false;
 		}
+
+
+
+
+		Описатель = null;
+
+		return true;
 	}
-
-
-
-
-	return true;
 }
 
 
 
 
-proc Перехватчики_Убрать()
+/// <summary>
+/// Перехватчик возврата из оконной процедуры
+/// </summary>
+namespace Перехватчик_Возврата_Из_Оконной_Процедуры
 {
-	if (Перехватчик_Клавиатуры)
+	static HHOOK Описатель = null;
+
+
+
+
+	static bool Установить()
 	{
-		if (!UnhookWindowsHookEx(Перехватчик_Клавиатуры))
+		if (Описатель != null)
+		{
+			return true;
+		}
+
+
+
+
+		Описатель = SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0);
+
+		if (Описатель == null)
 		{
 			error_last();
 
-			error("Перехватчики_Убрать() - error in UnhookWindowsHookEx(Перехватчик_Клавиатуры)");
+			error("Перехватчик_Возврата_Из_Оконной_Процедуры::Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0)");
+
+			return false;
 		}
 
-		Перехватчик_Клавиатуры = null;
+
+
+
+		return true;
 	}
 
 
 
 
-	if (Перехватчик_Возврата_Из_Оконной_Процедуры)
+	static bool Убрать()
 	{
-		if (!UnhookWindowsHookEx(Перехватчик_Возврата_Из_Оконной_Процедуры))
+		if (Описатель == null)
+		{
+			return true;
+		}
+
+
+
+
+		if (!UnhookWindowsHookEx(Описатель))
 		{
 			error_last();
 
-			error("Перехватчики_Убрать() - error in UnhookWindowsHookEx(Перехватчик_Возврата_Из_Оконной_Процедуры)");
+			error("Перехватчик_Возврата_Из_Оконной_Процедуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+
+			return false;
 		}
 
-		Перехватчик_Возврата_Из_Оконной_Процедуры = null;
+
+
+
+		Описатель = null;
+
+		return true;
+	}
+}
+
+
+
+
+namespace Перехватчики
+{
+	bool Установить()
+	{
+		bool Результат = true;
+
+
+
+
+		if (Перехватчик_Клавиатуры::Установить() == false)
+		{
+			Результат = false;
+		}
+
+		if (Перехватчик_Возврата_Из_Оконной_Процедуры::Установить() == false)
+		{
+			Результат = false;
+		}
+
+
+
+
+		return Результат;
+	}
+
+
+
+
+	bool Убрать()
+	{
+		bool Результат = true;
+
+
+
+
+		if (Перехватчик_Клавиатуры::Убрать() == false)
+		{
+			Результат = false;
+		}
+
+		if (Перехватчик_Возврата_Из_Оконной_Процедуры::Убрать() == false)
+		{
+			Результат = false;
+		}
+
+
+
+
+		return Результат;
 	}
 }
