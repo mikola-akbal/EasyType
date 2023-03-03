@@ -9,7 +9,8 @@
 
 namespace Иконка_Раскладки
 {
-	static struct {
+	static struct
+	{
 		HICON США = null;
 		HICON Россия = null;
 		HICON Украина = null;
@@ -35,7 +36,8 @@ namespace Иконка_Раскладки
 
 
 
-	static HICON Взять(HICON * Описатель_Иконки, uint16 Id_Ресурса) {
+	static HICON Взять(HICON * Описатель_Иконки, uint16 Id_Ресурса)
+	{
 		if (*Описатель_Иконки)
 		{
 			return *Описатель_Иконки;
@@ -160,6 +162,14 @@ namespace Иконка_Раскладки
 
 
 
+		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
+	}
+
+
+
+
+	HICON Неизвестная()
+	{
 		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
 	}
 }
