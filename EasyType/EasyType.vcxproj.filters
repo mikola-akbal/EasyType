@@ -27,9 +27,6 @@
     <Filter Include="События_Windows">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Периодический_Опрос">
-      <UniqueIdentifier>{fa0360c3-8096-4178-80b6-ad75450d643f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Контроллеры_Перехватчиков">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
     </Filter>
@@ -73,9 +70,6 @@
     </ClInclude>
     <ClInclude Include="Иконка_Раскладки.h">
       <Filter>Иконка_Раскладки</Filter>
-    </ClInclude>
-    <ClInclude Include="Периодический_Опрос.h">
-      <Filter>Периодический_Опрос</Filter>
     </ClInclude>
     <ClInclude Include="units\errors.h">
       <Filter>units</Filter>
@@ -153,9 +147,6 @@
     </ClCompile>
     <ClCompile Include="Иконка_Раскладки.cpp">
       <Filter>Иконка_Раскладки</Filter>
-    </ClCompile>
-    <ClCompile Include="Периодический_Опрос.cpp">
-      <Filter>Периодический_Опрос</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>
