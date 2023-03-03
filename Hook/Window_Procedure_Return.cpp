@@ -4,7 +4,7 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include "Сообщения.h"
+#include "Окно_EasyType.h"
 
 
 
@@ -30,7 +30,7 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
-				Отправить_Сообщение_Окну_EasyType(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА);
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА);
 			}
 		}
 	}

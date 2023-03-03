@@ -20,7 +20,7 @@
     <Filter Include="Клавиатура">
       <UniqueIdentifier>{b70833a7-3252-45ed-bdaa-45b217de083d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Сообщения">
+    <Filter Include="Окно_EasyType">
       <UniqueIdentifier>{4547c378-4443-4ffa-a285-d00e7492e0c9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -64,8 +64,8 @@
     <ClInclude Include="units\critical.sections.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="Сообщения.h">
-      <Filter>Сообщения</Filter>
+    <ClInclude Include="Окно_EasyType.h">
+      <Filter>Окно_EasyType</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -105,8 +105,8 @@
     <ClCompile Include="units\critical.sections.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="Сообщения.cpp">
-      <Filter>Сообщения</Filter>
+    <ClCompile Include="Окно_EasyType.cpp">
+      <Filter>Окно_EasyType</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

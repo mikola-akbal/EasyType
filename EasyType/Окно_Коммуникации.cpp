@@ -232,7 +232,7 @@ namespace Окно_Коммуникации
 		Window_Class_Ex.lpfnWndProc = Оконная_Процедура;
 		Window_Class_Ex.hInstance = EasyType::Описатель_Экземпляра;
 		Window_Class_Ex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-		Window_Class_Ex.lpszClassName = Easy_Type_Имя_Оконного_Класса;
+		Window_Class_Ex.lpszClassName = EasyType_Имя_Оконного_Класса;
 
 		Window_Class_Atom = RegisterClassExW(&Window_Class_Ex);
 
@@ -261,7 +261,7 @@ namespace Окно_Коммуникации
 
 
 
-		Окно_Коммуникации::Описатель = CreateWindowW(Easy_Type_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, EasyType::Описатель_Экземпляра, nullptr);
+		Окно_Коммуникации::Описатель = CreateWindowW(EasyType_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, EasyType::Описатель_Экземпляра, nullptr);
 
 		if (!Окно_Коммуникации::Описатель)
 		{
@@ -308,7 +308,7 @@ namespace Окно_Коммуникации
 
 		if (Window_Class_Atom)
 		{
-			if (!UnregisterClassW(Easy_Type_Имя_Оконного_Класса, EasyType::Описатель_Экземпляра))
+			if (!UnregisterClassW(EasyType_Имя_Оконного_Класса, EasyType::Описатель_Экземпляра))
 			{
 				error_last();
 

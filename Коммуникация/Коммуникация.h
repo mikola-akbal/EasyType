@@ -18,7 +18,7 @@
 
 
 
-#define Easy_Type_Имя_Оконного_Класса (L"Window.Class.EAA37DFE85B344BC8E35834635235179")
+#define EasyType_Имя_Оконного_Класса (L"Window.Class.EAA37DFE85B344BC8E35834635235179")
 
 
 

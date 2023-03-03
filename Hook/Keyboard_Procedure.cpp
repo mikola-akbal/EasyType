@@ -3,7 +3,7 @@
 #include "..\Коммуникация\Коммуникация.h"
 
 #include "Клавиатура.h"
-#include "Сообщения.h"
+#include "Окно_EasyType.h"
 
 
 
@@ -40,7 +40,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -74,7 +74,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -108,7 +108,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -142,7 +142,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Отправить_Сообщение_Окну_EasyType(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 

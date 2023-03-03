@@ -172,7 +172,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Сообщения.h" />
+    <ClInclude Include="Окно_EasyType.h" />
     <ClInclude Include="Клавиатура.h" />
     <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
@@ -188,7 +188,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="Сообщения.cpp" />
+    <ClCompile Include="Окно_EasyType.cpp" />
     <ClCompile Include="Клавиатура.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />
