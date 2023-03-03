@@ -33,7 +33,7 @@ namespace Перехватчик_Клавиатуры
 		{
 			error_last();
 
-			error("Перехватчик_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
+			error(L"Перехватчик_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
 
 			return false;
 		}
@@ -61,7 +61,7 @@ namespace Перехватчик_Клавиатуры
 		{
 			error_last();
 
-			error("Перехватчик_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			error(L"Перехватчик_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
 
 			return false;
 		}
@@ -104,7 +104,7 @@ namespace Перехватчик_Возврата_Из_Оконной_Процедуры
 		{
 			error_last();
 
-			error("Перехватчик_Возврата_Из_Оконной_Процедуры::Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0)");
+			error(L"Перехватчик_Возврата_Из_Оконной_Процедуры::Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Перехватчиками::Window_Procedure_Return, Dll_С_Перехватчиками::Описатель, 0)");
 
 			return false;
 		}
@@ -132,7 +132,7 @@ namespace Перехватчик_Возврата_Из_Оконной_Процедуры
 		{
 			error_last();
 
-			error("Перехватчик_Возврата_Из_Оконной_Процедуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			error(L"Перехватчик_Возврата_Из_Оконной_Процедуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
 
 			return false;
 		}

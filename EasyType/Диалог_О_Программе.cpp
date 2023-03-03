@@ -74,7 +74,7 @@ namespace Диалог_О_Программе
 			{
 				error_last();
 
-				error("Диалог_О_Программе::Показать() - error in SetForegroundWindow()");
+				error(L"Диалог_О_Программе::Показать() - error in SetForegroundWindow()");
 			}
 		}
 		else
@@ -91,7 +91,7 @@ namespace Диалог_О_Программе
 			{
 				error_last();
 
-				error("Диалог_О_Программе::Показать() - error in CreateDialogParamW()");
+				error(L"Диалог_О_Программе::Показать() - error in CreateDialogParamW()");
 
 				return;
 			}

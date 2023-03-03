@@ -44,7 +44,7 @@ namespace Окно_Коммуникации
 			{
 				error_last();
 
-				error("Меню_В_Трее::Подготовить() - error in LoadMenuW(IDR_TRAYMENU)");
+				error(L"Окно_Коммуникации::Меню_В_Трее::Подготовить() - error in LoadMenuW(IDR_TRAYMENU)");
 
 				return false;
 			}
@@ -89,7 +89,7 @@ namespace Окно_Коммуникации
 					{
 						error_last();
 
-						error("Оконная_Процедура() - error in GetSubMenu()");
+						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetSubMenu()");
 
 						break;
 					}
@@ -103,7 +103,7 @@ namespace Окно_Коммуникации
 					{
 						error_last();
 
-						error("Оконная_Процедура() - error in GetCursorPos()");
+						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetCursorPos()");
 
 						break;
 					}
@@ -118,7 +118,7 @@ namespace Окно_Коммуникации
 					{
 						error_last();
 
-						error("Оконная_Процедура() - error in SetForegroundWindow()");
+						error(L"Окно_Коммуникации::Оконная_Процедура() - error in SetForegroundWindow()");
 					}
 
 
@@ -241,7 +241,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error("Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&Window_Class_Ex)");
+			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&Window_Class_Ex)");
 
 			return false;
 		}
@@ -268,7 +268,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error("Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
 
 			return false;
 		}
@@ -313,7 +313,7 @@ namespace Окно_Коммуникации
 			{
 				error_last();
 
-				error("Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
 			}
 
 			Window_Class_Atom = null;

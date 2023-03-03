@@ -95,7 +95,7 @@ namespace События_Windows
 		{
 			error_last();
 
-			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_FOREGROUND)");
+			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_FOREGROUND)");
 
 			return false;
 		}
@@ -118,7 +118,7 @@ namespace События_Windows
 		{
 			error_last();
 
-			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_OBJECT_FOCUS)");
+			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_OBJECT_FOCUS)");
 
 			return false;
 		}
@@ -141,7 +141,7 @@ namespace События_Windows
 		{
 			error_last();
 
-			error("События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)");
+			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)");
 
 			return false;
 		}
@@ -163,7 +163,7 @@ namespace События_Windows
 			{
 				error_last();
 
-				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Foreground)");
+				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Foreground)");
 			}
 
 
@@ -181,7 +181,7 @@ namespace События_Windows
 			{
 				error_last();
 
-				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(Object_Focus)");
+				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(Object_Focus)");
 			}
 
 
@@ -199,7 +199,7 @@ namespace События_Windows
 			{
 				error_last();
 
-				error("События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Minimize_End)");
+				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Minimize_End)");
 			}
 
 

@@ -124,7 +124,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error("Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
+			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
 
 			return false;
 		}
@@ -154,7 +154,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error("Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
 
 			return false;
 		}
@@ -186,7 +186,7 @@ namespace Окно_Коммуникации
 			{
 				error_last();
 
-				error("Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
 			}
 
 			Window_Class_Atom = null;

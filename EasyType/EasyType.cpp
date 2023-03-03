@@ -42,7 +42,7 @@ namespace EasyType
 		{
 			error_last();
 
-			error("EasyType::Инициализировать() - error in LoadIconW()");
+			error(L"EasyType::Инициализировать() - error in LoadIconW()");
 		}
 
 

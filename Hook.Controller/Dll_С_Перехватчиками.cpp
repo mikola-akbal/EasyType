@@ -63,7 +63,9 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error("Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress(Описатель, ", Keyboard_Procedure_Имя, ")");
+			error(L"Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress()");
+
+			error("Keyboard_Procedure Name = ", Keyboard_Procedure_Имя);
 
 			return false;
 		}
@@ -77,7 +79,9 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error("Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress(Описатель, ", Window_Procedure_Return_Имя, ")");
+			error(L"Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress()");
+
+			error("Window_Procedure_Return Name = ", Window_Procedure_Return_Имя);
 
 			return false;
 		}
@@ -105,7 +109,7 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error("Dll_С_Перехватчиками::Освободить() - error in FreeLibrary()");
+			error(L"Dll_С_Перехватчиками::Освободить() - error in FreeLibrary()");
 		}
 
 		Описатель = null;
