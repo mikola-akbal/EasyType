@@ -21,6 +21,34 @@
 
 
 
+/*	LRESULT - это знаковое целое переменной длины
+	На 64-битной платформе - это 64-битное целое
+	На 32-битной платформе - это 32-битное целое
+
+	----------------------------------------------
+
+	typedef LONG_PTR LRESULT;
+
+	#if defined(_WIN64)
+		typedef __int64 LONG_PTR; 
+	#else
+		typedef long LONG_PTR;
+	#endif
+
+*/
+
+
+
+
+#define LRESULT_УСПЕХ		((LRESULT)0x05738444)
+
+#define LRESULT_НЕУДАЧА		((LRESULT)0x0DD0F07B)
+
+#define LRESULT_НЕИЗВЕСТЕН	((LRESULT)0x0A7FD222)
+
+
+
+
 /// <summary>
 /// Посылается при получении сообщения WM_INPUTLANGCHANGE
 /// </summary>

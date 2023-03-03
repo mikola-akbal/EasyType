@@ -40,7 +40,17 @@ namespace Окно_Коммуникации
 			{
 				bool Результат = Перехватчики::Установить();
 
-				return Результат;
+
+
+
+				if (Результат == true)
+				{
+					return LRESULT_УСПЕХ;
+				}
+				else
+				{
+					return LRESULT_НЕУДАЧА;
+				}
 			}
 
 
@@ -50,7 +60,17 @@ namespace Окно_Коммуникации
 			{
 				bool Результат = Перехватчики::Убрать();
 
-				return Результат;
+
+
+
+				if (Результат == true)
+				{
+					return LRESULT_УСПЕХ;
+				}
+				else
+				{
+					return LRESULT_НЕУДАЧА;
+				}
 			}
 
 
