@@ -85,7 +85,7 @@ namespace EasyType
 
 
 
-	static proc WinMain(HINSTANCE hInstance)
+	static proc Главная_Функция(HINSTANCE hInstance)
 	{
 		EasyType::Описатель_Экземпляра = hInstance;
 
@@ -150,7 +150,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
 
-	EasyType::WinMain(hInstance);
+	EasyType::Главная_Функция(hInstance);
 
 
 

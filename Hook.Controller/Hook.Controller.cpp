@@ -54,7 +54,7 @@ namespace Контроллер_Перехватчиков
 
 
 
-	proc WinMain(HINSTANCE hInstance)
+	static proc Главная_Функция(HINSTANCE hInstance)
 	{
 		Описатель_Экземпляра = hInstance;
 
@@ -109,7 +109,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
 
-	Контроллер_Перехватчиков::WinMain(hInstance);
+	Контроллер_Перехватчиков::Главная_Функция(hInstance);
 
 
 
