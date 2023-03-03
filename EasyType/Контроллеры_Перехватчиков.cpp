@@ -21,13 +21,25 @@ namespace Контроллеры_Перехватчиков
 
 	bool Запустить()
 	{
-		if (Запущены) return true;
+		if (Запущены)
+		{
+			return true;
+		}
+
+
+
 
 		bool Результат = true;
 
-		if (!execute(L"Hook.Controller.64.exe")) { Результат = false; }
+		if (!execute(L"Hook.Controller.64.exe"))
+		{
+			Результат = false;
+		}
 
-		if (!execute(L"Hook.Controller.32.exe")) { Результат = false; }
+		if (!execute(L"Hook.Controller.32.exe"))
+		{
+			Результат = false;
+		}
 
 		Запущены = true;
 
@@ -47,47 +59,69 @@ namespace Контроллеры_Перехватчиков
 
 
 
-	static uint32 Deliver_Control_Message(generic * argument)
+	static uint32 Доставить_Отложенное_Сообщение(generic * Аргумент)
 	{
-		Отложенное_Сообщение * delayed_Message = (Отложенное_Сообщение *)argument;
+		Отложенное_Сообщение * отложенное_сообщение = (Отложенное_Сообщение *)Аргумент;
 
 		do {
 			uint64 Начало;
-			if (!milliseconds_since_unix_epoch(&Начало)) {
+
+			if (!milliseconds_since_unix_epoch(&Начало))
+			{
 				error("Deliver_Control_Message() - error in milliseconds_since_unix_epoch(Начало)");
 
 				break;
 			}
 
+
+
+
 			while(true) {
 				uint64 Сейчас;
-				if (!milliseconds_since_unix_epoch(&Сейчас)) {
+
+				if (!milliseconds_since_unix_epoch(&Сейчас))
+				{
 					error("Deliver_Control_Message() - error in milliseconds_since_unix_epoch(Сейчас)");
 
 					break;
 				}
 
+
+
+
 				uint64 Прошло = Сейчас - Начало;
 
-				if (Прошло > 5 * 1000) {
-					error(L"Deliver_Control_Message() - окно с классом \"", delayed_Message->Имя_Оконного_Класса, L"\" так и не появилось");
+				if (Прошло > 5 * 1000)
+				{
+					error(L"Deliver_Control_Message() - окно с классом \"", отложенное_сообщение->Имя_Оконного_Класса, L"\" так и не появилось");
 
 					break;
 				}
 
-				HWND Control_Window = FindWindowW(delayed_Message->Имя_Оконного_Класса, null);
+
+
+
+				HWND Control_Window = FindWindowW(отложенное_сообщение->Имя_Оконного_Класса, null);
+
 				if (!Control_Window) {
 					thread_sleep(50);
 
 					continue;
 				}
 
-				SendMessageW(Control_Window, delayed_Message->Сообщение, 0, 0);
+
+
+
+				SendMessageW(Control_Window, отложенное_сообщение->Сообщение, 0, 0);
+
 				break;
 			}
-		} while (0);
+		} while (false);
 
-		memory_free(delayed_Message);
+
+
+
+		memory_free(отложенное_сообщение);
 
 		return 0;
 	}
@@ -99,7 +133,8 @@ namespace Контроллеры_Перехватчиков
 	{
 		HWND Окно_Коммуникации = FindWindowW(Имя_Оконного_Класса, null);
 
-		if (!Окно_Коммуникации) {
+		if (!Окно_Коммуникации)
+		{
 			/* При запуске вызов этой функции происходит ДО ТОГО,
 			 * как Hook.Controller.32/64.exe успевают создать окна коммуникации
 			 *
@@ -108,24 +143,38 @@ namespace Контроллеры_Перехватчиков
 
 			Отложенное_Сообщение * отложенное_сообщение = (Отложенное_Сообщение *)memory_allocate(sizeof(Отложенное_Сообщение));
 
-			if (!отложенное_сообщение) {
+			if (!отложенное_сообщение)
+			{
 				error("Отправить_Сообщение_Контроллеру_Перехватчика() - error in memory_allocate()");
 
 				return false;
 			}
 
+
+
+
 			отложенное_сообщение->Имя_Оконного_Класса = Имя_Оконного_Класса;
 
 			отложенное_сообщение->Сообщение = Сообщение;
 
-			if (!thread_create(Deliver_Control_Message, отложенное_сообщение)) {
+
+
+
+			if (!thread_create(Доставить_Отложенное_Сообщение, отложенное_сообщение))
+			{
 				memory_free(отложенное_сообщение);
 
 				return false;
 			}
 
+
+
+
 			return true;
 		}
+
+
+
 
 		SendMessageW(Окно_Коммуникации, Сообщение, 0, 0);
 
