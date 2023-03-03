@@ -3,7 +3,7 @@
 #include "units\generic.h"
 #include "units\errors.h"
 
-#include "Обновление_Индикации.h"
+#include "Активация_Раскладки.h"
 
 
 
@@ -35,7 +35,12 @@ namespace События_Windows
 			DWORD dwmsEventTime
 		)
 		{
-			Обновить_Индикацию();
+			DWORD Id_Потока = GetWindowThreadProcessId(
+				hwnd,	// [in] HWND hWnd
+				null	// [out, optional] LPDWORD lpdwProcessId
+			);
+
+			Активация_Раскладки::Произошла(Id_Потока);
 		}
 	}
 
@@ -67,7 +72,12 @@ namespace События_Windows
 			DWORD dwmsEventTime
 		)
 		{
-			Обновить_Индикацию();
+			DWORD Id_Потока = GetWindowThreadProcessId(
+				hwnd,	// [in] HWND hWnd
+				null	// [out, optional] LPDWORD lpdwProcessId
+			);
+
+			Активация_Раскладки::Произошла(Id_Потока);
 		}
 	}
 
@@ -76,7 +86,8 @@ namespace События_Windows
 
 	bool Прослушивать()
 	{
-		System_Foreground::Описатель = SetWinEventHook(
+		System_Foreground::Описатель = SetWinEventHook
+		(
 			EVENT_SYSTEM_FOREGROUND,		// eventMin
 			EVENT_SYSTEM_FOREGROUND,		// eventMax
 			NULL,							// hmodWinEventProc
@@ -98,7 +109,8 @@ namespace События_Windows
 
 
 
-		Object_Focus::Описатель = SetWinEventHook(
+		Object_Focus::Описатель = SetWinEventHook
+		(
 			EVENT_OBJECT_FOCUS,			// eventMin
 			EVENT_OBJECT_FOCUS,			// eventMax
 			NULL,						// hmodWinEventProc
