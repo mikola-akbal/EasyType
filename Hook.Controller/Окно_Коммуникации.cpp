@@ -78,6 +78,8 @@ namespace Окно_Коммуникации
 
 			case WM_DESTROY:
 			{
+				Перехватчики::Убрать();
+
 				PostQuitMessage(0);
 
 				break;
