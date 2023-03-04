@@ -167,7 +167,7 @@
     <ClInclude Include="Окно_Переднего_Плана.h" />
     <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="units\mutex.h" />
-    <ClInclude Include="Активация_Раскладки.h" />
+    <ClInclude Include="Раскладка_Потока.h" />
     <ClInclude Include="Диалог_О_Программе.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
@@ -201,7 +201,7 @@
     <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />
-    <ClCompile Include="Активация_Раскладки.cpp" />
+    <ClCompile Include="Раскладка_Потока.cpp" />
     <ClCompile Include="Диалог_О_Программе.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />

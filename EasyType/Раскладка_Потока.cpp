@@ -10,7 +10,7 @@
 
 
 
-namespace Активация_Раскладки
+namespace Раскладка_Потока
 {
 	/// <summary>
 	/// 
@@ -21,7 +21,7 @@ namespace Активация_Раскладки
 
 
 	/// <summary>
-	/// Мьютекс для исполнения обработчика только одним потоком
+	/// Мьютекс для исполнения метода Обновить_Состояние_EasyType() только одним потоком
 	/// </summary>
 	static mutex_handle Мьютекс = null;
 
@@ -42,7 +42,7 @@ namespace Активация_Раскладки
 
 		if (Мьютекс == null)
 		{
-			error(L"Активация_Раскладки::Инициализировать() - error in mutex_create()");
+			error(L"Раскладка_Потока::Инициализировать() - error in mutex_create()");
 
 			return false;
 		}
@@ -70,7 +70,7 @@ namespace Активация_Раскладки
 
 		if (!mutex_close(Мьютекс))
 		{
-			error(L"Активация_Раскладки::Инициализировать() - error in mutex_close(Мьютекс)");
+			error(L"Раскладка_Потока::Инициализировать() - error in mutex_close(Мьютекс)");
 		}
 
 		Мьютекс = null;
@@ -90,7 +90,7 @@ namespace Активация_Раскладки
 
 
 	proc
-	Произошла(DWORD Id_Потока)
+	Обновить_Состояние_EasyType(DWORD Id_Потока)
 	{
 		bool Результат = mutex_acquire
 		(
@@ -100,7 +100,7 @@ namespace Активация_Раскладки
 
 		if (Результат == false)
 		{
-			error(L"Активация_Раскладки::Произошла() - mutex_acquire() возвратила false");
+			error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - mutex_acquire() возвратила false");
 
 			return;
 		}
@@ -126,7 +126,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в GetKeyboardLayout()");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в GetKeyboardLayout()");
 
 				break;
 			}
@@ -162,7 +162,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в OpenThread()");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в OpenThread()");
 
 				break;
 			}
@@ -179,7 +179,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в GetProcessIdOfThread()");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в GetProcessIdOfThread()");
 
 				break;
 			}
@@ -209,7 +209,7 @@ namespace Активация_Раскладки
 
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в OpenProcess()");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в OpenProcess()");
 
 				break;
 			}
@@ -226,7 +226,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в IsWow64Process()");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в IsWow64Process()");
 
 				break;
 			}
@@ -259,7 +259,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в CloseHandle(Описатель_Потока)");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в CloseHandle(Описатель_Потока)");
 			}
 		}
 
@@ -269,7 +269,7 @@ namespace Активация_Раскладки
 			{
 				error_last();
 
-				error(L"Активация_Раскладки::Произошла() - ошибка в CloseHandle(Описатель_Процесса)");
+				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в CloseHandle(Описатель_Процесса)");
 			}
 		}
 

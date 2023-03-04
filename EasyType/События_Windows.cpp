@@ -3,7 +3,7 @@
 #include "units\generic.h"
 #include "units\errors.h"
 
-#include "Активация_Раскладки.h"
+#include "Раскладка_Потока.h"
 
 
 
@@ -72,7 +72,7 @@ namespace События_Windows
 
 
 
-		Активация_Раскладки::Произошла(Id_Потока);
+		Раскладка_Потока::Обновить_Состояние_EasyType(Id_Потока);
 	}
 
 
