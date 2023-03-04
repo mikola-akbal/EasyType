@@ -164,6 +164,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="units\mutex.h" />
     <ClInclude Include="Активация_Раскладки.h" />
     <ClInclude Include="Диалог_О_Программе.h" />
@@ -195,6 +196,7 @@
     <ClInclude Include="units\exception.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="Активация_Раскладки.cpp" />

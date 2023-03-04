@@ -39,6 +39,9 @@
     <Filter Include="Иконка_Раскладки">
       <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Периодический_Опрос">
+      <UniqueIdentifier>{1efd4b66-39dd-4593-afbf-e6ecfe8d5b21}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -128,6 +131,9 @@
     <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="Периодический_Опрос.h">
+      <Filter>Периодический_Опрос</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -195,6 +201,9 @@
     </ClCompile>
     <ClCompile Include="units\mutex.cpp">
       <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="Периодический_Опрос.cpp">
+      <Filter>Периодический_Опрос</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
