@@ -42,6 +42,9 @@
     <Filter Include="Периодический_Опрос">
       <UniqueIdentifier>{1efd4b66-39dd-4593-afbf-e6ecfe8d5b21}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Окно_Переднего_Плана">
+      <UniqueIdentifier>{ca9247f3-8be8-46d8-b909-71a11928c0aa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -134,6 +137,9 @@
     <ClInclude Include="Периодический_Опрос.h">
       <Filter>Периодический_Опрос</Filter>
     </ClInclude>
+    <ClInclude Include="Окно_Переднего_Плана.h">
+      <Filter>Окно_Переднего_Плана</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -204,6 +210,9 @@
     </ClCompile>
     <ClCompile Include="Периодический_Опрос.cpp">
       <Filter>Периодический_Опрос</Filter>
+    </ClCompile>
+    <ClCompile Include="Окно_Переднего_Плана.cpp">
+      <Filter>Окно_Переднего_Плана</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

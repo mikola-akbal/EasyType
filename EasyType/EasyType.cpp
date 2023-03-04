@@ -7,6 +7,7 @@
 #include "Контроллеры_Перехватчиков.h"
 #include "Периодический_Опрос.h"
 #include "Активация_Раскладки.h"
+#include "Окно_Переднего_Плана.h"
 
 #include "units\errors.h"
 #include "units\executable.h"
@@ -82,40 +83,6 @@ namespace EasyType
 
 
 
-	static
-	proc
-	Первичное_Отображение_Иконки()
-	{
-		HWND Окно_Переднего_Плана = GetForegroundWindow();
-
-		/* The foreground window can be NULL in certain circumstances,
-		 * such as when a window is losing activation
-		*/
-		if (Окно_Переднего_Плана == null)
-		{
-			Иконка_В_Трее::Установить_Неизвестную();
-
-			return;
-		}
-
-
-
-
-		DWORD Id_Потока = GetWindowThreadProcessId
-		(
-			Окно_Переднего_Плана,	// [in] HWND hWnd
-			null					// [out, optional] LPDWORD lpdwProcessId
-		);
-
-
-
-
-		Активация_Раскладки::Произошла(Id_Потока);
-	}
-
-
-
-
 	static proc Главная_Функция(HINSTANCE hInstance)
 	{
 		EasyType::Описатель_Экземпляра = hInstance;
@@ -141,7 +108,7 @@ namespace EasyType
 
 			if (Периодический_Опрос::Запустить() == false) break;
 
-			Первичное_Отображение_Иконки();
+			Окно_Переднего_Плана::Обновить_Состояние_EasyType();
 
 
 

@@ -2,6 +2,8 @@
 #include "units\errors.h"
 #include "units\events.h"
 
+#include "Окно_Переднего_Плана.h"
+
 
 
 
@@ -51,7 +53,7 @@ namespace Периодический_Опрос
 
 
 
-				Обновить_Индикацию();
+				Окно_Переднего_Плана::Обновить_Состояние_EasyType();
 
 
 
@@ -88,7 +90,7 @@ namespace Периодический_Опрос
 	{
 		if (Запущен == true)
 		{
-			return;
+			return true;
 		}
 
 
