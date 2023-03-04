@@ -189,6 +189,19 @@ namespace Раскладка_Потока
 
 
 
+				/*
+
+					Возникает такая ошибка:
+
+					GetLastError() = 5
+					error_message = Access is denied.
+
+
+				*/
+
+
+
+
 				error_last();
 
 				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в OpenThread()");

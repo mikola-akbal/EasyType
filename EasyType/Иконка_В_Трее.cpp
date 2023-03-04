@@ -277,13 +277,21 @@ namespace Иконка_В_Трее
 
 
 
-		if (!Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data)) {
+		BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
 
-			/* Возникает такая ошибка:
-			 * 
-			 * GetLastError() = 2147500037
-			 * error_message = Unspecified error
-			 * Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)
+		if (Результат == FALSE)
+		{
+
+			/*
+
+				Возникает такая ошибка:
+
+				GetLastError() = 2147500037
+				error_message = Unspecified error
+
+				Окно коммуникации при этом существует - оно освобождается после иконки в трее.
+
+
 			*/
 
 			error_last();
