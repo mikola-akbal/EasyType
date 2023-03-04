@@ -283,7 +283,7 @@ namespace Иконка_В_Трее
 			 * 
 			 * GetLastError() = 2147500037
 			 * error_message = Unspecified error
-			 * Освободить_Иконку_В_Трее() - error in Shell_NotifyIconW(NIM_DELETE)
+			 * Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)
 			*/
 
 			error_last();
