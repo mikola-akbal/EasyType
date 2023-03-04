@@ -57,7 +57,7 @@ namespace EasyType
 
 	static proc Освободить()
 	{
-//		Периодический_Опрос_Остановить();
+		Периодический_Опрос::Остановить();
 
 		События_Windows::Остановить_Прослушивание();
 
@@ -125,21 +125,21 @@ namespace EasyType
 
 		do
 		{
-			if (!EasyType::Инициализировать()) break;
+			if (EasyType::Инициализировать() == false) break;
 
-			if (!unique_instance_in_logon_session_acquire()) break;
+			if (unique_instance_in_logon_session_acquire() == false) break;
 
-			if (!Окно_Коммуникации::Создать()) break;
+			if (Окно_Коммуникации::Создать() == false) break;
 
-			if (!Иконка_В_Трее::Создать()) break;
+			if (Иконка_В_Трее::Создать() == false) break;
 
-			if (!Активация_Раскладки::Инициализировать()) break;
+			if (Активация_Раскладки::Инициализировать() == false) break;
 
-			if (!Контроллеры_Перехватчиков::Запустить()) break;
+			if (Контроллеры_Перехватчиков::Запустить() == false) break;
 
-			if (!События_Windows::Прослушивать()) break;
+			if (События_Windows::Прослушивать() == false) break;
 
-//			if (!Периодический_Опрос_Запустить()) break;
+			if (Периодический_Опрос::Запустить() == false) break;
 
 			Первичное_Отображение_Иконки();
 

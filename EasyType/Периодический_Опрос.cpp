@@ -1,100 +1,187 @@
-//#include "units\threads.h"
-//#include "units\errors.h"
-//#include "units\events.h"
-//
-//
-//
-//
-//static event_handle Описатель_События = null;
-//
-//static thread_handle Описатель_Потока = null;
-//
-//static bool Выход = false;
-//
-//
-//
-//
-//static uint32 Процедура_Потока(generic * argument) {
-//	while (true) {
-//		if (Выход) {
-//			return 0;
-//		}
-//
-//		Обновить_Индикацию();
-//
-//		if (!event_wait(Описатель_События, 250)) {
-//			error("Периодический_Опрос.Процедура_Потока() - error in event_wait()");
-//
-//			thread_sleep(50);
-//		}
-//	}
-//}
-//
-//
-//
-//
-//bool Периодический_Опрос_Запустить() {
-//	if (!Описатель_События) {
-//		Описатель_События = event_create();
-//
-//		if (!Описатель_События) {
-//			return false;
-//		}
-//	}
-//
-//
-//
-//
-//	if (!Описатель_Потока) {
-//		Описатель_Потока = thread_create(Процедура_Потока);
-//
-//		if (!Описатель_Потока) {
-//			return false;
-//		}
-//	}
-//
-//
-//
-//
-//	Выход = false;
-//
-//
-//
-//
-//	return true;
-//}
-//
-//
-//
-//
-//proc Периодический_Опрос_Остановить() {
-//	Выход = true;
-//
-//	if (Описатель_События) {
-//		if (!event_set(Описатель_События)) {
-//			error("Периодический_Опрос_Остановить() - error in event_set()");
-//		}
-//	}
-//
-//	if (Описатель_Потока) {
-//		if (!thread_wait(Описатель_Потока)) {
-//			error("Периодический_Опрос_Остановить() - error in thread_wait()");
-//		}
-//	}
-//
-//	if (Описатель_Потока) {
-//		if (!thread_release(Описатель_Потока)) {
-//			error("Периодический_Опрос_Остановить() - error in thread_release()");
-//		}
-//
-//		Описатель_Потока = null;
-//	}
-//
-//	if (Описатель_События) {
-//		if (!event_close(Описатель_События)) {
-//			error("Периодический_Опрос_Остановить() - error in event_close()");
-//		}
-//
-//		Описатель_События = null;
-//	}
-//}
+#include "units\threads.h"
+#include "units\errors.h"
+#include "units\events.h"
+
+
+
+
+namespace Периодический_Опрос
+{
+	/// <summary>
+	/// Опрашивающий поток
+	/// </summary>
+	namespace Поток
+	{
+		/// <summary>
+		/// Описатель потока
+		/// </summary>
+		static thread_handle Описатель = null;
+
+
+
+
+		/// <summary>
+		/// Флаг выхода из потока
+		/// </summary>
+		static bool Флаг_Выхода = false;
+
+
+
+
+		/// <summary>
+		/// Событие выхода из потока
+		/// </summary>
+		static event_handle Событие_Выхода = null;
+
+
+
+
+		/// <summary>
+		/// Процедура потока
+		/// </summary>
+		static uint32 Процедура(generic *)
+		{
+			while (true)
+			{
+				if (Флаг_Выхода)
+				{
+					break;
+				}
+
+
+
+
+				Обновить_Индикацию();
+
+
+
+
+				// Итерация через каждые 100 мс.
+				// Должно хватить.
+				// Задержка во внедрении перехватчиков и в отображении флага
+				// будет не больше десятой доли секунды.
+
+				if (event_wait(Событие_Выхода, 100) == false)
+				{
+					error(L"Периодический_Опрос::Поток::Процедура() - error in event_wait()");
+
+					thread_sleep(25);
+				}
+			}
+
+
+
+
+			return 0;
+		}
+	}
+
+
+
+
+	static bool Запущен = false;
+
+
+
+
+	bool Запустить()
+	{
+		if (Запущен == true)
+		{
+			return;
+		}
+
+
+
+
+		Поток::Событие_Выхода = event_create();
+
+		if (Поток::Событие_Выхода == null)
+		{
+			error(L"Периодический_Опрос::Запустить() - error in event_create()");
+
+			return false;
+		}
+
+
+
+
+		Поток::Флаг_Выхода = false;
+
+
+
+
+		Поток::Описатель = thread_create(Поток::Процедура);
+
+		if (Поток::Описатель == null)
+		{
+			error(L"Периодический_Опрос::Запустить() - error in thread_create()");
+
+			return false;
+		}
+
+
+
+
+		Запущен = true;
+
+		return true;
+	}
+
+
+
+
+	proc Остановить()
+	{
+		if (Запущен == false)
+		{
+			return;
+		}
+
+
+
+
+		Поток::Флаг_Выхода = true;
+
+
+
+
+		if (event_set(Поток::Событие_Выхода) == false)
+		{
+			error(L"Периодический_Опрос::Остановить() - error in event_set()");
+		}
+
+
+
+
+		if (thread_wait(Поток::Описатель) == false)
+		{
+			error(L"Периодический_Опрос::Остановить() - error in thread_wait()");
+		}
+
+
+
+
+		if (thread_release(Поток::Описатель) == false)
+		{
+			error(L"Периодический_Опрос::Остановить() - error in thread_release()");
+		}
+
+		Поток::Описатель = null;
+
+
+
+
+		if (event_close(Поток::Событие_Выхода) == false)
+		{
+			error(L"Периодический_Опрос::Остановить() - error in event_close()");
+		}
+
+		Поток::Событие_Выхода = null;
+
+
+
+
+		Запущен = false;
+	}
+}
