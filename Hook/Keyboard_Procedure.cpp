@@ -8,26 +8,51 @@
 
 
 
+/// <remarks>
+/// Для этой процедуры желательна компактность,
+/// потому что исполняться она будет перед каждым вызовом GetMessage() во всех потоках
+/// </remarks>
 extern "C"
 __declspec(dllexport)
 LRESULT
 CALLBACK
-Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
-	if (code < 0) {
+Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
+{
+	// If code is less than zero, the hook procedure must return the value returned by CallNextHookEx
+	if (code < 0)
+	{
 		return CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
 
 
-	/* wParam = Virtual Key Code */
-	switch (wParam) {
+	// wParam - The virtual-key code of the key that generated the keystroke message
+
+	// lParam - The repeat count, scan code, extended-key flag, context code, previous key-state flag, and transition-state flag
+
+
+
+
+	/// <summary>
+	/// Нажатие клавиши - макрос формирует ненулевое значение.
+	/// Отпускание клавиши - макрос формирует нулевое значение.
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// Bit 31 - The transition state.
+	/// The value is 0 if the key is being pressed and 1 if it is being released.
+	/// </remarks>
+	#define Клавиша_Нажимается(L_Параметр) (!((L_Параметр) & 0x80000000))
+
+
+
+
+	switch (wParam)
+	{
 		case VK_PAUSE:
 		{
-			/* Bit 31 - The transition state
-			 * The value is 0 if the key is being pressed and 1 if it is being released
-			*/
-			if (!(lParam & 0x80000000))
+			if (Клавиша_Нажимается(lParam))
 			{
 				HKL Предыдущая_Раскладка = ActivateKeyboardLayout((HKL)HKL_NEXT, 0);
 
@@ -58,10 +83,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 		case VK_F8:
 		{
-			/* Bit 31 - The transition state
-			 * The value is 0 if the key is being pressed and 1 if it is being released
-			*/
-			if (!(lParam & 0x80000000))
+			if (Клавиша_Нажимается(lParam))
 			{
 				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.English_US, 0);
 
@@ -92,10 +114,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 		case VK_F9:
 		{
-			/* Bit 31 - The transition state
-			 * The value is 0 if the key is being pressed and 1 if it is being released
-			*/
-			if (!(lParam & 0x80000000))
+			if (Клавиша_Нажимается(lParam))
 			{
 				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Russian_RU, 0);
 
@@ -126,10 +145,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 
 		case VK_F6:
 		{
-			/* Bit 31 - The transition state
-			 * The value is 0 if the key is being pressed and 1 if it is being released
-			*/
-			if (!(lParam & 0x80000000))
+			if (Клавиша_Нажимается(lParam))
 			{
 				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Ukrainian_UA, 0);
 
