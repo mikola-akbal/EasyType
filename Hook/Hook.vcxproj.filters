@@ -23,6 +23,9 @@
     <Filter Include="Окно_EasyType">
       <UniqueIdentifier>{4547c378-4443-4ffa-a285-d00e7492e0c9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GetMessage_Procedure">
+      <UniqueIdentifier>{88a47415-26b8-4903-bfd6-24ffcbfa8b46}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -107,6 +110,9 @@
     </ClCompile>
     <ClCompile Include="Окно_EasyType.cpp">
       <Filter>Окно_EasyType</Filter>
+    </ClCompile>
+    <ClCompile Include="GetMessage_Procedure.cpp">
+      <Filter>GetMessage_Procedure</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

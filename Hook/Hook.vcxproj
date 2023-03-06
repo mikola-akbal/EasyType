@@ -188,6 +188,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="GetMessage_Procedure.cpp" />
     <ClCompile Include="Окно_EasyType.cpp" />
     <ClCompile Include="Клавиатура.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
