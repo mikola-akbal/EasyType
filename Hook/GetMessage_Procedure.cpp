@@ -86,6 +86,9 @@ GetMessage_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
 				// К return CallNextHookEx(NULL, code, wParam, lParam);
 				break;
 			}
@@ -111,6 +114,9 @@ GetMessage_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
 
 				// К return CallNextHookEx(NULL, code, wParam, lParam);
 				break;
@@ -138,6 +144,9 @@ GetMessage_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
 				// К return CallNextHookEx(NULL, code, wParam, lParam);
 				break;
 			}
@@ -163,6 +172,9 @@ GetMessage_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
 
 				// К return CallNextHookEx(NULL, code, wParam, lParam);
 				break;
