@@ -36,50 +36,8 @@ namespace Окно_Коммуникации
 	{
 		switch (Message)
 		{
-			case WM_УСТАНОВИТЬ_ХУКИ:
-			{
-				bool Результат = Хуки::Установить();
-
-
-
-
-				if (Результат == true)
-				{
-					return LRESULT_УСПЕХ;
-				}
-				else
-				{
-					return LRESULT_НЕУДАЧА;
-				}
-			}
-
-
-
-
-			case WM_УБРАТЬ_ХУКИ:
-			{
-				bool Результат = Хуки::Убрать();
-
-
-
-
-				if (Результат == true)
-				{
-					return LRESULT_УСПЕХ;
-				}
-				else
-				{
-					return LRESULT_НЕУДАЧА;
-				}
-			}
-
-
-
-
 			case WM_DESTROY:
 			{
-				Хуки::Убрать();
-
 				PostQuitMessage(0);
 
 				break;
@@ -174,7 +132,12 @@ namespace Окно_Коммуникации
 	{
 		if (Описатель)
 		{
-			DestroyWindow(Описатель);
+			if (!DestroyWindow(Описатель))
+			{
+				error_last();
+
+				error(L"Окно_Коммуникации::Закрыть() - error in DestroyWindow()");
+			}
 
 			Описатель = null;
 		}

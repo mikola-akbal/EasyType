@@ -63,13 +63,15 @@ namespace Хук_Контроллер
 
 		do
 		{
-			if (!Инициализировать()) break;
+			if (Инициализировать() == false) break;
 
-			if (!unique_instance_in_logon_session_acquire()) break;
+			if (unique_instance_in_logon_session_acquire() == false) break;
 
-			if (!Dll_С_Хуками::Загрузить()) break;
+			if (Dll_С_Хуками::Загрузить() == false) break;
 
-			if (!Окно_Коммуникации::Создать()) break;
+			if (Окно_Коммуникации::Создать() == false) break;
+
+			if (Хуки::Установить() == false) break;
 
 
 
