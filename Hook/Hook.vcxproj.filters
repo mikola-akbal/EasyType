@@ -11,9 +11,6 @@
     <Filter Include="units">
       <UniqueIdentifier>{b8a9cce0-651a-4ea5-b6bf-721002b89038}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Keyboard_Procedure">
-      <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Window_Procedure_Return">
       <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
     </Filter>
@@ -80,9 +77,6 @@
     </ClCompile>
     <ClCompile Include="Клавиатура.cpp">
       <Filter>Клавиатура</Filter>
-    </ClCompile>
-    <ClCompile Include="Keyboard_Procedure.cpp">
-      <Filter>Keyboard_Procedure</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>
