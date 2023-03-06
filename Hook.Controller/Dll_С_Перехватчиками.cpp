@@ -10,13 +10,13 @@ namespace Dll_С_Перехватчиками
 	#if defined(_WIN64)
 		#define Имя_Файла (L"Hook.64.dll")
 
-		#define Keyboard_Procedure_Имя ("Keyboard_Procedure")
+		#define GetMessage_Procedure_Имя ("GetMessage_Procedure")
 
 		#define Window_Procedure_Return_Имя ("Window_Procedure_Return")
 	#else
 		#define Имя_Файла (L"Hook.32.dll")
 
-		#define Keyboard_Procedure_Имя ("_Keyboard_Procedure@12")
+		#define GetMessage_Procedure_Имя ("_GetMessage_Procedure@12")
 
 		#define Window_Procedure_Return_Имя ("_Window_Procedure_Return@12")
 	#endif
@@ -26,7 +26,7 @@ namespace Dll_С_Перехватчиками
 
 	HMODULE Описатель = null;
 
-	HOOKPROC Keyboard_Procedure = null;
+	HOOKPROC GetMessage_Procedure = null;
 
 	HOOKPROC Window_Procedure_Return = null;
 
@@ -57,15 +57,15 @@ namespace Dll_С_Перехватчиками
 
 
 
-		Keyboard_Procedure = (HOOKPROC)GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+		GetMessage_Procedure = (HOOKPROC)GetProcAddress(Описатель, GetMessage_Procedure_Имя);
 
-		if (Keyboard_Procedure == null)
+		if (GetMessage_Procedure == null)
 		{
 			error_last();
 
 			error(L"Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress()");
 
-			error("Keyboard_Procedure Name = ", Keyboard_Procedure_Имя);
+			error("GetMessage_Procedure Name = ", GetMessage_Procedure_Имя);
 
 			return false;
 		}

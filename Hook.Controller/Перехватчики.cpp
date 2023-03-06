@@ -8,9 +8,9 @@
 
 
 /// <summary>
-/// Перехватчик клавиатуры
+/// Перехватчик GetMessage()
 /// </summary>
-namespace Перехватчик_Клавиатуры
+namespace Перехватчик_GetMessage
 {
 	static HHOOK Описатель = null;
 
@@ -27,13 +27,13 @@ namespace Перехватчик_Клавиатуры
 
 
 
-		Описатель = SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0);
+		Описатель = SetWindowsHookExW(WH_GETMESSAGE, Dll_С_Перехватчиками::GetMessage_Procedure, Dll_С_Перехватчиками::Описатель, 0);
 
 		if (Описатель == null)
 		{
 			error_last();
 
-			error(L"Перехватчик_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Перехватчиками::Keyboard_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
+			error(L"Перехватчик_GetMessage::Установить() - error in SetWindowsHookExW(WH_GETMESSAGE, Dll_С_Перехватчиками::GetMessage_Procedure, Dll_С_Перехватчиками::Описатель, 0)");
 
 			return false;
 		}
@@ -61,7 +61,7 @@ namespace Перехватчик_Клавиатуры
 		{
 			error_last();
 
-			error(L"Перехватчик_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			error(L"Перехватчик_GetMessage::Убрать() - error in UnhookWindowsHookEx(Описатель)");
 
 			return false;
 		}
@@ -158,7 +158,7 @@ namespace Перехватчики
 
 
 
-		if (Перехватчик_Клавиатуры::Установить() == false)
+		if (Перехватчик_GetMessage::Установить() == false)
 		{
 			Результат = false;
 		}
@@ -184,7 +184,7 @@ namespace Перехватчики
 
 
 
-		if (Перехватчик_Клавиатуры::Убрать() == false)
+		if (Перехватчик_GetMessage::Убрать() == false)
 		{
 			Результат = false;
 		}

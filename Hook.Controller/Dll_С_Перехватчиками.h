@@ -35,9 +35,9 @@ namespace Dll_С_Перехватчиками
 
 
 	/// <summary>
-	/// Указатель на Keyboard_Procedure()
+	/// Указатель на GetMessage_Procedure()
 	/// </summary>
-	extern HOOKPROC Keyboard_Procedure;
+	extern HOOKPROC GetMessage_Procedure;
 
 
 
