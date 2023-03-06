@@ -172,7 +172,7 @@
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Контроллеры_Перехватчиков.h" />
+    <ClInclude Include="Хук_Контроллеры.h" />
     <ClInclude Include="Иконка_Раскладки.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="Resource.h" />
@@ -205,7 +205,7 @@
     <ClCompile Include="Диалог_О_Программе.cpp" />
     <ClCompile Include="EasyType.cpp" />
     <ClCompile Include="События_Windows.cpp" />
-    <ClCompile Include="Контроллеры_Перехватчиков.cpp" />
+    <ClCompile Include="Хук_Контроллеры.cpp" />
     <ClCompile Include="Иконка_Раскладки.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="units\critical.sections.cpp" />

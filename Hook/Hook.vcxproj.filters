@@ -1,10 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Файлы заголовков">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
     <Filter Include="dllmain">
       <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
     </Filter>
@@ -23,10 +19,14 @@
     <Filter Include="GetMessage_Procedure">
       <UniqueIdentifier>{88a47415-26b8-4903-bfd6-24ffcbfa8b46}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Заголовки">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>Заголовки</Filter>
     </ClInclude>
     <ClInclude Include="Клавиатура.h">
       <Filter>Клавиатура</Filter>

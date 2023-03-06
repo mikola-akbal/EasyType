@@ -1,7 +1,7 @@
 #include "framework.h"
 
 #include "Hook.Controller.h"
-#include "Перехватчики.h"
+#include "Хуки.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -14,9 +14,9 @@
 namespace Окно_Коммуникации
 {
 	#if defined(_WIN64)
-		#define Имя_Оконного_Класса Контроллер_Перехватчика_64_Имя_Оконного_Класса
+		#define Имя_Оконного_Класса Хук_Контроллер_64_Имя_Оконного_Класса
 	#else
-		#define Имя_Оконного_Класса Контроллер_Перехватчика_32_Имя_Оконного_Класса
+		#define Имя_Оконного_Класса Хук_Контроллер_32_Имя_Оконного_Класса
 	#endif
 
 
@@ -36,9 +36,9 @@ namespace Окно_Коммуникации
 	{
 		switch (Message)
 		{
-			case WM_УСТАНОВИТЬ_ПЕРЕХВАТЧИКИ:
+			case WM_УСТАНОВИТЬ_ХУКИ:
 			{
-				bool Результат = Перехватчики::Установить();
+				bool Результат = Хуки::Установить();
 
 
 
@@ -56,9 +56,9 @@ namespace Окно_Коммуникации
 
 
 
-			case WM_УБРАТЬ_ПЕРЕХВАТЧИКИ:
+			case WM_УБРАТЬ_ХУКИ:
 			{
-				bool Результат = Перехватчики::Убрать();
+				bool Результат = Хуки::Убрать();
 
 
 
@@ -78,7 +78,7 @@ namespace Окно_Коммуникации
 
 			case WM_DESTROY:
 			{
-				Перехватчики::Убрать();
+				Хуки::Убрать();
 
 				PostQuitMessage(0);
 
@@ -113,7 +113,7 @@ namespace Окно_Коммуникации
 
 		WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
 		WindowClassEx.lpfnWndProc = Оконная_Процедура;
-		WindowClassEx.hInstance = Контроллер_Перехватчиков::Описатель_Экземпляра;
+		WindowClassEx.hInstance = Хук_Контроллер::Описатель_Экземпляра;
 		WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 		WindowClassEx.lpszClassName = Имя_Оконного_Класса;
 
@@ -150,7 +150,7 @@ namespace Окно_Коммуникации
 
 
 
-		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Контроллер_Перехватчиков::Описатель_Экземпляра, nullptr);
+		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Хук_Контроллер::Описатель_Экземпляра, nullptr);
 
 		if (!Описатель)
 		{
@@ -184,7 +184,7 @@ namespace Окно_Коммуникации
 
 		if (Window_Class_Atom)
 		{
-			if (!UnregisterClassW(Имя_Оконного_Класса, Контроллер_Перехватчиков::Описатель_Экземпляра))
+			if (!UnregisterClassW(Имя_Оконного_Класса, Хук_Контроллер::Описатель_Экземпляра))
 			{
 				error_last();
 

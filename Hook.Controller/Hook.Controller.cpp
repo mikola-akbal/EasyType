@@ -1,8 +1,8 @@
 ﻿#include "framework.h"
 #include "Hook.Controller.h"
 #include "Окно_Коммуникации.h"
-#include "Dll_С_Перехватчиками.h"
-#include "Перехватчики.h"
+#include "Dll_С_Хуками.h"
+#include "Хуки.h"
 
 #include "units\errors.h"
 #include "units\executable.h"
@@ -13,7 +13,7 @@
 
 
 
-namespace Контроллер_Перехватчиков
+namespace Хук_Контроллер
 {
 	HINSTANCE Описатель_Экземпляра = null;
 
@@ -39,9 +39,9 @@ namespace Контроллер_Перехватчиков
 	{
 		Окно_Коммуникации::Закрыть();
 
-		Перехватчики::Убрать();
+		Хуки::Убрать();
 
-		Dll_С_Перехватчиками::Освободить();
+		Dll_С_Хуками::Освободить();
 
 
 
@@ -67,7 +67,7 @@ namespace Контроллер_Перехватчиков
 
 			if (!unique_instance_in_logon_session_acquire()) break;
 
-			if (!Dll_С_Перехватчиками::Загрузить()) break;
+			if (!Dll_С_Хуками::Загрузить()) break;
 
 			if (!Окно_Коммуникации::Создать()) break;
 
@@ -109,7 +109,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
 
-	Контроллер_Перехватчиков::Главная_Функция(hInstance);
+	Хук_Контроллер::Главная_Функция(hInstance);
 
 
 

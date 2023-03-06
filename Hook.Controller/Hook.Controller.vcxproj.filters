@@ -1,39 +1,39 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Файлы заголовков">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Файлы ресурсов">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
     <Filter Include="units">
       <UniqueIdentifier>{eec4fe20-e6b3-4037-a8fc-822ff54049a0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Hook.Controller">
       <UniqueIdentifier>{b662c49f-4b84-4437-926c-1bfa4919778a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Перехватчики">
-      <UniqueIdentifier>{2dd5d60f-8009-472d-9ee5-7d6153d503f1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Окно_Коммуникации">
       <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Dll_С_Перехватчиками">
+    <Filter Include="Хуки">
+      <UniqueIdentifier>{2dd5d60f-8009-472d-9ee5-7d6153d503f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Ресурсы">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Заголовки">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Dll_С_Хуками">
       <UniqueIdentifier>{61b47749-143a-4810-b1b8-5b5ee07b2295}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>Заголовки</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>Заголовки</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>Заголовки</Filter>
     </ClInclude>
     <ClInclude Include="Hook.Controller.h">
       <Filter>Hook.Controller</Filter>
@@ -41,11 +41,11 @@
     <ClInclude Include="Окно_Коммуникации.h">
       <Filter>Окно_Коммуникации</Filter>
     </ClInclude>
-    <ClInclude Include="Dll_С_Перехватчиками.h">
-      <Filter>Dll_С_Перехватчиками</Filter>
+    <ClInclude Include="Dll_С_Хуками.h">
+      <Filter>Dll_С_Хуками</Filter>
     </ClInclude>
-    <ClInclude Include="Перехватчики.h">
-      <Filter>Перехватчики</Filter>
+    <ClInclude Include="Хуки.h">
+      <Filter>Хуки</Filter>
     </ClInclude>
     <ClInclude Include="units\errors.h">
       <Filter>units</Filter>
@@ -97,11 +97,11 @@
     <ClCompile Include="Окно_Коммуникации.cpp">
       <Filter>Окно_Коммуникации</Filter>
     </ClCompile>
-    <ClCompile Include="Dll_С_Перехватчиками.cpp">
-      <Filter>Dll_С_Перехватчиками</Filter>
+    <ClCompile Include="Dll_С_Хуками.cpp">
+      <Filter>Dll_С_Хуками</Filter>
     </ClCompile>
-    <ClCompile Include="Перехватчики.cpp">
-      <Filter>Перехватчики</Filter>
+    <ClCompile Include="Хуки.cpp">
+      <Filter>Хуки</Filter>
     </ClCompile>
     <ClCompile Include="units\errors.cpp">
       <Filter>units</Filter>
@@ -136,15 +136,15 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Ресурсы</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Hook.Controller.32.ico">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Ресурсы</Filter>
     </Image>
     <Image Include="Hook.Controller.64.ico">
-      <Filter>Файлы ресурсов</Filter>
+      <Filter>Ресурсы</Filter>
     </Image>
   </ItemGroup>
 </Project>
