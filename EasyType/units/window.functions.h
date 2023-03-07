@@ -61,4 +61,6 @@ proc window_enable(HWND window, const bool state);
 
 proc edit_set_text_limit(HWND edit, const uint32 limit);
 
+bool dialog_item_set_text(HWND dialog, int id, const wchar_t * string);
+
 proc debug_window_message(uint64 WindowHandle, uint64 Message, uint64 wParam, uint64 lParam);

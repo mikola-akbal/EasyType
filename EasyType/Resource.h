@@ -26,6 +26,7 @@
 #define IDI_ROMANIA                     149
 #define IDI_SLOVAKIA                    150
 #define IDI_SWEDEN                      151
+#define IDC_ABOUT_TEXT                  1001
 #define ID_MENU_ITEM_ABOUT              32772
 #define IDC_STATIC                      -1
 
@@ -34,9 +35,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        152
+#define _APS_NEXT_RESOURCE_VALUE        153
 #define _APS_NEXT_COMMAND_VALUE         32775
-#define _APS_NEXT_CONTROL_VALUE         1001
+#define _APS_NEXT_CONTROL_VALUE         1002
 #define _APS_NEXT_SYMED_VALUE           110
 #endif
 #endif

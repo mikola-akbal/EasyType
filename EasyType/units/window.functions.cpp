@@ -720,7 +720,8 @@ window_get_text(HWND window, wchar_t * buffer, const uint buffer_length){
 
 
 bool
-window_set_text(HWND window, const wchar_t * string){
+window_set_text(HWND window, const wchar_t * string)
+{
 	LRESULT result = SendMessageW(window, WM_SETTEXT, 0, (LPARAM)string);
 	if(result == TRUE) return true;
 
@@ -732,7 +733,8 @@ window_set_text(HWND window, const wchar_t * string){
 
 
 proc
-window_enable(HWND window, const bool state){
+window_enable(HWND window, const bool state)
+{
 	EnableWindow(window, state);
 }
 
@@ -740,8 +742,35 @@ window_enable(HWND window, const bool state){
 
 
 proc
-edit_set_text_limit(HWND edit, const uint32 limit){
+edit_set_text_limit(HWND edit, const uint32 limit)
+{
 	SendMessageW(edit, EM_SETLIMITTEXT, (WPARAM)limit, 0);
+}
+
+
+
+
+bool
+dialog_item_set_text(HWND dialog, int id, const wchar_t * string)
+{
+	BOOL Результат = SetDlgItemTextW
+	(
+		dialog,		// [in] HWND   hDlg,
+		id,			// [in] int    nIDDlgItem,
+		string		// [in] LPCSTR lpString
+	);
+
+	if (Результат)
+	{
+		return true;
+	}
+
+
+
+
+	error("dialog_item_set_text() - error in SetDlgItemTextW()");
+
+	return false;
 }
 
 

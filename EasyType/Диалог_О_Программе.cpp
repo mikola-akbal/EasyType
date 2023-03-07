@@ -1,4 +1,4 @@
-#include "framework.h"
+п»ї#include "framework.h"
 #include "EasyType.h"
 
 #include "units\generic.h"
@@ -8,9 +8,23 @@
 
 
 
-namespace Диалог_О_Программе
+namespace Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ
 {
-	static HWND Описатель = null;
+	static HWND РћРїРёСЃР°С‚РµР»СЊ = null;
+
+
+
+
+	static const wchar_t * Р—Р°РіРѕР»РѕРІРѕРє = L"Рћ РїСЂРѕРіСЂР°РјРјРµ EasyType";
+
+
+
+
+	static const wchar_t * РўРµРєСЃС‚_Рћ_РџСЂРѕРіСЂР°РјРјРµ =
+L"\
+EasyType, Р’РµСЂСЃРёСЏ 4.0\r\n\
+Mikola AkbalМ† В© 2023\r\n\r\n\
+";
 
 
 
@@ -18,7 +32,7 @@ namespace Диалог_О_Программе
 	static
 	INT_PTR
 	__stdcall
-	Оконная_Процедура_Диалога(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam)
+	РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°_Р”РёР°Р»РѕРіР°(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam)
 	{
 		UNREFERENCED_PARAMETER(lParam);
 
@@ -26,13 +40,17 @@ namespace Диалог_О_Программе
 		{
 			case WM_INITDIALOG:
 			{
-				Диалог_О_Программе::Описатель = hDlg;
+				Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ = hDlg;
 
-				window_set_standard_font(Диалог_О_Программе::Описатель);
+				SendMessageW(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ, WM_SETICON, ICON_BIG, (LPARAM)EasyType::РРєРѕРЅРєР°_РџСЂРёР»РѕР¶РµРЅРёСЏ);
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (LPARAM)EasyType::Иконка_Приложения);
+				SendMessageW(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ, WM_SETICON, ICON_SMALL, (LPARAM)EasyType::РРєРѕРЅРєР°_РџСЂРёР»РѕР¶РµРЅРёСЏ);
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (LPARAM)EasyType::Иконка_Приложения);
+				window_set_standard_font(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ);
+
+				window_set_text(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ, Р—Р°РіРѕР»РѕРІРѕРє);
+
+				dialog_item_set_text(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ, IDC_ABOUT_TEXT, РўРµРєСЃС‚_Рћ_РџСЂРѕРіСЂР°РјРјРµ);
 
 				return (INT_PTR)TRUE;
 			}
@@ -46,9 +64,9 @@ namespace Диалог_О_Программе
 
 				if (Command == IDOK || Command == IDCANCEL)
 				{
-					EndDialog(Диалог_О_Программе::Описатель, Command);
+					EndDialog(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ, Command);
 
-					Диалог_О_Программе::Описатель = null;
+					Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ = null;
 
 					return (INT_PTR)TRUE;
 				}
@@ -66,32 +84,33 @@ namespace Диалог_О_Программе
 
 
 
-	proc Показать()
+	proc РџРѕРєР°Р·Р°С‚СЊ()
 	{
-		if (Диалог_О_Программе::Описатель)
+		if (Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ)
 		{
-			if (!SetForegroundWindow(Диалог_О_Программе::Описатель))
+			if (!SetForegroundWindow(Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РћРїРёСЃР°С‚РµР»СЊ))
 			{
 				error_last();
 
-				error(L"Диалог_О_Программе::Показать() - error in SetForegroundWindow()");
+				error(L"Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РџРѕРєР°Р·Р°С‚СЊ() - error in SetForegroundWindow()");
 			}
 		}
 		else
 		{
-			HWND описатель_диалога = CreateDialogParamW(
-				EasyType::Описатель_Экземпляра,
+			HWND РѕРїРёСЃР°С‚РµР»СЊ_РґРёР°Р»РѕРіР° = CreateDialogParamW
+			(
+				EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°,
 				MAKEINTRESOURCE(IDD_ABOUT),
 				null,
-				Оконная_Процедура_Диалога,
+				РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°_Р”РёР°Р»РѕРіР°,
 				0
 			);
 
-			if (!описатель_диалога)
+			if (РѕРїРёСЃР°С‚РµР»СЊ_РґРёР°Р»РѕРіР° == null)
 			{
 				error_last();
 
-				error(L"Диалог_О_Программе::Показать() - error in CreateDialogParamW()");
+				error(L"Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РџРѕРєР°Р·Р°С‚СЊ() - error in CreateDialogParamW()");
 
 				return;
 			}
@@ -99,7 +118,7 @@ namespace Диалог_О_Программе
 
 
 
-			ShowWindow(описатель_диалога, SW_SHOWNORMAL);
+			ShowWindow(РѕРїРёСЃР°С‚РµР»СЊ_РґРёР°Р»РѕРіР°, SW_SHOWNORMAL);
 		}
 	}
 }
