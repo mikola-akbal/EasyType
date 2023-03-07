@@ -165,6 +165,7 @@ namespace Окно_Коммуникации
 					case IDCLOSE:
 					{
 						SendMessageW(hWnd, WM_CLOSE, 0, 0);
+
 						break;
 					}
 
@@ -174,6 +175,7 @@ namespace Окно_Коммуникации
 					case ID_MENU_ITEM_ABOUT:
 					{
 						Диалог_О_Программе::Показать();
+
 						break;
 					}
 

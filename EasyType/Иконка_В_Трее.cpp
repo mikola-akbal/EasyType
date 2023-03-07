@@ -289,14 +289,24 @@ namespace Иконка_В_Трее
 				GetLastError() = 2147500037
 				error_message = Unspecified error
 
-				Окно коммуникации при этом существует - оно освобождается после иконки в трее.
+				Это, видимо, из-за того, что клик по пункту меню "Закрыть" отправляет WM_CLOSE,
+				и к моменту вызова этой функции окно уже бывает закрытым.
 
 
 			*/
 
-			error_last();
+			DWORD Последняя_Ошибка = GetLastError();
 
-			error(L"Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)");
+			if (Последняя_Ошибка == 2147500037)
+			{
+				// Не регистрируем
+			}
+			else
+			{
+				error_last();
+
+				error(L"Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)");
+			}
 		}
 
 
