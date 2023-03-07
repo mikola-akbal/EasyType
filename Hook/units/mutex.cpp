@@ -1,0 +1,163 @@
+﻿#include "mutex.h"
+
+#include "generic.h"
+#include "errors.h"
+
+namespace Windows {
+	#include "targetver.h"
+	#include <windows.h>
+}
+
+
+
+
+mutex_handle
+mutex_create(bool initial_owner)
+{
+	Windows::HANDLE Мьютекс = Windows::CreateMutexW(
+		null,			// [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes
+		initial_owner,	// [in]           BOOL                  bInitialOwner
+		null			// [in, optional] LPCWSTR               lpName
+	);
+
+	if (Мьютекс == null)
+	{
+		error_last();
+
+		error(L"mutex_create() - error in CreateMutexW()");
+
+		return null;
+	}
+
+
+
+
+	return Мьютекс;
+}
+
+
+
+
+bool
+mutex_close(mutex_handle mutex)
+{
+	if (mutex == null)
+	{
+		return true;
+	}
+
+
+
+
+	Windows::BOOL Результат = Windows::CloseHandle(mutex);
+
+	if (Результат)
+	{
+		return true;
+	}
+
+
+
+
+	error_last();
+
+	error("mutex_close() - error in Windows::CloseHandle()");
+
+	return false;
+}
+
+
+
+
+/*	The same with WAIT_OBJECT_0 that can not be used because of type DWORD inside macro.
+	WinBase.h: #define WAIT_OBJECT_0 ((STATUS_WAIT_0 ) + 0 )
+	WinNT.h: #define STATUS_WAIT_0 ((DWORD)0x00000000L)
+*/
+#define wait_object_0 (0)
+
+
+
+
+/*	WinBase.h: #define WAIT_ABANDONED ((STATUS_ABANDONED_WAIT_0 ) + 0 )
+
+	0x00000080
+	STATUS_ABANDONED_WAIT_0
+*/
+#define wait_abandoned (0x00000080)
+
+
+
+
+/*	WinBase.h: #define WAIT_FAILED ((DWORD)0xFFFFFFFF)
+*/
+#define wait_failed (0xFFFFFFFF)
+
+
+
+
+bool
+mutex_acquire(mutex_handle mutex, const uint32 timeout)
+{
+	Windows::DWORD Результат = Windows::WaitForSingleObject(
+		mutex,	// [in] HANDLE hHandle
+		timeout	// [in] DWORD  dwMilliseconds
+	);
+
+	if (Результат == wait_object_0)
+	{
+		return true;
+	}
+
+	if (Результат == WAIT_TIMEOUT)
+	{
+		return false;
+	}
+
+	if (Результат == wait_abandoned)
+	{
+		error(L"mutex_acquire() - WaitForSingleObject() возвратила WAIT_ABANDONED");
+
+		return false;
+	}
+
+	if (Результат == wait_failed)
+	{
+		error_last();
+
+		error(L"mutex_acquire() - WaitForSingleObject() возвратила WAIT_FAILED");
+
+		return false;
+	}
+
+
+
+
+	error_uint64(L"mutex_acquire() - WaitForSingleObject() возвратила что-то незнакомое. Результат = ", Результат);
+
+	return false;
+}
+
+
+
+
+bool
+mutex_release(mutex_handle mutex)
+{
+	Windows::BOOL Результат = Windows::ReleaseMutex(
+		mutex	// [in] HANDLE hMutex
+	);
+
+	if (Результат)
+	{
+		return true;
+	}
+
+
+
+
+	error_last();
+
+	error(L"mutex_release() - ReleaseMutex() возвратила FALSE");
+
+	return false;
+}

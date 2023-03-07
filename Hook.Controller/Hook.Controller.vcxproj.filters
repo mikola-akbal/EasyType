@@ -77,9 +77,6 @@
     <ClInclude Include="units\time.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\critical.sections.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\sha256.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -87,6 +84,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\unique.instance.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -124,13 +124,13 @@
     <ClCompile Include="units\time.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\critical.sections.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="units\sha256.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\unique.instance.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutex.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

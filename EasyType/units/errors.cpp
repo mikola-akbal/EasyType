@@ -7,7 +7,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 
-namespace Windows {
+namespace Windows
+{
 	#include "targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
@@ -23,7 +24,7 @@ namespace Windows {
 #include "time.h"
 #include "strings.h"
 #include "files.h"
-#include "critical.sections.h"
+#include "mutex.h"
 #include "executable.h"
 #include "threads.h"
 #include "errors.h"
@@ -31,29 +32,26 @@ namespace Windows {
 
 
 
+/// <summary>
+/// Мьютекс для записи в файл только одним потоком
+/// </summary>
 static
-critical_section_body
-Критическая_Секция;
-
-
-
-
-static
-bool
-Инициализировано = false;
+mutex_handle
+Мьютекс = null;
 
 
 
 
 bool
-execution_of_error = false;
+executing_of_error = false;
 
 
 
 
 /// <summary>
-/// Максимальная длина файла ошибки
+/// Максимальная длина файла ошибки в байтах
 /// </summary>
+static
 const
 uint64
 Максимальная_Длина = 1024 * 1024;
@@ -61,54 +59,74 @@ uint64
 
 
 
-proc
-errors_initialize(){
-	if(Инициализировано) return;
-
-	critical_section_initialize(&Критическая_Секция);
-	Инициализировано = true;
-}
-
-
-
-
-proc
-errors_release(){
-	if(!Инициализировано) return;
-
-	critical_section_release(&Критическая_Секция);
-	Инициализировано = false;
-}
-
-
-
-
 static
 proc
-error(const symbol_encoding encoding, const uint32 count, ...){
-	if(Инициализировано) critical_section_lock(&Критическая_Секция);
+error(const symbol_encoding encoding, const uint32 count, ...)
+{
+	if (Мьютекс == null)
+	{
+		Мьютекс = mutex_create();
+	}
 
-	execution_of_error = true;
+
+
+
+	// Держим указатель на мьютекс в локальной переменной -
+	// на случай параллельного исполнения error() при первых вызовах
+	mutex_handle Локальный_Мьютекс = Мьютекс;
+
+
+
+
+	if (Локальный_Мьютекс != null)
+	{
+		if (mutex_acquire(Локальный_Мьютекс) == false)
+		{
+			return;
+		}
+	}
+
+
+
+
+	executing_of_error = true;
+
+
+
 
 	va_list Строки;
+
 	va_start(Строки, count);
+
+
+
 
 	file_handle Описатель_Файла = null;
 
 
 
 
-	do {
+	do
+	{
+		executable * Исполнимый_Файл = executable_get();
+
+
+
+
 		const uint32 Длина_Буфера_Имени_Файла = 4 * 1024;
 
 		wchar_t Имя_Файла[Длина_Буфера_Имени_Файла];
 
+
+
+
 		Имя_Файла[0] = 0;
 
-		if (executable) {
-			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, executable->folder)) break;
+		if (Исполнимый_Файл != null)
+		{
+			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, Исполнимый_Файл->folder)) break;
 
-			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, executable->name_without_extension)) break;
+			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, Исполнимый_Файл->name_without_extension)) break;
 
 			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, L".")) break;
 		}
@@ -244,11 +262,23 @@ error(const symbol_encoding encoding, const uint32 count, ...){
 
 	file_close(Описатель_Файла);
 
+
+
+
 	va_end(Строки);
 
-	execution_of_error = false;
 
-	if(Инициализировано) critical_section_unlock(&Критическая_Секция);
+
+
+	executing_of_error = false;
+
+
+
+
+	if (Локальный_Мьютекс != null)
+	{
+		mutex_release(Локальный_Мьютекс);
+	}
 }
 
 

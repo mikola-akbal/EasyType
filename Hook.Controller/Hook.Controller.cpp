@@ -1,12 +1,9 @@
 ﻿#include "framework.h"
+
 #include "Hook.Controller.h"
 #include "Окно_Коммуникации.h"
 #include "Dll_С_Хуками.h"
 #include "Хуки.h"
-
-#include "units\errors.h"
-#include "units\executable.h"
-#include "units\strings.h"
 
 #include "units\unique.instance.h"
 
@@ -20,40 +17,6 @@ namespace Хук_Контроллер
 
 
 
-	static bool Инициализировать()
-	{
-		errors_initialize();
-
-		if (!executable_initialize()) return false;
-
-
-
-
-		return true;
-	}
-
-
-
-
-	static proc Освободить()
-	{
-		Окно_Коммуникации::Закрыть();
-
-		Хуки::Убрать();
-
-		Dll_С_Хуками::Освободить();
-
-
-
-
-		executable_release();
-
-		errors_release();
-	}
-
-
-
-
 	static proc Главная_Функция(HINSTANCE hInstance)
 	{
 		Описатель_Экземпляра = hInstance;
@@ -63,8 +26,6 @@ namespace Хук_Контроллер
 
 		do
 		{
-			if (Инициализировать() == false) break;
-
 			if (unique_instance_in_logon_session_acquire() == false) break;
 
 			if (Dll_С_Хуками::Загрузить() == false) break;
@@ -90,7 +51,11 @@ namespace Хук_Контроллер
 
 
 
-		Освободить();
+		Окно_Коммуникации::Закрыть();
+
+		Хуки::Убрать();
+
+		Dll_С_Хуками::Освободить();
 	}
 }
 

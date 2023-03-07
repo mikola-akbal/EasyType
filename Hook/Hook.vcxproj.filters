@@ -61,11 +61,11 @@
     <ClInclude Include="units\time.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\critical.sections.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="Окно_EasyType.h">
       <Filter>Окно_EasyType</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutex.h">
+      <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -99,14 +99,14 @@
     <ClCompile Include="units\time.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\critical.sections.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="Окно_EasyType.cpp">
       <Filter>Окно_EasyType</Filter>
     </ClCompile>
     <ClCompile Include="GetMessage_Procedure.cpp">
       <Filter>GetMessage_Procedure</Filter>
+    </ClCompile>
+    <ClCompile Include="units\mutex.cpp">
+      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

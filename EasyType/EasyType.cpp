@@ -29,15 +29,6 @@ namespace EasyType
 
 	static bool Инициализировать()
 	{
-		errors_initialize();
-
-		if (!executable_initialize()) return false;
-
-		windows_initialize();
-
-
-
-
 		EasyType::Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
 
 		if (!EasyType::Иконка_Приложения)
@@ -67,15 +58,6 @@ namespace EasyType
 		Иконка_В_Трее::Освободить();
 
 		Окно_Коммуникации::Закрыть();
-
-
-
-
-		windows_release();
-
-		executable_release();
-
-		errors_release();
 	}
 
 

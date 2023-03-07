@@ -9,57 +9,77 @@
 
 
 
+
 static
 bool
-initialized = false;
+Инициализировано = false;
+
+
+
 
 static
 HFONT
-standard_font = null;
+Стандартный_Шрифт = null;
+
+
+
 
 #pragma comment(lib, "comctl32.lib")
 
+
+
+
+static
 proc
-windows_initialize(){
-	if(initialized) return;
-
-	INITCOMMONCONTROLSEX structure;
-	structure.dwSize = sizeof(INITCOMMONCONTROLSEX);
-	structure.dwICC = ICC_PROGRESS_CLASS;
-
-	if(!InitCommonControlsEx(&structure)){
-		error_last();
-		error("windows_initialize() - error in InitCommonControlsEx()");
+Инициализировать_Если_Это_Ещё_Не_Сделано()
+{
+	if (Инициализировано == true)
+	{
+		return;
 	}
 
-	standard_font = CreateFontW(0, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"Courier New");
-	if(!standard_font){
+
+
+
+	INITCOMMONCONTROLSEX Структура;
+
+	Структура.dwSize = sizeof(INITCOMMONCONTROLSEX);
+
+	Структура.dwICC = ICC_PROGRESS_CLASS;
+
+	if (!InitCommonControlsEx(&Структура))
+	{
 		error_last();
-		error("windows_initialize() - error in CreateFontW()");
+
+		error("window.functions::Инициализировать_Если_Это_Ещё_Не_Сделано() - error in InitCommonControlsEx()");
 	}
 
-	initialized = true;
+
+
+
+	Стандартный_Шрифт = CreateFontW(0, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"Courier New");
+
+	if (Стандартный_Шрифт == null)
+	{
+		error_last();
+
+		error("window.functions::Инициализировать_Если_Это_Ещё_Не_Сделано() - error in CreateFontW()");
+	}
+
+
+
+
+	Инициализировано = true;
 }
 
-proc
-windows_release(){
-	if(!initialized) return;
 
-	if(standard_font){
-		if(!DeleteObject(standard_font)){
-			error_last();
-			error("windows_release() - error in DeleteObject()");
-		}
 
-		standard_font = null;
-	}
-
-	initialized = false;
-}
 
 bool
-window_set_position(HWND window, const uint32 x, const uint32 y){
-	if(!SetWindowPos(window, HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE)){
+window_set_position(HWND window, const uint32 x, const uint32 y)
+{
+	if(!SetWindowPos(window, HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE))
+	{
 		error_last();
 		error("set_window_position() - error in SetWindowPos()");
 		return false;
@@ -68,9 +88,14 @@ window_set_position(HWND window, const uint32 x, const uint32 y){
 	return true;
 }
 
+
+
+
 bool
-window_set_size(HWND window, const uint32 width, const uint32 height){
-	if(!SetWindowPos(window, HWND(0), 0, 0, width, height, SWP_NOOWNERZORDER | SWP_NOMOVE)){
+window_set_size(HWND window, const uint32 width, const uint32 height)
+{
+	if(!SetWindowPos(window, HWND(0), 0, 0, width, height, SWP_NOOWNERZORDER | SWP_NOMOVE))
+	{
 		error_last();
 		error("set_window_size() - error in SetWindowPos()");
 		return false;
@@ -79,9 +104,14 @@ window_set_size(HWND window, const uint32 width, const uint32 height){
 	return true;
 }
 
+
+
+
 bool
-window_set_position_and_size(HWND window, const uint32 x, const uint32 y, const uint32 width, const uint32 height){
-	if(!SetWindowPos(window, HWND(0), x, y, width, height, SWP_NOOWNERZORDER)){
+window_set_position_and_size(HWND window, const uint32 x, const uint32 y, const uint32 width, const uint32 height)
+{
+	if(!SetWindowPos(window, HWND(0), x, y, width, height, SWP_NOOWNERZORDER))
+	{
 		error_last();
 		error("set_window_position_and_size() - error in SetWindowPos()");
 		return false;
@@ -90,16 +120,22 @@ window_set_position_and_size(HWND window, const uint32 x, const uint32 y, const 
 	return true;
 }
 
+
+
+
 bool
-get_screen_rectangle(RECT * rectangle){
+get_screen_rectangle(RECT * rectangle)
+{
 	HWND screen = GetDesktopWindow();
-	if(!screen){
+	if(!screen)
+	{
 		error_last();
 		error("get_screen_rectangle() - error in GetDesktopWindow()");
 		return false;
 	}
 
-	if(!GetWindowRect(screen, rectangle)){
+	if(!GetWindowRect(screen, rectangle))
+	{
 		error_last();
 		error("get_screen_rectangle() - error in GetWindowRect()");
 		return false;
@@ -107,6 +143,9 @@ get_screen_rectangle(RECT * rectangle){
 
 	return true;
 }
+
+
+
 
 bool
 get_client_rectangle(const HWND window, RECT * rectangle){
@@ -119,6 +158,9 @@ get_client_rectangle(const HWND window, RECT * rectangle){
 	return true;
 }
 
+
+
+
 bool
 get_window_rectangle(const HWND window, RECT * rectangle){
 	if(!GetWindowRect(window, rectangle)){
@@ -129,6 +171,9 @@ get_window_rectangle(const HWND window, RECT * rectangle){
 
 	return true;
 }
+
+
+
 
 bool
 get_window_normal_placement(const HWND window, RECT * rectangle){
@@ -149,6 +194,9 @@ get_window_normal_placement(const HWND window, RECT * rectangle){
 	return true;
 }
 
+
+
+
 bool
 window_screen_center(HWND window){
 	RECT screen_rectangle;
@@ -165,9 +213,16 @@ window_screen_center(HWND window){
 	return true;
 }
 
+
+
+
 HWND
-create_static(HINSTANCE instance_handle, const HWND parent, const wchar_t * text){
+create_static(HINSTANCE instance_handle, const HWND parent, const wchar_t * text)
+{
+	Инициализировать_Если_Это_Ещё_Не_Сделано();
+
 	HWND result = CreateWindow(L"STATIC", text, WS_CHILD, 0, 0, 0, 0, parent, nullptr, instance_handle, nullptr);
+
 	if(!result){
 		error_last();
 		error("create_static() - error in CreateWindow()");
@@ -177,10 +232,18 @@ create_static(HINSTANCE instance_handle, const HWND parent, const wchar_t * text
 	return result;
 }
 
+
+
+
 HWND
-create_button(HINSTANCE instance_handle, const HWND parent, const wchar_t * text, const uint16 id){
+create_button(HINSTANCE instance_handle, const HWND parent, const wchar_t * text, const uint16 id)
+{
+	Инициализировать_Если_Это_Ещё_Не_Сделано();
+
 	HWND result = CreateWindow(L"BUTTON", text, WS_CHILD | BS_FLAT, 0, 0, 0, 0, parent, (HMENU)id, instance_handle, nullptr);
-	if(!result){
+
+	if(!result)
+	{
 		error_last();
 		error("create_button() - error in CreateWindow()");
 		return null;
@@ -189,9 +252,16 @@ create_button(HINSTANCE instance_handle, const HWND parent, const wchar_t * text
 	return result;
 }
 
+
+
+
 HWND
-create_progress(HINSTANCE instance_handle, const HWND parent){
+create_progress(HINSTANCE instance_handle, const HWND parent)
+{
+	Инициализировать_Если_Это_Ещё_Не_Сделано();
+
 	HWND result = CreateWindow(PROGRESS_CLASS, L"", WS_CHILD, 0, 0, 0, 0, parent, nullptr, instance_handle, nullptr);
+
 	if(!result){
 		error_last();
 		error("create_progress() - error in CreateWindow()");
@@ -201,9 +271,16 @@ create_progress(HINSTANCE instance_handle, const HWND parent){
 	return result;
 }
 
+
+
+
 HWND
-create_window(HINSTANCE instance_handle, const wchar_t * class_name, const wchar_t * text, uint32 style){
+create_window(HINSTANCE instance_handle, const wchar_t * class_name, const wchar_t * text, uint32 style)
+{
+	Инициализировать_Если_Это_Ещё_Не_Сделано();
+
 	HWND result = CreateWindow(class_name, text, style, 0, 0, 0, 0, nullptr, nullptr, instance_handle, nullptr);
+
 	if(!result){
 		error_last();
 		error("create_window() - error in CreateWindow()");
@@ -213,33 +290,60 @@ create_window(HINSTANCE instance_handle, const wchar_t * class_name, const wchar
 	return result;
 }
 
+
+
+
 static
 BOOL
 CALLBACK
-set_standard_font(HWND child, LPARAM lParam){
-	if(standard_font){
-		SendMessageW(child, WM_SETFONT, (WPARAM)standard_font, TRUE);
+set_standard_font(HWND child, LPARAM lParam)
+{
+	if(Стандартный_Шрифт != null)
+	{
+		SendMessageW(child, WM_SETFONT, (WPARAM)Стандартный_Шрифт, TRUE);
 	}
 
 	return TRUE;
 }
 
+
+
+
 bool
-window_set_standard_font(HWND window){
-	if(!EnumChildWindows(window, set_standard_font, 0)){
-		/* There are no child windows */
-		if(GetLastError() == 0) return true;
+window_set_standard_font(HWND window)
+{
+	Инициализировать_Если_Это_Ещё_Не_Сделано();
+
+	if(!EnumChildWindows(window, set_standard_font, 0))
+	{
+		// There are no child windows
+		if (GetLastError() == 0)
+		{
+			return true;
+		}
+
+
+
 
 		error_last();
+
 		error("window_set_standard_font() - error in EnumChildWindows()");
+
 		return false;
 	}
+
+
+
 
 	return true;
 }
 
+
+
+
 bool
-window_show(HWND window, int show){
+window_show(HWND window, int show)
+{
 	ShowWindow(window, show);
 
 	if(!UpdateWindow(window)){
@@ -251,21 +355,33 @@ window_show(HWND window, int show){
 	return true;
 }
 
+
+
+
 bool
-window_close(HWND window){
+window_close(HWND window)
+{
 	LRESULT result = SendMessageW(window, WM_CLOSE, 0, 0);
 	if(!result) return true;
 	return false;
 }
 
+
+
+
 bool
-combo_box_clear(HWND combo_box){
+combo_box_clear(HWND combo_box)
+{
 	SendMessageW(combo_box, CB_RESETCONTENT, 0, 0);
 	return true;
 }
 
+
+
+
 bool
-combo_box_add(HWND combo_box, const wchar_t * string, const uint32 value){
+combo_box_add(HWND combo_box, const wchar_t * string, const uint32 value)
+{
 	LRESULT index = SendMessageW(combo_box, CB_ADDSTRING, 0, (LPARAM)string);
 	if(index == CB_ERR){
 		error("combo_box_add() - error in SendMessageW(CB_ADDSTRING)");
@@ -281,8 +397,12 @@ combo_box_add(HWND combo_box, const wchar_t * string, const uint32 value){
 	return true;
 }
 
+
+
+
 bool
-combo_box_count(HWND combo_box, uint32 * count){
+combo_box_count(HWND combo_box, uint32 * count)
+{
 	LRESULT result = SendMessageW(combo_box, CB_GETCOUNT, 0, 0);
 	if(result == CB_ERR){
 		error("combo_box_count() - error in SendMessageW(CB_GETCOUNT)");
@@ -293,9 +413,13 @@ combo_box_count(HWND combo_box, uint32 * count){
 	return true;
 }
 
+
+
+
 static
 bool
-combo_box_get_value(HWND combo_box, const uint32 index, uint32 * value){
+combo_box_get_value(HWND combo_box, const uint32 index, uint32 * value)
+{
 	LRESULT result = SendMessageW(combo_box, CB_GETITEMDATA, (WPARAM)index, 0);
 	if(result == CB_ERR){
 		error("combo_box_get_value() - error in SendMessageW(CB_GETITEMDATA)");
@@ -306,8 +430,12 @@ combo_box_get_value(HWND combo_box, const uint32 index, uint32 * value){
 	return true;
 }
 
+
+
+
 bool
-combo_box_get_current_value(HWND combo_box, uint32 * value){
+combo_box_get_current_value(HWND combo_box, uint32 * value)
+{
 	int32 index = combo_box_get_current_index(combo_box);
 	if(index < 0) return false;
 
@@ -315,6 +443,9 @@ combo_box_get_current_value(HWND combo_box, uint32 * value){
 
 	return true;
 }
+
+
+
 
 bool
 combo_box_set_current_value(HWND combo_box, const uint32 value){
@@ -333,6 +464,9 @@ combo_box_set_current_value(HWND combo_box, const uint32 value){
 
 	return true;
 }
+
+
+
 
 bool
 combo_box_get_current_string(HWND combo_box, wchar_t * string, const uint string_buffer_length){
@@ -361,6 +495,9 @@ combo_box_get_current_string(HWND combo_box, wchar_t * string, const uint string
 	return true;
 }
 
+
+
+
 bool
 combo_box_set_current_string(HWND combo_box, const wchar_t * string){
 	LRESULT index = SendMessageW(combo_box, CB_FINDSTRINGEXACT, (WPARAM)(-1), (LPARAM)string);
@@ -374,10 +511,16 @@ combo_box_set_current_string(HWND combo_box, const wchar_t * string){
 	return true;
 }
 
+
+
+
 int32
 combo_box_get_current_index(HWND combo_box){
 	return (int32)SendMessageW(combo_box, CB_GETCURSEL, 0, 0);
 }
+
+
+
 
 bool
 combo_box_set_current_index(HWND combo_box, const int32 index){
@@ -389,6 +532,9 @@ combo_box_set_current_index(HWND combo_box, const int32 index){
 
 	return true;
 }
+
+
+
 
 bool
 combo_box_remove_value(HWND combo_box, const uint32 value){
@@ -413,11 +559,17 @@ combo_box_remove_value(HWND combo_box, const uint32 value){
 	return true;
 }
 
+
+
+
 bool
 list_box_clear(HWND list_box){
 	SendMessageW(list_box, LB_RESETCONTENT, 0, 0);
 	return true;
 }
+
+
+
 
 bool
 list_box_add(HWND list_box, const wchar_t * string, const uint32 value){
@@ -436,6 +588,9 @@ list_box_add(HWND list_box, const wchar_t * string, const uint32 value){
 	return true;
 }
 
+
+
+
 bool
 list_box_remove_index(HWND list_box, const uint32 index){
 	LRESULT result = SendMessageW(list_box, LB_DELETESTRING, (WPARAM)index, 0);
@@ -447,10 +602,16 @@ list_box_remove_index(HWND list_box, const uint32 index){
 	return true;
 }
 
+
+
+
 int32
 list_box_get_current_index(HWND list_box){
 	return (int32)SendMessageW(list_box, LB_GETCURSEL, 0, 0);
 }
+
+
+
 
 bool
 list_box_set_current_index(HWND list_box, const int32 index){
@@ -462,6 +623,9 @@ list_box_set_current_index(HWND list_box, const int32 index){
 
 	return true;
 }
+
+
+
 
 static
 bool
@@ -476,6 +640,9 @@ list_box_get_value(HWND list_box, const uint32 index, uint32 * value){
 	return true;
 }
 
+
+
+
 bool
 list_box_get_current_value(HWND list_box, uint32 * value){
 	int32 index = list_box_get_current_index(list_box);
@@ -485,6 +652,9 @@ list_box_get_current_value(HWND list_box, uint32 * value){
 
 	return true;
 }
+
+
+
 
 bool
 list_box_get_current_string(HWND list_box, wchar_t * string, const uint string_buffer_length){
@@ -513,6 +683,9 @@ list_box_get_current_string(HWND list_box, wchar_t * string, const uint string_b
 	return true;
 }
 
+
+
+
 bool
 list_box_count(HWND list_box, uint32 * count){
 	LRESULT result = SendMessageW(list_box, LB_GETCOUNT, 0, 0);
@@ -524,6 +697,9 @@ list_box_count(HWND list_box, uint32 * count){
 	*count = (uint32)result;
 	return true;
 }
+
+
+
 
 bool
 window_get_text(HWND window, wchar_t * buffer, const uint buffer_length){
@@ -540,6 +716,9 @@ window_get_text(HWND window, wchar_t * buffer, const uint buffer_length){
 	return true;
 }
 
+
+
+
 bool
 window_set_text(HWND window, const wchar_t * string){
 	LRESULT result = SendMessageW(window, WM_SETTEXT, 0, (LPARAM)string);
@@ -549,18 +728,28 @@ window_set_text(HWND window, const wchar_t * string){
 	return false;
 }
 
+
+
+
 proc
 window_enable(HWND window, const bool state){
 	EnableWindow(window, state);
 }
+
+
+
 
 proc
 edit_set_text_limit(HWND edit, const uint32 limit){
 	SendMessageW(edit, EM_SETLIMITTEXT, (WPARAM)limit, 0);
 }
 
+
+
+
 proc
-debug_window_message(uint64 WindowHandle, uint64 Message, uint64 wParam, uint64 lParam) {
+debug_window_message(uint64 WindowHandle, uint64 Message, uint64 wParam, uint64 lParam)
+{
 	const uint32 buffer_length = 500;
 	char buffer[buffer_length];
 	buffer[0] = 0;

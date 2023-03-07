@@ -178,7 +178,6 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Иконка_В_Трее.h" />
-    <ClInclude Include="units\critical.sections.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\events.h" />
     <ClInclude Include="units\executable.h" />
@@ -208,7 +207,6 @@
     <ClCompile Include="Хук_Контроллеры.cpp" />
     <ClCompile Include="Иконка_Раскладки.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
-    <ClCompile Include="units\critical.sections.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\events.cpp" />
     <ClCompile Include="units\executable.cpp" />

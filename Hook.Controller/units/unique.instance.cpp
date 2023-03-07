@@ -60,9 +60,12 @@ static
 bool
 Мьютекс_Занять(const wchar_t * Префикс_Мьютекса)
 {
-	if (!executable_initialize()) throw new exception(L"!executable_initialize()");
+	executable * Исполнимый_Файл = executable_get();
 
-	errors_initialize();
+	if (Исполнимый_Файл == null)
+	{
+		throw new exception(L"Исполнимый_Файл == null");
+	}
 
 
 
@@ -73,9 +76,12 @@ bool
 
 	wchar_t Буфер[Длина_Буфера];
 
+
+
+
 	Буфер[0] = 0x0000;
 
-	if (!wchar_t_append(Буфер, Длина_Буфера, executable->path)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
+	if (!wchar_t_append(Буфер, Длина_Буфера, Исполнимый_Файл->path)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
 
 	uint32 Длина_Пути_В_Знаках_wchar_t = (uint32)wcslen(Буфер);
 

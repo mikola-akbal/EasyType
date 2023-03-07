@@ -94,7 +94,7 @@ normalize_char_to_utf8(char * string) {
 bool
 convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint output_buffer_length) {
 	if (output_buffer_length == 0) {
-		if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - output_buffer_length == 0"); }
+		if (!executing_of_error) { error("convert_utf_16_le_to_utf8() - output_buffer_length == 0"); }
 		return false;
 	}
 
@@ -118,13 +118,13 @@ convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint outpu
 			uint16 high = current;
 
 			if (!(high >= 0xD800 && high <= 0xDBFF)) {
-				if (!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong high symbol of surrogate pair. high = ", high); }
+				if (!executing_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong high symbol of surrogate pair. high = ", high); }
 				result = false;
 				continue;
 			}
 
 			if (index + 1 >= input_length) {
-				if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - last surrogate symbol is corrupted"); }
+				if (!executing_of_error) { error("convert_utf_16_le_to_utf8() - last surrogate symbol is corrupted"); }
 				result = false;
 				break;
 			}
@@ -132,7 +132,7 @@ convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint outpu
 			uint16 low = input[index + 1];
 
 			if (!(low >= 0xDC00 && low <= 0xDFFF)) {
-				if (!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong low symbol of surrogate pair. low = ", low); }
+				if (!executing_of_error) { error_hexadecimal("convert_utf_16_le_to_utf8() - wrong low symbol of surrogate pair. low = ", low); }
 				result = false;
 				continue;
 			}
@@ -160,7 +160,7 @@ convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint outpu
 		}
 
 		if (output_length + count + 1 > output_buffer_length) {
-			if (!execution_of_error) { error("convert_utf_16_le_to_utf8() - there is no more space in output buffer"); }
+			if (!executing_of_error) { error("convert_utf_16_le_to_utf8() - there is no more space in output buffer"); }
 			result = false;
 			break;
 		}
@@ -231,7 +231,7 @@ wchar_t_append(wchar_t * destination, const uint destination_buffer_length, cons
 	uint destination_length = wcslen(destination);
 
 	if(destination_length >= destination_buffer_length){
-		if(!execution_of_error) { error("wchar_t_append() - invalid parameter: destination_length >= destination_buffer_length"); }
+		if(!executing_of_error) { error("wchar_t_append() - invalid parameter: destination_length >= destination_buffer_length"); }
 		return false;
 	}
 
@@ -244,7 +244,7 @@ wchar_t_append(wchar_t * destination, const uint destination_buffer_length, cons
 		result = true;
 	}
 	else {
-		if(!execution_of_error) { error("wchar_t_append() - destination buffer is too small, append string is truncated"); }
+		if(!executing_of_error) { error("wchar_t_append() - destination buffer is too small, append string is truncated"); }
 		copy_length = destination_buffer_length - destination_length - 1;
 		result = false;
 	}
@@ -260,7 +260,7 @@ char_append(char * destination, const uint destination_buffer_length, const char
 	uint destination_length = strlen(destination);
 
 	if(destination_length >= destination_buffer_length){
-		if(!execution_of_error) { error("char_append() - invalid parameter: destination_length >= destination_buffer_length"); }
+		if(!executing_of_error) { error("char_append() - invalid parameter: destination_length >= destination_buffer_length"); }
 		return false;
 	}
 
@@ -273,7 +273,7 @@ char_append(char * destination, const uint destination_buffer_length, const char
 		result = true;
 	}
 	else {
-		if(!execution_of_error) { error("char_append() - destination buffer is too small, append string is truncated"); }
+		if(!executing_of_error) { error("char_append() - destination buffer is too small, append string is truncated"); }
 		copy_length = destination_buffer_length - destination_length - 1;
 		result = false;
 	}
