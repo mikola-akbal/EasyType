@@ -5,7 +5,7 @@
 
 
 
-namespace Dll_С_Перехватчиками
+namespace Dll_С_Хуками
 {
 	#if defined(_WIN64)
 		#define Имя_Файла (L"Hook.64.dll")
@@ -49,7 +49,7 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error(L"Dll_С_Перехватчиками::Загрузить() - error in LoadLibraryW(\"", Имя_Файла, L"\")");
+			error(L"Dll_С_Хуками::Загрузить() - error in LoadLibraryW(\"", Имя_Файла, L"\")");
 
 			return false;
 		}
@@ -63,7 +63,7 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error(L"Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress()");
+			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
 
 			error("Keyboard_Procedure Name = ", Keyboard_Procedure_Имя);
 
@@ -79,7 +79,7 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error(L"Dll_С_Перехватчиками::Загрузить() - error in GetProcAddress()");
+			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
 
 			error("Window_Procedure_Return Name = ", Window_Procedure_Return_Имя);
 
@@ -109,7 +109,7 @@ namespace Dll_С_Перехватчиками
 		{
 			error_last();
 
-			error(L"Dll_С_Перехватчиками::Освободить() - error in FreeLibrary()");
+			error(L"Dll_С_Хуками::Освободить() - error in FreeLibrary()");
 		}
 
 		Описатель = null;
