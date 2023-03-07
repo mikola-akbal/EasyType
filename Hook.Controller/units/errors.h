@@ -2,18 +2,19 @@
 
 #include "generic.h"
 
-proc errors_initialize();
-proc errors_release();
-
-/*	This flag is set to "true" when error() is executed.
-	Functions that are called by error() use it for avoiding recursive calling of error().
-*/
-extern bool execution_of_error;
 
 
 
+/// <summary>
+/// Флаг, показывающий, что идёт исполнение error().
+/// 
+/// Функции, которые вызываются error(), используют этот флаг для того, чтобы исключить рекурсивный вызов error().
+/// </summary>
+extern bool executing_of_error;
 
-/*	Main function that writes error message */
+
+
+
 extern "C" proc error(const char * message);
 
 

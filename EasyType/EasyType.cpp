@@ -10,8 +10,6 @@
 #include "Окно_Переднего_Плана.h"
 
 #include "units\errors.h"
-#include "units\executable.h"
-#include "units\window.functions.h"
 
 #include "units\unique.instance.h"
 
@@ -29,15 +27,6 @@ namespace EasyType
 
 	static bool Инициализировать()
 	{
-		errors_initialize();
-
-		if (!executable_initialize()) return false;
-
-		windows_initialize();
-
-
-
-
 		EasyType::Иконка_Приложения = LoadIconW((HINSTANCE)Описатель_Экземпляра, MAKEINTRESOURCE(IDI_EASYTYPE));
 
 		if (!EasyType::Иконка_Приложения)
@@ -69,15 +58,6 @@ namespace EasyType
 		Окно_Коммуникации::Закрыть();
 
 		Раскладка_Потока::Освободить();
-
-
-
-
-		windows_release();
-
-		executable_release();
-
-		errors_release();
 	}
 
 

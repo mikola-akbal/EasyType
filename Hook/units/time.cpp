@@ -38,7 +38,7 @@ milliseconds_since_unix_epoch(milli_seconds * milliseconds){
 	struct _timespec64 time_spec;
 	int result = _timespec64_get(&time_spec, TIME_UTC);
 	if(!result){
-		if(!execution_of_error){
+		if(!executing_of_error){
 			error_errno();
 			error("milliseconds_since_unix_epoch(milliseconds *) - error in _timespec64_get()");
 		}
@@ -90,7 +90,7 @@ seconds_to_local_time(const uint64 seconds, time_fields * fields){
 	structure = _localtime64((int64 *)&seconds);
 
 	if(structure == null){
-		if(!execution_of_error){
+		if(!executing_of_error){
 			error_errno();
 			error("seconds_to_local_time() - error in _localtime64()");
 		}

@@ -2,24 +2,75 @@
 
 #include "generic.h"
 
-typedef struct {
-	/* Полный путь */
-	wchar_t * path;
 
-	/* Папка, содержащая исполнимый файл, со слэшем на конце */
-	wchar_t * folder;
 
-	/* Имя файла */
-	wchar_t * name;
 
-	/* Расширение вместе с точкой */
-	wchar_t * extension;
+/// <summary>
+/// Исполнимый файл
+/// </summary>
+/// 
+/// <remarks>
+/// Данные об исполнимом файле
+/// </remarks>
+class executable
+{
+	/// <summary>
+	/// Полный путь
+	/// </summary>
+	public: wchar_t * path;
 
-	/* Имя файла без расширения */
-	wchar_t * name_without_extension;
-} executable_structure;
 
-extern executable_structure * executable;
 
-bool executable_initialize();
-proc executable_release();
+
+	/// <summary>
+	/// Папка, содержащая исполнимый файл, со слэшем на конце
+	/// </summary>
+	public: wchar_t * folder;
+
+
+
+
+	/// <summary>
+	/// Имя файла
+	/// </summary>
+	public: wchar_t * name;
+
+
+
+
+	/// <summary>
+	/// Расширение вместе с точкой
+	/// </summary>
+	public: wchar_t * extension;
+
+
+
+
+	/// <summary>
+	/// Имя файла без расширения
+	/// </summary>
+	public: wchar_t * name_without_extension;
+};
+
+
+
+
+/// <summary>
+/// Возвращает executable.
+/// В случае ошибки возвращает null.
+/// </summary>
+/// 
+/// <remarks>
+/// Создаёт экземпляр класса executable и сохраняет указатель на него в статической переменной.
+/// При последующих вызовах возвращает ранее сохранённый экземпляр.
+/// </remarks>
+executable * executable_get();
+
+
+
+
+/// <summary>
+/// Освобождает экземпляр класса executable.
+/// Вызов необязателен - это всего один экземпляр, и освобождение происходит типично при закрытии процесса.
+/// </summary>
+//proc executable_release();

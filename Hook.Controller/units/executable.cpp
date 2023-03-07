@@ -2,7 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-namespace Windows {
+namespace Windows
+{
 	#include "targetver.h"
 	#include <windows.h>
 }
@@ -13,124 +14,271 @@ namespace Windows {
 #include "strings.h"
 #include "executable.h"
 
-executable_structure *
-executable = null;
 
-/* Length of buffers in symbols */
+
+
+// Длины буферов в символах
 #define path_buffer_length (4 * 1024)
 #define folder_buffer_length path_buffer_length
 #define name_buffer_length (512)
 #define extension_buffer_length name_buffer_length
 #define name_without_extension_buffer_length name_buffer_length
 
-bool
-executable_initialize(){
-	if(executable) return true;
 
-	bool result = false;
 
-	do {
-		const uint64 common_length = sizeof(executable_structure)
-									+ path_buffer_length * sizeof(wchar_t)
-									+ folder_buffer_length * sizeof(wchar_t)
-									+ name_buffer_length * sizeof(wchar_t)
-									+ extension_buffer_length * sizeof(wchar_t)
-									+ name_without_extension_buffer_length * sizeof(wchar_t);
 
-		byte * common = memory_allocate(common_length);
-		if(!common){
-			error_uint64("executable_initialize() - error in memory_allocate(). common_length = ", common_length);
+static
+executable *
+Общий_Экземпляр = null;
+
+
+
+
+executable *
+executable_get()
+{
+	if (Общий_Экземпляр != null)
+	{
+		return Общий_Экземпляр;
+	}
+
+
+
+
+	executable * Экземпляр = null;
+
+	bool Результат = false;
+
+
+
+
+	do
+	{
+		const uint64 common_length = sizeof(executable)
+								   + path_buffer_length * sizeof(wchar_t)
+								   + folder_buffer_length * sizeof(wchar_t)
+								   + name_buffer_length * sizeof(wchar_t)
+								   + extension_buffer_length * sizeof(wchar_t)
+								   + name_without_extension_buffer_length * sizeof(wchar_t);
+
+
+
+
+		byte * Общий_Блок_Памяти = memory_allocate(common_length);
+
+		if (Общий_Блок_Памяти == null)
+		{
+			error_uint64("executable_get() - error in memory_allocate(). common_length = ", common_length);
+
 			break;
 		}
 
-		uint offset = 0;
 
-		executable = (executable_structure *)(common + offset);
-		offset += sizeof(executable_structure);
 
-		executable->path = (wchar_t *)(common + offset);
-		offset += path_buffer_length * sizeof(wchar_t);
 
-		executable->folder = (wchar_t *)(common + offset);
-		offset += folder_buffer_length * sizeof(wchar_t);
+		uint Смещение = 0;
 
-		executable->name = (wchar_t *)(common + offset);
-		offset += name_buffer_length * sizeof(wchar_t);
 
-		executable->extension = (wchar_t *)(common + offset);
-		offset += extension_buffer_length * sizeof(wchar_t);
 
-		executable->name_without_extension = (wchar_t *)(common + offset);
-		//offset += name_without_extension_buffer_length * sizeof(wchar_t);
 
-		/* executable->path[0] = 0; - no, because it will be filled by GetModuleFileNameW() */
-		executable->folder[0] = 0;
-		executable->name[0] = 0;
-		executable->extension[0] = 0;
-		executable->name_without_extension[0] = 0;
+		Экземпляр = (executable *)(Общий_Блок_Памяти + Смещение);
 
-		uint32 count = Windows::GetModuleFileNameW(null, executable->path, path_buffer_length);
-		if(!count){
+		Смещение += sizeof(executable);
+
+
+
+
+		Экземпляр->path = (wchar_t *)(Общий_Блок_Памяти + Смещение);
+
+		Смещение += path_buffer_length * sizeof(wchar_t);
+
+
+
+
+		Экземпляр->folder = (wchar_t *)(Общий_Блок_Памяти + Смещение);
+
+		Смещение += folder_buffer_length * sizeof(wchar_t);
+
+
+
+
+		Экземпляр->name = (wchar_t *)(Общий_Блок_Памяти + Смещение);
+
+		Смещение += name_buffer_length * sizeof(wchar_t);
+
+
+
+
+		Экземпляр->extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
+
+		Смещение += extension_buffer_length * sizeof(wchar_t);
+
+
+
+
+		Экземпляр->name_without_extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
+
+		Смещение += name_without_extension_buffer_length * sizeof(wchar_t);
+
+
+
+
+		Экземпляр->path[0] = 0;
+
+		Экземпляр->folder[0] = 0;
+
+		Экземпляр->name[0] = 0;
+
+		Экземпляр->extension[0] = 0;
+
+		Экземпляр->name_without_extension[0] = 0;
+
+
+
+
+		uint32 Количество = Windows::GetModuleFileNameW(null, Экземпляр->path, path_buffer_length);
+
+		if(Количество == 0)
+		{
 			error_last();
-			error("executable_initialize() - error in Windows::GetModuleFileNameW()");
+
+			error("executable_get() - error in Windows::GetModuleFileNameW()");
+
 			break;
 		}
 
-		if(count >= path_buffer_length) count = path_buffer_length - 1;
-		executable->path[count] = 0;
 
-		/* Copy path to folder */
-		if(!wchar_t_append(executable->folder, folder_buffer_length, executable->path)){
-			error("executable_initialize() - error in wchar_t_append() - 1");
+
+
+		// На всякий случай, финализируем строку нулём
+
+		if (Количество >= path_buffer_length)
+		{
+			Количество = path_buffer_length - 1;
+		}
+
+		Экземпляр->path[Количество] = 0;
+
+
+
+
+		// Copy path to folder
+
+		if (!wchar_t_append(Экземпляр->folder, folder_buffer_length, Экземпляр->path))
+		{
+			error("executable_get() - error in wchar_t_append() - 1");
+
 			break;
 		}
 
-		int32 index = (int32)count;
-		while(--index >= 0) if(executable->folder[index] == '\\') break;
-		if(index < 0){
-			error(L"executable_initialize() - strange: it is not possible to find \"\\\" in the path returned by Windows::GetModuleFileNameW() = \"", executable->folder, L"\"");
+
+
+
+		int32 Индекс = (int32)Количество;
+
+		while (--Индекс >= 0)
+		{
+			if (Экземпляр->folder[Индекс] == '\\')
+			{
+				break;
+			}
+		}
+
+		if (Индекс < 0)
+		{
+			error(L"executable_get() - strange: it is not possible to find \"\\\" in the path returned by Windows::GetModuleFileNameW() = \"", Экземпляр->folder, L"\"");
+
 			break;
 		}
 
-		/* Copy name of executable */
-		if(!wchar_t_append(executable->name, name_buffer_length, executable->folder + index + 1)){
-			error("executable_initialize() - error in wchar_t_append() - 2");
+
+
+
+		// Copy name of executable
+
+		if (!wchar_t_append(Экземпляр->name, name_buffer_length, Экземпляр->folder + Индекс + 1))
+		{
+			error("executable_get() - error in wchar_t_append() - 2");
+
 			break;
 		}
 
-		/* End folder after slash */
-		executable->folder[index + 1] = 0;
 
-		if (!wchar_t_append(executable->name_without_extension, name_without_extension_buffer_length, executable->name)) {
-			error("executable_initialize() - error in wchar_t_append() - 3");
+
+
+		// End folder after slash
+
+		Экземпляр->folder[Индекс + 1] = 0;
+
+		if (!wchar_t_append(Экземпляр->name_without_extension, name_without_extension_buffer_length, Экземпляр->name))
+		{
+			error("executable_get() - error in wchar_t_append() - 3");
+
 			break;
 		}
+
+
+
 
 		// Ищем последнюю точку в имени файла
-		wchar_t * LastDotPointer = wcsrchr(executable->name_without_extension, L'.');
+		wchar_t * LastDotPointer = wcsrchr(Экземпляр->name_without_extension, L'.');
 
-		// Если точка в имени файла присуцтвует
-		if (LastDotPointer) {
-			if (!wchar_t_append(executable->extension, extension_buffer_length, LastDotPointer)) {
-				error("executable_initialize() - error in wchar_t_append() - 4");
+		// Если точка в имени файла присутствует
+		if (LastDotPointer != null)
+		{
+			if (!wchar_t_append(Экземпляр->extension, extension_buffer_length, LastDotPointer))
+			{
+				error("executable_get() - error in wchar_t_append() - 4");
+
 				break;
 			}
 
 			*LastDotPointer = 0;
 		}
 
-		result = true;
-	} while(null);
 
-	if(!result) executable_release();
 
-	return result;
+
+		Общий_Экземпляр = Экземпляр;
+
+		Результат = true;
+
+	} while(false);
+
+
+
+
+	if (Результат == false)
+	{
+		if (Экземпляр != null)
+		{
+			memory_free(Экземпляр);
+		}
+
+		return null;
+	}
+
+
+
+
+	return Общий_Экземпляр;
 }
 
-proc
-executable_release(){
-	if(!executable) return;
 
-	memory_free(executable);
-	executable = null;
+
+
+proc
+executable_release()
+{
+	if (Общий_Экземпляр == null)
+	{
+		return;
+	}
+
+
+
+
+	memory_free(Общий_Экземпляр);
+
+	Общий_Экземпляр = null;
 }

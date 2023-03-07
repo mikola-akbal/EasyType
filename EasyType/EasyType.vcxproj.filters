@@ -116,9 +116,6 @@
     <ClInclude Include="units\events.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\critical.sections.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\unique.instance.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -188,9 +185,6 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\events.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\critical.sections.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\unique.instance.cpp">

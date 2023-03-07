@@ -1,12 +1,9 @@
 ﻿#include "framework.h"
+
 #include "Hook.Controller.h"
 #include "Окно_Коммуникации.h"
 #include "Dll_С_Перехватчиками.h"
 #include "Перехватчики.h"
-
-#include "units\errors.h"
-#include "units\executable.h"
-#include "units\strings.h"
 
 #include "units\unique.instance.h"
 
@@ -20,40 +17,6 @@ namespace Контроллер_Перехватчиков
 
 
 
-	static bool Инициализировать()
-	{
-		errors_initialize();
-
-		if (!executable_initialize()) return false;
-
-
-
-
-		return true;
-	}
-
-
-
-
-	static proc Освободить()
-	{
-		Окно_Коммуникации::Закрыть();
-
-		Перехватчики::Убрать();
-
-		Dll_С_Перехватчиками::Освободить();
-
-
-
-
-		executable_release();
-
-		errors_release();
-	}
-
-
-
-
 	static proc Главная_Функция(HINSTANCE hInstance)
 	{
 		Описатель_Экземпляра = hInstance;
@@ -63,13 +26,11 @@ namespace Контроллер_Перехватчиков
 
 		do
 		{
-			if (!Инициализировать()) break;
+			if (unique_instance_in_logon_session_acquire() == false) break;
 
-			if (!unique_instance_in_logon_session_acquire()) break;
+			if (Dll_С_Перехватчиками::Загрузить() == false) break;
 
-			if (!Dll_С_Перехватчиками::Загрузить()) break;
-
-			if (!Окно_Коммуникации::Создать()) break;
+			if (Окно_Коммуникации::Создать() == false) break;
 
 
 
@@ -88,7 +49,11 @@ namespace Контроллер_Перехватчиков
 
 
 
-		Освободить();
+		Окно_Коммуникации::Закрыть();
+
+		Перехватчики::Убрать();
+
+		Dll_С_Перехватчиками::Освободить();
 	}
 }
 

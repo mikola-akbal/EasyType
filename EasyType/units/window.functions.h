@@ -3,10 +3,13 @@
 #include "framework.h"
 #include "generic.h"
 
+
+
+
 #define padding (8)
 
-proc windows_initialize();
-proc windows_release();
+
+
 
 bool window_set_position(HWND window, const uint32 x, const uint32 y);
 bool window_set_size(HWND window, const uint32 width, const uint32 height);

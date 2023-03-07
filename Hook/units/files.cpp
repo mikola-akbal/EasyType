@@ -60,19 +60,19 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share){
 	if(access == access_read){
 		bool exist;
 		if(!does_file_exist(path, &exist)){
-			if(!execution_of_error) { error("file_open() - error in does_file_exist()"); }
+			if(!executing_of_error) { error("file_open() - error in does_file_exist()"); }
 			return null;
 		}
 
 		if(!exist){
-			if(!execution_of_error) { error(L"file_open() - file requested for reading only does not exist. path = \"", path, L"\""); }
+			if(!executing_of_error) { error(L"file_open() - file requested for reading only does not exist. path = \"", path, L"\""); }
 			return null;
 		}
 	}
 
 	Windows::HANDLE file = Windows::CreateFileW(path, access, share, null, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, null);
 	if(file == invalid_handle_value){
-		if(!execution_of_error){
+		if(!executing_of_error){
 			error_last();
 			error(L"file_open() - error in Windows::CreateFileW(). path = \"", path, L"\"");
 		}
@@ -93,7 +93,7 @@ file_get_length(const wchar_t * path, uint64 * length){
 	Windows::BOOL Результат = Windows::GetFileAttributesExW(path, Windows::GetFileExInfoStandard, &Атрибуты);
 
 	if(!Результат){
-		if (!execution_of_error)
+		if (!executing_of_error)
 		{
 			error_last();
 			error(L"file_get_length(wchar_t *) - error in Windows::GetFileAttributesExW(). path = \"", path, L"\"");
@@ -131,7 +131,7 @@ does_file_exist(const wchar_t * path, bool * exist){
 		return true;
 	}
 
-	if(!execution_of_error){
+	if(!executing_of_error){
 		error_last();
 		error(L"does_file_exist() - error in Windows::GetFileAttributesExW(). path = \"", path, L"\"");
 	}
@@ -184,7 +184,7 @@ file_remove(const wchar_t * path){
 
 
 
-	if (!execution_of_error)
+	if (!executing_of_error)
 	{
 		error_last();
 		error(L"file_remove() - error in Windows::DeleteFileW(). path = \"", path, L"\"");
@@ -211,7 +211,7 @@ file_move(const wchar_t * existing_path, const wchar_t * new_path) {
 
 
 
-	if (!execution_of_error)
+	if (!executing_of_error)
 	{
 		error_last();
 
@@ -356,7 +356,7 @@ file_set_position(file_handle file, const file_position position, const int64 of
 	Windows::BOOL Результат = Windows::SetFilePointerEx(file, distance, null, position);
 	if(Результат) return true;
 
-	if(!execution_of_error){
+	if(!executing_of_error){
 		error_last();
 		error("file_set_position() - error in Windows::SetFilePointerEx()");
 	}
@@ -384,7 +384,7 @@ file_get_length(file_handle file, uint64 * length){
 
 
 
-	if (!execution_of_error)
+	if (!executing_of_error)
 	{
 		error_last();
 		error("file_get_length(file_handle) - error in Windows::GetFileSizeEx()");
@@ -444,7 +444,7 @@ file_write(file_handle file, const byte * buffer, const uint32 length){
 	Windows::BOOL Результат = Windows::WriteFile(file, buffer, length, &number_of_bytes_written, null);
 
 	if(!Результат){
-		if(!execution_of_error){
+		if(!executing_of_error){
 			error_last();
 			error("file_write() - error in Windows::WriteFile()");
 		}
@@ -453,7 +453,7 @@ file_write(file_handle file, const byte * buffer, const uint32 length){
 	}
 
 	if(number_of_bytes_written != (uint32)length){
-		if(!execution_of_error) { error("file_write() - number_of_bytes_written != length"); }
+		if(!executing_of_error) { error("file_write() - number_of_bytes_written != length"); }
 		return false;
 	}
 
@@ -473,7 +473,7 @@ file_close(file_handle file){
 	Windows::BOOL Результат = Windows::CloseHandle(file);
 	if(Результат) return true;
 
-	if(!execution_of_error){
+	if(!executing_of_error){
 		error_last();
 		error("file_close() - error in Windows::CloseHandle()");
 	}
