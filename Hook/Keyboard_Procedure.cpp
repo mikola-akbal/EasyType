@@ -65,7 +65,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -96,7 +96,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -127,7 +127,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 
@@ -158,7 +158,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 				{
 					DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 				}
 			}
 

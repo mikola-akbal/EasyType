@@ -32,7 +32,7 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
 			{
 				DWORD Id_Текущего_Потока = GetCurrentThreadId();
 
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛСЯ_ЯЗЫК_ВВОДА, (WPARAM)Id_Текущего_Потока, 0);
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 			}
 		}
 	}
