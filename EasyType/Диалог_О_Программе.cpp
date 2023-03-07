@@ -23,7 +23,7 @@ namespace Диалог_О_Программе
 	static const wchar_t * Текст_О_Программе =
 L"\
 EasyType, Версия 4.0\r\n\
-Mikola Akbal̆ © 2023\r\n\r\n\
+Mikola Akbal̆ © 2023\r\n\
 ";
 
 

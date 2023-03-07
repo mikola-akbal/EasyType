@@ -70,7 +70,8 @@ namespace Окно_EasyType
 
 
 
-		int Длина_Имени_Оконного_Класса = GetClassNameW(
+		int Длина_Имени_Оконного_Класса = GetClassNameW
+		(
 			Последний_Описатель,	// [in]  HWND   hWnd
 			Имя_Оконного_Класса,	// [out] LPTSTR lpClassName
 			Длина_Буфера			// [in]  int    nMaxCount
@@ -139,9 +140,10 @@ namespace Окно_EasyType
 
 
 
-		// SendNotifyMessageA() не дожидается обработки сообщения, а возвращает управление сразу
+		// SendNotifyMessageW() не дожидается обработки сообщения, а возвращает управление сразу
 
-		BOOL Результат = SendNotifyMessageA(
+		BOOL Результат = SendNotifyMessageW
+		(
 			Окно_EasyType,	// [in] HWND   hWnd
 			Сообщение,		// [in] UINT   Msg
 			wParam,			// [in] WPARAM wParam
@@ -152,7 +154,7 @@ namespace Окно_EasyType
 		{
 			error_last();
 
-			error(L"Окно_EasyType::Отправить_Сообщение() - ошибка в SendNotifyMessageA()");
+			error(L"Окно_EasyType::Отправить_Сообщение() - ошибка в SendNotifyMessageW()");
 
 			return false;
 		}
