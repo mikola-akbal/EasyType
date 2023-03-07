@@ -78,8 +78,6 @@ namespace Окно_Коммуникации
 
 			case WM_DESTROY:
 			{
-				Хуки::Убрать();
-
 				PostQuitMessage(0);
 
 				break;
@@ -172,7 +170,7 @@ namespace Окно_Коммуникации
 
 	proc Закрыть()
 	{
-		if (Описатель)
+		if (Описатель != null)
 		{
 			DestroyWindow(Описатель);
 
