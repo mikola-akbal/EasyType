@@ -11,6 +11,196 @@
 
 
 /// <remarks>
+/// Сообщение != null
+/// </remarks>
+static
+proc
+Обработать_Сообщение(MSG * Сообщение)
+{
+	if (Сообщение->message == WM_KEYDOWN)
+	{
+		// wParam - The virtual-key code of the nonsystem key.
+
+		// lParam - The repeat count, scan code, extended-key flag, context code,
+		// previous key-state flag, and transition-state flag, as shown following.
+		// Bit 31 - The transition state. The value is always 0 for a WM_KEYDOWN message.
+
+
+
+
+		switch (Сообщение->wParam) // Клавиша
+		{
+			case VK_PAUSE:
+			{
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout((HKL)HKL_NEXT, 0);
+
+				/* The return value is of type HKL.
+				 * If the function succeeds, the return value is the previous input locale identifier.
+				 * Otherwise, it is zero.
+				*/
+
+				if (Предыдущая_Раскладка != 0)
+				{
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				}
+
+
+
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F8:
+			{
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.English_US, 0);
+
+				/* The return value is of type HKL.
+				 * If the function succeeds, the return value is the previous input locale identifier.
+				 * Otherwise, it is zero.
+				*/
+
+				if (Предыдущая_Раскладка != 0)
+				{
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				}
+
+
+
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F9:
+			{
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Russian_RU, 0);
+
+				/* The return value is of type HKL.
+				 * If the function succeeds, the return value is the previous input locale identifier.
+				 * Otherwise, it is zero.
+				*/
+
+				if (Предыдущая_Раскладка != 0)
+				{
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				}
+
+
+
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F6:
+			{
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Ukrainian_UA, 0);
+
+				/* The return value is of type HKL.
+				 * If the function succeeds, the return value is the previous input locale identifier.
+				 * Otherwise, it is zero.
+				*/
+
+				if (Предыдущая_Раскладка != 0)
+				{
+					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				}
+
+
+
+
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+		}
+	}
+	else if (Сообщение->message == WM_KEYUP)
+	{
+		// wParam - The virtual-key code of the nonsystem key.
+
+		// lParam - The repeat count, scan code, extended-key flag, context code,
+		// previous key-state flag, and transition-state flag, as shown following.
+		// Bit 31 - The transition state. The value is always 1 for a WM_KEYUP message.
+
+
+
+
+		switch (Сообщение->wParam) // Клавиша
+		{
+			case VK_PAUSE:
+			{
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F8:
+			{
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F9:
+			{
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+
+
+
+
+			case VK_F6:
+			{
+				// Исключаем последующую обработку этого сообщения
+				Сообщение->message = WM_NULL;
+
+				return;
+			}
+		}
+	}
+}
+
+
+
+
+/// <remarks>
 /// WH_KEYBOARD имеет проблемы с одновременной работой 32-битного и 64-битного хука,
 /// поэтому от WH_KEYBOARD пришлось отказаться.
 /// 
@@ -53,134 +243,7 @@ GetMessage_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	if (Сообщение->message == WM_KEYDOWN)
-	{
-		// wParam - The virtual-key code of the nonsystem key.
-
-		// lParam - The repeat count, scan code, extended-key flag, context code,
-		// previous key-state flag, and transition-state flag, as shown following.
-		// Bit 31 - The transition state. The value is always 0 for a WM_KEYDOWN message.
-
-
-
-
-		// Virtual-key code
-		switch (Сообщение->wParam)
-		{
-			case VK_PAUSE:
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout((HKL)HKL_NEXT, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка != 0)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-
-
-
-
-				// Исключаем последующую обработку этого сообщения
-				Сообщение->message = WM_NULL;
-
-				// К return CallNextHookEx(NULL, code, wParam, lParam);
-				break;
-			}
-
-
-
-
-			case VK_F8:
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.English_US, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка != 0)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-
-
-
-
-				// Исключаем последующую обработку этого сообщения
-				Сообщение->message = WM_NULL;
-
-				// К return CallNextHookEx(NULL, code, wParam, lParam);
-				break;
-			}
-
-
-
-
-			case VK_F9:
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Russian_RU, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка != 0)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-
-
-
-
-				// Исключаем последующую обработку этого сообщения
-				Сообщение->message = WM_NULL;
-
-				// К return CallNextHookEx(NULL, code, wParam, lParam);
-				break;
-			}
-
-
-
-
-			case VK_F6:
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Ukrainian_UA, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка != 0)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_АКТИВИРОВАНА_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-
-
-
-
-				// Исключаем последующую обработку этого сообщения
-				Сообщение->message = WM_NULL;
-
-				// К return CallNextHookEx(NULL, code, wParam, lParam);
-				break;
-			}
-		}
-	}
+	Обработать_Сообщение(Сообщение);
 
 
 
