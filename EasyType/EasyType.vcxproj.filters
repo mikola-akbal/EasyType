@@ -137,6 +137,9 @@
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClInclude>
+    <ClInclude Include="units\interlocked.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -207,6 +210,9 @@
     </ClCompile>
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
+    </ClCompile>
+    <ClCompile Include="units\interlocked.cpp">
+      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
