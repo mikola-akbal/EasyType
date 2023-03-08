@@ -165,8 +165,10 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		bool Файл_Существует;
 
-		if (does_file_exist(Имя_Файла, &Файл_Существует)) {
-			if (!Файл_Существует) {
+		if (does_file_exist(Имя_Файла, &Файл_Существует))
+		{
+			if (!Файл_Существует)
+			{
 				Поместить_Маркер_Кодировки = true;
 			}
 		}
@@ -181,7 +183,8 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 
 
-		if (Поместить_Маркер_Кодировки) {
+		if (Поместить_Маркер_Кодировки)
+		{
 			byte Маркер_Кодировки_UTF_8[3] = { 0xEF, 0xBB, 0xBF };
 
 			if (!file_write(Описатель_Файла, Маркер_Кодировки_UTF_8, 3)) break;
@@ -222,8 +225,10 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		bool Вложенный_Break = false;
 
-		for(uint32 Индекс = 0; Индекс < count; Индекс++){
-			if(encoding == encoding_char){
+		for (uint32 Индекс = 0; Индекс < count; Индекс++)
+		{
+			if(encoding == encoding_char)
+			{
 				const char * Строка = va_arg(Строки, const char *);
 
 				Буфер[0] = 0;
@@ -234,7 +239,8 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 				if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) { Вложенный_Break = true; break; }
 			}
-			else if(encoding == encoding_microsoft_wchar_t){
+			else if(encoding == encoding_microsoft_wchar_t)
+			{
 				const wchar_t * Строка = va_arg(Строки, const wchar_t *);
 
 				convert_utf_16_le_to_utf8(Строка, (byte *)Буфер, Длина_Буфера);
