@@ -59,6 +59,11 @@ uint64
 
 
 
+/// <summary>
+/// Главная функция, записывающая сообщение.
+/// 
+/// Все остальные функции записывают сообщение путём вызова этой функции.
+/// </summary>
 static
 proc
 error(const symbol_encoding encoding, const uint32 count, ...)
