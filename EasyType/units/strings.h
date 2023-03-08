@@ -80,7 +80,7 @@ bool convert_wchar_t_to_char(const wchar_t * input, char * output, const uint ou
 /// without preparing.This function ensures that string is correct exactly.
 /// Uncorrect symbol 0x80 is replaced by space - for avoiding string breaking.
 /// </summary>
-proc normalize_char_to_utf8(char * string);
+proc normalize_char_to_utf8(char * string, bool executing_of_error = false);
 
 
 
@@ -91,7 +91,7 @@ proc normalize_char_to_utf8(char * string);
 /// If corrupted surrogate pair found omits it, on finish returns false.
 /// Always (if output_buffer_length > 0) null - terminates output string.
 /// </summary>
-bool convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint output_buffer_length);
+bool convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint output_buffer_length, bool executing_of_error = false);
 
 
 
@@ -109,7 +109,7 @@ uint utf8_length_in_bytes(const char * UTF8String);
 /// If destination buffer is too small, appends much symbols as possible, and returns false.
 /// Always null - terminates string (if wcslen(destination) < destination_buffer_length).
 /// </summary>
-bool wchar_t_append(wchar_t * destination, const uint destination_buffer_length, const wchar_t * append);
+bool wchar_t_append(wchar_t * destination, const uint destination_buffer_length, const wchar_t * append, bool executing_of_error = false);
 
 
 
@@ -119,7 +119,7 @@ bool wchar_t_append(wchar_t * destination, const uint destination_buffer_length,
 /// If destination buffer is too small, appends much symbols as possible, and returns false.
 /// Always null - terminates string (if strlen(destination) < destination_buffer_length).
 /// </summary>
-bool char_append(char * destination, const uint destination_buffer_length, const char * append);
+bool char_append(char * destination, const uint destination_buffer_length, const char * append, bool executing_of_error = false);
 
 
 

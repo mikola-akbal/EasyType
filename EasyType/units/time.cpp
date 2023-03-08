@@ -14,7 +14,8 @@
 
 extern "C"
 bool
-seconds_since_unix_epoch(uint64 * seconds){
+seconds_since_unix_epoch(uint64 * seconds)
+{
 	int64 result;
 
 	/* ucrt/time.h: __time64_t __cdecl _time64(__time64_t * _Time); */
@@ -33,13 +34,22 @@ seconds_since_unix_epoch(uint64 * seconds){
 
 #endif
 
+
+
+
 bool
-milliseconds_since_unix_epoch(milli_seconds * milliseconds){
+milliseconds_since_unix_epoch(milli_seconds * milliseconds, bool executing_of_error)
+{
 	struct _timespec64 time_spec;
+
 	int result = _timespec64_get(&time_spec, TIME_UTC);
-	if(!result){
-		if(!executing_of_error){
+
+	if (!result)
+	{
+		if (executing_of_error == false)
+		{
 			error_errno();
+
 			error("milliseconds_since_unix_epoch(milliseconds *) - error in _timespec64_get()");
 		}
 
@@ -52,8 +62,12 @@ milliseconds_since_unix_epoch(milli_seconds * milliseconds){
 	return true;
 }
 
+
+
+
 bool
-milliseconds_since_unix_epoch(uint64 * milliseconds){
+milliseconds_since_unix_epoch(uint64 * milliseconds)
+{
 	milli_seconds nested;
 	if(!milliseconds_since_unix_epoch(&nested)){
 		error("milliseconds_since_unix_epoch(uint64 *) - error in milliseconds_since_unix_epoch(milli_seconds *)");
@@ -66,8 +80,12 @@ milliseconds_since_unix_epoch(uint64 * milliseconds){
 	return true;
 }
 
+
+
+
 bool
-nanoseconds_since_unix_epoch(nano_seconds * nanoseconds){
+nanoseconds_since_unix_epoch(nano_seconds * nanoseconds)
+{
 	struct _timespec64 time_spec;
 	int result = _timespec64_get(&time_spec, TIME_UTC);
 	if(!result){
@@ -82,16 +100,23 @@ nanoseconds_since_unix_epoch(nano_seconds * nanoseconds){
 	return true;
 }
 
+
+
+
 bool
-seconds_to_local_time(const uint64 seconds, time_fields * fields){
+seconds_to_local_time(const uint64 seconds, time_fields * fields, bool executing_of_error)
+{
 	struct tm * structure;
 
 	/* ucrt/time.h: struct tm * __cdecl _localtime64(__time64_t const * _Time); */
 	structure = _localtime64((int64 *)&seconds);
 
-	if(structure == null){
-		if(!executing_of_error){
+	if (structure == null)
+	{
+		if (executing_of_error == false)
+		{
 			error_errno();
+
 			error("seconds_to_local_time() - error in _localtime64()");
 		}
 
@@ -108,8 +133,12 @@ seconds_to_local_time(const uint64 seconds, time_fields * fields){
 	return true;
 }
 
+
+
+
 bool
-seconds_to_greenwich_time(const uint64 seconds, time_fields * fields){
+seconds_to_greenwich_time(const uint64 seconds, time_fields * fields)
+{
 	struct tm * structure;
 
 	/* ucrt/time.h: struct tm * __cdecl _gmtime64(__time64_t const * _Time); */

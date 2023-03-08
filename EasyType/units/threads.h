@@ -2,12 +2,24 @@
 
 #include "generic.h"
 
+
+
+
 typedef uint32 (*thread_function)(generic * argument);
+
+
+
 
 /* WinNT.h: typedef PVOID HANDLE; */
 typedef generic * thread_handle;
 
+
+
+
 thread_handle thread_create(thread_function function, generic * argument = null);
+
+
+
 
 /* Call it after exiting the thread */
 bool thread_release(thread_handle thread);
@@ -17,13 +29,25 @@ bool thread_release(thread_handle thread);
 	#define infinite (0xFFFFFFFF)
 #endif
 
+
+
+
 /* infinite is not acceptable */
 proc thread_sleep(const uint32 millis);
+
+
+
 
 /* Yields execution to another thread */
 proc thread_yield();
 
+
+
+
 bool thread_wait(thread_handle thread, const uint32 millis = infinite, bool * timeout = null);
+
+
+
 
 /*	WinBase:
 
@@ -52,7 +76,13 @@ enum thread_priority {
 	idle =			(-15)
 };
 
+
+
+
 bool thread_set_priority(const thread_priority priority);
 
+
+
+
 // Возвращает ID вызвавшего потока
-uint32 thread_get_id();
+uint32 thread_get_id(bool executing_of_error = false);

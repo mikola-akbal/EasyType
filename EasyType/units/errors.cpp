@@ -42,12 +42,6 @@ mutex_handle
 
 
 
-bool
-executing_of_error = false;
-
-
-
-
 /// <summary>
 /// Максимальная длина файла ошибки в байтах
 /// </summary>
@@ -70,7 +64,11 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 {
 	if (Мьютекс == null)
 	{
-		Мьютекс = mutex_create();
+		Мьютекс = mutex_create
+		(
+			false,	// bool initial_owner
+			true	// bool executing_of_error
+		);
 	}
 
 
@@ -83,18 +81,17 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 
 
+	bool Локальный_Мьютекс_Занят = false;
+
 	if (Локальный_Мьютекс != null)
 	{
-		if (mutex_acquire(Локальный_Мьютекс) == false)
-		{
-			return;
-		}
+		Локальный_Мьютекс_Занят = mutex_acquire
+		(
+			Локальный_Мьютекс,	// mutex_handle mutex,
+			infinite,			// const uint32 timeout,
+			true				// bool executing_of_error
+		);
 	}
-
-
-
-
-	executing_of_error = true;
 
 
 
@@ -113,7 +110,10 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 	do
 	{
-		executable * Исполнимый_Файл = executable_get();
+		executable * Исполнимый_Файл = executable_get
+		(
+			true	// bool executing_of_error
+		);
 
 
 
@@ -129,14 +129,51 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		if (Исполнимый_Файл != null)
 		{
-			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, Исполнимый_Файл->folder)) break;
+			bool Результат = wchar_t_append
+			(
+				Имя_Файла,					// wchar_t * destination
+				Длина_Буфера_Имени_Файла,	// const uint destination_buffer_length
+				Исполнимый_Файл->path,		// const wchar_t * append
+				true						// bool executing_of_error
+			);
 
-			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, Исполнимый_Файл->name_without_extension)) break;
+			if (Результат == false)
+			{
+				break;
+			}
 
-			if (!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, L".")) break;
+
+
+
+			Результат = wchar_t_append
+			(
+				Имя_Файла,					// wchar_t * destination
+				Длина_Буфера_Имени_Файла,	// const uint destination_buffer_length
+				L".",						// const wchar_t * append
+				true						// bool executing_of_error
+			);
+
+			if (Результат == false)
+			{
+				break;
+			}
 		}
 
-		if(!wchar_t_append(Имя_Файла, Длина_Буфера_Имени_Файла, L"errors.txt")) break;
+
+
+
+		bool Результат = wchar_t_append
+		(
+			Имя_Файла,					// wchar_t * destination
+			Длина_Буфера_Имени_Файла,	// const uint destination_buffer_length
+			L"errors.txt",				// const wchar_t * append
+			true						// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			break;
+		}
 
 
 
@@ -145,7 +182,15 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		// Если удалось получить длину файла
 		// Если не удалось - этот пункт пропускаем
-		if (file_get_length(Имя_Файла, &Длина_Файла))
+
+		Результат = file_get_length
+		(
+			Имя_Файла,		// const wchar_t * path
+			&Длина_Файла,	// uint64 * length
+			true			// bool executing_of_error
+		);
+
+		if (Результат == true)
 		{
 			if (Длина_Файла >= Максимальная_Длина_Файла)
 			{
@@ -153,13 +198,53 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 				Имя_Предыдущего_Файла[0] = 0;
 
-				if (!wchar_t_append(Имя_Предыдущего_Файла, Длина_Буфера_Имени_Файла, Имя_Файла)) break;
 
-				if (!wchar_t_append(Имя_Предыдущего_Файла, Длина_Буфера_Имени_Файла, L".previous")) break;
 
-				file_remove(Имя_Предыдущего_Файла);
 
-				file_move(Имя_Файла, Имя_Предыдущего_Файла);
+				bool Результат = wchar_t_append
+				(
+					Имя_Предыдущего_Файла,		// wchar_t * destination
+					Длина_Буфера_Имени_Файла,	// const uint destination_buffer_length
+					Имя_Файла,					// const wchar_t * append
+					true						// bool executing_of_error
+				);
+
+				if (Результат == false)
+				{
+					break;
+				}
+
+
+
+
+				Результат = wchar_t_append
+				(
+					Имя_Предыдущего_Файла,		// wchar_t * destination
+					Длина_Буфера_Имени_Файла,	// const uint destination_buffer_length
+					L".previous",				// const wchar_t * append
+					true						// bool executing_of_error
+				);
+
+				if (Результат == false)
+				{
+					break;
+				}
+
+
+
+
+				file_remove
+				(
+					Имя_Предыдущего_Файла,	// const wchar_t * path
+					true					// bool executing_of_error
+				);
+
+				file_move
+				(
+					Имя_Файла,				// const wchar_t * existing_path
+					Имя_Предыдущего_Файла,	// const wchar_t * new_path
+					true					// bool executing_of_error
+				);
 			}
 		}
 
@@ -170,9 +255,16 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		bool Файл_Существует;
 
-		if (does_file_exist(Имя_Файла, &Файл_Существует))
+		Результат = does_file_exist
+		(
+			Имя_Файла,			// const wchar_t * path
+			&Файл_Существует,	// bool * exist
+			true				// bool executing_of_error
+		);
+
+		if (Результат == true)
 		{
-			if (!Файл_Существует)
+			if (Файл_Существует == false)
 			{
 				Поместить_Маркер_Кодировки = true;
 			}
@@ -181,9 +273,18 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 
 
-		Описатель_Файла = file_open(Имя_Файла, access_write, share_read);
+		Описатель_Файла = file_open
+		(
+			Имя_Файла,		// const wchar_t * path
+			access_write,	// const uint32 access
+			share_read,		// const uint32 share
+			true			// bool executing_of_error
+		);
 
-		if(!Описатель_Файла) break;
+		if (Описатель_Файла == null)
+		{
+			break;
+		}
 
 
 
@@ -192,13 +293,35 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		{
 			byte Маркер_Кодировки_UTF_8[3] = { 0xEF, 0xBB, 0xBF };
 
-			if (!file_write(Описатель_Файла, Маркер_Кодировки_UTF_8, 3)) break;
+			bool Результат = file_write
+			(
+				Описатель_Файла,			// file_handle file
+				Маркер_Кодировки_UTF_8,		// const byte * buffer
+				3,							// const uint32 length
+				true						// bool executing_of_error
+			);
+
+			if (Результат == false)
+			{
+				break;
+			}
 		}
 
 
 
 
-		if(!file_set_position(Описатель_Файла, file_end, 0)) break;
+		Результат = file_set_position
+		(
+			Описатель_Файла,	// file_handle file
+			file_end,			// const file_position position
+			0,					// const int64 offset
+			true				// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			break;
+		}
 
 
 
@@ -209,21 +332,74 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		milli_seconds Текущее_Время;
 
-		if(!milliseconds_since_unix_epoch(&Текущее_Время)) { Текущее_Время.seconds = 0; Текущее_Время.milliseconds = 0; }
+
+
+
+		Результат = milliseconds_since_unix_epoch
+		(
+			&Текущее_Время,		// milli_seconds * milliseconds
+			true				// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			Текущее_Время.seconds = 0;
+			Текущее_Время.milliseconds = 0;
+		}
+
+
+
 
 		time_fields fields;
 
-		if(!seconds_to_local_time(Текущее_Время.seconds, &fields)) memset(&fields, 0, sizeof(fields));
 
-		uint32 thread_id = thread_get_id();
+
+
+		Результат = seconds_to_local_time
+		(
+			Текущее_Время.seconds,	// const uint64 seconds
+			&fields,				// time_fields * fields
+			true					// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			memset(&fields, 0, sizeof(fields));
+		}
+
+
+
+
+		uint32 thread_id = thread_get_id
+		(
+			true	// bool executing_of_error
+		);
 
 		snprintf(Буфер, Длина_Буфера, "%04u.%02u.%02u %02u:%02u:%02u.%03u - Thread %u - ", fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second, Текущее_Время.milliseconds, thread_id);
 
 		Буфер[Длина_Буфера - 1] = 0;
 
-		normalize_char_to_utf8(Буфер);
+		normalize_char_to_utf8
+		(
+			Буфер,	// char * string
+			true	// bool executing_of_error
+		);
 
-		if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) break;
+
+
+
+		Результат = file_write
+		(
+			Описатель_Файла,						// file_handle file
+			(byte *)Буфер,							// const byte * buffer
+			(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+			true									// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			break;
+		}
 
 
 
@@ -238,30 +414,90 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 				Буфер[0] = 0;
 
-				char_append(Буфер, Длина_Буфера, Строка);
+				char_append
+				(
+					Буфер,			// char * destination
+					Длина_Буфера,	// const uint destination_buffer_length
+					Строка,			// const char * append
+					true			// bool executing_of_error
+				);
 
-				normalize_char_to_utf8(Буфер);
+				normalize_char_to_utf8
+				(
+					Буфер,	// char * string
+					true	// bool executing_of_error
+				);
 
-				if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) { Вложенный_Break = true; break; }
+
+
+
+				bool Результат = file_write
+				(
+					Описатель_Файла,						// file_handle file
+					(byte *)Буфер,							// const byte * buffer
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					true									// bool executing_of_error
+				);
+
+				if (Результат == false)
+				{
+					Вложенный_Break = true;
+					break;
+				}
 			}
 			else if(encoding == encoding_microsoft_wchar_t)
 			{
 				const wchar_t * Строка = va_arg(Строки, const wchar_t *);
 
-				convert_utf_16_le_to_utf8(Строка, (byte *)Буфер, Длина_Буфера);
+				convert_utf_16_le_to_utf8
+				(
+					Строка,			// const wchar_t * input
+					(byte *)Буфер,	// byte * output
+					Длина_Буфера,	// const uint output_buffer_length
+					true			// bool executing_of_error
+				);
 
-				if(!file_write(Описатель_Файла, (byte *)Буфер, (uint32)utf8_length_in_bytes(Буфер))) { Вложенный_Break = true; break; }
+
+
+
+				bool Результат = file_write
+				(
+					Описатель_Файла,						// file_handle file
+					(byte *)Буфер,							// const byte * buffer
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					true									// bool executing_of_error
+				);
+
+				if (Результат == false)
+				{
+					Вложенный_Break = true;
+					break;
+				}
 			}
 		}
 
-		if(Вложенный_Break) break;
+		if (Вложенный_Break)
+		{
+			break;
+		}
 
 
 
 
 		const char * Новая_Строка = "\r\n";
 
-		if(!file_write(Описатель_Файла, (byte *)Новая_Строка, (uint32)utf8_length_in_bytes(Новая_Строка))) break;
+		Результат = file_write
+		(
+			Описатель_Файла,								// file_handle file
+			(byte*)Новая_Строка,							// const byte * buffer
+			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 length
+			true											// bool executing_of_error
+		);
+
+		if (Результат == false)
+		{
+			break;
+		}
 
 
 
@@ -271,7 +507,11 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 
 
-	file_close(Описатель_Файла);
+	file_close
+	(
+		Описатель_Файла,	// file_handle file
+		true				// bool executing_of_error
+	);
 
 
 
@@ -281,14 +521,13 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 
 
-	executing_of_error = false;
-
-
-
-
-	if (Локальный_Мьютекс != null)
+	if (Локальный_Мьютекс_Занят == true)
 	{
-		mutex_release(Локальный_Мьютекс);
+		mutex_release
+		(
+			Локальный_Мьютекс,	// mutex_handle mutex
+			true				// bool executing_of_error
+		);
 	}
 }
 
