@@ -35,7 +35,7 @@ executable *
 
 
 executable *
-executable_get()
+executable_get(bool executing_of_error)
 {
 	if (Общий_Экземпляр != null)
 	{
@@ -64,11 +64,14 @@ executable_get()
 
 
 
-		byte * Общий_Блок_Памяти = memory_allocate(common_length);
+		byte * Общий_Блок_Памяти = memory_allocate(common_length, executing_of_error);
 
 		if (Общий_Блок_Памяти == null)
 		{
-			error_uint64("executable_get() - error in memory_allocate(). common_length = ", common_length);
+			if (executing_of_error == false)
+			{
+				error_uint64("executable_get() - error in memory_allocate(). common_length = ", common_length);
+			}
 
 			break;
 		}
@@ -140,9 +143,12 @@ executable_get()
 
 		if(Количество == 0)
 		{
-			error_last();
+			if (executing_of_error == false)
+			{
+				error_last();
 
-			error("executable_get() - error in Windows::GetModuleFileNameW()");
+				error("executable_get() - error in Windows::GetModuleFileNameW()");
+			}
 
 			break;
 		}
@@ -164,9 +170,12 @@ executable_get()
 
 		// Copy path to folder
 
-		if (!wchar_t_append(Экземпляр->folder, folder_buffer_length, Экземпляр->path))
+		if (!wchar_t_append(Экземпляр->folder, folder_buffer_length, Экземпляр->path, executing_of_error))
 		{
-			error("executable_get() - error in wchar_t_append() - 1");
+			if (executing_of_error == false)
+			{
+				error("executable_get() - error in wchar_t_append() - 1");
+			}
 
 			break;
 		}
@@ -186,7 +195,10 @@ executable_get()
 
 		if (Индекс < 0)
 		{
-			error(L"executable_get() - strange: it is not possible to find \"\\\" in the path returned by Windows::GetModuleFileNameW() = \"", Экземпляр->folder, L"\"");
+			if (executing_of_error == false)
+			{
+				error(L"executable_get() - strange: it is not possible to find \"\\\" in the path returned by Windows::GetModuleFileNameW() = \"", Экземпляр->folder, L"\"");
+			}
 
 			break;
 		}
@@ -196,9 +208,12 @@ executable_get()
 
 		// Copy name of executable
 
-		if (!wchar_t_append(Экземпляр->name, name_buffer_length, Экземпляр->folder + Индекс + 1))
+		if (!wchar_t_append(Экземпляр->name, name_buffer_length, Экземпляр->folder + Индекс + 1, executing_of_error))
 		{
-			error("executable_get() - error in wchar_t_append() - 2");
+			if (executing_of_error == false)
+			{
+				error("executable_get() - error in wchar_t_append() - 2");
+			}
 
 			break;
 		}
@@ -210,9 +225,12 @@ executable_get()
 
 		Экземпляр->folder[Индекс + 1] = 0;
 
-		if (!wchar_t_append(Экземпляр->name_without_extension, name_without_extension_buffer_length, Экземпляр->name))
+		if (!wchar_t_append(Экземпляр->name_without_extension, name_without_extension_buffer_length, Экземпляр->name, executing_of_error))
 		{
-			error("executable_get() - error in wchar_t_append() - 3");
+			if (executing_of_error == false)
+			{
+				error("executable_get() - error in wchar_t_append() - 3");
+			}
 
 			break;
 		}
@@ -226,9 +244,12 @@ executable_get()
 		// Если точка в имени файла присутствует
 		if (LastDotPointer != null)
 		{
-			if (!wchar_t_append(Экземпляр->extension, extension_buffer_length, LastDotPointer))
+			if (!wchar_t_append(Экземпляр->extension, extension_buffer_length, LastDotPointer, executing_of_error))
 			{
-				error("executable_get() - error in wchar_t_append() - 4");
+				if (executing_of_error == false)
+				{
+					error("executable_get() - error in wchar_t_append() - 4");
+				}
 
 				break;
 			}
@@ -252,7 +273,7 @@ executable_get()
 	{
 		if (Экземпляр != null)
 		{
-			memory_free(Экземпляр);
+			memory_free(Экземпляр, executing_of_error);
 		}
 
 		return null;
@@ -262,23 +283,4 @@ executable_get()
 
 
 	return Общий_Экземпляр;
-}
-
-
-
-
-proc
-executable_release()
-{
-	if (Общий_Экземпляр == null)
-	{
-		return;
-	}
-
-
-
-
-	memory_free(Общий_Экземпляр);
-
-	Общий_Экземпляр = null;
 }

@@ -33,21 +33,21 @@ typedef generic * file_handle;
 
 
 
-file_handle file_open(const wchar_t * path, const uint32 access, const uint32 share);
+file_handle file_open(const wchar_t * path, const uint32 access, const uint32 share, bool executing_of_error = false);
 
-bool file_get_length(const wchar_t * path, uint64 * length);
-
-
+bool file_get_length(const wchar_t * path, uint64 * length, bool executing_of_error = false);
 
 
-bool does_file_exist(const wchar_t * path, bool * exist);
+
+
+bool does_file_exist(const wchar_t * path, bool * exist, bool executing_of_error = false);
 
 bool does_folder_exist(const wchar_t * path, bool * exist);
 
 
 
 
-bool file_remove(const wchar_t * path);
+bool file_remove(const wchar_t * path, bool executing_of_error = false);
 
 
 
@@ -55,7 +55,7 @@ bool file_remove(const wchar_t * path);
 /// <summary>
 /// Moves an existing file or a directory, including its children
 /// </summary>
-bool file_move(const wchar_t * existing_path, const wchar_t * new_path);
+bool file_move(const wchar_t * existing_path, const wchar_t * new_path, bool executing_of_error = false);
 
 
 
@@ -86,12 +86,12 @@ bool files_find(const wchar_t * folder, const wchar_t * filter, const file_infor
 */
 enum file_position { file_begin = 0, file_current = 1, file_end = 2 };
 
-bool file_set_position(file_handle file, const file_position position, const int64 offset);
+bool file_set_position(file_handle file, const file_position position, const int64 offset, bool executing_of_error = false);
 
 
 
 
-bool file_get_length(file_handle file, uint64 * length);
+bool file_get_length(file_handle file, uint64 * length, bool executing_of_error = false);
 
 bool file_set_length(file_handle file, const uint64 length);
 
@@ -100,12 +100,12 @@ bool file_set_length(file_handle file, const uint64 length);
 
 bool file_read(file_handle file, byte * buffer, const uint32 length, uint32 * bytes_read);
 
-bool file_write(file_handle file, const byte * buffer, const uint32 length);
+bool file_write(file_handle file, const byte * buffer, const uint32 length, bool executing_of_error = false);
 
 
 
 
-bool file_close(file_handle file);
+bool file_close(file_handle file, bool executing_of_error = false);
 
 
 

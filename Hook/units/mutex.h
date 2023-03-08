@@ -12,7 +12,7 @@ typedef generic * mutex_handle;
 /// Создаёт безымянный мьютекс Windows.
 /// В случае ошибки возвращает null.
 /// </summary>
-mutex_handle mutex_create(bool initial_owner = false);
+mutex_handle mutex_create(bool initial_owner = false, bool executing_of_error = false);
 
 
 
@@ -20,7 +20,7 @@ mutex_handle mutex_create(bool initial_owner = false);
 /// <summary>
 /// Закрывает мьютекс
 /// </summary>
-bool mutex_close(mutex_handle mutex);
+bool mutex_close(mutex_handle mutex, bool executing_of_error = false);
 
 
 
@@ -38,7 +38,7 @@ bool mutex_close(mutex_handle mutex);
 /// timeout - таймаут в миллисекундах или infinite.
 /// Возвращает bool - удалось ли занять мьютекс.
 /// </summary>
-bool mutex_acquire(mutex_handle mutex, const uint32 timeout = infinite);
+bool mutex_acquire(mutex_handle mutex, const uint32 timeout = infinite, bool executing_of_error = false);
 
 
 
@@ -46,4 +46,4 @@ bool mutex_acquire(mutex_handle mutex, const uint32 timeout = infinite);
 /// <summary>
 /// Освобождает мьютекс
 /// </summary>
-bool mutex_release(mutex_handle mutex);
+bool mutex_release(mutex_handle mutex, bool executing_of_error = false);

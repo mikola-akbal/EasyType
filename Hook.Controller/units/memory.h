@@ -2,6 +2,9 @@
 
 #include "generic.h"
 
+
+
+
 /*	Memory allocation and free.
 
 	Free is secure by default - before returning block to heap, memory is set to zero.
@@ -25,7 +28,11 @@
 	                            this address is returned by memory_allocate_levelling()
 */
 
-byte * memory_allocate_levelling(const uint length, const uint levelling);
-byte * memory_allocate(const uint length);
 
-proc memory_free(generic * address, const bool erase = true);
+
+
+byte * memory_allocate_levelling(const uint length, const uint levelling, bool executing_of_error = false);
+
+byte * memory_allocate(const uint length, bool executing_of_error = false);
+
+proc memory_free(generic * address, const bool erase = true, bool executing_of_error = false);

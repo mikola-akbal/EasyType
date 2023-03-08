@@ -5,16 +5,6 @@
 
 
 
-/// <summary>
-/// Флаг, показывающий, что идёт исполнение error().
-/// 
-/// Функции, которые вызываются error(), используют этот флаг для того, чтобы исключить рекурсивный вызов error().
-/// </summary>
-extern bool executing_of_error;
-
-
-
-
 extern "C" proc error(const char * message);
 
 
