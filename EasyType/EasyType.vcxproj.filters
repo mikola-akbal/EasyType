@@ -39,11 +39,11 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Ресурсы\Language.Icons">
-      <UniqueIdentifier>{f7f58fe9-8dfa-467c-bbcb-3758db64ff40}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Хук_Контроллеры">
       <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Ресурсы\Иконки_Раскладок">
+      <UniqueIdentifier>{4fd31cac-bfc6-410c-b8f9-bb33faed62d5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -221,65 +221,65 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="EasyType.ico">
+    <Image Include="Ресурсы\EasyType.ico">
       <Filter>Ресурсы</Filter>
     </Image>
-    <Image Include="Language.Icons\Belarus.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Belarus.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Estonia.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Estonia.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Finland.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Finland.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\France.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\France.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Germany.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Germany.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Hungary.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Hungary.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Italy.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Italy.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Latvia.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Latvia.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Lithuania.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Lithuania.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Poland.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Poland.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Portugal.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Portugal.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Romania.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Romania.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Russia.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Russia.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Slovakia.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Slovakia.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Spain.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Spain.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Sweden.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Sweden.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Ukraine.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Ukraine.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\Unknown.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\Unknown.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
-    <Image Include="Language.Icons\USA.ico">
-      <Filter>Ресурсы\Language.Icons</Filter>
+    <Image Include="Ресурсы\Иконки_Раскладок\USA.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>

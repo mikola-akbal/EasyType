@@ -226,26 +226,26 @@
     <ResourceCompile Include="EasyType.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="EasyType.ico" />
-    <Image Include="Language.Icons\Belarus.ico" />
-    <Image Include="Language.Icons\Estonia.ico" />
-    <Image Include="Language.Icons\Finland.ico" />
-    <Image Include="Language.Icons\France.ico" />
-    <Image Include="Language.Icons\Germany.ico" />
-    <Image Include="Language.Icons\Hungary.ico" />
-    <Image Include="Language.Icons\Italy.ico" />
-    <Image Include="Language.Icons\Latvia.ico" />
-    <Image Include="Language.Icons\Lithuania.ico" />
-    <Image Include="Language.Icons\Poland.ico" />
-    <Image Include="Language.Icons\Portugal.ico" />
-    <Image Include="Language.Icons\Romania.ico" />
-    <Image Include="Language.Icons\Russia.ico" />
-    <Image Include="Language.Icons\Slovakia.ico" />
-    <Image Include="Language.Icons\Spain.ico" />
-    <Image Include="Language.Icons\Sweden.ico" />
-    <Image Include="Language.Icons\Ukraine.ico" />
-    <Image Include="Language.Icons\Unknown.ico" />
-    <Image Include="Language.Icons\USA.ico" />
+    <Image Include="Ресурсы\EasyType.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Belarus.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Estonia.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Finland.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\France.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Germany.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Hungary.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Italy.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Latvia.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Lithuania.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Poland.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Portugal.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Romania.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Russia.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Slovakia.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Spain.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Sweden.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Ukraine.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Unknown.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\USA.ico" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Описание.txt" />
