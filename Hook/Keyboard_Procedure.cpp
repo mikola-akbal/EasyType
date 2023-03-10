@@ -9,8 +9,7 @@
 
 
 /// <remarks>
-/// Для этой процедуры желательна компактность,
-/// потому что исполняться она будет перед каждым вызовом GetMessage() во всех потоках
+/// Для этой процедуры желательна компактность
 /// </remarks>
 extern "C"
 __declspec(dllexport)
@@ -29,7 +28,8 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 	// wParam - The virtual-key code of the key that generated the keystroke message
 
-	// lParam - The repeat count, scan code, extended-key flag, context code, previous key-state flag, and transition-state flag
+	// lParam - The repeat count, scan code, extended-key flag, context code,
+	//          previous key-state flag, and transition-state flag
 
 
 
