@@ -4,7 +4,6 @@
 
 #include "units\errors.h"
 
-#include "Клавиатура.h"
 #include "Окно_EasyType.h"
 
 

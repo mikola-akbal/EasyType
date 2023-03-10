@@ -1,7 +1,5 @@
 ﻿#include "framework.h"
 
-#include "Клавиатура.h"
-
 
 
 
@@ -13,8 +11,6 @@ BOOL APIENTRY DllMain(HMODULE hModule,
 	{
 		case DLL_PROCESS_ATTACH:
 		{
-			Клавиатура_Инициализировать();
-
 			break;
 		}
 

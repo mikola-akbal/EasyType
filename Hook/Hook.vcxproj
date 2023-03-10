@@ -174,7 +174,6 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="units\mutex.h" />
     <ClInclude Include="Окно_EasyType.h" />
-    <ClInclude Include="Клавиатура.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\files.h" />
@@ -190,7 +189,6 @@
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Окно_EasyType.cpp" />
-    <ClCompile Include="Клавиатура.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="units\errors.cpp" />
     <ClCompile Include="units\executable.cpp" />
