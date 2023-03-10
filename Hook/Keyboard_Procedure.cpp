@@ -2,8 +2,113 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
+#include "units\errors.h"
+
 #include "Клавиатура.h"
 #include "Окно_EasyType.h"
+
+
+
+
+/// <summary>
+/// Раскладка
+/// </summary>
+struct
+Раскладка
+{
+	/// <summary>
+	/// Клавиша, включающая раскладку
+	/// </summary>
+	const WPARAM Клавиша = 0;
+
+
+
+
+	/// <summary>
+	/// Id раскладки.
+	/// 
+	/// Например, L"00000409".
+	/// 
+	/// Или null в случае HKL_NEXT.
+	/// </summary>
+	const wchar_t * Id = null;
+
+
+
+
+	/// <summary>
+	/// Описатель загруженной раскладки
+	/// </summary>
+	HKL Описатель = null;
+};
+
+
+
+
+/// <summary>
+/// Раскладки
+/// </summary>
+static
+Раскладка
+Раскладки[] =
+{
+	/// <summary>
+	/// Украинская (расширенная)
+	/// </summary>
+	Раскладка
+	{
+		VK_F6,
+
+		L"00020422",
+
+		null
+	},
+
+
+
+
+	/// <summary>
+	/// Английский США
+	/// </summary>
+	Раскладка
+	{
+		VK_F8,
+
+		L"00000409",
+
+		null
+	},
+
+
+
+
+	/// <summary>
+	/// Русская
+	/// </summary>
+	Раскладка
+	{
+		VK_F9,
+
+		L"00000419",
+
+		null
+	},
+
+
+
+
+	/// <summary>
+	/// Следующая
+	/// </summary>
+	Раскладка
+	{
+		VK_PAUSE,
+
+		null,
+
+		(HKL)HKL_NEXT	// Не равен null
+	}
+};
 
 
 
@@ -48,126 +153,66 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	switch (wParam)
+	const int Количество_Раскладок = sizeof(Раскладки) / sizeof(Раскладки[0]);
+
+	for (int Индекс = 0; Индекс < Количество_Раскладок; Индекс++)
 	{
-		case VK_PAUSE:
+		// wParam - это код клавиши
+		if (wParam == Раскладки[Индекс].Клавиша)
 		{
 			if (Клавиша_Нажимается(lParam))
 			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout((HKL)HKL_NEXT, 0);
+				// Если раскладка ещё не загружена - загружаем её
+				if (Раскладки[Индекс].Описатель == null)
+				{
+					Раскладки[Индекс].Описатель = LoadKeyboardLayoutW(Раскладки[Индекс].Id, 0);
+
+					if (Раскладки[Индекс].Описатель == null)
+					{
+						error_last();
+
+						error(L"Keyboard_Procedure() - ошибка в LoadKeyboardLayoutW(). Id = ", Раскладки[Индекс].Id);
+
+						// Исключаем обработку нажатия этой клавиши
+						// другими хуками и оконными процедурами
+						return TRUE;
+					}
+				}
+
+
+
+
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки[Индекс].Описатель, 0);
 
 				/* The return value is of type HKL.
 				 * If the function succeeds, the return value is the previous input locale identifier.
 				 * Otherwise, it is zero.
 				*/
 
-				if (Предыдущая_Раскладка)
+				if (Предыдущая_Раскладка == null)
 				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
+					error_last();
 
-					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+					error_uint64(L"Keyboard_Procedure() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Раскладки[Индекс].Описатель);
+
+					// Исключаем обработку нажатия этой клавиши
+					// другими хуками и оконными процедурами
+					return TRUE;
 				}
+
+
+
+
+				DWORD Id_Текущего_Потока = GetCurrentThreadId();
+
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
 			}
 
 
 
 
-			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконными процедурами
-			*/
-			return TRUE;
-		}
-
-
-
-
-		case VK_F8:
-		{
-			if (Клавиша_Нажимается(lParam))
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.English_US, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-			}
-
-
-
-
-			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконными процедурами
-			*/
-			return TRUE;
-		}
-
-
-
-
-		case VK_F9:
-		{
-			if (Клавиша_Нажимается(lParam))
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Russian_RU, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-			}
-
-
-
-
-			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконными процедурами
-			*/
-			return TRUE;
-		}
-
-
-
-
-		case VK_F6:
-		{
-			if (Клавиша_Нажимается(lParam))
-			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки_Клавиатур.Ukrainian_UA, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка)
-				{
-					DWORD Id_Текущего_Потока = GetCurrentThreadId();
-
-					Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
-				}
-			}
-
-
-
-
-			/* Исключаем обработку нажатия этой кнопки
-			 * другими хуками и оконными процедурами
-			*/
+			// Исключаем обработку нажатия этой клавиши
+			// другими хуками и оконными процедурами
 			return TRUE;
 		}
 	}
