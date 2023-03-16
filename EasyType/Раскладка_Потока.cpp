@@ -100,6 +100,10 @@ namespace Раскладка_Потока
 
 		if (Результат == false)
 		{
+			/* Возникает эта ошибка.
+			*  Вероятно, при запуске и остановке.
+			*/
+
 			error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - mutex_acquire() возвратила false");
 
 			return;
@@ -153,8 +157,8 @@ namespace Раскладка_Потока
 
 			Описатель_Потока = OpenThread
 			(
-				THREAD_QUERY_LIMITED_INFORMATION,	// [in] DWORD dwDesiredAccess,
-				FALSE,								// [in] BOOL  bInheritHandle,
+				THREAD_QUERY_LIMITED_INFORMATION,	// [in] DWORD dwDesiredAccess
+				FALSE,								// [in] BOOL  bInheritHandle
 				Id_Потока							// [in] DWORD dwThreadId
 			);
 

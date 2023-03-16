@@ -13,7 +13,8 @@ extern "C"
 __declspec(dllexport)
 LRESULT
 CALLBACK
-Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam) {
+Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
+{
 	if (code < 0)
 	{
 		return CallNextHookEx(NULL, code, wParam, lParam);
