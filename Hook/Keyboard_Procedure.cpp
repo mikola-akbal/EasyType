@@ -91,21 +91,6 @@ static
 		L"00000419",
 
 		null
-	},
-
-
-
-
-	/// <summary>
-	/// Следующая
-	/// </summary>
-	Раскладка
-	{
-		VK_PAUSE,
-
-		null,
-
-		(HKL)HKL_NEXT	// Не равен null
 	}
 };
 
