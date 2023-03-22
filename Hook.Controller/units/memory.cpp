@@ -114,20 +114,47 @@ memory_allocate(const uint length, bool executing_of_error)
 proc
 memory_free(generic * address, const bool erase, bool executing_of_error)
 {
-	if(!address) return;
+	if (address == null)
+	{
+		return;
+	}
+
+
+
 
 	uint levelling = *((uint *)address - 1);
 
+
+
+
 	uint header_length;
-	if(levelling <= 16) header_length = 16;
-	else header_length = levelling;
+
+	if (levelling <= 16)
+	{
+		header_length = 16;
+	}
+	else
+	{
+		header_length = levelling;
+	}
+
+
+
 
 	byte * origin = (byte *)address - header_length;
 
-	if(erase){
+
+
+
+	if (erase == true)
+	{
 		uint common_length = *((uint *)address - 2);
+
 		memset(origin, 0, common_length);
 	}
+
+
+
 
 	_aligned_free(origin);
 }

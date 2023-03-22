@@ -20,6 +20,9 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
+    <Filter Include="Раскладки">
+      <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -61,6 +64,12 @@
     <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
     </ClInclude>
+    <ClInclude Include="Раскладки.h">
+      <Filter>Раскладки</Filter>
+    </ClInclude>
+    <ClInclude Include="units\module.h">
+      <Filter>units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -97,6 +106,12 @@
       <Filter>Окно_EasyType</Filter>
     </ClCompile>
     <ClCompile Include="units\mutex.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="Раскладки.cpp">
+      <Filter>Раскладки</Filter>
+    </ClCompile>
+    <ClCompile Include="units\module.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>

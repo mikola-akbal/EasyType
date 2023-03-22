@@ -329,7 +329,8 @@ set_current_folder(const wchar_t * path){
 
 
 bool
-files_find(const wchar_t * folder, const wchar_t * filter, const file_information_callback callback){
+files_find(const wchar_t * folder, const wchar_t * filter, const file_information_callback callback)
+{
 	bool Результат = false;
 
 	wchar_t * buffer = null;
@@ -391,12 +392,15 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 		if(nested_break) break;
 
 		Результат = true;
-	} while(null);
+
+	} while(false);
 
 	memory_free(buffer);
 
-	if(find_handle != invalid_handle_value){
-		if(!Windows::FindClose(find_handle)){
+	if(find_handle != invalid_handle_value)
+	{
+		if(!Windows::FindClose(find_handle))
+		{
 			error_last();
 			error("files_find() - error in FindClose()");
 			Результат = false;

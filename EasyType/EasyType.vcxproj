@@ -250,6 +250,11 @@
   <ItemGroup>
     <Text Include="Описание.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Layouts">
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

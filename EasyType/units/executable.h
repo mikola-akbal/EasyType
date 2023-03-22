@@ -10,7 +10,7 @@
 /// </summary>
 /// 
 /// <remarks>
-/// Данные об исполнимом файле
+/// Данные об исполнимом файле, в котором находится код
 /// </remarks>
 class executable
 {
@@ -39,7 +39,7 @@ class executable
 
 
 	/// <summary>
-	/// Расширение вместе с точкой
+	/// Расширение файла вместе с точкой
 	/// </summary>
 	public: wchar_t * extension;
 

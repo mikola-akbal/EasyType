@@ -5,6 +5,7 @@
 #include "units\errors.h"
 
 #include "Окно_EasyType.h"
+#include "Раскладки.h"
 
 
 

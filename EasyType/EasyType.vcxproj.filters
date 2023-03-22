@@ -285,4 +285,7 @@
   <ItemGroup>
     <Text Include="Описание.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Layouts" />
+  </ItemGroup>
 </Project>
