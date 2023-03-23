@@ -10,94 +10,6 @@
 
 
 
-/// <summary>
-/// Раскладка
-/// </summary>
-struct
-Раскладка
-{
-	/// <summary>
-	/// Клавиша, включающая раскладку
-	/// </summary>
-	const WPARAM Клавиша = 0;
-
-
-
-
-	/// <summary>
-	/// Id раскладки.
-	/// 
-	/// Например, L"00000409".
-	/// 
-	/// Или null в случае HKL_NEXT.
-	/// </summary>
-	const wchar_t * Id = null;
-
-
-
-
-	/// <summary>
-	/// Описатель загруженной раскладки
-	/// </summary>
-	HKL Описатель = null;
-};
-
-
-
-
-/// <summary>
-/// Раскладки
-/// </summary>
-static
-Раскладка
-Раскладки[] =
-{
-	/// <summary>
-	/// Украинская расширенная
-	/// </summary>
-	Раскладка
-	{
-		VK_F6,
-
-		L"00020422",
-
-		null
-	},
-
-
-
-
-	/// <summary>
-	/// Английский США
-	/// </summary>
-	Раскладка
-	{
-		VK_F8,
-
-		L"00000409",
-
-		null
-	},
-
-
-
-
-	/// <summary>
-	/// Русская
-	/// </summary>
-	Раскладка
-	{
-		VK_F9,
-
-		L"00000419",
-
-		null
-	}
-};
-
-
-
-
 /// <remarks>
 /// Для этой процедуры желательна компактность
 /// </remarks>
@@ -116,7 +28,13 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	// wParam - The virtual-key code of the key that generated the keystroke message
+	/// <summary>
+	/// wParam - The virtual-key code of the key that generated the keystroke message
+	/// </summary>
+	#define Код_Клавиши (wParam)
+
+
+
 
 	// lParam - The repeat count, scan code, extended-key flag, context code,
 	//          previous key-state flag, and transition-state flag
@@ -138,36 +56,22 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	const int Количество_Раскладок = sizeof(Раскладки) / sizeof(Раскладки[0]);
+	/// <summary>
+	/// Текущая Раскладка в списке
+	/// </summary>
+	Раскладки::Раскладка * Текущая_Раскладка = Раскладки::Раскладки;
 
-	for (int Индекс = 0; Индекс < Количество_Раскладок; Индекс++)
+
+
+
+	// Пока не достигнут конец списка
+	while (Текущая_Раскладка != null)
 	{
-		// wParam - это код клавиши
-		if (wParam == Раскладки[Индекс].Клавиша)
+		if (Код_Клавиши == Текущая_Раскладка->Клавиша)
 		{
 			if (Клавиша_Нажимается(lParam))
 			{
-				// Если раскладка ещё не загружена - загружаем её
-				if (Раскладки[Индекс].Описатель == null)
-				{
-					Раскладки[Индекс].Описатель = LoadKeyboardLayoutW(Раскладки[Индекс].Id, 0);
-
-					if (Раскладки[Индекс].Описатель == null)
-					{
-						error_last();
-
-						error(L"Keyboard_Procedure() - ошибка в LoadKeyboardLayoutW(). Id = ", Раскладки[Индекс].Id);
-
-						// Исключаем обработку нажатия этой клавиши
-						// другими хуками и оконными процедурами
-						return TRUE;
-					}
-				}
-
-
-
-
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Раскладки[Индекс].Описатель, 0);
+				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Текущая_Раскладка->Описатель, 0);
 
 				/* The return value is of type HKL.
 				 * If the function succeeds, the return value is the previous input locale identifier.
@@ -178,7 +82,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 				{
 					error_last();
 
-					error_uint64(L"Keyboard_Procedure() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Раскладки[Индекс].Описатель);
+					error_uint64(L"Keyboard_Procedure() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Текущая_Раскладка->Описатель);
 
 					// Исключаем обработку нажатия этой клавиши
 					// другими хуками и оконными процедурами
@@ -200,6 +104,12 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 			// другими хуками и оконными процедурами
 			return TRUE;
 		}
+
+
+
+
+		// Переходим к следующей Раскладке в списке
+		Текущая_Раскладка = Текущая_Раскладка->Следующая;
 	}
 
 
