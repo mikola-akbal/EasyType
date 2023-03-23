@@ -28,6 +28,8 @@ DllMain
 
 		case DLL_PROCESS_DETACH:
 		{
+			Раскладки::Освободить();
+
 			break;
 		}
 	}
