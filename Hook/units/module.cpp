@@ -278,12 +278,12 @@ module_get(bool executing_of_error)
 
 
 
-		const uint64 Общая_Длина = sizeof(module)
-								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// path
-								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// folder
-								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// name
-								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// extension
-								 + Длина_Буфера_В_Символах * sizeof(wchar_t);	// name_without_extension
+		const uint Общая_Длина = sizeof(module)
+							   + Длина_Буфера_В_Символах * sizeof(wchar_t)	// path
+							   + Длина_Буфера_В_Символах * sizeof(wchar_t)	// folder
+							   + Длина_Буфера_В_Символах * sizeof(wchar_t)	// name
+							   + Длина_Буфера_В_Символах * sizeof(wchar_t)	// extension
+							   + Длина_Буфера_В_Символах * sizeof(wchar_t);	// name_without_extension
 
 
 
