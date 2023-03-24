@@ -85,12 +85,17 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 	if (Локальный_Мьютекс != null)
 	{
-		Локальный_Мьютекс_Занят = mutex_acquire
+		mutex_acquire_result Результат = mutex_acquire
 		(
 			Локальный_Мьютекс,	// mutex_handle mutex,
 			infinite,			// const uint32 timeout,
 			true				// bool executing_of_error
 		);
+
+		if (Результат == mutex_acquire_success)
+		{
+			Локальный_Мьютекс_Занят = true;
+		}
 	}
 
 
@@ -489,7 +494,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		Результат = file_write
 		(
 			Описатель_Файла,								// file_handle file
-			(byte*)Новая_Строка,							// const byte * buffer
+			(byte *)Новая_Строка,							// const byte * buffer
 			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 length
 			true											// bool executing_of_error
 		);

@@ -326,20 +326,31 @@ namespace Иконка_В_Трее
 
 
 
-	static proc Установить(HICON Иконка)
+	static
+	proc
+	Установить(HICON Иконка)
 	{
-		bool Результат = mutex_acquire
+		mutex_acquire_result Результат = mutex_acquire
 		(
-			Мьютекс,
-			5 * 1000 // Таймаут в миллисекундах
+			Мьютекс,		// mutex_handle mutex
+			5 * 1000		// const uint32 timeout - миллисекунды
 		);
 
-		if (Результат == false)
+		if (Результат == mutex_acquire_error)
 		{
-			error(L"Иконка_В_Трее::Установить() - mutex_acquire() возвратила false");
+			error(L"Иконка_В_Трее::Установить() - ошибка в mutex_acquire()");
 
 			return;
 		}
+
+		if (Результат == mutex_acquire_timeout)
+		{
+			error(L"Иконка_В_Трее::Установить() - таймаут mutex_acquire()");
+
+			return;
+		}
+
+		// mutex_acquire_success
 
 
 

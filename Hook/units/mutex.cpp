@@ -101,7 +101,7 @@ mutex_close(mutex_handle mutex, bool executing_of_error)
 
 
 
-bool
+mutex_acquire_result
 mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 {
 	Windows::DWORD Результат = Windows::WaitForSingleObject(
@@ -111,12 +111,12 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 
 	if (Результат == wait_object_0)
 	{
-		return true;
+		return mutex_acquire_success;
 	}
 
 	if (Результат == WAIT_TIMEOUT)
 	{
-		return false;
+		return mutex_acquire_timeout;
 	}
 
 	if (Результат == wait_abandoned)
@@ -126,7 +126,7 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 			error(L"mutex_acquire() - WaitForSingleObject() возвратила WAIT_ABANDONED");
 		}
 
-		return false;
+		return mutex_acquire_error;
 	}
 
 	if (Результат == wait_failed)
@@ -138,7 +138,7 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 			error(L"mutex_acquire() - WaitForSingleObject() возвратила WAIT_FAILED");
 		}
 
-		return false;
+		return mutex_acquire_error;
 	}
 
 
@@ -149,7 +149,7 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 		error_uint64(L"mutex_acquire() - WaitForSingleObject() возвратила что-то неизвестное. Результат = ", Результат);
 	}
 
-	return false;
+	return mutex_acquire_error;
 }
 
 
@@ -158,7 +158,8 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 bool
 mutex_release(mutex_handle mutex, bool executing_of_error)
 {
-	Windows::BOOL Результат = Windows::ReleaseMutex(
+	Windows::BOOL Результат = Windows::ReleaseMutex
+	(
 		mutex	// [in] HANDLE hMutex
 	);
 

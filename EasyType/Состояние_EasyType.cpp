@@ -342,24 +342,27 @@ namespace Состояние_EasyType
 	proc
 	Обновить(DWORD Id_Потока_Ввода)
 	{
-		bool Результат = mutex_acquire
+		mutex_acquire_result Результат = mutex_acquire
 		(
-			Мьютекс,
-			5 * 1000 // Таймаут в миллисекундах
+			Мьютекс,		// mutex_handle mutex
+			5 * 1000		// const uint32 timeout - миллисекунды
 		);
 
-		if (Результат == false)
+		if (Результат == mutex_acquire_error)
 		{
-			/* Возникает эта ошибка.
-			*  Вероятно, при запуске и остановке.
-			* 
-			*  Скорее всего, таймаут.
-			*/
-
-			error(L"Состояние_EasyType::Обновить() - mutex_acquire() возвратила false");
+			error(L"Состояние_EasyType::Обновить() - ошибка в mutex_acquire()");
 
 			return;
 		}
+
+		if (Результат == mutex_acquire_timeout)
+		{
+			error(L"Состояние_EasyType::Обновить() - таймаут mutex_acquire()");
+
+			return;
+		}
+
+		// mutex_acquire_success
 
 
 
@@ -367,9 +370,6 @@ namespace Состояние_EasyType
 		Установить_Иконку_В_Трее(Id_Потока_Ввода);
 
 		Установить_Битность_Хуков(Id_Потока_Ввода);
-
-
-
 
 		mutex_release(Мьютекс);
 	}

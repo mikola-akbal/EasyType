@@ -324,21 +324,32 @@ namespace Хук_Контроллеры
 
 	bool Установить_Битность(uint8 Битность)
 	{
-		bool Результат = mutex_acquire(Мьютекс,
-			5 * 1000 // Таймаут в миллисекундах
+		mutex_acquire_result Результат_Занятия_Мьютекса = mutex_acquire
+		(
+			Мьютекс,		// mutex_handle mutex
+			5 * 1000		// const uint32 timeout - миллисекунды
 		);
 
-		if (Результат == false)
+		if (Результат_Занятия_Мьютекса == mutex_acquire_error)
 		{
-			error(L"Хук_Контроллеры::Установить_Битность() - mutex_acquire() возвратила false");
+			error(L"Хук_Контроллеры::Установить_Битность() - ошибка в mutex_acquire()");
 
 			return false;
 		}
 
+		if (Результат_Занятия_Мьютекса == mutex_acquire_timeout)
+		{
+			error(L"Хук_Контроллеры::Установить_Битность() - таймаут mutex_acquire()");
+
+			return false;
+		}
+
+		// mutex_acquire_success
 
 
 
-		Результат = true;
+
+		bool Результат = true;
 
 
 
