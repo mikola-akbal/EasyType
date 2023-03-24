@@ -54,5 +54,15 @@
 /// Посылается после обработки сообщения WM_INPUTLANGCHANGE оконной процедурой.
 /// 
 /// wParam - Id потока, в котором произошли эти события.
+/// 
+/// WinDef.h:
+/// 
+/// typedef UINT_PTR WPARAM;
+/// 
+/// #if defined(_WIN64)
+///     typedef unsigned __int64 UINT_PTR;
+/// #else
+///     typedef unsigned int UINT_PTR;
+/// #endif
 /// </summary>
 #define WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ (WM_APP + 28)
