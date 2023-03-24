@@ -3,7 +3,7 @@
 #include "units\generic.h"
 #include "units\errors.h"
 
-#include "Раскладка_Потока.h"
+#include "Состояние_EasyType.h"
 
 
 
@@ -72,7 +72,7 @@ namespace События_Windows
 
 
 
-		Раскладка_Потока::Обновить_Состояние_EasyType(Id_Потока);
+		Состояние_EasyType::Обновить(Id_Потока);
 	}
 
 

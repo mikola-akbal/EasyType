@@ -6,7 +6,7 @@
 #include "События_Windows.h"
 #include "Хук_Контроллеры.h"
 #include "Периодический_Опрос.h"
-#include "Раскладка_Потока.h"
+#include "Состояние_EasyType.h"
 #include "Окно_Переднего_Плана.h"
 
 #include "units\errors.h"
@@ -57,7 +57,7 @@ namespace EasyType
 
 		Окно_Коммуникации::Закрыть();
 
-		Раскладка_Потока::Освободить();
+		Состояние_EasyType::Освободить();
 	}
 
 
@@ -80,7 +80,7 @@ namespace EasyType
 
 			if (Иконка_В_Трее::Создать() == false) break;
 
-			if (Раскладка_Потока::Инициализировать() == false) break;
+			if (Состояние_EasyType::Инициализировать() == false) break;
 
 			if (Хук_Контроллеры::Запустить() == false) break;
 

@@ -3,7 +3,7 @@
 #include "units\generic.h"
 
 #include "Иконка_В_Трее.h"
-#include "Раскладка_Потока.h"
+#include "Состояние_EasyType.h"
 
 
 
@@ -38,6 +38,6 @@ namespace Окно_Переднего_Плана
 
 
 
-		Раскладка_Потока::Обновить_Состояние_EasyType(Id_Потока);
+		Состояние_EasyType::Обновить(Id_Потока);
 	}
 }

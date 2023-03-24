@@ -28,9 +28,6 @@
     <Filter Include="Окно_Переднего_Плана">
       <UniqueIdentifier>{ca9247f3-8be8-46d8-b909-71a11928c0aa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Раскладка_Потока">
-      <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Заголовочные файлы">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
@@ -44,6 +41,9 @@
     </Filter>
     <Filter Include="Ресурсы\Иконки_Раскладок">
       <UniqueIdentifier>{4fd31cac-bfc6-410c-b8f9-bb33faed62d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Состояние_EasyType">
+      <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -125,8 +125,8 @@
     <ClInclude Include="units\sha256.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="Раскладка_Потока.h">
-      <Filter>Раскладка_Потока</Filter>
+    <ClInclude Include="Состояние_EasyType.h">
+      <Filter>Состояние_EasyType</Filter>
     </ClInclude>
     <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
@@ -196,8 +196,8 @@
     <ClCompile Include="units\sha256.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="Раскладка_Потока.cpp">
-      <Filter>Раскладка_Потока</Filter>
+    <ClCompile Include="Состояние_EasyType.cpp">
+      <Filter>Состояние_EasyType</Filter>
     </ClCompile>
     <ClCompile Include="Иконка_В_Трее.cpp">
       <Filter>Иконка_В_Трее</Filter>

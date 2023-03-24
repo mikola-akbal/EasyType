@@ -10,18 +10,18 @@
 
 
 
-namespace Раскладка_Потока
+namespace Состояние_EasyType
 {
 	/// <summary>
-	/// 
+	/// Флаг, показывающий инициализирован ли модуль Состояние EasyType
 	/// </summary>
-	static bool Инициализирована = false;
+	static bool Инициализировано = false;
 
 
 
 
 	/// <summary>
-	/// Мьютекс для исполнения метода Обновить_Состояние_EasyType() только одним потоком
+	/// Мьютекс для исполнения метода Обновить() только одним потоком
 	/// </summary>
 	static mutex_handle Мьютекс = null;
 
@@ -30,7 +30,7 @@ namespace Раскладка_Потока
 
 	bool Инициализировать()
 	{
-		if (Инициализирована == true)
+		if (Инициализировано == true)
 		{
 			return true;
 		}
@@ -42,7 +42,7 @@ namespace Раскладка_Потока
 
 		if (Мьютекс == null)
 		{
-			error(L"Раскладка_Потока::Инициализировать() - error in mutex_create()");
+			error(L"Состояние_EasyType::Инициализировать() - error in mutex_create()");
 
 			return false;
 		}
@@ -50,7 +50,7 @@ namespace Раскладка_Потока
 
 
 
-		Инициализирована = true;
+		Инициализировано = true;
 
 		return true;
 	}
@@ -60,7 +60,7 @@ namespace Раскладка_Потока
 
 	proc Освободить()
 	{
-		if (Инициализирована == false)
+		if (Инициализировано == false)
 		{
 			return;
 		}
@@ -70,7 +70,7 @@ namespace Раскладка_Потока
 
 		if (!mutex_close(Мьютекс))
 		{
-			error(L"Раскладка_Потока::Инициализировать() - error in mutex_close(Мьютекс)");
+			error(L"Состояние_EasyType::Инициализировать() - error in mutex_close(Мьютекс)");
 		}
 
 		Мьютекс = null;
@@ -78,19 +78,24 @@ namespace Раскладка_Потока
 
 
 
-		Инициализирована = false;
+		Инициализировано = false;
 	}
 
 
 
 
-	static DWORD Последний_Id_Потока = 0;
+	/// <summary>
+	/// Последний Id Потока Ввода
+	/// </summary>
+	static
+	DWORD
+	Последний_Id_Потока_Ввода = 0;
 
 
 
 
 	proc
-	Обновить_Состояние_EasyType(DWORD Id_Потока)
+	Обновить(DWORD Id_Потока_Ввода)
 	{
 		bool Результат = mutex_acquire
 		(
@@ -102,9 +107,11 @@ namespace Раскладка_Потока
 		{
 			/* Возникает эта ошибка.
 			*  Вероятно, при запуске и остановке.
+			* 
+			*  Скорее всего, таймаут.
 			*/
 
-			error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - mutex_acquire() возвратила false");
+			error(L"Состояние_EasyType::Обновить() - mutex_acquire() возвратила false");
 
 			return;
 		}
@@ -121,7 +128,7 @@ namespace Раскладка_Потока
 
 		do
 		{
-			HKL Раскладка_Клавиатуры = GetKeyboardLayout(Id_Потока);
+			HKL Раскладка_Клавиатуры = GetKeyboardLayout(Id_Потока_Ввода);
 
 			/* В документации по GetKeyboardLayout() ошибки в исполнении этой функции не указаны.
 			*  Похоже, что последняя ошибка не устанавливается.
@@ -130,7 +137,7 @@ namespace Раскладка_Потока
 			{
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в GetKeyboardLayout()");
+				error(L"Состояние_EasyType::Обновить() - ошибка в GetKeyboardLayout()");
 
 				break;
 			}
@@ -147,7 +154,7 @@ namespace Раскладка_Потока
 			 * то нет смысла открывать процесс и выяснять его разрядность -
 			 * битность хуков та же
 			*/
-			if (Id_Потока == Последний_Id_Потока)
+			if (Id_Потока_Ввода == Последний_Id_Потока_Ввода)
 			{
 				break;
 			}
@@ -159,7 +166,7 @@ namespace Раскладка_Потока
 			(
 				THREAD_QUERY_LIMITED_INFORMATION,	// [in] DWORD dwDesiredAccess
 				FALSE,								// [in] BOOL  bInheritHandle
-				Id_Потока							// [in] DWORD dwThreadId
+				Id_Потока_Ввода						// [in] DWORD dwThreadId
 			);
 
 			if (Описатель_Потока == null)
@@ -222,7 +229,7 @@ namespace Раскладка_Потока
 
 				error_last();
 
-				error_uint64(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в OpenThread(). Id_Потока = ", Id_Потока);
+				error_uint64(L"Состояние_EasyType::Обновить() - ошибка в OpenThread(). Id_Потока_Ввода = ", Id_Потока_Ввода);
 
 				break;
 			}
@@ -239,7 +246,7 @@ namespace Раскладка_Потока
 			{
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в GetProcessIdOfThread()");
+				error(L"Состояние_EasyType::Обновить() - ошибка в GetProcessIdOfThread()");
 
 				break;
 			}
@@ -269,7 +276,7 @@ namespace Раскладка_Потока
 
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в OpenProcess()");
+				error(L"Состояние_EasyType::Обновить() - ошибка в OpenProcess()");
 
 				break;
 			}
@@ -286,7 +293,7 @@ namespace Раскладка_Потока
 			{
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в IsWow64Process()");
+				error(L"Состояние_EasyType::Обновить() - ошибка в IsWow64Process()");
 
 				break;
 			}
@@ -306,7 +313,7 @@ namespace Раскладка_Потока
 
 
 
-			Последний_Id_Потока = Id_Потока;
+			Последний_Id_Потока_Ввода = Id_Потока_Ввода;
 
 		} while (false);
 
@@ -319,7 +326,7 @@ namespace Раскладка_Потока
 			{
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в CloseHandle(Описатель_Потока)");
+				error(L"Состояние_EasyType::Обновить() - ошибка в CloseHandle(Описатель_Потока)");
 			}
 		}
 
@@ -329,7 +336,7 @@ namespace Раскладка_Потока
 			{
 				error_last();
 
-				error(L"Раскладка_Потока::Обновить_Состояние_EasyType() - ошибка в CloseHandle(Описатель_Процесса)");
+				error(L"Состояние_EasyType::Обновить() - ошибка в CloseHandle(Описатель_Процесса)");
 			}
 		}
 
