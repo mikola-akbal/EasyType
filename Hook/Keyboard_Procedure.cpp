@@ -51,7 +51,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 	/// Bit 31 - The transition state.
 	/// The value is 0 if the key is being pressed and 1 if it is being released.
 	/// </remarks>
-	#define Клавиша_Нажимается(L_Параметр) (!((L_Параметр) & 0x80000000))
+	#define Клавиша_Нажимается (!((lParam) & 0x80000000))
 
 
 
@@ -69,7 +69,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 	{
 		if (Код_Клавиши == Текущая_Раскладка->Клавиша)
 		{
-			if (Клавиша_Нажимается(lParam))
+			if (Клавиша_Нажимается)
 			{
 				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Текущая_Раскладка->Описатель, 0);
 
