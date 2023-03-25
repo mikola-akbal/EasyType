@@ -36,18 +36,15 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	// lParam - The repeat count, scan code, extended-key flag, context code,
-	//          previous key-state flag, and transition-state flag
-
-
-
-
 	/// <summary>
 	/// Ќажатие клавиши - макрос формирует ненулевое значение.
 	/// ќтпускание клавиши - макрос формирует нулевое значение.
 	/// </summary>
 	/// 
 	/// <remarks>
+	/// lParam - The repeat count, scan code, extended-key flag, context code,
+	///          previous key-state flag, and transition-state flag.
+	/// 
 	/// Bit 31 - The transition state.
 	/// The value is 0 if the key is being pressed and 1 if it is being released.
 	/// </remarks>
