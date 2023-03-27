@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "units\generic.h"
 
@@ -6,36 +6,36 @@
 
 
 /// <summary>
-/// Dll с хуками
+/// Dll СЃ С…СѓРєР°РјРё
 /// </summary>
-namespace Dll_С_Хуками
+namespace Dll_РЎ_РҐСѓРєР°РјРё
 {
 	/// <summary>
-	/// Загружает Dll с хуками
+	/// Р—Р°РіСЂСѓР¶Р°РµС‚ Dll СЃ С…СѓРєР°РјРё
 	/// </summary>
-	bool Загрузить();
+	bool Р—Р°РіСЂСѓР·РёС‚СЊ();
 
 
 
 
 	/// <summary>
-	/// Освобождает Dll с хуками
+	/// РћСЃРІРѕР±РѕР¶РґР°РµС‚ Dll СЃ С…СѓРєР°РјРё
 	/// </summary>
-	proc Освободить();
+	proc РћСЃРІРѕР±РѕРґРёС‚СЊ();
 
 
 
 
 	/// <summary>
-	/// Описатель Dll с хуками
+	/// РћРїРёСЃР°С‚РµР»СЊ Dll СЃ С…СѓРєР°РјРё
 	/// </summary>
-	extern HMODULE Описатель;
+	extern HMODULE РћРїРёСЃР°С‚РµР»СЊ;
 
 
 
 
 	/// <summary>
-	/// Указатель на Keyboard_Procedure()
+	/// РЈРєР°Р·Р°С‚РµР»СЊ РЅР° Keyboard_Procedure()
 	/// </summary>
 	extern HOOKPROC Keyboard_Procedure;
 
@@ -43,7 +43,7 @@ namespace Dll_С_Хуками
 
 
 	/// <summary>
-	/// Указатель на Window_Procedure_Return()
+	/// РЈРєР°Р·Р°С‚РµР»СЊ РЅР° Window_Procedure_Return()
 	/// </summary>
 	extern HOOKPROC Window_Procedure_Return;
 }

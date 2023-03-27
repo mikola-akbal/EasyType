@@ -1,23 +1,23 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 
 
 
 /// <summary>
-/// Окно EasyType
+/// РћРєРЅРѕ EasyType
 /// </summary>
-namespace Окно_EasyType
+namespace РћРєРЅРѕ_EasyType
 {
 	/// <summary>
-	/// Отправить сообщение окну EasyType
+	/// РћС‚РїСЂР°РІРёС‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ РѕРєРЅСѓ EasyType
 	/// </summary>
-	bool Отправить_Сообщение(UINT Сообщение, WPARAM wParam, LPARAM lParam);
+	bool РћС‚РїСЂР°РІРёС‚СЊ_РЎРѕРѕР±С‰РµРЅРёРµ(UINT РЎРѕРѕР±С‰РµРЅРёРµ, WPARAM wParam, LPARAM lParam);
 
 
 
 
 	/// <summary>
-	/// Отправить сообщение окну EasyType
+	/// РћС‚РїСЂР°РІРёС‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ РѕРєРЅСѓ EasyType
 	/// </summary>
-	bool Отправить_Сообщение(UINT Сообщение);
+	bool РћС‚РїСЂР°РІРёС‚СЊ_РЎРѕРѕР±С‰РµРЅРёРµ(UINT РЎРѕРѕР±С‰РµРЅРёРµ);
 }

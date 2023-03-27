@@ -1,30 +1,30 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 #include "units\errors.h"
 
 
 
 
-namespace Dll_С_Хуками
+namespace Dll_РЎ_РҐСѓРєР°РјРё
 {
 	#if defined(_WIN64)
-		#define Имя_Файла (L"Hook.64.dll")
+		#define РРјСЏ_Р¤Р°Р№Р»Р° (L"Hook.64.dll")
 
-		#define Keyboard_Procedure_Имя ("Keyboard_Procedure")
+		#define Keyboard_Procedure_РРјСЏ ("Keyboard_Procedure")
 
-		#define Window_Procedure_Return_Имя ("Window_Procedure_Return")
+		#define Window_Procedure_Return_РРјСЏ ("Window_Procedure_Return")
 	#else
-		#define Имя_Файла (L"Hook.32.dll")
+		#define РРјСЏ_Р¤Р°Р№Р»Р° (L"Hook.32.dll")
 
-		#define Keyboard_Procedure_Имя ("_Keyboard_Procedure@12")
+		#define Keyboard_Procedure_РРјСЏ ("_Keyboard_Procedure@12")
 
-		#define Window_Procedure_Return_Имя ("_Window_Procedure_Return@12")
+		#define Window_Procedure_Return_РРјСЏ ("_Window_Procedure_Return@12")
 	#endif
 
 
 
 
-	HMODULE Описатель = null;
+	HMODULE РћРїРёСЃР°С‚РµР»СЊ = null;
 
 	HOOKPROC Keyboard_Procedure = null;
 
@@ -33,9 +33,9 @@ namespace Dll_С_Хуками
 
 
 
-	bool Загрузить()
+	bool Р—Р°РіСЂСѓР·РёС‚СЊ()
 	{
-		if (Описатель)
+		if (РћРїРёСЃР°С‚РµР»СЊ)
 		{
 			return true;
 		}
@@ -43,13 +43,13 @@ namespace Dll_С_Хуками
 
 
 
-		Описатель = LoadLibraryW(Имя_Файла);
+		РћРїРёСЃР°С‚РµР»СЊ = LoadLibraryW(РРјСЏ_Р¤Р°Р№Р»Р°);
 
-		if (Описатель == null)
+		if (РћРїРёСЃР°С‚РµР»СЊ == null)
 		{
 			error_last();
 
-			error(L"Dll_С_Хуками::Загрузить() - error in LoadLibraryW(\"", Имя_Файла, L"\")");
+			error(L"Dll_РЎ_РҐСѓРєР°РјРё::Р—Р°РіСЂСѓР·РёС‚СЊ() - error in LoadLibraryW(\"", РРјСЏ_Р¤Р°Р№Р»Р°, L"\")");
 
 			return false;
 		}
@@ -57,15 +57,15 @@ namespace Dll_С_Хуками
 
 
 
-		Keyboard_Procedure = (HOOKPROC)GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+		Keyboard_Procedure = (HOOKPROC)GetProcAddress(РћРїРёСЃР°С‚РµР»СЊ, Keyboard_Procedure_РРјСЏ);
 
 		if (Keyboard_Procedure == null)
 		{
 			error_last();
 
-			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
+			error(L"Dll_РЎ_РҐСѓРєР°РјРё::Р—Р°РіСЂСѓР·РёС‚СЊ() - error in GetProcAddress()");
 
-			error("Keyboard_Procedure Name = ", Keyboard_Procedure_Имя);
+			error("Keyboard_Procedure Name = ", Keyboard_Procedure_РРјСЏ);
 
 			return false;
 		}
@@ -73,15 +73,15 @@ namespace Dll_С_Хуками
 
 
 
-		Window_Procedure_Return = (HOOKPROC)GetProcAddress(Описатель, Window_Procedure_Return_Имя);
+		Window_Procedure_Return = (HOOKPROC)GetProcAddress(РћРїРёСЃР°С‚РµР»СЊ, Window_Procedure_Return_РРјСЏ);
 
 		if (Window_Procedure_Return == null)
 		{
 			error_last();
 
-			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
+			error(L"Dll_РЎ_РҐСѓРєР°РјРё::Р—Р°РіСЂСѓР·РёС‚СЊ() - error in GetProcAddress()");
 
-			error("Window_Procedure_Return Name = ", Window_Procedure_Return_Имя);
+			error("Window_Procedure_Return Name = ", Window_Procedure_Return_РРјСЏ);
 
 			return false;
 		}
@@ -95,9 +95,9 @@ namespace Dll_С_Хуками
 
 
 
-	proc Освободить()
+	proc РћСЃРІРѕР±РѕРґРёС‚СЊ()
 	{
-		if (!Описатель)
+		if (!РћРїРёСЃР°С‚РµР»СЊ)
 		{
 			return;
 		}
@@ -105,13 +105,13 @@ namespace Dll_С_Хуками
 
 
 
-		if (!FreeLibrary(Описатель))
+		if (!FreeLibrary(РћРїРёСЃР°С‚РµР»СЊ))
 		{
 			error_last();
 
-			error(L"Dll_С_Хуками::Освободить() - error in FreeLibrary()");
+			error(L"Dll_РЎ_РҐСѓРєР°РјРё::РћСЃРІРѕР±РѕРґРёС‚СЊ() - error in FreeLibrary()");
 		}
 
-		Описатель = null;
+		РћРїРёСЃР°С‚РµР»СЊ = null;
 	}
 }

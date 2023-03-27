@@ -1,4 +1,4 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 #include "EasyType.h"
 
@@ -7,169 +7,169 @@
 
 
 
-namespace Иконка_Раскладки
+namespace РРєРѕРЅРєР°_Р Р°СЃРєР»Р°РґРєРё
 {
 	static struct
 	{
-		HICON США = null;
-		HICON Россия = null;
-		HICON Украина = null;
-		HICON Португалия = null;
-		HICON Испания = null;
-		HICON Франция = null;
-		HICON Италия = null;
-		HICON Германия = null;
-		HICON Беларусь = null;
-		HICON Эстония = null;
-		HICON Финляндия = null;
-		HICON Венгрия = null;
-		HICON Латвия = null;
-		HICON Литва = null;
-		HICON Польша = null;
-		HICON Румыния = null;
-		HICON Словакия = null;
-		HICON Швеция = null;
+		HICON РЎРЁРђ = null;
+		HICON Р РѕСЃСЃРёСЏ = null;
+		HICON РЈРєСЂР°РёРЅР° = null;
+		HICON РџРѕСЂС‚СѓРіР°Р»РёСЏ = null;
+		HICON РСЃРїР°РЅРёСЏ = null;
+		HICON Р¤СЂР°РЅС†РёСЏ = null;
+		HICON РС‚Р°Р»РёСЏ = null;
+		HICON Р“РµСЂРјР°РЅРёСЏ = null;
+		HICON Р‘РµР»Р°СЂСѓСЃСЊ = null;
+		HICON Р­СЃС‚РѕРЅРёСЏ = null;
+		HICON Р¤РёРЅР»СЏРЅРґРёСЏ = null;
+		HICON Р’РµРЅРіСЂРёСЏ = null;
+		HICON Р›Р°С‚РІРёСЏ = null;
+		HICON Р›РёС‚РІР° = null;
+		HICON РџРѕР»СЊС€Р° = null;
+		HICON Р СѓРјС‹РЅРёСЏ = null;
+		HICON РЎР»РѕРІР°РєРёСЏ = null;
+		HICON РЁРІРµС†РёСЏ = null;
 
-		HICON Неизвестно = null;
-	} Иконки;
-
-
+		HICON РќРµРёР·РІРµСЃС‚РЅРѕ = null;
+	} РРєРѕРЅРєРё;
 
 
-	static HICON Взять(HICON * Описатель_Иконки, uint16 Id_Ресурса)
+
+
+	static HICON Р’Р·СЏС‚СЊ(HICON * РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё, uint16 Id_Р РµСЃСѓСЂСЃР°)
 	{
-		if (*Описатель_Иконки)
+		if (*РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё)
 		{
-			return *Описатель_Иконки;
+			return *РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё;
 		}
 
 
 
 
-		*Описатель_Иконки = LoadIconW(EasyType::Описатель_Экземпляра, MAKEINTRESOURCEW(Id_Ресурса));
+		*РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё = LoadIconW(EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°, MAKEINTRESOURCEW(Id_Р РµСЃСѓСЂСЃР°));
 
-		if (*Описатель_Иконки == null)
+		if (*РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё == null)
 		{
 			error_last();
 
-			error_uint64(L"Иконка_Раскладки::Взять() - error in LoadIconW(Id_Ресурса). Id_Ресурса = ", Id_Ресурса);
+			error_uint64(L"РРєРѕРЅРєР°_Р Р°СЃРєР»Р°РґРєРё::Р’Р·СЏС‚СЊ() - error in LoadIconW(Id_Р РµСЃСѓСЂСЃР°). Id_Р РµСЃСѓСЂСЃР° = ", Id_Р РµСЃСѓСЂСЃР°);
 		}
 
 
 
 
-		return *Описатель_Иконки;
+		return *РћРїРёСЃР°С‚РµР»СЊ_РРєРѕРЅРєРё;
 	}
 
 
 
 
-	HICON Получить(uint8 Id_Основного_Языка, uint8 Id_Подъязыка)
+	HICON РџРѕР»СѓС‡РёС‚СЊ(uint8 Id_РћСЃРЅРѕРІРЅРѕРіРѕ_РЇР·С‹РєР°, uint8 Id_РџРѕРґСЉСЏР·С‹РєР°)
 	{
-		switch (Id_Основного_Языка)
+		switch (Id_РћСЃРЅРѕРІРЅРѕРіРѕ_РЇР·С‹РєР°)
 		{
 			case LANG_ENGLISH:
 			{
-				return Взять(&Иконки.США, IDI_USA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РЎРЁРђ, IDI_USA);
 			}
 
 			case LANG_RUSSIAN:
 			{
-				return Взять(&Иконки.Россия, IDI_RUSSIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р РѕСЃСЃРёСЏ, IDI_RUSSIA);
 			}
 
 			case LANG_UKRAINIAN:
 			{
-				return Взять(&Иконки.Украина, IDI_UKRAINE);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РЈРєСЂР°РёРЅР°, IDI_UKRAINE);
 			}
 
 			case LANG_PORTUGUESE:
 			{
-				return Взять(&Иконки.Португалия, IDI_PORTUGAL);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РџРѕСЂС‚СѓРіР°Р»РёСЏ, IDI_PORTUGAL);
 			}
 
 			case LANG_SPANISH:
 			{
-				return Взять(&Иконки.Испания, IDI_SPAIN);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РСЃРїР°РЅРёСЏ, IDI_SPAIN);
 			}
 
 			case LANG_FRENCH:
 			{
-				return Взять(&Иконки.Франция, IDI_FRANCE);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р¤СЂР°РЅС†РёСЏ, IDI_FRANCE);
 			}
 
 			case LANG_ITALIAN:
 			{
-				return Взять(&Иконки.Италия, IDI_ITALY);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РС‚Р°Р»РёСЏ, IDI_ITALY);
 			}
 
 			case LANG_GERMAN:
 			{
-				return Взять(&Иконки.Германия, IDI_GERMANY);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р“РµСЂРјР°РЅРёСЏ, IDI_GERMANY);
 			}
 
 			case LANG_BELARUSIAN:
 			{
-				return Взять(&Иконки.Беларусь, IDI_BELARUS);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р‘РµР»Р°СЂСѓСЃСЊ, IDI_BELARUS);
 			}
 
 			case LANG_ESTONIAN:
 			{
-				return Взять(&Иконки.Эстония, IDI_ESTONIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р­СЃС‚РѕРЅРёСЏ, IDI_ESTONIA);
 			}
 
 			case LANG_FINNISH:
 			{
-				return Взять(&Иконки.Финляндия, IDI_FINLAND);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р¤РёРЅР»СЏРЅРґРёСЏ, IDI_FINLAND);
 			}
 
 			case LANG_HUNGARIAN:
 			{
-				return Взять(&Иконки.Венгрия, IDI_HUNGARY);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р’РµРЅРіСЂРёСЏ, IDI_HUNGARY);
 			}
 
 			case LANG_LATVIAN:
 			{
-				return Взять(&Иконки.Латвия, IDI_LATVIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р›Р°С‚РІРёСЏ, IDI_LATVIA);
 			}
 
 			case LANG_LITHUANIAN:
 			{
-				return Взять(&Иконки.Литва, IDI_LITHUANIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р›РёС‚РІР°, IDI_LITHUANIA);
 			}
 
 			case LANG_POLISH:
 			{
-				return Взять(&Иконки.Польша, IDI_POLAND);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РџРѕР»СЊС€Р°, IDI_POLAND);
 			}
 
 			case LANG_ROMANIAN:
 			{
-				return Взять(&Иконки.Румыния, IDI_ROMANIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.Р СѓРјС‹РЅРёСЏ, IDI_ROMANIA);
 			}
 
 			case LANG_SLOVAK:
 			{
-				return Взять(&Иконки.Словакия, IDI_SLOVAKIA);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РЎР»РѕРІР°РєРёСЏ, IDI_SLOVAKIA);
 			}
 
 			case LANG_SWEDISH:
 			{
-				return Взять(&Иконки.Швеция, IDI_SWEDEN);
+				return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РЁРІРµС†РёСЏ, IDI_SWEDEN);
 			}
 		}
 
 
 
 
-		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
+		return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РќРµРёР·РІРµСЃС‚РЅРѕ, IDI_UNKNOWN);
 	}
 
 
 
 
-	HICON Неизвестная()
+	HICON РќРµРёР·РІРµСЃС‚РЅР°СЏ()
 	{
-		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
+		return Р’Р·СЏС‚СЊ(&РРєРѕРЅРєРё.РќРµРёР·РІРµСЃС‚РЅРѕ, IDI_UNKNOWN);
 	}
 }

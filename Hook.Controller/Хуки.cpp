@@ -1,6 +1,6 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
-#include "Dll_С_Хуками.h"
+#include "Dll_РЎ_РҐСѓРєР°РјРё.h"
 
 #include "units\errors.h"
 
@@ -8,18 +8,18 @@
 
 
 /// <summary>
-/// Хук клавиатуры
+/// РҐСѓРє РєР»Р°РІРёР°С‚СѓСЂС‹
 /// </summary>
-namespace Хук_Клавиатуры
+namespace РҐСѓРє_РљР»Р°РІРёР°С‚СѓСЂС‹
 {
-	static HHOOK Описатель = null;
+	static HHOOK РћРїРёСЃР°С‚РµР»СЊ = null;
 
 
 
 
-	static bool Установить()
+	static bool РЈСЃС‚Р°РЅРѕРІРёС‚СЊ()
 	{
-		if (Описатель != null)
+		if (РћРїРёСЃР°С‚РµР»СЊ != null)
 		{
 			return true;
 		}
@@ -27,13 +27,13 @@ namespace Хук_Клавиатуры
 
 
 
-		Описатель = SetWindowsHookExW(WH_KEYBOARD, Dll_С_Хуками::Keyboard_Procedure, Dll_С_Хуками::Описатель, 0);
+		РћРїРёСЃР°С‚РµР»СЊ = SetWindowsHookExW(WH_KEYBOARD, Dll_РЎ_РҐСѓРєР°РјРё::Keyboard_Procedure, Dll_РЎ_РҐСѓРєР°РјРё::РћРїРёСЃР°С‚РµР»СЊ, 0);
 
-		if (Описатель == null)
+		if (РћРїРёСЃР°С‚РµР»СЊ == null)
 		{
 			error_last();
 
-			error(L"Хук_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Хуками::Keyboard_Procedure, Dll_С_Хуками::Описатель, 0)");
+			error(L"РҐСѓРє_РљР»Р°РІРёР°С‚СѓСЂС‹::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_РЎ_РҐСѓРєР°РјРё::Keyboard_Procedure, Dll_РЎ_РҐСѓРєР°РјРё::РћРїРёСЃР°С‚РµР»СЊ, 0)");
 
 			return false;
 		}
@@ -47,9 +47,9 @@ namespace Хук_Клавиатуры
 
 
 
-	static bool Убрать()
+	static bool РЈР±СЂР°С‚СЊ()
 	{
-		if (Описатель == null)
+		if (РћРїРёСЃР°С‚РµР»СЊ == null)
 		{
 			return true;
 		}
@@ -57,11 +57,11 @@ namespace Хук_Клавиатуры
 
 
 
-		if (!UnhookWindowsHookEx(Описатель))
+		if (!UnhookWindowsHookEx(РћРїРёСЃР°С‚РµР»СЊ))
 		{
 			error_last();
 
-			error(L"Хук_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			error(L"РҐСѓРє_РљР»Р°РІРёР°С‚СѓСЂС‹::РЈР±СЂР°С‚СЊ() - error in UnhookWindowsHookEx(РћРїРёСЃР°С‚РµР»СЊ)");
 
 			return false;
 		}
@@ -69,7 +69,7 @@ namespace Хук_Клавиатуры
 
 
 
-		Описатель = null;
+		РћРїРёСЃР°С‚РµР»СЊ = null;
 
 		return true;
 	}
@@ -79,18 +79,18 @@ namespace Хук_Клавиатуры
 
 
 /// <summary>
-/// Хук возврата из оконной процедуры
+/// РҐСѓРє РІРѕР·РІСЂР°С‚Р° РёР· РѕРєРѕРЅРЅРѕР№ РїСЂРѕС†РµРґСѓСЂС‹
 /// </summary>
-namespace Хук_Возврата_Из_Оконной_Процедуры
+namespace РҐСѓРє_Р’РѕР·РІСЂР°С‚Р°_РР·_РћРєРѕРЅРЅРѕР№_РџСЂРѕС†РµРґСѓСЂС‹
 {
-	static HHOOK Описатель = null;
+	static HHOOK РћРїРёСЃР°С‚РµР»СЊ = null;
 
 
 
 
-	static bool Установить()
+	static bool РЈСЃС‚Р°РЅРѕРІРёС‚СЊ()
 	{
-		if (Описатель != null)
+		if (РћРїРёСЃР°С‚РµР»СЊ != null)
 		{
 			return true;
 		}
@@ -98,13 +98,13 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 
-		Описатель = SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Хуками::Window_Procedure_Return, Dll_С_Хуками::Описатель, 0);
+		РћРїРёСЃР°С‚РµР»СЊ = SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_РЎ_РҐСѓРєР°РјРё::Window_Procedure_Return, Dll_РЎ_РҐСѓРєР°РјРё::РћРїРёСЃР°С‚РµР»СЊ, 0);
 
-		if (Описатель == null)
+		if (РћРїРёСЃР°С‚РµР»СЊ == null)
 		{
 			error_last();
 
-			error(L"Хук_Возврата_Из_Оконной_Процедуры::Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Хуками::Window_Procedure_Return, Dll_С_Хуками::Описатель, 0)");
+			error(L"РҐСѓРє_Р’РѕР·РІСЂР°С‚Р°_РР·_РћРєРѕРЅРЅРѕР№_РџСЂРѕС†РµРґСѓСЂС‹::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_РЎ_РҐСѓРєР°РјРё::Window_Procedure_Return, Dll_РЎ_РҐСѓРєР°РјРё::РћРїРёСЃР°С‚РµР»СЊ, 0)");
 
 			return false;
 		}
@@ -118,9 +118,9 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 
-	static bool Убрать()
+	static bool РЈР±СЂР°С‚СЊ()
 	{
-		if (Описатель == null)
+		if (РћРїРёСЃР°С‚РµР»СЊ == null)
 		{
 			return true;
 		}
@@ -128,11 +128,11 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 
-		if (!UnhookWindowsHookEx(Описатель))
+		if (!UnhookWindowsHookEx(РћРїРёСЃР°С‚РµР»СЊ))
 		{
 			error_last();
 
-			error(L"Хук_Возврата_Из_Оконной_Процедуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			error(L"РҐСѓРє_Р’РѕР·РІСЂР°С‚Р°_РР·_РћРєРѕРЅРЅРѕР№_РџСЂРѕС†РµРґСѓСЂС‹::РЈР±СЂР°С‚СЊ() - error in UnhookWindowsHookEx(РћРїРёСЃР°С‚РµР»СЊ)");
 
 			return false;
 		}
@@ -140,7 +140,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 
-		Описатель = null;
+		РћРїРёСЃР°С‚РµР»СЊ = null;
 
 		return true;
 	}
@@ -149,54 +149,54 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 
-namespace Хуки
+namespace РҐСѓРєРё
 {
-	bool Установить()
+	bool РЈСЃС‚Р°РЅРѕРІРёС‚СЊ()
 	{
-		bool Результат = true;
+		bool Р РµР·СѓР»СЊС‚Р°С‚ = true;
 
 
 
 
-		if (Хук_Клавиатуры::Установить() == false)
+		if (РҐСѓРє_РљР»Р°РІРёР°С‚СѓСЂС‹::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() == false)
 		{
-			Результат = false;
+			Р РµР·СѓР»СЊС‚Р°С‚ = false;
 		}
 
-		if (Хук_Возврата_Из_Оконной_Процедуры::Установить() == false)
+		if (РҐСѓРє_Р’РѕР·РІСЂР°С‚Р°_РР·_РћРєРѕРЅРЅРѕР№_РџСЂРѕС†РµРґСѓСЂС‹::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() == false)
 		{
-			Результат = false;
+			Р РµР·СѓР»СЊС‚Р°С‚ = false;
 		}
 
 
 
 
-		return Результат;
+		return Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
-	bool Убрать()
+	bool РЈР±СЂР°С‚СЊ()
 	{
-		bool Результат = true;
+		bool Р РµР·СѓР»СЊС‚Р°С‚ = true;
 
 
 
 
-		if (Хук_Клавиатуры::Убрать() == false)
+		if (РҐСѓРє_РљР»Р°РІРёР°С‚СѓСЂС‹::РЈР±СЂР°С‚СЊ() == false)
 		{
-			Результат = false;
+			Р РµР·СѓР»СЊС‚Р°С‚ = false;
 		}
 
-		if (Хук_Возврата_Из_Оконной_Процедуры::Убрать() == false)
+		if (РҐСѓРє_Р’РѕР·РІСЂР°С‚Р°_РР·_РћРєРѕРЅРЅРѕР№_РџСЂРѕС†РµРґСѓСЂС‹::РЈР±СЂР°С‚СЊ() == false)
 		{
-			Результат = false;
+			Р РµР·СѓР»СЊС‚Р°С‚ = false;
 		}
 
 
 
 
-		return Результат;
+		return Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 }

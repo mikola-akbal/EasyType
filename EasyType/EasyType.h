@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "resource.h"
 
@@ -11,15 +11,15 @@
 namespace EasyType
 {
 	/// <summary>
-	/// Описатель экземпляра EasyType
+	/// РћРїРёСЃР°С‚РµР»СЊ СЌРєР·РµРјРїР»СЏСЂР° EasyType
 	/// </summary>
-	extern HINSTANCE Описатель_Экземпляра;
+	extern HINSTANCE РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°;
 
 
 
 
 	/// <summary>
-	/// Иконка приложения EasyType
+	/// РРєРѕРЅРєР° РїСЂРёР»РѕР¶РµРЅРёСЏ EasyType
 	/// </summary>
-	extern HICON Иконка_Приложения;
+	extern HICON РРєРѕРЅРєР°_РџСЂРёР»РѕР¶РµРЅРёСЏ;
 }

@@ -1,22 +1,22 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 #include "Hook.Controller.h"
-#include "Хуки.h"
+#include "РҐСѓРєРё.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
 
-#include "..\Коммуникация\Коммуникация.h"
+#include "..\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ.h"
 
 
 
 
-namespace Окно_Коммуникации
+namespace РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё
 {
 	#if defined(_WIN64)
-		#define Имя_Оконного_Класса Хук_Контроллер_64_Имя_Оконного_Класса
+		#define РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР° РҐСѓРє_РљРѕРЅС‚СЂРѕР»Р»РµСЂ_64_РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°
 	#else
-		#define Имя_Оконного_Класса Хук_Контроллер_32_Имя_Оконного_Класса
+		#define РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР° РҐСѓРє_РљРѕРЅС‚СЂРѕР»Р»РµСЂ_32_РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°
 	#endif
 
 
@@ -24,7 +24,7 @@ namespace Окно_Коммуникации
 
 	static ATOM Window_Class_Atom = null;
 
-	static HWND Описатель = null;
+	static HWND РћРїРёСЃР°С‚РµР»СЊ = null;
 
 
 
@@ -32,44 +32,44 @@ namespace Окно_Коммуникации
 	static
 	LRESULT
 	CALLBACK
-	Оконная_Процедура(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+	РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 	{
 		switch (Message)
 		{
-			case WM_УСТАНОВИТЬ_ХУКИ:
+			case WM_РЈРЎРўРђРќРћР’РРўР¬_РҐРЈРљР:
 			{
-				bool Результат = Хуки::Установить();
+				bool Р РµР·СѓР»СЊС‚Р°С‚ = РҐСѓРєРё::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ();
 
 
 
 
-				if (Результат == true)
+				if (Р РµР·СѓР»СЊС‚Р°С‚ == true)
 				{
-					return LRESULT_УСПЕХ;
+					return LRESULT_РЈРЎРџР•РҐ;
 				}
 				else
 				{
-					return LRESULT_НЕУДАЧА;
+					return LRESULT_РќР•РЈР”РђР§Рђ;
 				}
 			}
 
 
 
 
-			case WM_УБРАТЬ_ХУКИ:
+			case WM_РЈР‘Р РђРўР¬_РҐРЈРљР:
 			{
-				bool Результат = Хуки::Убрать();
+				bool Р РµР·СѓР»СЊС‚Р°С‚ = РҐСѓРєРё::РЈР±СЂР°С‚СЊ();
 
 
 
 
-				if (Результат == true)
+				if (Р РµР·СѓР»СЊС‚Р°С‚ == true)
 				{
-					return LRESULT_УСПЕХ;
+					return LRESULT_РЈРЎРџР•РҐ;
 				}
 				else
 				{
-					return LRESULT_НЕУДАЧА;
+					return LRESULT_РќР•РЈР”РђР§Рђ;
 				}
 			}
 
@@ -101,7 +101,7 @@ namespace Окно_Коммуникации
 
 
 
-	static bool Зарегистрировать_Оконный_Класс()
+	static bool Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ()
 	{
 		WNDCLASSEXW WindowClassEx;
 
@@ -110,10 +110,10 @@ namespace Окно_Коммуникации
 		WindowClassEx.cbSize = sizeof(WNDCLASSEX);
 
 		WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
-		WindowClassEx.lpfnWndProc = Оконная_Процедура;
-		WindowClassEx.hInstance = Хук_Контроллер::Описатель_Экземпляра;
+		WindowClassEx.lpfnWndProc = РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°;
+		WindowClassEx.hInstance = РҐСѓРє_РљРѕРЅС‚СЂРѕР»Р»РµСЂ::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°;
 		WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-		WindowClassEx.lpszClassName = Имя_Оконного_Класса;
+		WindowClassEx.lpszClassName = РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°;
 
 
 
@@ -124,7 +124,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
+			error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ() - error in RegisterClassExW(&WindowClassEx)");
 
 			return false;
 		}
@@ -138,9 +138,9 @@ namespace Окно_Коммуникации
 
 
 
-	bool Создать()
+	bool РЎРѕР·РґР°С‚СЊ()
 	{
-		if (!Зарегистрировать_Оконный_Класс())
+		if (!Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ())
 		{
 			return false;
 		}
@@ -148,13 +148,13 @@ namespace Окно_Коммуникации
 
 
 
-		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Хук_Контроллер::Описатель_Экземпляра, nullptr);
+		РћРїРёСЃР°С‚РµР»СЊ = CreateWindowW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, РҐСѓРє_РљРѕРЅС‚СЂРѕР»Р»РµСЂ::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°, nullptr);
 
-		if (!Описатель)
+		if (!РћРїРёСЃР°С‚РµР»СЊ)
 		{
 			error_last();
 
-			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+			error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РЎРѕР·РґР°С‚СЊ() - error in CreateWindowW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, ...)");
 
 			return false;
 		}
@@ -168,13 +168,13 @@ namespace Окно_Коммуникации
 
 
 
-	proc Закрыть()
+	proc Р—Р°РєСЂС‹С‚СЊ()
 	{
-		if (Описатель != null)
+		if (РћРїРёСЃР°С‚РµР»СЊ != null)
 		{
-			DestroyWindow(Описатель);
+			DestroyWindow(РћРїРёСЃР°С‚РµР»СЊ);
 
-			Описатель = null;
+			РћРїРёСЃР°С‚РµР»СЊ = null;
 		}
 
 
@@ -182,11 +182,11 @@ namespace Окно_Коммуникации
 
 		if (Window_Class_Atom)
 		{
-			if (!UnregisterClassW(Имя_Оконного_Класса, Хук_Контроллер::Описатель_Экземпляра))
+			if (!UnregisterClassW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, РҐСѓРє_РљРѕРЅС‚СЂРѕР»Р»РµСЂ::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°))
 			{
 				error_last();
 
-				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+				error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::Р—Р°РєСЂС‹С‚СЊ() - error in UnregisterClassW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°)");
 			}
 
 			Window_Class_Atom = null;

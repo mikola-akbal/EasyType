@@ -1,11 +1,11 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
-#include "..\Коммуникация\Коммуникация.h"
+#include "..\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ.h"
 
 #include "EasyType.h"
-#include "Окно_Коммуникации.h"
-#include "Иконка_В_Трее.h"
-#include "Иконка_Раскладки.h"
+#include "РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё.h"
+#include "РРєРѕРЅРєР°_Р’_РўСЂРµРµ.h"
+#include "РРєРѕРЅРєР°_Р Р°СЃРєР»Р°РґРєРё.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
@@ -14,56 +14,56 @@
 
 
 
-namespace Иконка_В_Трее
+namespace РРєРѕРЅРєР°_Р’_РўСЂРµРµ
 {
-	namespace Структура_NOTIFYICONDATAW
+	namespace РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW
 	{
 		/// <summary>
-		/// Длина буфера структуры NOTIFYICONDATAW
+		/// Р”Р»РёРЅР° Р±СѓС„РµСЂР° СЃС‚СЂСѓРєС‚СѓСЂС‹ NOTIFYICONDATAW
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Длина структуры NOTIFYICONDATAW в разных версиях shell32.dll:
+		/// Р”Р»РёРЅР° СЃС‚СЂСѓРєС‚СѓСЂС‹ NOTIFYICONDATAW РІ СЂР°Р·РЅС‹С… РІРµСЂСЃРёСЏС… shell32.dll:
 		/// 
 		/// sizeof(NOTIFYICONDATAW) = 976
 		/// NOTIFYICONDATAW_V3_SIZE = 968
 		/// NOTIFYICONDATAW_V2_SIZE = 952
 		/// NOTIFYICONDATAW_V1_SIZE = 168
 		/// </remarks>
-		const uint32 Длина_Буфера = 1000;
+		const uint32 Р”Р»РёРЅР°_Р‘СѓС„РµСЂР° = 1000;
 
 
 
 
-		/* MSDN говорит, что с разными версиями shell32.dll нужно
-		 * указывать соотвецтвующую длину структуры NOTIFYICONDATAW,
-		 * чтобы не иметь ошибок
+		/* MSDN РіРѕРІРѕСЂРёС‚, С‡С‚Рѕ СЃ СЂР°Р·РЅС‹РјРё РІРµСЂСЃРёСЏРјРё shell32.dll РЅСѓР¶РЅРѕ
+		 * СѓРєР°Р·С‹РІР°С‚СЊ СЃРѕРѕС‚РІРµС†С‚РІСѓСЋС‰СѓСЋ РґР»РёРЅСѓ СЃС‚СЂСѓРєС‚СѓСЂС‹ NOTIFYICONDATAW,
+		 * С‡С‚РѕР±С‹ РЅРµ РёРјРµС‚СЊ РѕС€РёР±РѕРє
 		*/
-		static uint32 длина = 0;
+		static uint32 РґР»РёРЅР° = 0;
 
 
 
 
 		/// <summary>
-		/// Возвращает длину структуры NOTIFYICONDATAW в данной операционной системе
+		/// Р’РѕР·РІСЂР°С‰Р°РµС‚ РґР»РёРЅСѓ СЃС‚СЂСѓРєС‚СѓСЂС‹ NOTIFYICONDATAW РІ РґР°РЅРЅРѕР№ РѕРїРµСЂР°С†РёРѕРЅРЅРѕР№ СЃРёСЃС‚РµРјРµ
 		/// </summary>
-		static uint32 Длина()
+		static uint32 Р”Р»РёРЅР°()
 		{
-			if (длина)
+			if (РґР»РёРЅР°)
 			{
-				return длина;
+				return РґР»РёРЅР°;
 			}
 
 
 
 
-			HMODULE Описатель_Модуля = GetModuleHandleW(L"shell32.dll");
+			HMODULE РћРїРёСЃР°С‚РµР»СЊ_РњРѕРґСѓР»СЏ = GetModuleHandleW(L"shell32.dll");
 
-			if (!Описатель_Модуля)
+			if (!РћРїРёСЃР°С‚РµР»СЊ_РњРѕРґСѓР»СЏ)
 			{
 				error_last();
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in GetModuleHandleW(L\"shell32.dll\")");
+				error(L"РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°() - error in GetModuleHandleW(L\"shell32.dll\")");
 
 				return 0;
 			}
@@ -71,13 +71,13 @@ namespace Иконка_В_Трее
 
 
 
-			DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(Описатель_Модуля, "DllGetVersion");
+			DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(РћРїРёСЃР°С‚РµР»СЊ_РњРѕРґСѓР»СЏ, "DllGetVersion");
 
 			if (!DllGetVersion)
 			{
 				error_last();
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in GetProcAddress(\"DllGetVersion\")");
+				error(L"РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°() - error in GetProcAddress(\"DllGetVersion\")");
 
 				return 0;
 			}
@@ -94,13 +94,13 @@ namespace Иконка_В_Трее
 
 
 
-			HRESULT Результат = DllGetVersion(&DllVersionInfo);
+			HRESULT Р РµР·СѓР»СЊС‚Р°С‚ = DllGetVersion(&DllVersionInfo);
 
-			if (Результат != S_OK)
+			if (Р РµР·СѓР»СЊС‚Р°С‚ != S_OK)
 			{
-				error_code(Результат);
+				error_code(Р РµР·СѓР»СЊС‚Р°С‚);
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in DllGetVersion()");
+				error(L"РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°() - error in DllGetVersion()");
 
 				return 0;
 			}
@@ -117,36 +117,36 @@ namespace Иконка_В_Трее
 			*/
 
 			if (DllVersionInfo.dwMajorVersion > 6) {
-				длина = sizeof(NOTIFYICONDATAW);
+				РґР»РёРЅР° = sizeof(NOTIFYICONDATAW);
 			}
 			else if (DllVersionInfo.dwMajorVersion == 6) {
 				if (DllVersionInfo.dwMinorVersion > 0) {
-					длина = sizeof(NOTIFYICONDATAW);
+					РґР»РёРЅР° = sizeof(NOTIFYICONDATAW);
 				}
 				// dwMinorVersion == 0
 				else {
 					if (DllVersionInfo.dwBuildNumber >= 6) {
-						длина = sizeof(NOTIFYICONDATAW);
+						РґР»РёРЅР° = sizeof(NOTIFYICONDATAW);
 					}
 					// Windows XP
 					else {
-						длина = NOTIFYICONDATAW_V3_SIZE;
+						РґР»РёРЅР° = NOTIFYICONDATAW_V3_SIZE;
 					}
 				}
 			}
 			// Windows 2000
 			else if (DllVersionInfo.dwMajorVersion == 5) {
-				длина = NOTIFYICONDATAW_V2_SIZE;
+				РґР»РёРЅР° = NOTIFYICONDATAW_V2_SIZE;
 			}
 			// Versions lower than 5.0
 			else {
-				длина = NOTIFYICONDATAW_V1_SIZE;
+				РґР»РёРЅР° = NOTIFYICONDATAW_V1_SIZE;
 			}
 
 
 
 
-			return длина;
+			return РґР»РёРЅР°;
 		}
 	}
 
@@ -154,24 +154,24 @@ namespace Иконка_В_Трее
 
 
 	/// <summary>
-	/// Создана ли иконка в трее
+	/// РЎРѕР·РґР°РЅР° Р»Рё РёРєРѕРЅРєР° РІ С‚СЂРµРµ
 	/// </summary>
-	static bool Создана = false;
+	static bool РЎРѕР·РґР°РЅР° = false;
 
 
 
 
 	/// <summary>
-	/// Мьютекс для установки иконки только одним потоком
+	/// РњСЊСЋС‚РµРєСЃ РґР»СЏ СѓСЃС‚Р°РЅРѕРІРєРё РёРєРѕРЅРєРё С‚РѕР»СЊРєРѕ РѕРґРЅРёРј РїРѕС‚РѕРєРѕРј
 	/// </summary>
-	static mutex_handle Мьютекс = null;
+	static mutex_handle РњСЊСЋС‚РµРєСЃ = null;
 
 
 
 
-	bool Создать()
+	bool РЎРѕР·РґР°С‚СЊ()
 	{
-		if (Создана == true)
+		if (РЎРѕР·РґР°РЅР° == true)
 		{
 			return true;
 		}
@@ -179,11 +179,11 @@ namespace Иконка_В_Трее
 
 
 
-		Мьютекс = mutex_create();
+		РњСЊСЋС‚РµРєСЃ = mutex_create();
 
-		if (Мьютекс == null)
+		if (РњСЊСЋС‚РµРєСЃ == null)
 		{
-			error(L"Иконка_В_Трее::Создать() - error in mutex_create()");
+			error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РЎРѕР·РґР°С‚СЊ() - error in mutex_create()");
 
 			return false;
 		}
@@ -191,24 +191,24 @@ namespace Иконка_В_Трее
 
 
 
-		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+		byte Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹[РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°];
 
-		memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
-
-
+		memset(Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹, 0, РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°);
 
 
-		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹;
+
+		Tray_Icon_Data->cbSize = РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°();
+
+		Tray_Icon_Data->hWnd = РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ;
 
 		Tray_Icon_Data->uID = 0;
 
 		Tray_Icon_Data->uFlags = NIF_MESSAGE | NIF_TIP;
 
-		Tray_Icon_Data->uCallbackMessage = WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ;
+		Tray_Icon_Data->uCallbackMessage = WM_РЎРћРћР‘Р©Р•РќРР•_РР—_РўР Р•РЇ;
 
 		const wchar_t * Tip = L"EasyType";
 
@@ -223,7 +223,7 @@ namespace Иконка_В_Трее
 		{
 			error_last();
 
-			error(L"Иконка_В_Трее::Создать() - error in Shell_NotifyIconW(NIM_ADD)");
+			error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РЎРѕР·РґР°С‚СЊ() - error in Shell_NotifyIconW(NIM_ADD)");
 
 			return false;
 		}
@@ -231,7 +231,7 @@ namespace Иконка_В_Трее
 
 
 
-		Создана = true;
+		РЎРѕР·РґР°РЅР° = true;
 
 		return true;
 	}
@@ -239,9 +239,9 @@ namespace Иконка_В_Трее
 
 
 
-	proc Освободить()
+	proc РћСЃРІРѕР±РѕРґРёС‚СЊ()
 	{
-		if (Создана == false)
+		if (РЎРѕР·РґР°РЅР° == false)
 		{
 			return;
 		}
@@ -249,103 +249,103 @@ namespace Иконка_В_Трее
 
 
 
-		if (!mutex_close(Мьютекс))
+		if (!mutex_close(РњСЊСЋС‚РµРєСЃ))
 		{
-			error(L"Иконка_В_Трее::Освободить() - error in mutex_close(Мьютекс)");
+			error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РћСЃРІРѕР±РѕРґРёС‚СЊ() - error in mutex_close(РњСЊСЋС‚РµРєСЃ)");
 		}
 
-		Мьютекс = null;
+		РњСЊСЋС‚РµРєСЃ = null;
 
 
 
 
-		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+		byte Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹[РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°];
 
-		memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
-
-
+		memset(Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹, 0, РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°);
 
 
-		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹;
+
+		Tray_Icon_Data->cbSize = РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°();
+
+		Tray_Icon_Data->hWnd = РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ;
 
 		Tray_Icon_Data->uID = 0;
 
 
 
 
-		BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
+		BOOL Р РµР·СѓР»СЊС‚Р°С‚ = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
 
-		if (Результат == FALSE)
+		if (Р РµР·СѓР»СЊС‚Р°С‚ == FALSE)
 		{
 
 			/*
 
-				Возникает такая ошибка:
+				Р’РѕР·РЅРёРєР°РµС‚ С‚Р°РєР°СЏ РѕС€РёР±РєР°:
 
 				GetLastError() = 2147500037
 				error_message = Unspecified error
 
-				Это, видимо, из-за того, что клик по пункту меню "Закрыть" отправляет WM_CLOSE,
-				и к моменту вызова этой функции окно уже бывает закрытым.
+				Р­С‚Рѕ, РІРёРґРёРјРѕ, РёР·-Р·Р° С‚РѕРіРѕ, С‡С‚Рѕ РєР»РёРє РїРѕ РїСѓРЅРєС‚Сѓ РјРµРЅСЋ "Р—Р°РєСЂС‹С‚СЊ" РѕС‚РїСЂР°РІР»СЏРµС‚ WM_CLOSE,
+				Рё Рє РјРѕРјРµРЅС‚Сѓ РІС‹Р·РѕРІР° СЌС‚РѕР№ С„СѓРЅРєС†РёРё РѕРєРЅРѕ СѓР¶Рµ Р±С‹РІР°РµС‚ Р·Р°РєСЂС‹С‚С‹Рј.
 
 
 			*/
 
-			DWORD Последняя_Ошибка = GetLastError();
+			DWORD РџРѕСЃР»РµРґРЅСЏСЏ_РћС€РёР±РєР° = GetLastError();
 
-			if (Последняя_Ошибка == 2147500037)
+			if (РџРѕСЃР»РµРґРЅСЏСЏ_РћС€РёР±РєР° == 2147500037)
 			{
-				// Не регистрируем
+				// РќРµ СЂРµРіРёСЃС‚СЂРёСЂСѓРµРј
 			}
 			else
 			{
 				error_last();
 
-				error(L"Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)");
+				error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РћСЃРІРѕР±РѕРґРёС‚СЊ() - error in Shell_NotifyIconW(NIM_DELETE)");
 			}
 		}
 
 
 
 
-		Создана = false;
+		РЎРѕР·РґР°РЅР° = false;
 	}
 
 
 
 
 	/// <summary>
-	/// Текущая иконка
+	/// РўРµРєСѓС‰Р°СЏ РёРєРѕРЅРєР°
 	/// </summary>
-	static HICON Текущая_Иконка = null;
+	static HICON РўРµРєСѓС‰Р°СЏ_РРєРѕРЅРєР° = null;
 
 
 
 
 	static
 	proc
-	Установить(HICON Иконка)
+	РЈСЃС‚Р°РЅРѕРІРёС‚СЊ(HICON РРєРѕРЅРєР°)
 	{
-		mutex_acquire_result Результат = mutex_acquire
+		mutex_acquire_result Р РµР·СѓР»СЊС‚Р°С‚ = mutex_acquire
 		(
-			Мьютекс,		// mutex_handle mutex
-			5 * 1000		// const uint32 timeout - миллисекунды
+			РњСЊСЋС‚РµРєСЃ,		// mutex_handle mutex
+			5 * 1000		// const uint32 timeout - РјРёР»Р»РёСЃРµРєСѓРЅРґС‹
 		);
 
-		if (Результат == mutex_acquire_error)
+		if (Р РµР·СѓР»СЊС‚Р°С‚ == mutex_acquire_error)
 		{
-			error(L"Иконка_В_Трее::Установить() - ошибка в mutex_acquire()");
+			error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() - РѕС€РёР±РєР° РІ mutex_acquire()");
 
 			return;
 		}
 
-		if (Результат == mutex_acquire_timeout)
+		if (Р РµР·СѓР»СЊС‚Р°С‚ == mutex_acquire_timeout)
 		{
-			error(L"Иконка_В_Трее::Установить() - таймаут mutex_acquire()");
+			error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() - С‚Р°Р№РјР°СѓС‚ mutex_acquire()");
 
 			return;
 		}
@@ -357,8 +357,8 @@ namespace Иконка_В_Трее
 
 		do
 		{
-			// Иконка та же самая - устанавливать не нужно
-			if (Иконка == Текущая_Иконка)
+			// РРєРѕРЅРєР° С‚Р° Р¶Рµ СЃР°РјР°СЏ - СѓСЃС‚Р°РЅР°РІР»РёРІР°С‚СЊ РЅРµ РЅСѓР¶РЅРѕ
+			if (РРєРѕРЅРєР° == РўРµРєСѓС‰Р°СЏ_РРєРѕРЅРєР°)
 			{
 				break;
 			}
@@ -366,47 +366,47 @@ namespace Иконка_В_Трее
 
 
 
-			byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+			byte Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹[РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°];
 
-			memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
-
-
+			memset(Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹, 0, РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°_Р‘СѓС„РµСЂР°);
 
 
-			NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
 
-			Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-			Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+			NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Р‘СѓС„РµСЂ_РЎС‚СЂСѓРєС‚СѓСЂС‹;
+
+			Tray_Icon_Data->cbSize = РЎС‚СЂСѓРєС‚СѓСЂР°_NOTIFYICONDATAW::Р”Р»РёРЅР°();
+
+			Tray_Icon_Data->hWnd = РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ;
 
 			Tray_Icon_Data->uID = 0;
 
 			Tray_Icon_Data->uFlags = NIF_ICON;
 
-			Tray_Icon_Data->hIcon = Иконка;
+			Tray_Icon_Data->hIcon = РРєРѕРЅРєР°;
 
 
 
 
-			BOOL Результат = Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
+			BOOL Р РµР·СѓР»СЊС‚Р°С‚ = Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
 
-			if (Результат == FALSE)
+			if (Р РµР·СѓР»СЊС‚Р°С‚ == FALSE)
 			{
-				/* Постоянно возникает следующая ошибка:
+				/* РџРѕСЃС‚РѕСЏРЅРЅРѕ РІРѕР·РЅРёРєР°РµС‚ СЃР»РµРґСѓСЋС‰Р°СЏ РѕС€РёР±РєР°:
 				*
 				*  GetLastError() = 2147500037
 				*  error_message = Unspecified error
 				*
-				*  Выяснение природы этой ошибки - слишком сложная задача :)
-				*  Может, права доступа?
+				*  Р’С‹СЏСЃРЅРµРЅРёРµ РїСЂРёСЂРѕРґС‹ СЌС‚РѕР№ РѕС€РёР±РєРё - СЃР»РёС€РєРѕРј СЃР»РѕР¶РЅР°СЏ Р·Р°РґР°С‡Р° :)
+				*  РњРѕР¶РµС‚, РїСЂР°РІР° РґРѕСЃС‚СѓРїР°?
 				*
-				*  Ошибка загромождает файл ошибок - 45 MiB.
-				*  Просто игнорируем.
+				*  РћС€РёР±РєР° Р·Р°РіСЂРѕРјРѕР¶РґР°РµС‚ С„Р°Р№Р» РѕС€РёР±РѕРє - 45 MiB.
+				*  РџСЂРѕСЃС‚Рѕ РёРіРЅРѕСЂРёСЂСѓРµРј.
 				*/
 
-				uint32 Последняя_Ошибка = GetLastError();
+				uint32 РџРѕСЃР»РµРґРЅСЏСЏ_РћС€РёР±РєР° = GetLastError();
 
-				if (Последняя_Ошибка == 2147500037)
+				if (РџРѕСЃР»РµРґРЅСЏСЏ_РћС€РёР±РєР° == 2147500037)
 				{
 					break;
 				}
@@ -416,7 +416,7 @@ namespace Иконка_В_Трее
 
 				error_last();
 
-				error(L"Иконка_В_Трее::Установить() - error in Shell_NotifyIconW(NIM_MODIFY)");
+				error(L"РРєРѕРЅРєР°_Р’_РўСЂРµРµ::РЈСЃС‚Р°РЅРѕРІРёС‚СЊ() - error in Shell_NotifyIconW(NIM_MODIFY)");
 
 				break;
 			}
@@ -424,40 +424,40 @@ namespace Иконка_В_Трее
 
 
 
-			Текущая_Иконка = Иконка;
+			РўРµРєСѓС‰Р°СЏ_РРєРѕРЅРєР° = РРєРѕРЅРєР°;
 
 		} while (false);
 
 
 
 
-		mutex_release(Мьютекс);
+		mutex_release(РњСЊСЋС‚РµРєСЃ);
 	}
 
 
 
 
-	proc Установить(HKL Раскладка_Клавиатуры)
+	proc РЈСЃС‚Р°РЅРѕРІРёС‚СЊ(HKL Р Р°СЃРєР»Р°РґРєР°_РљР»Р°РІРёР°С‚СѓСЂС‹)
 	{
-		uint8 Id_Первичного_Языка = (uint8)(uint)Раскладка_Клавиатуры;
+		uint8 Id_РџРµСЂРІРёС‡РЅРѕРіРѕ_РЇР·С‹РєР° = (uint8)(uint)Р Р°СЃРєР»Р°РґРєР°_РљР»Р°РІРёР°С‚СѓСЂС‹;
 
-		uint8 Id_Подъязыка = (uint8)((uint)Раскладка_Клавиатуры >> 8);
-
-
+		uint8 Id_РџРѕРґСЉСЏР·С‹РєР° = (uint8)((uint)Р Р°СЃРєР»Р°РґРєР°_РљР»Р°РІРёР°С‚СѓСЂС‹ >> 8);
 
 
-		HICON Иконка = Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
 
-		Установить(Иконка);
+
+		HICON РРєРѕРЅРєР° = РРєРѕРЅРєР°_Р Р°СЃРєР»Р°РґРєРё::РџРѕР»СѓС‡РёС‚СЊ(Id_РџРµСЂРІРёС‡РЅРѕРіРѕ_РЇР·С‹РєР°, Id_РџРѕРґСЉСЏР·С‹РєР°);
+
+		РЈСЃС‚Р°РЅРѕРІРёС‚СЊ(РРєРѕРЅРєР°);
 	}
 
 
 
 
-	proc Установить_Неизвестную()
+	proc РЈСЃС‚Р°РЅРѕРІРёС‚СЊ_РќРµРёР·РІРµСЃС‚РЅСѓСЋ()
 	{
-		HICON Иконка = Иконка_Раскладки::Неизвестная();
+		HICON РРєРѕРЅРєР° = РРєРѕРЅРєР°_Р Р°СЃРєР»Р°РґРєРё::РќРµРёР·РІРµСЃС‚РЅР°СЏ();
 
-		Установить(Иконка);
+		РЈСЃС‚Р°РЅРѕРІРёС‚СЊ(РРєРѕРЅРєР°);
 	}
 }

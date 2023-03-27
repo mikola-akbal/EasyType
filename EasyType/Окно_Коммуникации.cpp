@@ -1,50 +1,50 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 #include "units\errors.h"
 #include "units\strings.h"
 
-#include "..\Коммуникация\Коммуникация.h"
+#include "..\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ.h"
 
 #include "EasyType.h"
-#include "Окно_Коммуникации.h"
-#include "Диалог_О_Программе.h"
-#include "Иконка_В_Трее.h"
-#include "Состояние_EasyType.h"
+#include "РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё.h"
+#include "Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ.h"
+#include "РРєРѕРЅРєР°_Р’_РўСЂРµРµ.h"
+#include "РЎРѕСЃС‚РѕСЏРЅРёРµ_EasyType.h"
 
 
 
 
-namespace Окно_Коммуникации
+namespace РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё
 {
 	static ATOM Window_Class_Atom = null;
 
-	HWND Описатель = null;
+	HWND РћРїРёСЃР°С‚РµР»СЊ = null;
 
 
 
 
 	/// <summary>
-	/// Меню в трее
+	/// РњРµРЅСЋ РІ С‚СЂРµРµ
 	/// </summary>
-	namespace Меню_В_Трее
+	namespace РњРµРЅСЋ_Р’_РўСЂРµРµ
 	{
 		/// <summary>
-		/// Описатель меню в трее
+		/// РћРїРёСЃР°С‚РµР»СЊ РјРµРЅСЋ РІ С‚СЂРµРµ
 		/// </summary>
-		static HMENU Описатель = null;
+		static HMENU РћРїРёСЃР°С‚РµР»СЊ = null;
 
 
 
 
-		static bool Подготовить()
+		static bool РџРѕРґРіРѕС‚РѕРІРёС‚СЊ()
 		{
-			Меню_В_Трее::Описатель = LoadMenuW(EasyType::Описатель_Экземпляра, MAKEINTRESOURCE(IDR_TRAYMENU));
+			РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ = LoadMenuW(EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°, MAKEINTRESOURCE(IDR_TRAYMENU));
 
-			if (!Меню_В_Трее::Описатель)
+			if (!РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ)
 			{
 				error_last();
 
-				error(L"Окно_Коммуникации::Меню_В_Трее::Подготовить() - error in LoadMenuW(IDR_TRAYMENU)");
+				error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РњРµРЅСЋ_Р’_РўСЂРµРµ::РџРѕРґРіРѕС‚РѕРІРёС‚СЊ() - error in LoadMenuW(IDR_TRAYMENU)");
 
 				return false;
 			}
@@ -58,13 +58,13 @@ namespace Окно_Коммуникации
 
 
 
-		static proc Освободить()
+		static proc РћСЃРІРѕР±РѕРґРёС‚СЊ()
 		{
-			if (Меню_В_Трее::Описатель)
+			if (РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ)
 			{
-				DestroyMenu(Меню_В_Трее::Описатель);
+				DestroyMenu(РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ);
 
-				Меню_В_Трее::Описатель = null;
+				РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ = null;
 			}
 		}
 	}
@@ -75,21 +75,21 @@ namespace Окно_Коммуникации
 	static
 	LRESULT
 	CALLBACK
-	Оконная_Процедура(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+	РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 	{
 		switch (Message)
 		{
-			case WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ:
+			case WM_РЎРћРћР‘Р©Р•РќРР•_РР—_РўР Р•РЇ:
 			{
 				if (lParam == WM_RBUTTONUP)
 				{
-					HMENU SubMenu = GetSubMenu(Меню_В_Трее::Описатель, 0);
+					HMENU SubMenu = GetSubMenu(РњРµРЅСЋ_Р’_РўСЂРµРµ::РћРїРёСЃР°С‚РµР»СЊ, 0);
 
 					if (!SubMenu)
 					{
 						error_last();
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetSubMenu()");
+						error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°() - error in GetSubMenu()");
 
 						break;
 					}
@@ -103,7 +103,7 @@ namespace Окно_Коммуникации
 					{
 						error_last();
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetCursorPos()");
+						error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°() - error in GetCursorPos()");
 
 						break;
 					}
@@ -111,20 +111,20 @@ namespace Окно_Коммуникации
 
 
 
-					/* Если не сделать окном переднего плана,
-					 * менюшка не будет исчезать при клике вне её
+					/* Р•СЃР»Рё РЅРµ СЃРґРµР»Р°С‚СЊ РѕРєРЅРѕРј РїРµСЂРµРґРЅРµРіРѕ РїР»Р°РЅР°,
+					 * РјРµРЅСЋС€РєР° РЅРµ Р±СѓРґРµС‚ РёСЃС‡РµР·Р°С‚СЊ РїСЂРё РєР»РёРєРµ РІРЅРµ РµС‘
 					*/
-					if (!SetForegroundWindow(Описатель))
+					if (!SetForegroundWindow(РћРїРёСЃР°С‚РµР»СЊ))
 					{
 						error_last();
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in SetForegroundWindow()");
+						error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°() - error in SetForegroundWindow()");
 					}
 
 
 
 
-					TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Описатель, NULL);
+					TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, РћРїРёСЃР°С‚РµР»СЊ, NULL);
 				}
 
 				break;
@@ -133,11 +133,11 @@ namespace Окно_Коммуникации
 
 
 
-			case WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ:
+			case WM_РР—РњР•РќРР›РђРЎР¬_Р РђРЎРљР›РђР”РљРђ_РљР›РђР’РРђРўРЈР Р«:
 			{
-				DWORD Id_Потока_Ввода = (DWORD)wParam;
+				DWORD Id_РџРѕС‚РѕРєР°_Р’РІРѕРґР° = (DWORD)wParam;
 
-				Состояние_EasyType::Обновить(Id_Потока_Ввода);
+				РЎРѕСЃС‚РѕСЏРЅРёРµ_EasyType::РћР±РЅРѕРІРёС‚СЊ(Id_РџРѕС‚РѕРєР°_Р’РІРѕРґР°);
 
 				break;
 			}
@@ -162,7 +162,7 @@ namespace Окно_Коммуникации
 
 					case ID_MENU_ITEM_ABOUT:
 					{
-						Диалог_О_Программе::Показать();
+						Р”РёР°Р»РѕРі_Рћ_РџСЂРѕРіСЂР°РјРјРµ::РџРѕРєР°Р·Р°С‚СЊ();
 
 						break;
 					}
@@ -212,7 +212,7 @@ namespace Окно_Коммуникации
 
 	static
 	bool
-	Зарегистрировать_Оконный_Класс()
+	Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ()
 	{
 		WNDCLASSEXW Window_Class_Ex;
 		memset(&Window_Class_Ex, 0, sizeof(WNDCLASSEX));
@@ -220,10 +220,10 @@ namespace Окно_Коммуникации
 		Window_Class_Ex.cbSize = sizeof(WNDCLASSEX);
 
 		Window_Class_Ex.style = CS_HREDRAW | CS_VREDRAW;
-		Window_Class_Ex.lpfnWndProc = Оконная_Процедура;
-		Window_Class_Ex.hInstance = EasyType::Описатель_Экземпляра;
+		Window_Class_Ex.lpfnWndProc = РћРєРѕРЅРЅР°СЏ_РџСЂРѕС†РµРґСѓСЂР°;
+		Window_Class_Ex.hInstance = EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°;
 		Window_Class_Ex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-		Window_Class_Ex.lpszClassName = EasyType_Имя_Оконного_Класса;
+		Window_Class_Ex.lpszClassName = EasyType_РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°;
 
 		Window_Class_Atom = RegisterClassExW(&Window_Class_Ex);
 
@@ -231,7 +231,7 @@ namespace Окно_Коммуникации
 		{
 			error_last();
 
-			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&Window_Class_Ex)");
+			error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ() - error in RegisterClassExW(&Window_Class_Ex)");
 
 			return false;
 		}
@@ -242,9 +242,9 @@ namespace Окно_Коммуникации
 
 
 
-	bool Создать()
+	bool РЎРѕР·РґР°С‚СЊ()
 	{
-		if (!Зарегистрировать_Оконный_Класс())
+		if (!Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ_РћРєРѕРЅРЅС‹Р№_РљР»Р°СЃСЃ())
 		{
 			return false;
 		}
@@ -252,13 +252,13 @@ namespace Окно_Коммуникации
 
 
 
-		Окно_Коммуникации::Описатель = CreateWindowW(EasyType_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, EasyType::Описатель_Экземпляра, nullptr);
+		РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ = CreateWindowW(EasyType_РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°, nullptr);
 
-		if (!Окно_Коммуникации::Описатель)
+		if (!РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ)
 		{
 			error_last();
 
-			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+			error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РЎРѕР·РґР°С‚СЊ() - error in CreateWindowW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, ...)");
 
 			return false;
 		}
@@ -266,7 +266,7 @@ namespace Окно_Коммуникации
 
 
 
-		if (!Меню_В_Трее::Подготовить())
+		if (!РњРµРЅСЋ_Р’_РўСЂРµРµ::РџРѕРґРіРѕС‚РѕРІРёС‚СЊ())
 		{
 			return false;
 		}
@@ -280,18 +280,18 @@ namespace Окно_Коммуникации
 
 
 
-	proc Закрыть()
+	proc Р—Р°РєСЂС‹С‚СЊ()
 	{
-		Меню_В_Трее::Освободить();
+		РњРµРЅСЋ_Р’_РўСЂРµРµ::РћСЃРІРѕР±РѕРґРёС‚СЊ();
 
 
 
 
-		if (Окно_Коммуникации::Описатель)
+		if (РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ)
 		{
-			DestroyWindow(Окно_Коммуникации::Описатель);
+			DestroyWindow(РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ);
 
-			Окно_Коммуникации::Описатель = null;
+			РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::РћРїРёСЃР°С‚РµР»СЊ = null;
 		}
 
 
@@ -299,11 +299,11 @@ namespace Окно_Коммуникации
 
 		if (Window_Class_Atom)
 		{
-			if (!UnregisterClassW(EasyType_Имя_Оконного_Класса, EasyType::Описатель_Экземпляра))
+			if (!UnregisterClassW(EasyType_РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, EasyType::РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°))
 			{
 				error_last();
 
-				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+				error(L"РћРєРЅРѕ_РљРѕРјРјСѓРЅРёРєР°С†РёРё::Р—Р°РєСЂС‹С‚СЊ() - error in UnregisterClassW(РРјСЏ_РћРєРѕРЅРЅРѕРіРѕ_РљР»Р°СЃСЃР°, РћРїРёСЃР°С‚РµР»СЊ_Р­РєР·РµРјРїР»СЏСЂР°)");
 			}
 
 			Window_Class_Atom = null;

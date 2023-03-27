@@ -1,10 +1,10 @@
-#include "framework.h"
+п»ї#include "framework.h"
 
 #include "units\errors.h"
 
-#include "..\Коммуникация\Коммуникация.h"
+#include "..\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ\РљРѕРјРјСѓРЅРёРєР°С†РёСЏ.h"
 
-#include "Окно_EasyType.h"
+#include "РћРєРЅРѕ_EasyType.h"
 
 
 
@@ -27,13 +27,13 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 	{
 		if (lParam)
 		{
-			CWPRETSTRUCT * Структура = (CWPRETSTRUCT *)lParam;
+			CWPRETSTRUCT * РЎС‚СЂСѓРєС‚СѓСЂР° = (CWPRETSTRUCT *)lParam;
 
-			if (Структура->message == WM_INPUTLANGCHANGE)
+			if (РЎС‚СЂСѓРєС‚СѓСЂР°->message == WM_INPUTLANGCHANGE)
 			{
-				DWORD Id_Текущего_Потока = GetCurrentThreadId();
+				DWORD Id_РўРµРєСѓС‰РµРіРѕ_РџРѕС‚РѕРєР° = GetCurrentThreadId();
 
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				РћРєРЅРѕ_EasyType::РћС‚РїСЂР°РІРёС‚СЊ_РЎРѕРѕР±С‰РµРЅРёРµ(WM_РР—РњР•РќРР›РђРЎР¬_Р РђРЎРљР›РђР”РљРђ_РљР›РђР’РРђРўРЈР Р«, (WPARAM)Id_РўРµРєСѓС‰РµРіРѕ_РџРѕС‚РѕРєР°, 0);
 			}
 		}
 	}
