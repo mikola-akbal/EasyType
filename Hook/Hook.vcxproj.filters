@@ -49,9 +49,6 @@
     <ClInclude Include="Units\memory.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\module.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\mutex.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -109,9 +106,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\module.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\mutex.cpp">

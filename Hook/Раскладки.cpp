@@ -26,7 +26,7 @@
 
 
 
-#include "units\module.h"
+#include "Units\Файл_Модуля.h"
 #include "units\errors.h"
 #include "units\strings.h"
 #include "units\memory.h"
@@ -59,19 +59,12 @@ namespace Раскладки
 
 		do
 		{
-			module * Модуль = module_get();
-
-			if (Модуль == null)
-			{
-				error(L"Раскладки::Путь_Файла_Layouts() - module_get() возвратила null");
-
-				break;
-			}
+			readonly uni_16_le * readonly Папка_Файла_Модуля = Файл_Модуля::Папка();
 
 
 
 
-			uint32 Длина_Буфера_В_Символах = (uint32)(Framework::wcslen(Модуль->folder) + Framework::wcslen(L"Layouts") + 1);
+			uint32 Длина_Буфера_В_Символах = (uint32)(Framework::wcslen(Папка_Файла_Модуля) + Framework::wcslen(L"Layouts") + 1);
 
 
 
@@ -93,7 +86,7 @@ namespace Раскладки
 
 
 
-			if (!wchar_t_append(Буфер, Длина_Буфера_В_Символах, Модуль->folder))
+			if (!wchar_t_append(Буфер, Длина_Буфера_В_Символах, Папка_Файла_Модуля))
 			{
 				error(L"Раскладки::Путь_Файла_Layouts() - ошибка в wchar_t_append() - 1");
 
