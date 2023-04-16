@@ -4,9 +4,6 @@
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units">
-      <UniqueIdentifier>{a308abcb-70e5-47bd-9469-86cbfae4f863}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Иконка_В_Трее">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
@@ -77,68 +74,14 @@
     <ClInclude Include="Иконка_Раскладки.h">
       <Filter>Иконка_Раскладки</Filter>
     </ClInclude>
-    <ClInclude Include="units\errors.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\files.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\framework.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\generic.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\memory.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\strings.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\targetver.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\time.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\window.functions.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\executable.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\execute.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\threads.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\events.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\unique.instance.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\exception.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\sha256.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="Состояние_EasyType.h">
       <Filter>Состояние_EasyType</Filter>
-    </ClInclude>
-    <ClInclude Include="units\mutex.h">
-      <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="Периодический_Опрос.h">
       <Filter>Периодический_Опрос</Filter>
     </ClInclude>
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
-    </ClInclude>
-    <ClInclude Include="units\interlocked.h">
-      <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -160,59 +103,17 @@
     <ClCompile Include="Иконка_Раскладки.cpp">
       <Filter>Иконка_Раскладки</Filter>
     </ClCompile>
-    <ClCompile Include="units\errors.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\files.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\memory.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\strings.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\time.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\window.functions.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\executable.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\execute.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\threads.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\events.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\unique.instance.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\sha256.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="Состояние_EasyType.cpp">
       <Filter>Состояние_EasyType</Filter>
     </ClCompile>
     <ClCompile Include="Иконка_В_Трее.cpp">
       <Filter>Иконка_В_Трее</Filter>
     </ClCompile>
-    <ClCompile Include="units\mutex.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="Периодический_Опрос.cpp">
       <Filter>Периодический_Опрос</Filter>
     </ClCompile>
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
-    </ClCompile>
-    <ClCompile Include="units\interlocked.cpp">
-      <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

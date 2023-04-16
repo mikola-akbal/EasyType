@@ -164,10 +164,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="units\interlocked.h" />
     <ClInclude Include="Окно_Переднего_Плана.h" />
     <ClInclude Include="Периодический_Опрос.h" />
-    <ClInclude Include="units\mutex.h" />
     <ClInclude Include="Состояние_EasyType.h" />
     <ClInclude Include="Диалог_О_Программе.h" />
     <ClInclude Include="EasyType.h" />
@@ -179,28 +177,10 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Иконка_В_Трее.h" />
-    <ClInclude Include="units\errors.h" />
-    <ClInclude Include="units\events.h" />
-    <ClInclude Include="units\executable.h" />
-    <ClInclude Include="units\execute.h" />
-    <ClInclude Include="units\files.h" />
-    <ClInclude Include="units\framework.h" />
-    <ClInclude Include="units\generic.h" />
-    <ClInclude Include="units\memory.h" />
-    <ClInclude Include="units\sha256.h" />
-    <ClInclude Include="units\strings.h" />
-    <ClInclude Include="units\targetver.h" />
-    <ClInclude Include="units\threads.h" />
-    <ClInclude Include="units\time.h" />
-    <ClInclude Include="units\window.functions.h" />
-    <ClInclude Include="units\unique.instance.h" />
-    <ClInclude Include="units\exception.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="units\interlocked.cpp" />
     <ClCompile Include="Окно_Переднего_Плана.cpp" />
     <ClCompile Include="Периодический_Опрос.cpp" />
-    <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />
     <ClCompile Include="Состояние_EasyType.cpp" />
     <ClCompile Include="Диалог_О_Программе.cpp" />
@@ -209,18 +189,6 @@
     <ClCompile Include="Хук_Контроллеры.cpp" />
     <ClCompile Include="Иконка_Раскладки.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
-    <ClCompile Include="units\errors.cpp" />
-    <ClCompile Include="units\events.cpp" />
-    <ClCompile Include="units\executable.cpp" />
-    <ClCompile Include="units\execute.cpp" />
-    <ClCompile Include="units\files.cpp" />
-    <ClCompile Include="units\memory.cpp" />
-    <ClCompile Include="units\sha256.cpp" />
-    <ClCompile Include="units\strings.cpp" />
-    <ClCompile Include="units\threads.cpp" />
-    <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="units\window.functions.cpp" />
-    <ClCompile Include="units\unique.instance.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EasyType.rc" />

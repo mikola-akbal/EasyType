@@ -174,7 +174,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="units\mutex.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Хуки.h" />
@@ -182,35 +181,12 @@
     <ClInclude Include="Dll_С_Хуками.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="units\errors.h" />
-    <ClInclude Include="units\exception.h" />
-    <ClInclude Include="units\executable.h" />
-    <ClInclude Include="units\files.h" />
-    <ClInclude Include="units\framework.h" />
-    <ClInclude Include="units\generic.h" />
-    <ClInclude Include="units\memory.h" />
-    <ClInclude Include="units\sha256.h" />
-    <ClInclude Include="units\strings.h" />
-    <ClInclude Include="units\targetver.h" />
-    <ClInclude Include="units\threads.h" />
-    <ClInclude Include="units\time.h" />
-    <ClInclude Include="units\unique.instance.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
     <ClCompile Include="Dll_С_Хуками.cpp" />
-    <ClCompile Include="units\errors.cpp" />
-    <ClCompile Include="units\executable.cpp" />
-    <ClCompile Include="units\files.cpp" />
-    <ClCompile Include="units\memory.cpp" />
-    <ClCompile Include="units\sha256.cpp" />
-    <ClCompile Include="units\strings.cpp" />
-    <ClCompile Include="units\threads.cpp" />
-    <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="units\unique.instance.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc" />

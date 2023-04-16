@@ -172,34 +172,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
-    <ClInclude Include="units\module.h" />
-    <ClInclude Include="units\mutex.h" />
     <ClInclude Include="Окно_EasyType.h" />
-    <ClInclude Include="units\errors.h" />
-    <ClInclude Include="units\executable.h" />
-    <ClInclude Include="units\files.h" />
-    <ClInclude Include="units\framework.h" />
-    <ClInclude Include="units\generic.h" />
-    <ClInclude Include="units\memory.h" />
-    <ClInclude Include="units\strings.h" />
-    <ClInclude Include="units\targetver.h" />
-    <ClInclude Include="units\threads.h" />
-    <ClInclude Include="units\time.h" />
     <ClInclude Include="Раскладки.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="units\module.cpp" />
-    <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="Окно_EasyType.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
-    <ClCompile Include="units\errors.cpp" />
-    <ClCompile Include="units\executable.cpp" />
-    <ClCompile Include="units\files.cpp" />
-    <ClCompile Include="units\memory.cpp" />
-    <ClCompile Include="units\strings.cpp" />
-    <ClCompile Include="units\threads.cpp" />
-    <ClCompile Include="units\time.cpp" />
     <ClCompile Include="Window_Procedure_Return.cpp" />
     <ClCompile Include="Раскладки.cpp" />
   </ItemGroup>
