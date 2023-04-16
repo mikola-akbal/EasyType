@@ -73,6 +73,18 @@
     <ClInclude Include="Units\Исключение.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Файл_Модуля.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Память.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Строка.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Window_Procedure_Return.cpp">
@@ -118,6 +130,18 @@
       <Filter>DllMain</Filter>
     </ClCompile>
     <ClCompile Include="Units\Исключение.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Модуля.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Память.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Строка.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

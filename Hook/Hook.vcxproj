@@ -185,6 +185,10 @@
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Память.h" />
+    <ClInclude Include="Units\Строка.h" />
+    <ClInclude Include="Units\Файл.h" />
+    <ClInclude Include="Units\Файл_Модуля.h" />
     <ClInclude Include="Окно_EasyType.h" />
     <ClInclude Include="Раскладки.h" />
   </ItemGroup>
@@ -200,6 +204,10 @@
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Память.cpp" />
+    <ClCompile Include="Units\Строка.cpp" />
+    <ClCompile Include="Units\Файл.cpp" />
+    <ClCompile Include="Units\Файл_Модуля.cpp" />
     <ClCompile Include="Окно_EasyType.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="Window_Procedure_Return.cpp" />
