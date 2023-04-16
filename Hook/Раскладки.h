@@ -1,8 +1,26 @@
 ﻿#pragma once
 
-#include "framework.h"
 
-#include "units\generic.h"
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -31,7 +49,7 @@ namespace Раскладки
 		/// <remarks>
 		/// Код виртуальной клавиши
 		/// </remarks>
-		public: WPARAM Клавиша = 0;
+		public: Framework::WPARAM Клавиша = 0;
 
 
 
@@ -49,7 +67,7 @@ namespace Раскладки
 		/// <summary>
 		/// Описатель загруженной раскладки
 		/// </summary>
-		public: HKL Описатель = null;
+		public: Framework::HKL Описатель = null;
 	};
 
 

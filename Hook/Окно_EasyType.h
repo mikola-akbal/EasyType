@@ -1,4 +1,16 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
 
 
 
@@ -11,7 +23,7 @@ namespace Окно_EasyType
 	/// <summary>
 	/// Отправить сообщение окну EasyType
 	/// </summary>
-	bool Отправить_Сообщение(UINT Сообщение, WPARAM wParam, LPARAM lParam);
+	bool Отправить_Сообщение(Framework::UINT Сообщение, Framework::WPARAM wParam, Framework::LPARAM lParam);
 
 
 
@@ -19,5 +31,5 @@ namespace Окно_EasyType
 	/// <summary>
 	/// Отправить сообщение окну EasyType
 	/// </summary>
-	bool Отправить_Сообщение(UINT Сообщение);
+	bool Отправить_Сообщение(Framework::UINT Сообщение);
 }

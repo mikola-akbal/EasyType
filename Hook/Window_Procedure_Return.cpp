@@ -1,4 +1,19 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
 
 #include "units\errors.h"
 
@@ -11,13 +26,13 @@
 
 extern "C"
 __declspec(dllexport)
-LRESULT
+Framework::LRESULT
 CALLBACK
-Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
+Window_Procedure_Return(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework::LPARAM lParam)
 {
 	if (code < 0)
 	{
-		return CallNextHookEx(NULL, code, wParam, lParam);
+		return Framework::CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
@@ -27,13 +42,13 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 	{
 		if (lParam)
 		{
-			CWPRETSTRUCT * Структура = (CWPRETSTRUCT *)lParam;
+			Framework::CWPRETSTRUCT * Структура = (Framework::CWPRETSTRUCT *)lParam;
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
-				DWORD Id_Текущего_Потока = GetCurrentThreadId();
+				Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
 
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
 			}
 		}
 	}
@@ -41,5 +56,5 @@ Window_Procedure_Return(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	return CallNextHookEx(NULL, code, wParam, lParam);
+	return Framework::CallNextHookEx(NULL, code, wParam, lParam);
 }

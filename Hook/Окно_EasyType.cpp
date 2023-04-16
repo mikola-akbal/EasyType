@@ -1,4 +1,19 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
 
 #include "units\errors.h"
 
@@ -13,7 +28,7 @@ namespace Окно_EasyType
 	/// Последний описатель окна EasyType
 	/// </summary>
 	static
-	HWND
+	Framework::HWND
 	Последний_Описатель = null;
 
 
@@ -23,10 +38,10 @@ namespace Окно_EasyType
 	/// Найти окно EasyType
 	/// </summary>
 	static
-	HWND
+	Framework::HWND
 	Найти_Окно_EasyType()
 	{
-		HWND Описатель_Окна = FindWindowW(EasyType_Имя_Оконного_Класса, null);
+		Framework::HWND Описатель_Окна = Framework::FindWindowW(EasyType_Имя_Оконного_Класса, null);
 
 		if (Описатель_Окна == null)
 		{
@@ -50,7 +65,7 @@ namespace Окно_EasyType
 	/// Получает и возвращает описатель окна EasyType
 	/// </summary>
 	static
-	HWND
+	Framework::HWND
 	Получить_Окно_EasyType()
 	{
 		if (Последний_Описатель == null)
@@ -80,7 +95,7 @@ namespace Окно_EasyType
 		// Если получить имя оконного класса не удалось
 		if (Длина_Имени_Оконного_Класса == 0)
 		{
-			DWORD Последняя_Ошибка = GetLastError();
+			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
 
 			// Видимо, этого окна уже нет
 			if (Последняя_Ошибка == ERROR_INVALID_HANDLE)
@@ -110,7 +125,7 @@ namespace Окно_EasyType
 
 		Имя_Оконного_Класса[Длина_Буфера - 1] = 0;
 
-		if (wcscmp(Имя_Оконного_Класса, EasyType_Имя_Оконного_Класса) != 0)
+		if (Framework::wcscmp(Имя_Оконного_Класса, EasyType_Имя_Оконного_Класса) != 0)
 		{
 			Последний_Описатель = Найти_Окно_EasyType();
 
@@ -126,9 +141,9 @@ namespace Окно_EasyType
 
 
 
-	bool Отправить_Сообщение(UINT Сообщение, WPARAM wParam, LPARAM lParam)
+	bool Отправить_Сообщение(Framework::UINT Сообщение, Framework::WPARAM wParam, Framework::LPARAM lParam)
 	{
-		HWND Окно_EasyType = Получить_Окно_EasyType();
+		Framework::HWND Окно_EasyType = Получить_Окно_EasyType();
 
 		if (Окно_EasyType == null)
 		{
@@ -142,7 +157,7 @@ namespace Окно_EasyType
 
 		// SendNotifyMessageW() не дожидается обработки сообщения, а возвращает управление сразу
 
-		BOOL Результат = SendNotifyMessageW
+		Framework::BOOL Результат = Framework::SendNotifyMessageW
 		(
 			Окно_EasyType,	// [in] HWND   hWnd
 			Сообщение,		// [in] UINT   Msg
@@ -168,7 +183,7 @@ namespace Окно_EasyType
 
 
 
-	bool Отправить_Сообщение(UINT Сообщение)
+	bool Отправить_Сообщение(Framework::UINT Сообщение)
 	{
 		return Отправить_Сообщение(Сообщение, 0, 0);
 	}

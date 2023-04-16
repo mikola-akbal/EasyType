@@ -1,4 +1,19 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
 
 #include "..\Коммуникация\Коммуникация.h"
 
@@ -15,14 +30,14 @@
 /// </remarks>
 extern "C"
 __declspec(dllexport)
-LRESULT
+Framework::LRESULT
 CALLBACK
-Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
+Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework::LPARAM lParam)
 {
 	// If code is less than zero, the hook procedure must return the value returned by CallNextHookEx
 	if (code < 0)
 	{
-		return CallNextHookEx(NULL, code, wParam, lParam);
+		return Framework::CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
@@ -68,7 +83,7 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 		{
 			if (Клавиша_Нажимается)
 			{
-				HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Текущая_Раскладка->Описатель, 0);
+				Framework::HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Текущая_Раскладка->Описатель, 0);
 
 				/* The return value is of type HKL.
 				 * If the function succeeds, the return value is the previous input locale identifier.
@@ -89,9 +104,9 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-				DWORD Id_Текущего_Потока = GetCurrentThreadId();
+				Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
 
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (WPARAM)Id_Текущего_Потока, 0);
+				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
 			}
 
 
@@ -112,5 +127,5 @@ Keyboard_Procedure(_In_ int code, _In_ WPARAM wParam, _In_ LPARAM lParam)
 
 
 
-	return CallNextHookEx(NULL, code, wParam, lParam);
+	return Framework::CallNextHookEx(NULL, code, wParam, lParam);
 }
