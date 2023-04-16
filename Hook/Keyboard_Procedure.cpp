@@ -17,7 +17,7 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include "units\errors.h"
+#include "Units\errors.h"
 
 #include "Окно_EasyType.h"
 #include "Раскладки.h"

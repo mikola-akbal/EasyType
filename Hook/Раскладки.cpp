@@ -27,10 +27,10 @@
 
 
 #include "Units\Файл_Модуля.h"
-#include "units\errors.h"
-#include "units\strings.h"
-#include "units\memory.h"
-#include "units\files.h"
+#include "Units\errors.h"
+#include "Units\strings.h"
+#include "Units\memory.h"
+#include "Units\files.h"
 
 #include "Раскладки.h"
 
