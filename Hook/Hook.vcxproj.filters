@@ -46,9 +46,6 @@
     <ClInclude Include="Units\framework.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\generic.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\memory.h">
       <Filter>Units</Filter>
     </ClInclude>
