@@ -188,7 +188,6 @@
     <ClInclude Include="Раскладки.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Units\errors.cpp" />
     <ClCompile Include="Units\executable.cpp" />
     <ClCompile Include="Units\files.cpp" />

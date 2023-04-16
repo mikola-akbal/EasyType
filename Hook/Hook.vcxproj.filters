@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="dllmain">
-      <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Keyboard_Procedure">
       <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
     </Filter>
@@ -72,9 +69,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="dllmain.cpp">
-      <Filter>dllmain</Filter>
-    </ClCompile>
     <ClCompile Include="Window_Procedure_Return.cpp">
       <Filter>Window_Procedure_Return</Filter>
     </ClCompile>
