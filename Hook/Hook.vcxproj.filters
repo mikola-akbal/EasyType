@@ -20,6 +20,9 @@
     <Filter Include="Units">
       <UniqueIdentifier>{b93ad0c6-15c0-423b-8e15-9be3b70e4ab3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="DllMain">
+      <UniqueIdentifier>{bb6f47db-9b9f-406f-8346-9969a218e5aa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -107,6 +110,9 @@
     </ClCompile>
     <ClCompile Include="Units\time.cpp">
       <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="DllMain.cpp">
+      <Filter>DllMain</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
