@@ -20,6 +20,9 @@
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units">
+      <UniqueIdentifier>{b93ad0c6-15c0-423b-8e15-9be3b70e4ab3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -30,6 +33,42 @@
     </ClInclude>
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\errors.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\executable.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\files.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\framework.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\memory.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\module.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\mutex.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\strings.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\targetver.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\threads.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\time.h">
+      <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -47,6 +86,33 @@
     </ClCompile>
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\errors.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\executable.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\files.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\memory.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\module.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\mutex.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\strings.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\threads.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\time.cpp">
+      <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

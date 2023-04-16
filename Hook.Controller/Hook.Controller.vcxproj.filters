@@ -21,6 +21,9 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
+    <Filter Include="Units">
+      <UniqueIdentifier>{54d5d64f-a00b-4003-8ab3-e448c533799d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -44,6 +47,48 @@
     <ClInclude Include="Хуки.h">
       <Filter>Хуки</Filter>
     </ClInclude>
+    <ClInclude Include="Units\errors.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\exception.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\executable.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\files.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\framework.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\memory.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\mutex.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\sha256.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\strings.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\targetver.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\threads.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\time.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\unique.instance.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -57,6 +102,36 @@
     </ClCompile>
     <ClCompile Include="Хуки.cpp">
       <Filter>Хуки</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\errors.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\executable.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\files.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\memory.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\mutex.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\sha256.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\strings.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\threads.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\time.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\unique.instance.cpp">
+      <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

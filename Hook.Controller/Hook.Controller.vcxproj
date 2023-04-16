@@ -174,6 +174,20 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Units\errors.h" />
+    <ClInclude Include="Units\exception.h" />
+    <ClInclude Include="Units\executable.h" />
+    <ClInclude Include="Units\files.h" />
+    <ClInclude Include="Units\framework.h" />
+    <ClInclude Include="Units\generic.h" />
+    <ClInclude Include="Units\memory.h" />
+    <ClInclude Include="Units\mutex.h" />
+    <ClInclude Include="Units\sha256.h" />
+    <ClInclude Include="Units\strings.h" />
+    <ClInclude Include="Units\targetver.h" />
+    <ClInclude Include="Units\threads.h" />
+    <ClInclude Include="Units\time.h" />
+    <ClInclude Include="Units\unique.instance.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Хуки.h" />
@@ -183,6 +197,16 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Units\errors.cpp" />
+    <ClCompile Include="Units\executable.cpp" />
+    <ClCompile Include="Units\files.cpp" />
+    <ClCompile Include="Units\memory.cpp" />
+    <ClCompile Include="Units\mutex.cpp" />
+    <ClCompile Include="Units\sha256.cpp" />
+    <ClCompile Include="Units\strings.cpp" />
+    <ClCompile Include="Units\threads.cpp" />
+    <ClCompile Include="Units\time.cpp" />
+    <ClCompile Include="Units\unique.instance.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
