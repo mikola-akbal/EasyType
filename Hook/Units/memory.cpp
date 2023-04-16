@@ -8,9 +8,9 @@
 
 
 byte *
-memory_allocate_levelling(const uint length, const uint levelling, bool executing_of_error)
+memory_allocate_levelling(const uint Length, const uint levelling, bool executing_of_error)
 {
-	if(length == 0)
+	if(Length == 0)
 	{
 		if (executing_of_error == false)
 		{
@@ -47,7 +47,7 @@ memory_allocate_levelling(const uint length, const uint levelling, bool executin
 	if(levelling <= 16) header_length = 16;
 	else header_length = levelling;
 
-	if(length > (uint)(sint)0xFFFFFFFF - header_length)
+	if(Length > (uint)(sint)0xFFFFFFFF - header_length)
 	{
 		if (executing_of_error == false)
 		{
@@ -60,7 +60,7 @@ memory_allocate_levelling(const uint length, const uint levelling, bool executin
 
 
 
-	uint common_length = header_length + length;
+	uint common_length = header_length + Length;
 
 	byte * common = (byte *)_aligned_malloc(common_length, levelling);
 
@@ -91,9 +91,9 @@ memory_allocate_levelling(const uint length, const uint levelling, bool executin
 
 
 byte *
-memory_allocate(const uint length, bool executing_of_error)
+memory_allocate(const uint Length, bool executing_of_error)
 {
-	byte * result = memory_allocate_levelling(length, 1, executing_of_error);
+	byte * result = memory_allocate_levelling(Length, 1, executing_of_error);
 
 	if (!result)
 	{

@@ -1,12 +1,24 @@
-﻿#include "mutex.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "mutex.h"
 
 #include "generic.h"
 #include "errors.h"
-
-namespace Windows {
-	#include "targetver.h"
-	#include <windows.h>
-}
 
 
 
@@ -14,7 +26,7 @@ namespace Windows {
 mutex_handle
 mutex_create(bool initial_owner, bool executing_of_error)
 {
-	Windows::HANDLE Мьютекс = Windows::CreateMutexW(
+	Framework::HANDLE Мьютекс = Framework::CreateMutexW(
 		null,			// [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes
 		initial_owner,	// [in]           BOOL                  bInitialOwner
 		null			// [in, optional] LPCWSTR               lpName
@@ -52,7 +64,7 @@ mutex_close(mutex_handle mutex, bool executing_of_error)
 
 
 
-	Windows::BOOL Результат = Windows::CloseHandle(mutex);
+	Framework::BOOL Результат = Framework::CloseHandle(mutex);
 
 	if (Результат)
 	{
@@ -66,7 +78,7 @@ mutex_close(mutex_handle mutex, bool executing_of_error)
 	{
 		error_last();
 
-		error("mutex_close() - error in Windows::CloseHandle()");
+		error("mutex_close() - error in Framework::CloseHandle()");
 	}
 
 	return false;
@@ -104,7 +116,7 @@ mutex_close(mutex_handle mutex, bool executing_of_error)
 mutex_acquire_result
 mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 {
-	Windows::DWORD Результат = Windows::WaitForSingleObject(
+	Framework::DWORD Результат = Framework::WaitForSingleObject(
 		mutex,	// [in] HANDLE hHandle
 		timeout	// [in] DWORD  dwMilliseconds
 	);
@@ -158,7 +170,7 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 bool
 mutex_release(mutex_handle mutex, bool executing_of_error)
 {
-	Windows::BOOL Результат = Windows::ReleaseMutex
+	Framework::BOOL Результат = Framework::ReleaseMutex
 	(
 		mutex	// [in] HANDLE hMutex
 	);

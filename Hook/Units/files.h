@@ -35,7 +35,7 @@ typedef generic * file_handle;
 
 file_handle file_open(const wchar_t * path, const uint32 access, const uint32 share, bool executing_of_error = false);
 
-bool file_get_length(const wchar_t * path, uint64 * length, bool executing_of_error = false);
+bool file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error = false);
 
 
 
@@ -91,16 +91,16 @@ bool file_set_position(file_handle file, const file_position position, const int
 
 
 
-bool file_get_length(file_handle file, uint64 * length, bool executing_of_error = false);
+bool file_get_length(file_handle file, uint64 * Length, bool executing_of_error = false);
 
-bool file_set_length(file_handle file, const uint64 length);
-
-
+bool file_set_length(file_handle file, const uint64 Length);
 
 
-bool file_read(file_handle file, byte * buffer, const uint32 length, uint32 * bytes_read);
 
-bool file_write(file_handle file, const byte * buffer, const uint32 length, bool executing_of_error = false);
+
+bool file_read(file_handle file, byte * buffer, const uint32 Length, uint32 * bytes_read);
+
+bool file_write(file_handle file, const byte * buffer, const uint32 Length, bool executing_of_error = false);
 
 
 

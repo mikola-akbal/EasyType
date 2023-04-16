@@ -1,10 +1,23 @@
-﻿#include "errors.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "errors.h"
 #include "threads.h"
 
-namespace Windows {
-	#include "targetver.h"
-	#include <windows.h>
-}
 
 
 
@@ -19,7 +32,7 @@ thread_sleep(const uint32 millis)
 
 	if(millis == 0) return;
 
-	Windows::Sleep(millis);
+	Framework::Sleep(millis);
 }
 
 
@@ -28,7 +41,7 @@ thread_sleep(const uint32 millis)
 proc
 thread_yield()
 {
-	Windows::SwitchToThread();
+	Framework::SwitchToThread();
 }
 
 
@@ -37,11 +50,11 @@ thread_yield()
 thread_handle
 thread_create(thread_function function, generic * argument)
 {
-	thread_handle result = Windows::CreateThread(null, 0, (Windows::LPTHREAD_START_ROUTINE)function, argument, 0, null);
+	thread_handle result = Framework::CreateThread(null, 0, (Framework::LPTHREAD_START_ROUTINE)function, argument, 0, null);
 	if(result) return result;
 
 	error_last();
-	error("thread_create() - error in Windows::CreateThread()");
+	error("thread_create() - error in Framework::CreateThread()");
 	return null;
 }
 
@@ -51,11 +64,11 @@ thread_create(thread_function function, generic * argument)
 bool
 thread_release(thread_handle thread)
 {
-	Windows::BOOL result = Windows::CloseHandle(thread);
+	Framework::BOOL result = Framework::CloseHandle(thread);
 	if(result) return true;
 
 	error_last();
-	error("thread_release() - error in Windows::CloseHandle()");
+	error("thread_release() - error in Framework::CloseHandle()");
 	return false;
 }
 
@@ -74,7 +87,7 @@ thread_release(thread_handle thread)
 bool
 thread_wait(thread_handle thread, const uint32 millis, bool * timeout)
 {
-	Windows::DWORD result = Windows::WaitForSingleObject(thread, millis);
+	Framework::DWORD result = Framework::WaitForSingleObject(thread, millis);
 
 	if(result == wait_object_0){
 		if(timeout) *timeout = false;
@@ -87,7 +100,7 @@ thread_wait(thread_handle thread, const uint32 millis, bool * timeout)
 	}
 
 	error_last();
-	error("thread_wait() - error in Windows::WaitForSingleObject()");
+	error("thread_wait() - error in Framework::WaitForSingleObject()");
 	return false;
 }
 
@@ -97,11 +110,11 @@ thread_wait(thread_handle thread, const uint32 millis, bool * timeout)
 bool
 thread_set_priority(const thread_priority priority)
 {
-	Windows::BOOL result = Windows::SetThreadPriority(Windows::GetCurrentThread(), priority);
+	Framework::BOOL result = Framework::SetThreadPriority(Framework::GetCurrentThread(), priority);
 	if(result) return true;
 
 	error_last();
-	error("thread_set_priority() - error in Windows::SetThreadPriority()");
+	error("thread_set_priority() - error in Framework::SetThreadPriority()");
 	return false;
 }
 
@@ -111,5 +124,5 @@ thread_set_priority(const thread_priority priority)
 uint32
 thread_get_id(bool executing_of_error)
 {
-	return Windows::GetCurrentThreadId();
+	return Framework::GetCurrentThreadId();
 }

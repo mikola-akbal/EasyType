@@ -28,8 +28,8 @@
 
 
 
-byte * memory_allocate_levelling(const uint length, const uint levelling, bool executing_of_error = false);
+byte * memory_allocate_levelling(const uint Length, const uint levelling, bool executing_of_error = false);
 
-byte * memory_allocate(const uint length, bool executing_of_error = false);
+byte * memory_allocate(const uint Length, bool executing_of_error = false);
 
 proc memory_free(generic * address, const bool erase = false, bool executing_of_error = false);

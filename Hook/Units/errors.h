@@ -43,7 +43,7 @@ proc error_hexadecimal(const char * string, const uint64 value);
 
 proc error_real64(const char * string, const real64 value);
 
-proc error_memory(const char * string, const byte * memory, const uint length);
+proc error_memory(const char * string, const byte * memory, const uint Length);
 
 extern "C" proc error_errno();
 
