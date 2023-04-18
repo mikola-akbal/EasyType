@@ -81,7 +81,7 @@
     <ClInclude Include="Units\Файл.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Транслитерация.Выполнить.h">
+    <ClInclude Include="Транслитерация.h">
       <Filter>Транслитерация</Filter>
     </ClInclude>
     <ClInclude Include="Транслитерация.Раскладки.h">
@@ -146,7 +146,7 @@
     <ClCompile Include="Units\Файл.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Транслитерация.Выполнить.cpp">
+    <ClCompile Include="Транслитерация.cpp">
       <Filter>Транслитерация</Filter>
     </ClCompile>
     <ClCompile Include="Транслитерация.Раскладки.cpp">
