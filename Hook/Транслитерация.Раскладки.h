@@ -27,7 +27,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Зажата ли клавиша Shift
 			/// </summary>
-			const bool Shift;
+			readonly bool Shift;
 
 
 
@@ -35,7 +35,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Зажата ли клавиша Ctrl
 			/// </summary>
-			const bool Ctrl;
+			readonly bool Ctrl;
 
 
 
@@ -43,7 +43,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Зажата ли клавиша Alt
 			/// </summary>
-			const bool Alt;
+			readonly bool Alt;
 
 
 
@@ -51,7 +51,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Код виртуальной клавиши
 			/// </summary>
-			const byte Клавиша;
+			readonly byte Клавиша;
 
 
 
@@ -59,7 +59,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Вводимые символы - строка, завершённая null
 			/// </summary>
-			const wchar_t * const Символы;
+			readonly uni_16_le * readonly Символы;
 		};
 
 
@@ -74,7 +74,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Id Раскладки
 			/// </summary>
-			const wchar_t * const Id;
+			readonly uni_16_le * readonly Id;
 
 
 
@@ -82,7 +82,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Количество Соответствий - фактическое количество заполненных Соответствий в массиве
 			/// </summary>
-			const uint32 Количество_Соответствий;
+			readonly uint32 Количество_Соответствий;
 
 
 
@@ -90,7 +90,7 @@ namespace Транслитерация
 			/// <summary>
 			/// Максимальное количество Соответствий - размер массива Соответствий
 			/// </summary>
-			static const uint32 Максимальное_Количество_Соответствий = 105;
+			static readonly uint32 Максимальное_Количество_Соответствий = 105;
 
 
 
@@ -99,7 +99,7 @@ namespace Транслитерация
 			/// Массив Соответствий - заполняется только Количество_Соответствий
 			/// с индексами от 0 до (Количество_Соответствий - 1)
 			/// </summary>
-			const Соответствие Соответствия[Максимальное_Количество_Соответствий];
+			readonly Соответствие Соответствия[Максимальное_Количество_Соответствий];
 		};
 
 
@@ -108,7 +108,7 @@ namespace Транслитерация
 		/// <summary>
 		/// Количество Раскладок
 		/// </summary>
-		extern const uint32 Количество;
+		extern readonly uint32 Количество;
 
 
 
@@ -116,6 +116,6 @@ namespace Транслитерация
 		/// <summary>
 		/// Массив Раскладок
 		/// </summary>
-		extern const Раскладка Раскладки[];
+		extern readonly Раскладка Раскладки[];
 	}
 }

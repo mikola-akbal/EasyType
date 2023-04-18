@@ -59,7 +59,7 @@ namespace Раскладки
 		/// 
 		/// Например, L"00000409".
 		/// </summary>
-		public: wchar_t * Id = null;
+		public: uni_16_le * Id = null;
 
 
 
