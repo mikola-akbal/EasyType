@@ -26,6 +26,9 @@
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{7af3c44c-d096-423d-b9bd-8b55cdb72c16}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Транслитерация">
+      <UniqueIdentifier>{08abcc05-e11f-48bd-b57b-39117bc9d16d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -85,6 +88,12 @@
     <ClInclude Include="Units\Файл.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Транслитерация.Выполнить.h">
+      <Filter>Транслитерация</Filter>
+    </ClInclude>
+    <ClInclude Include="Транслитерация.Раскладки.h">
+      <Filter>Транслитерация</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Window_Procedure_Return.cpp">
@@ -140,6 +149,12 @@
     </ClCompile>
     <ClCompile Include="Units\Файл.cpp">
       <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Транслитерация.Выполнить.cpp">
+      <Filter>Транслитерация</Filter>
+    </ClCompile>
+    <ClCompile Include="Транслитерация.Раскладки.cpp">
+      <Filter>Транслитерация</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
