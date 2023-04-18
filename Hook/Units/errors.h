@@ -4,6 +4,7 @@
 
 
 #include ".\Generic.h"
+#include ".\Исключение.h"
 
 
 
@@ -44,6 +45,11 @@ proc error_uint64(const wchar_t * string, const uint64 value);
 
 proc error_hexadecimal(const char * string, const uint64 value);
 
+proc error_hexadecimal(const wchar_t * const string, const uint64 value);
+
+
+
+
 proc error_real64(const char * string, const real64 value);
 
 proc error_memory(const char * string, const byte * memory, const uint Length);
@@ -57,3 +63,8 @@ proc error_code(uint32 code);
 extern "C" proc error_wsa();
 
 proc error_common_dialog();
+
+
+
+
+proc error_Исключение(readonly Исключение * readonly Исключение);

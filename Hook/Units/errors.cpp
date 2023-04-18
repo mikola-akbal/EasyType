@@ -28,6 +28,7 @@ namespace Windows
 #include ".\executable.h"
 #include ".\threads.h"
 #include ".\errors.h"
+#include ".\Исключение.h"
 
 
 
@@ -619,11 +620,45 @@ error_uint64(const wchar_t * string, const uint64 value){
 
 
 proc
-error_hexadecimal(const char * string, const uint64 value){
+error_hexadecimal(const wchar_t * const string, const uint64 value)
+{
 	const uint32 buffer_length = 50;
-	char buffer[buffer_length];
-	snprintf(buffer, buffer_length, "0x%llX", value);
+
+	wchar_t buffer[buffer_length];
+
+
+
+
+	_snwprintf(buffer, buffer_length, L"0x%llX", value);
+
 	buffer[buffer_length - 1] = 0;
+
+
+
+
+	error(string, buffer);
+}
+
+
+
+
+proc
+error_hexadecimal(const char * string, const uint64 value)
+{
+	const uint32 buffer_length = 50;
+
+	char buffer[buffer_length];
+
+
+
+
+	snprintf(buffer, buffer_length, "0x%llX", value);
+
+	buffer[buffer_length - 1] = 0;
+
+
+
+
 	error(string, buffer);
 }
 
@@ -1101,4 +1136,96 @@ error_common_dialog(){
 	else if(error_code == 0x4001) message = common_dialog_error_message_4001;
 	else if(error_code == 0xFFFF) message = common_dialog_error_message_FFFF;
 	error("common dialog error_message = ", message);
+}
+
+
+
+
+proc
+error_Исключение(readonly Исключение * readonly Исключение)
+{
+	error(L"------------------------------------------------");
+
+	error(L"Исключение:");
+
+	error(L"Имя_Типа = ", Исключение->Имя_Типа);
+
+	if (Исключение->Сообщение != null)
+	{
+		error(L"Сообщение = ", Исключение->Сообщение);
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Указатели); Индекс++)
+	{
+		readonly generic * readonly Параметр_Указатель = Исключение->Параметры_Указатели[Индекс];
+
+		if (Параметр_Указатель != null)
+		{
+			error_hexadecimal(L"Параметры_Указатели[Индекс] = ", (uint)Параметр_Указатель);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uint); Индекс++)
+	{
+		uint Параметр_Uint = Исключение->Параметры_Uint[Индекс];
+
+		if (Параметр_Uint != 0)
+		{
+			error_uint64(L"Параметры_Uint[Индекс] = ", Параметр_Uint);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uint64); Индекс++)
+	{
+		uint64 Параметр_Uint64 = Исключение->Параметры_Uint64[Индекс];
+
+		if (Параметр_Uint64 != 0)
+		{
+			error_uint64(L"Параметры_Uint64[Индекс] = ", Параметр_Uint64);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uni_16_Le); Индекс++)
+	{
+		readonly uni_16_le * Параметр_Uni_16_Le = Исключение->Параметры_Uni_16_Le[Индекс];
+
+		if (Параметр_Uni_16_Le != null)
+		{
+			error(L"Параметры_Uni_16_Le[Индекс] = ", Параметр_Uni_16_Le);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Ascii_8); Индекс++)
+	{
+		readonly ascii8 * Параметр_Ascii_8 = Исключение->Параметры_Ascii_8[Индекс];
+
+		if (Параметр_Ascii_8 != null)
+		{
+			error("Parameters_Ascii_8[Индекс] = ", Параметр_Ascii_8);
+		}
+	}
+
+
+
+
+	error(L"Файл = ", Исключение->Файл);
+
+	error_uint64(L"Номер_Строки = ", Исключение->Номер_Строки);
+
+	error(L"------------------------------------------------");
 }
