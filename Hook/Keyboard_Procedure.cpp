@@ -24,6 +24,65 @@
 
 #include ".\Окно_EasyType.h"
 #include ".\Раскладки.h"
+#include ".\Транслитерация.h"
+
+
+
+
+static
+proc
+Транслитерация_(readonly uni_16_le * readonly Id_Целевой_Раскладки)
+{
+	try
+	{
+		Транслитерация::Выполнить(Id_Целевой_Раскладки);
+	}
+	catch (readonly Исключение & Исключение)
+	{
+		error_Исключение(&Исключение);
+
+		// Съедаем исключение
+	}
+	catch (...)
+	{
+		error(L"Исключение ...");
+		error(L"Файл = ", __FILEW__);
+		error_uint64(L"Номер строки = ", __LINE__);
+
+		// Съедаем исключение
+	}
+}
+
+
+
+
+static
+proc
+Активация(readonly Framework::HKL Описатель_Раскладки)
+{
+	Framework::HKL Предыдущая_Раскладка = Framework::ActivateKeyboardLayout(Описатель_Раскладки, 0);
+
+	/* The return value is of type HKL.
+	   If the function succeeds, the return value is the previous input locale identifier.
+	   Otherwise, it is zero.
+	*/
+
+	if (Предыдущая_Раскладка == null)
+	{
+		error_last();
+
+		error_uint64(L"Keyboard_Procedure::Активация() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Описатель_Раскладки);
+
+		return;
+	}
+
+
+
+
+	Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
+
+	Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
+}
 
 
 
@@ -72,6 +131,22 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 
 
 	/// <summary>
+	/// Зажата Alt - макрос формирует ненулевое значение.
+	/// Alt не зажата - макрос формирует нулевое значение.
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// lParam - The repeat count, scan code, extended-key flag, context code,
+	///          previous key-state flag, and transition-state flag.
+	/// 
+	/// Bit 29 - The context code. The value is 1 if the ALT key is down; otherwise, it is 0.
+	/// </remarks>
+	#define Зажата_Alt ((lParam) & 0x20000000)
+
+
+
+
+	/// <summary>
 	/// Текущая Раскладка в списке
 	/// </summary>
 	Раскладки::Раскладка * Текущая_Раскладка = Раскладки::Раскладки;
@@ -86,30 +161,16 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 		{
 			if (Клавиша_Нажимается)
 			{
-				Framework::HKL Предыдущая_Раскладка = ActivateKeyboardLayout(Текущая_Раскладка->Описатель, 0);
-
-				/* The return value is of type HKL.
-				 * If the function succeeds, the return value is the previous input locale identifier.
-				 * Otherwise, it is zero.
-				*/
-
-				if (Предыдущая_Раскладка == null)
+				// Alt зажата - транслитерация из одной раскладки в другую
+				if (Зажата_Alt)
 				{
-					error_last();
-
-					error_uint64(L"Keyboard_Procedure() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Текущая_Раскладка->Описатель);
-
-					// Исключаем обработку нажатия этой клавиши
-					// другими хуками и оконными процедурами
-					return TRUE;
+					Транслитерация_(Текущая_Раскладка->Id);
 				}
 
 
 
 
-				Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
-
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
+				Активация(Текущая_Раскладка->Описатель);
 			}
 
 
@@ -117,6 +178,7 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 
 			// Исключаем обработку нажатия этой клавиши
 			// другими хуками и оконными процедурами
+
 			return TRUE;
 		}
 
@@ -124,6 +186,7 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 
 
 		// Переходим к следующей Раскладке в списке
+
 		Текущая_Раскладка = Текущая_Раскладка->Следующая;
 	}
 
