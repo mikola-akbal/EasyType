@@ -183,6 +183,7 @@
     <ClInclude Include="Units\targetver.h" />
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
+    <ClInclude Include="Units\Буфер_Обмена.h" />
     <ClInclude Include="Units\Исключение.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Строка.h" />
@@ -203,6 +204,7 @@
     <ClCompile Include="Units\strings.cpp" />
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
+    <ClCompile Include="Units\Буфер_Обмена.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Строка.cpp" />

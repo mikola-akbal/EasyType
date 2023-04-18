@@ -87,6 +87,9 @@
     <ClInclude Include="Транслитерация.Раскладки.h">
       <Filter>Транслитерация</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Буфер_Обмена.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Window_Procedure_Return.cpp">
@@ -148,6 +151,9 @@
     </ClCompile>
     <ClCompile Include="Транслитерация.Раскладки.cpp">
       <Filter>Транслитерация</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Буфер_Обмена.cpp">
+      <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
