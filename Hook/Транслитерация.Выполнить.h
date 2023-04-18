@@ -1,10 +1,19 @@
 ﻿#pragma once
 
-#include "framework.h"
 
-#include "units\generic.h"
 
-#include "Раскладки.h"
+
+#include ".\framework.h"
+
+
+
+
+#include ".\Units\Generic.h"
+
+
+
+
+#include ".\Раскладки.h"
 
 
 

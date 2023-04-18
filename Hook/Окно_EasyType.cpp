@@ -15,7 +15,7 @@
 
 
 
-#include "Units\errors.h"
+#include ".\Units\errors.h"
 
 #include "..\Коммуникация\Коммуникация.h"
 

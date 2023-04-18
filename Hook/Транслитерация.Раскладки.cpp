@@ -1,8 +1,26 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\errors.h"
+		#define Windows_H
 
-#include "Транслитерация.Раскладки.h"
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include ".\Units\errors.h"
+
+
+
+
+#include ".\Транслитерация.Раскладки.h"
 
 
 

@@ -26,13 +26,16 @@
 
 
 
-#include "Units\Файл_Модуля.h"
-#include "Units\errors.h"
-#include "Units\strings.h"
-#include "Units\memory.h"
-#include "Units\files.h"
+#include ".\Units\Файл_Модуля.h"
+#include ".\Units\errors.h"
+#include ".\Units\strings.h"
+#include ".\Units\memory.h"
+#include ".\Units\files.h"
 
-#include "Раскладки.h"
+
+
+
+#include ".\Раскладки.h"
 
 
 

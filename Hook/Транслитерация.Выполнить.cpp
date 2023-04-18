@@ -1,14 +1,32 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\errors.h"
-#include "units\memory.h"
-#include "units\strings.h"
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include ".\Units\errors.h"
+#include ".\Units\memory.h"
+#include ".\Units\strings.h"
+
+
+
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include "Раскладки.h"
-#include "Окно_EasyType.h"
-#include "Транслитерация.Раскладки.h"
+#include ".\Раскладки.h"
+#include ".\Окно_EasyType.h"
+#include ".\Транслитерация.Раскладки.h"
 
 
 
@@ -26,11 +44,11 @@ namespace Транслитерация
 	wchar_t *
 	Получить_Текст_Из_Буфера_Обмена()
 	{
-		BOOL Буфер_Обмена_Открыт = FALSE;
+		Framework::BOOL Буфер_Обмена_Открыт = FALSE;
 
-		HANDLE Описатель_Данных = null;
+		Framework::HANDLE Описатель_Данных = null;
 
-		LPVOID Указатель_На_Глобальный_Блок_Памяти = null;
+		Framework::LPVOID Указатель_На_Глобальный_Блок_Памяти = null;
 
 		wchar_t * Буфер = null;
 
@@ -41,7 +59,7 @@ namespace Транслитерация
 
 		do
 		{
-			Буфер_Обмена_Открыт = OpenClipboard
+			Буфер_Обмена_Открыт = Framework::OpenClipboard
 			(
 				null	// [in, optional] HWND hWndNewOwner
 			);
@@ -58,7 +76,7 @@ namespace Транслитерация
 
 
 
-			BOOL Текст_Unicode_Доступен = IsClipboardFormatAvailable
+			Framework::BOOL Текст_Unicode_Доступен = Framework::IsClipboardFormatAvailable
 			(
 				CF_UNICODETEXT		// [in] UINT format
 			);
@@ -75,7 +93,7 @@ namespace Транслитерация
 
 
 
-			Описатель_Данных = GetClipboardData
+			Описатель_Данных = Framework::GetClipboardData
 			(
 				CF_UNICODETEXT		// [in] UINT uFormat
 			);
@@ -92,7 +110,7 @@ namespace Транслитерация
 
 
 
-			Указатель_На_Глобальный_Блок_Памяти = GlobalLock
+			Указатель_На_Глобальный_Блок_Памяти = Framework::GlobalLock
 			(
 				Описатель_Данных	// [in] HGLOBAL hMem
 			);
@@ -109,9 +127,9 @@ namespace Транслитерация
 
 
 
-			wchar_t * Глобальная_Строка = (LPWSTR)Указатель_На_Глобальный_Блок_Памяти;
+			wchar_t * Глобальная_Строка = (Framework::LPWSTR)Указатель_На_Глобальный_Блок_Памяти;
 
-			uint Длина_Глобальной_Строки_В_Символах = wcslen(Глобальная_Строка);
+			uint Длина_Глобальной_Строки_В_Символах = Framework::wcslen(Глобальная_Строка);
 
 			uint Длина_Буфера_В_Символах = Длина_Глобальной_Строки_В_Символах + 1; // Для завершающего null
 
@@ -156,7 +174,7 @@ namespace Транслитерация
 		{
 			// GlobalUnlock() возвращает результат, который сложно анализировать
 
-			GlobalUnlock
+			Framework::GlobalUnlock
 			(
 				Описатель_Данных	// [in] HGLOBAL hMem
 			);
@@ -167,7 +185,7 @@ namespace Транслитерация
 
 		if (Буфер_Обмена_Открыт)
 		{
-			BOOL Результат_BOOL = CloseClipboard();
+			Framework::BOOL Результат_BOOL = Framework::CloseClipboard();
 
 			if (!Результат_BOOL)
 			{
@@ -209,7 +227,7 @@ namespace Транслитерация
 	wchar_t *
 	Получить_Выделенный_Текст()
 	{
-		HWND Активное_Окно = GetActiveWindow();
+		Framework::HWND Активное_Окно = Framework::GetActiveWindow();
 
 		if (Активное_Окно == null)
 		{
@@ -223,9 +241,9 @@ namespace Транслитерация
 
 
 
-		LRESULT Результат = SendMessageW
+		Framework::LRESULT Результат = Framework::SendMessageW
 		(
-			Активное_Окно,		// [in] HWND hWnd
+			Активное_Окно,		// [in] HWND   hWnd
 			WM_COPY,			// [in] UINT   Msg
 			0,					// [in] WPARAM wParam
 			0					// [in] LPARAM lParam
@@ -274,7 +292,7 @@ namespace Транслитерация
 	bool
 	Получить_Id_Текущей_Раскладки(wchar_t * Буфер)
 	{
-		HKL Текущая_Раскладка = GetKeyboardLayout
+		Framework::HKL Текущая_Раскладка = Framework::GetKeyboardLayout
 		(
 			null	// [in] DWORD idThread - текущий поток
 		);
@@ -294,7 +312,7 @@ namespace Транслитерация
 
 
 
-		BOOL Результат = GetKeyboardLayoutNameW
+		Framework::BOOL Результат = Framework::GetKeyboardLayoutNameW
 		(
 			Буфер	// [out] LPWSTR pwszKLID
 		);
@@ -357,7 +375,7 @@ namespace Транслитерация
 		{
 			const ::Транслитерация::Раскладки::Раскладка * Текущая_Раскладка = &::Транслитерация::Раскладки::Раскладки[Индекс_Раскладки];
 
-			if (wcscmp(Текущая_Раскладка->Id, Id_Раскладки) == 0)
+			if (Framework::wcscmp(Текущая_Раскладка->Id, Id_Раскладки) == 0)
 			{
 				Раскладка = Текущая_Раскладка;
 
@@ -383,7 +401,7 @@ namespace Транслитерация
 		{
 			const ::Транслитерация::Раскладки::Соответствие * Текущее_Соответствие = &Раскладка->Соответствия[Индекс_Соответствия];
 
-			if (wcscmp(Текущее_Соответствие->Символы, Символы) == 0)
+			if (Framework::wcscmp(Текущее_Соответствие->Символы, Символы) == 0)
 			{
 				Буфер[Индекс_Буфера] = Текущее_Соответствие;
 
@@ -449,7 +467,7 @@ namespace Транслитерация
 
 			// Раскладка та же - транслитерация не нужна
 
-			if (wcscmp(Id_Текущей_Раскладки, Целевая_Раскладка->Id) == 0)
+			if (Framework::wcscmp(Id_Текущей_Раскладки, Целевая_Раскладка->Id) == 0)
 			{
 				break;
 			}
@@ -469,7 +487,7 @@ namespace Транслитерация
 
 
 
-			uint Длина_Исходного_Текста_В_Символах = wcslen(Исходный_Текст);
+			uint Длина_Исходного_Текста_В_Символах = Framework::wcslen(Исходный_Текст);
 
 			// Транслитерировать нечего
 
