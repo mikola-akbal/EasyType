@@ -73,8 +73,8 @@
 // 
 // DELL Inspiron 1525
 // Microsoft Keyboard Layout Creator
-// От верхней строки к нижней
 // Слева направо
+// От верхней строки к нижней
 
 
 
@@ -83,7 +83,7 @@ namespace Транслитерация
 {
 	namespace Раскладки
 	{
-		readonly uint32 Количество = 4;
+		readonly uint Количество = 4;
 
 
 
