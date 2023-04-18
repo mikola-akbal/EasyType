@@ -1,6 +1,9 @@
 ﻿#pragma once
 
-#include "generic.h"
+
+
+
+#include ".\Generic.h"
 
 
 
@@ -124,14 +127,6 @@ bool char_append(char * destination, const uint destination_buffer_length, const
 
 
 
-///// <summary>
-///// Searches for memory in memory. Returns pointer if block is found, null otherwise.
-///// </summary>
-//extern "C" byte * memory_search(const byte * memory, const uint memory_length, const byte * search, const uint search_length);
-
-
-
-
-extern "C" uint16 swap16(const uint16 value);
-extern "C" uint32 swap32(const uint32 value);
-extern "C" uint64 swap64(const uint64 value);
+uint16 swap16(const uint16 value);
+uint32 swap32(const uint32 value);
+uint64 swap64(const uint64 value);

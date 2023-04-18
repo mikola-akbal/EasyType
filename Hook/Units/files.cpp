@@ -10,29 +10,23 @@
 		#include <windows.h>
 
 	#endif
-
-
-
-
-	#ifndef String_H
-
-		#define String_H
-
-		#define _CRT_SECURE_NO_WARNINGS
-
-		#include <string.h>
-
-	#endif
 }
 
 
 
 
-#include "generic.h"
-#include "errors.h"
-#include "memory.h"
-#include "strings.h"
-#include "files.h"
+#define _CRT_SECURE_NO_WARNINGS
+
+#include <string.h>
+
+
+
+
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\memory.h"
+#include ".\strings.h"
+#include ".\files.h"
 
 
 
@@ -41,7 +35,6 @@
 	But they sets errno to EINVAL when file exists and arguments are correct. So, in fact, they don't work.
 	Don't use it more. Use Windows functions instead.
 */
-
 
 
 

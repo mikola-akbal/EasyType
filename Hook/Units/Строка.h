@@ -3,8 +3,8 @@
 
 
 
-#include "Исключение.h"
-#include "Generic.h"
+#include ".\Исключение.h"
+#include ".\Generic.h"
 
 
 
@@ -457,14 +457,6 @@ namespace Строка
 
 
 
-	/// <summary>
-	/// Searches for memory in memory. Returns pointer if block is found, null otherwise.
-	/// </summary>
-	extern "C" byte * memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
-
-
-
-
 	uint16 swap16(readonly uint16 value);
 
 	uint32 swap32(readonly uint32 value);
@@ -501,4 +493,13 @@ namespace Память
 	/// <param name="Источник">Адрес источника</param>
 	/// <param name="Длина">Длина в байтах</param>
 	proc Копировать(generic * readonly Назначение, readonly generic * readonly Источник, readonly uint Длина);
+
+
+
+
+	/// <summary>
+	/// Searches for memory in memory.
+	/// Returns pointer if block is found, null otherwise.
+	/// </summary>
+	byte * Найти(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
 }

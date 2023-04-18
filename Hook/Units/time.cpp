@@ -1,18 +1,15 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <time.h>
 
-#include "generic.h"
-#include "errors.h"
-#include "time.h"
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\time.h"
 
 /* ucrt/corecrt.h: typedef __int64 __time64_t; */
 
-/* Microsoft Visual Studio x86-64 */
-#if defined(_M_AMD64)
-	/* Realization in assembler module */
-#else
 
-extern "C"
+
+
 bool
 seconds_since_unix_epoch(uint64 * seconds)
 {
@@ -31,8 +28,6 @@ seconds_since_unix_epoch(uint64 * seconds)
 
 	return true;
 }
-
-#endif
 
 
 
