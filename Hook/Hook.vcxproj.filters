@@ -10,10 +10,6 @@
     <Filter Include="Окно_EasyType">
       <UniqueIdentifier>{4547c378-4443-4ffa-a285-d00e7492e0c9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Заголовочные файлы">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
@@ -31,9 +27,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h">
-      <Filter>Заголовочные файлы</Filter>
-    </ClInclude>
     <ClInclude Include="Окно_EasyType.h">
       <Filter>Окно_EasyType</Filter>
     </ClInclude>

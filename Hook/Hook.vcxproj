@@ -172,7 +172,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h" />
     <ClInclude Include="Units\errors.h" />
     <ClInclude Include="Units\executable.h" />
     <ClInclude Include="Units\files.h" />
