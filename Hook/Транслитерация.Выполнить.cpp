@@ -34,6 +34,55 @@
 namespace Транслитерация
 {
 	/// <summary>
+	/// Копирует выделенный текст в буфер обмена
+	/// </summary>
+	static
+	bool
+	Скопировать_Выделенный_Текст_В_Буфер_Обмена()
+	{
+		Framework::HWND Активное_Окно = Framework::GetActiveWindow();
+
+		if (Активное_Окно == null)
+		{
+			error_last();
+
+			error(L"Транслитерация::Получить_Выделенный_Текст() - Активное_Окно == null");
+
+			return false;
+		}
+
+
+
+
+		Framework::LRESULT Результат = Framework::SendMessageW
+		(
+			Активное_Окно,		// [in] HWND   hWnd
+			WM_COPY,			// [in] UINT   Msg
+			0,					// [in] WPARAM wParam
+			0					// [in] LPARAM lParam
+		);
+
+		// WM_COPY - Returns nonzero value on success, else zero
+
+		if (Результат == 0)
+		{
+			error_last();
+
+			error(L"Транслитерация::Получить_Выделенный_Текст() - ошибка в SendMessageW(WM_COPY)");
+
+			return false;
+		}
+
+
+
+
+		return true;
+	}
+
+
+
+
+	/// <summary>
 	/// Получает из буфера обмена текст и возвращает его - в виде строки, завершённой null.
 	/// 
 	/// В случае ошибки возвращает null.
@@ -227,35 +276,11 @@ namespace Транслитерация
 	uni_16_le *
 	Получить_Выделенный_Текст()
 	{
-		Framework::HWND Активное_Окно = Framework::GetActiveWindow();
+		bool Результат = Скопировать_Выделенный_Текст_В_Буфер_Обмена();
 
-		if (Активное_Окно == null)
+		if (Результат == false)
 		{
-			error_last();
-
-			error(L"Транслитерация::Получить_Выделенный_Текст() - Активное_Окно == null");
-
-			return null;
-		}
-
-
-
-
-		Framework::LRESULT Результат = Framework::SendMessageW
-		(
-			Активное_Окно,		// [in] HWND   hWnd
-			WM_COPY,			// [in] UINT   Msg
-			0,					// [in] WPARAM wParam
-			0					// [in] LPARAM lParam
-		);
-
-		// WM_COPY - Returns nonzero value on success, else zero
-
-		if (Результат == 0)
-		{
-			error_last();
-
-			error(L"Транслитерация::Получить_Выделенный_Текст() - ошибка в SendMessageW(WM_COPY)");
+			error(L"Транслитерация::Получить_Выделенный_Текст() - ошибка в Скопировать_Выделенный_Текст_В_Буфер_Обмена()");
 
 			return null;
 		}
@@ -1144,7 +1169,7 @@ namespace Транслитерация
 
 			if (Целевой_Текст == null)
 			{
-				error_uint64(L"Транслитерация::Выполнить() - ошибка в memory_allocate(). Длина_Буфера_Целевого_Текста_В_Символах = ", Длина_Буфера_Целевого_Текста_В_Символах);
+				error(L"Транслитерация::Выполнить() - ошибка в memory_allocate()");
 
 				break;
 			}
@@ -1152,14 +1177,23 @@ namespace Транслитерация
 
 
 
-			Целевой_Текст[0] = 0;
+			bool
+			Результат =
+			Транслитерация
+			(
+				Исходный_Текст,									// readonly uni_16_le * readonly Исходный_Текст
+				Целевой_Текст,									// uni_16_le * readonly Буфер_Целевого_Текста
+				Длина_Буфера_Целевого_Текста_В_Символах,		// readonly uint Длина_Буфера_Целевого_Текста_В_Символах
+				Id_Текущей_Раскладки,							// readonly uni_16_le * readonly Id_Текущей_Раскладки
+				Целевая_Раскладка								// readonly ::Раскладки::Раскладка * readonly Целевая_Раскладка
+			);
 
+			if (Результат == false)
+			{
+				error(L"Транслитерация::Выполнить() - ошибка в Транслитерация()");
 
-
-
-			// Транслитерация
-
-			
+				break;
+			}
 
 
 
