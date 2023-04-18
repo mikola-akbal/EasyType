@@ -23,6 +23,9 @@
     <Filter Include="DllMain">
       <UniqueIdentifier>{bb6f47db-9b9f-406f-8346-9969a218e5aa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Строка.amd64">
+      <UniqueIdentifier>{7af3c44c-d096-423d-b9bd-8b55cdb72c16}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -138,5 +141,10 @@
     <ClCompile Include="Units\Файл.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Строка.amd64\memory_search.asm">
+      <Filter>Units\Строка.amd64</Filter>
+    </MASM>
   </ItemGroup>
 </Project>
