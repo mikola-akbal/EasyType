@@ -154,8 +154,8 @@ file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 
 
 
-	*((uint32 *)length + 0) = Атрибуты.nFileSizeLow;
-	*((uint32 *)length + 1) = Атрибуты.nFileSizeHigh;
+	*((uint32 *)Length + 0) = Атрибуты.nFileSizeLow;
+	*((uint32 *)Length + 1) = Атрибуты.nFileSizeHigh;
 
 	return true;
 }
