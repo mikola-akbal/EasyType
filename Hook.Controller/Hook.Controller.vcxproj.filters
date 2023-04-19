@@ -83,6 +83,12 @@
     <ClInclude Include="Units\unique.instance.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Sha256.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -122,6 +128,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\unique.instance.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Sha256.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

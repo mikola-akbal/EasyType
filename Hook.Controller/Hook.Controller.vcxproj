@@ -179,8 +179,10 @@
     <ClInclude Include="Units\executable.h" />
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\framework.h" />
+    <ClInclude Include="Units\Generic.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\mutex.h" />
+    <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\strings.h" />
     <ClInclude Include="Units\targetver.h" />
     <ClInclude Include="Units\threads.h" />
@@ -200,6 +202,7 @@
     <ClCompile Include="Units\files.cpp" />
     <ClCompile Include="Units\memory.cpp" />
     <ClCompile Include="Units\mutex.cpp" />
+    <ClCompile Include="Units\Sha256.cpp" />
     <ClCompile Include="Units\strings.cpp" />
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
