@@ -62,16 +62,10 @@
     <ClInclude Include="Units\framework.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\generic.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\memory.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\sha256.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\strings.h">
@@ -116,9 +110,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\mutex.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\sha256.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\strings.cpp">
