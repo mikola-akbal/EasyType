@@ -137,16 +137,58 @@ file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 {
 	Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
 
-	Framework::BOOL Результат = Framework::GetFileAttributesExW(path, Framework::GetFileExInfoStandard, &Атрибуты);
+
+
+
+	Framework::BOOL
+	Результат =
+	Framework::GetFileAttributesExW
+	(
+		path,
+		Framework::GetFileExInfoStandard,
+		&Атрибуты
+	);
+
+
+
 
 	if (!Результат)
 	{
+		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+
+
+
+		// Файл не существует - не регистрируем
+
+		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+		{
+			return false;
+		}
+
+
+
+
+		// Когда файл не существует, возвращает и такую ошибку
+
+		if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
+		{
+			return false;
+		}
+
+
+
+
 		if (executing_of_error == false)
 		{
 			error_last();
 
 			error(L"file_get_length(wchar_t *) - error in Framework::GetFileAttributesExW(). path = \"", path, L"\"");
 		}
+
+
+
 
 		return false;
 	}
