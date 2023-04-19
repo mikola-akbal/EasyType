@@ -15,11 +15,11 @@
 
 
 
-#include ".\Generic.h"
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\strings.h"
-#include ".\files.h"
+#include "Generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "strings.h"
+#include "files.h"
 
 
 

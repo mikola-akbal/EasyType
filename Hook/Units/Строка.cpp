@@ -23,9 +23,9 @@
 
 
 
-#include ".\Строка.h"
-#include ".\Память.h"
-#include ".\Файл.h"
+#include "Строка.h"
+#include "Память.h"
+#include "Файл.h"
 
 
 

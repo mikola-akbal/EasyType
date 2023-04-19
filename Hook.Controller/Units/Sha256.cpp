@@ -28,9 +28,9 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Sha256.h"
-#include ".\Исключение.h"
+#include "Generic.h"
+#include "Sha256.h"
+#include "Исключение.h"
 
 
 

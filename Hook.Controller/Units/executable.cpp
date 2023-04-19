@@ -4,15 +4,15 @@
 
 namespace Windows
 {
-	#include ".\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 
-#include ".\Generic.h"
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\strings.h"
-#include ".\executable.h"
+#include "Generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "strings.h"
+#include "executable.h"
 
 
 

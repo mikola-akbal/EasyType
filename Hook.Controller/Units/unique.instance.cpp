@@ -20,12 +20,12 @@
 
 
 
-#include ".\errors.h"
-#include ".\executable.h"
-#include ".\strings.h"
-#include ".\Sha256.h"
-#include ".\unique.instance.h"
-#include ".\exception.h"
+#include "errors.h"
+#include "executable.h"
+#include "strings.h"
+#include "Sha256.h"
+#include "unique.instance.h"
+#include "exception.h"
 
 
 

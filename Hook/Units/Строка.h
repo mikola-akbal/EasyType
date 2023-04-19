@@ -3,8 +3,8 @@
 
 
 
-#include ".\Исключение.h"
-#include ".\Generic.h"
+#include "Исключение.h"
+#include "Generic.h"
 
 
 

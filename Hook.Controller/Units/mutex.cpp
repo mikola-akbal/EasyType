@@ -15,10 +15,10 @@
 
 
 
-#include ".\mutex.h"
+#include "mutex.h"
 
-#include ".\Generic.h"
-#include ".\errors.h"
+#include "Generic.h"
+#include "errors.h"
 
 
 

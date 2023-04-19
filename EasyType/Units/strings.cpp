@@ -1,8 +1,8 @@
 ﻿#include <string.h>
 #include <wchar.h>
 
-#include ".\errors.h"
-#include ".\strings.h"
+#include "errors.h"
+#include "strings.h"
 
 
 

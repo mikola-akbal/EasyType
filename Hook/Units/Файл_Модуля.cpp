@@ -15,10 +15,10 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Память.h"
-#include ".\Строка.h"
-#include ".\Файл_Модуля.h"
+#include "Generic.h"
+#include "Память.h"
+#include "Строка.h"
+#include "Файл_Модуля.h"
 
 
 

@@ -15,9 +15,9 @@
 
 
 
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\events.h"
+#include "errors.h"
+#include "memory.h"
+#include "events.h"
 
 
 

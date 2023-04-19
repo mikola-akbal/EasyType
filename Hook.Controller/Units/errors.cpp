@@ -9,7 +9,7 @@
 
 namespace Windows
 {
-	#include ".\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
 	#include <winsock2.h>
@@ -20,15 +20,15 @@ namespace Windows
 
 
 
-#include ".\Generic.h"
-#include ".\time.h"
-#include ".\strings.h"
-#include ".\files.h"
-#include ".\mutex.h"
-#include ".\executable.h"
-#include ".\threads.h"
-#include ".\errors.h"
-#include ".\Исключение.h"
+#include "Generic.h"
+#include "time.h"
+#include "strings.h"
+#include "files.h"
+#include "mutex.h"
+#include "executable.h"
+#include "threads.h"
+#include "errors.h"
+#include "Исключение.h"
 
 
 

@@ -3,8 +3,8 @@
 
 
 
-#include ".\framework.h"
-#include ".\Generic.h"
+#include "framework.h"
+#include "Generic.h"
 
 
 

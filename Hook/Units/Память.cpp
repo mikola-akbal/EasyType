@@ -23,9 +23,9 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Память.h"
-#include ".\Строка.h"
+#include "Generic.h"
+#include "Память.h"
+#include "Строка.h"
 
 
 

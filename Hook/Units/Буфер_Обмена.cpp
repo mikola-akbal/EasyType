@@ -15,10 +15,10 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Строка.h"
-#include ".\Память.h"
-#include ".\Буфер_Обмена.h"
+#include "Generic.h"
+#include "Строка.h"
+#include "Память.h"
+#include "Буфер_Обмена.h"
 
 
 

@@ -1,8 +1,8 @@
 ﻿#include <string.h>
 #include <stdlib.h>
 
-#include ".\Generic.h"
-#include ".\errors.h"
+#include "Generic.h"
+#include "errors.h"
 
 
 
