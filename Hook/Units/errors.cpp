@@ -860,21 +860,30 @@ errno_messages[] = {
 
 
 
-extern "C"
 proc
-error_errno(){
-	int saved_errno = errno;
-	error_uint64("errno = ", saved_errno);
+error_errno(readonly int Errno)
+{
+	error_uint64("Errno = ", Errno);
 
 	const char * errno_name = "";
-	if(saved_errno >= 0 && saved_errno <= 42) errno_name = errno_names_0_42[saved_errno];
-	else if(saved_errno == 80) errno_name = errno_name_80;
-	else if(saved_errno >= 100 && saved_errno <= 140) errno_name = errno_names_100_140[saved_errno - 100];
+	if (Errno >= 0 && Errno <= 42) errno_name = errno_names_0_42[Errno];
+	else if (Errno == 80) errno_name = errno_name_80;
+	else if (Errno >= 100 && Errno <= 140) errno_name = errno_names_100_140[Errno - 100];
 	error("errno_name = ", errno_name);
 
 	const char * errno_message = "Unknown error";
-	if(saved_errno >= 0 && saved_errno <= 42) errno_message = errno_messages[saved_errno];
+	if (Errno >= 0 && Errno <= 42) errno_message = errno_messages[Errno];
 	error("errno_message = ", errno_message);
+}
+
+
+
+
+extern "C"
+proc
+error_errno()
+{
+	error_errno(errno);
 }
 
 
@@ -904,10 +913,22 @@ error_format_message(const uint32 error_code){
 
 
 proc
-error_last(){
-	uint32 last_error = Windows::GetLastError();
+error_last(readonly uint32 last_error)
+{
 	error_uint64("GetLastError() = ", last_error);
+
 	error_format_message(last_error);
+}
+
+
+
+
+proc
+error_last()
+{
+	uint32 last_error = Windows::GetLastError();
+
+	error_last(last_error);
 }
 
 
@@ -1144,7 +1165,17 @@ error_common_dialog(){
 proc
 error_Исключение(readonly Исключение * readonly Исключение)
 {
-	error(L"------------------------------------------------");
+	if (Исключение == null)
+	{
+		error(L"Исключение == null - нет возможности записать исключение - так быть не должно");
+
+		return;
+	}
+
+
+
+
+	error(L"------------------------------------------------------");
 
 	error(L"Исключение:");
 
@@ -1223,9 +1254,25 @@ error_Исключение(readonly Исключение * readonly Исключ
 
 
 
+	if (Исключение->GetLastError != 0)
+	{
+		error_last(Исключение->GetLastError);
+	}
+
+
+
+
+	if (Исключение->Errno != 0)
+	{
+		error_errno(Исключение->Errno);
+	}
+
+
+
+
 	error(L"Файл = ", Исключение->Файл);
 
 	error_uint64(L"Номер_Строки = ", Исключение->Номер_Строки);
 
-	error(L"------------------------------------------------");
+	error(L"------------------------------------------------------");
 }

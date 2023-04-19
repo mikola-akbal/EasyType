@@ -54,9 +54,22 @@ proc error_real64(const char * string, const real64 value);
 
 proc error_memory(const char * string, const byte * memory, const uint Length);
 
+
+
+
+proc error_errno(readonly int Errno);
+
 extern "C" proc error_errno();
 
+
+
+
+proc error_last(readonly uint32 last_error);
+
 proc error_last();
+
+
+
 
 proc error_code(uint32 code);
 

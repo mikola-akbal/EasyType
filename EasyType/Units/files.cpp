@@ -142,7 +142,7 @@ file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 
 		null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
 		OPEN_EXISTING,				// [in]           DWORD                 dwCreationDisposition
-		FILE_ATTRIBUTE_NORMAL,		// [in]           DWORD                 dwFlagsAndAttributes
+		0,							// [in]           DWORD                 dwFlagsAndAttributes
 		null						// [in, optional] HANDLE                hTemplateFile
 	);
 

@@ -33,6 +33,15 @@ namespace Файл
 
 
 
+	/*	Функция GetFileAttributesExW() имеет похожие проблемы.
+		В частности, когда файл не существует, иногда возвращает ERROR_ALREADY_EXISTS.
+		Видимо, неустраняемый баг Windows.
+		От использования этой функции отказываемся.
+	*/
+
+
+
+
 	/// <summary>
 	/// INVALID_HANDLE_VALUE
 	/// </summary>
@@ -49,42 +58,49 @@ namespace Файл
 	Описатель_Файла
 	Открыть(readonly uni_16_le * readonly Путь, readonly uint32 Доступ, readonly uint32 Совместный_Доступ)
 	{
-		if (Доступ == Доступ::Чтение)
+		if (Путь == null)
 		{
-			bool Существует = Существует_Ли_Файл
-			(
-				Путь	// readonly uni_16_le * readonly Путь
-			);
+			Исключение_Файла Исключение_Файла;
 
+			Исключение_Файла.Сообщение = L"Путь == null";
 
+			Исключение_Файла.Файл = __FILEW__;
 
+			Исключение_Файла.Номер_Строки = __LINE__;
 
-			if (Существует == false)
-			{
-				Исключение_Файла Исключение_Файла;
-
-				Исключение_Файла.Сообщение = L"Попытка открыть для чтения файл, который не существует";
-
-				Исключение_Файла.Файл = __FILEW__;
-
-				Исключение_Файла.Номер_Строки = __LINE__;
-
-				throw Исключение_Файла;
-			}
+			throw Исключение_Файла;
 		}
 
 
 
 
-		Framework::HANDLE Описатель_Файла = Framework::CreateFileW
+		Framework::DWORD Creation_Disposition;
+
+		// Если файл открывается только для чтения - он должен существовать
+		if (Доступ == Доступ::Чтение)
+		{
+			Creation_Disposition = OPEN_EXISTING;
+		}
+		// Присутствует право записи - если файл не существует, он будет создан
+		else
+		{
+			Creation_Disposition = OPEN_ALWAYS;
+		}
+
+
+
+
+		Framework::HANDLE
+		Описатель_Файла =
+		Framework::CreateFileW
 		(
-			Путь,					// [in]           LPCWSTR               lpFileName
-			Доступ,					// [in]           DWORD                 dwDesiredAccess
-			Совместный_Доступ,		// [in]           DWORD                 dwShareMode
-			null,					// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
-			OPEN_ALWAYS,			// [in]           DWORD                 dwCreationDisposition
-			FILE_ATTRIBUTE_NORMAL,	// [in]           DWORD                 dwFlagsAndAttributes
-			null					// [in, optional] HANDLE                hTemplateFile
+			Путь,						// [in]           LPCWSTR               lpFileName
+			Доступ,						// [in]           DWORD                 dwDesiredAccess
+			Совместный_Доступ,			// [in]           DWORD                 dwShareMode
+			null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+			Creation_Disposition,		// [in]           DWORD                 dwCreationDisposition
+			FILE_ATTRIBUTE_NORMAL,		// [in]           DWORD                 dwFlagsAndAttributes
+			null						// [in, optional] HANDLE                hTemplateFile
 		);
 
 
@@ -118,7 +134,7 @@ namespace Файл
 		{
 			Исключение_Файла Исключение_Файла;
 
-			Исключение_Файла.Сообщение = L"Framework::CreateFileW() возвратила null - так быть не должно";
+			Исключение_Файла.Сообщение = L"CreateFileW() возвратила null - по идее, так быть не должно";
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -155,86 +171,109 @@ namespace Файл
 
 
 
-		Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
+		Framework::HANDLE Описатель_Файла = INVALID_HANDLE_VALUE_;
 
 
 
 
-		Framework::BOOL
-		Результат =
-		Framework::GetFileAttributesExW
-		(
-			Путь,
-			Framework::GetFileExInfoStandard,
-			&Атрибуты
-		);
+		#define Закрыть_Файл()										\
+			if (Описатель_Файла != INVALID_HANDLE_VALUE_ &&			\
+				Описатель_Файла != null)							\
+			{														\
+				Закрыть(Описатель_Файла);							\
+			}														\
 
-		if (!Результат)
+
+
+
+		try
 		{
-			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+			Описатель_Файла =
+			Framework::CreateFileW
+			(
+				Путь,						// [in]           LPCWSTR               lpFileName
+				FILE_READ_ATTRIBUTES,		// [in]           DWORD                 dwDesiredAccess
 
-			if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-				Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+				FILE_SHARE_READ ||			// [in]           DWORD                 dwShareMode
+				FILE_SHARE_WRITE ||
+				FILE_SHARE_DELETE,
+
+				null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+				OPEN_EXISTING,				// [in]           DWORD                 dwCreationDisposition
+				0,							// [in]           DWORD                 dwFlagsAndAttributes
+				null						// [in, optional] HANDLE                hTemplateFile
+			);
+
+			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				Файл_Не_Существует Файл_Не_Существует;
+				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
 
-				Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
+				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+				{
+					Файл_Не_Существует Файл_Не_Существует;
 
-				Файл_Не_Существует.Файл = __FILEW__;
+					Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
 
-				Файл_Не_Существует.Номер_Строки = __LINE__;
+					Файл_Не_Существует.Файл = __FILEW__;
 
-				throw Файл_Не_Существует;
+					Файл_Не_Существует.Номер_Строки = __LINE__;
+
+					throw Файл_Не_Существует;
+				}
+
+
+
+
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
+			}
+
+			if (Описатель_Файла == null)
+			{
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"CreateFileW() вернула null - по идее, так быть не должно";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
 			}
 
 
 
 
-			// Когда файл не существует, возвращает и такую ошибку
-			// Видимо, неустраняемый баг Windows
-
-			if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
-			{
-				Файл_Не_Существует Файл_Не_Существует;
-
-				Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
-
-				Файл_Не_Существует.Файл = __FILEW__;
-
-				Файл_Не_Существует.Номер_Строки = __LINE__;
-
-				throw Файл_Не_Существует;
-			}
+			uint64 Длина = Получить_Длину(Описатель_Файла);
 
 
 
 
-			Исключение_Файла Исключение_Файла;
+			Закрыть_Файл();
 
-			Исключение_Файла.Сообщение = L"Ошибка в GetFileAttributesExW()";
 
-			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
 
-			Исключение_Файла.Файл = __FILEW__;
 
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
+			return Длина;
 		}
+		catch (...)
+		{
+			Закрыть_Файл();
 
-
-
-
-		uint64 Длина;
-
-		*((uint32 *)&Длина + 0) = Атрибуты.nFileSizeLow;
-
-		*((uint32 *)&Длина + 1) = Атрибуты.nFileSizeHigh;
-
-
-
-
-		return Длина;
+			throw;
+		}
 	}
 
 
@@ -245,7 +284,12 @@ namespace Файл
 	{
 		Framework::LARGE_INTEGER Длина_LARGE_INTEGER;
 
-		Framework::BOOL Результат = Framework::GetFileSizeEx
+
+
+
+		Framework::BOOL
+		Результат =
+		Framework::GetFileSizeEx
 		(
 			Описатель_Файла,
 			&Длина_LARGE_INTEGER
@@ -492,60 +536,157 @@ namespace Файл
 
 
 
-
 	bool
 	Существует_Ли_Файл(readonly uni_16_le * readonly Путь)
 	{
-		Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
-
-
-
-
-		Framework::BOOL Результат = Framework::GetFileAttributesExW
-		(
-			Путь,
-			Framework::GetFileExInfoStandard,
-			&Атрибуты
-		);
-
-		if (Результат)
+		if (Путь == null)
 		{
-			if (Атрибуты.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+			Исключение_Файла Исключение_Файла;
+
+			Исключение_Файла.Сообщение = L"Путь == null";
+
+			Исключение_Файла.Файл = __FILEW__;
+
+			Исключение_Файла.Номер_Строки = __LINE__;
+
+			throw Исключение_Файла;
+		}
+
+
+
+
+		Framework::HANDLE Описатель_Файла = INVALID_HANDLE_VALUE_;
+
+
+
+
+		#define Закрыть_Файл()										\
+			if (Описатель_Файла != INVALID_HANDLE_VALUE_ &&			\
+				Описатель_Файла != null)							\
+			{														\
+				Закрыть(Описатель_Файла);							\
+			}														\
+
+
+
+
+		try
+		{
+			Описатель_Файла =
+			Framework::CreateFileW
+			(
+				Путь,										// [in]           LPCWSTR               lpFileName
+				FILE_READ_ATTRIBUTES,						// [in]           DWORD                 dwDesiredAccess
+
+				FILE_SHARE_READ ||							// [in]           DWORD                 dwShareMode
+				FILE_SHARE_WRITE ||
+				FILE_SHARE_DELETE,
+
+				null,										// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+				OPEN_EXISTING,								// [in]           DWORD                 dwCreationDisposition
+
+				// Требуется для открытия папки
+				FILE_FLAG_BACKUP_SEMANTICS,					// [in]           DWORD                 dwFlagsAndAttributes
+
+				null										// [in, optional] HANDLE                hTemplateFile
+			);
+
+			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				// Папку файлом не считаем
-				return false;
+				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+				{
+					return false;
+				}
+
+
+
+
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
 			}
+
+			if (Описатель_Файла == null)
+			{
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"CreateFileW() вернула null - по идее, так быть не должно";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
+			}
+
+
+
+
+			Framework::BY_HANDLE_FILE_INFORMATION Информация_О_Файле;
+
+
+
+
+			Framework::BOOL
+			Результат =
+			Framework::GetFileInformationByHandle
+			(
+				Описатель_Файла,		// [in]  HANDLE                       hFile
+				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
+			);
+
+			if (Результат)
+			{
+				Закрыть_Файл();
+
+				if (Информация_О_Файле.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+				{
+					// Не существует - это не файл, а папка
+					return false;
+				}
+				else
+				{
+					// Файл существует
+					return true;
+				}
+			}
+			// Вызов GetFileInformationByHandle() не удался
 			else
 			{
-				return true;
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Ошибка в GetFileInformationByHandle()";
+
+				Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
+
+				Исключение_Файла.Параметры_Указатели[1] = &Информация_О_Файле;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
 			}
 		}
-
-
-
-
-		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
-
-		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+		catch (...)
 		{
-			return false;
+			Закрыть_Файл();
+
+			throw;
 		}
-
-
-
-
-		Исключение_Файла Исключение_Файла;
-
-		Исключение_Файла.Сообщение = L"Ошибка в GetFileAttributesExW()";
-
-		Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-		Исключение_Файла.Файл = __FILEW__;
-
-		Исключение_Файла.Номер_Строки = __LINE__;
-
-		throw Исключение_Файла;
 	}
 
 
@@ -554,55 +695,154 @@ namespace Файл
 	bool
 	Существует_Ли_Папка(readonly uni_16_le * readonly Путь)
 	{
-		Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
-
-
-
-
-		Framework::BOOL Результат = Framework::GetFileAttributesExW
-		(
-			Путь,
-			Framework::GetFileExInfoStandard,
-			&Атрибуты
-		);
-
-		if (Результат)
+		if (Путь == null)
 		{
-			if (Атрибуты.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+			Исключение_Файла Исключение_Файла;
+
+			Исключение_Файла.Сообщение = L"Путь == null";
+
+			Исключение_Файла.Файл = __FILEW__;
+
+			Исключение_Файла.Номер_Строки = __LINE__;
+
+			throw Исключение_Файла;
+		}
+
+
+
+
+		Framework::HANDLE Описатель_Файла = INVALID_HANDLE_VALUE_;
+
+
+
+
+		#define Закрыть_Файл()										\
+			if (Описатель_Файла != INVALID_HANDLE_VALUE_ &&			\
+				Описатель_Файла != null)							\
+			{														\
+				Закрыть(Описатель_Файла);							\
+			}														\
+
+
+
+
+		try
+		{
+			Описатель_Файла =
+			Framework::CreateFileW
+			(
+				Путь,										// [in]           LPCWSTR               lpFileName
+				FILE_READ_ATTRIBUTES,						// [in]           DWORD                 dwDesiredAccess
+
+				FILE_SHARE_READ ||							// [in]           DWORD                 dwShareMode
+				FILE_SHARE_WRITE ||
+				FILE_SHARE_DELETE,
+
+				null,										// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+				OPEN_EXISTING,								// [in]           DWORD                 dwCreationDisposition
+
+				// Требуется для открытия папки
+				FILE_FLAG_BACKUP_SEMANTICS,					// [in]           DWORD                 dwFlagsAndAttributes
+
+				null										// [in, optional] HANDLE                hTemplateFile
+			);
+
+			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				return true;
+				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+				{
+					return false;
+				}
+
+
+
+
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
 			}
+
+			if (Описатель_Файла == null)
+			{
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"CreateFileW() вернула null - по идее, так быть не должно";
+
+				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
+			}
+
+
+
+
+			Framework::BY_HANDLE_FILE_INFORMATION Информация_О_Файле;
+
+
+
+
+			Framework::BOOL
+			Результат =
+			Framework::GetFileInformationByHandle
+			(
+				Описатель_Файла,		// [in]  HANDLE                       hFile
+				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
+			);
+
+			if (Результат)
+			{
+				Закрыть_Файл();
+
+				if (Информация_О_Файле.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+				{
+					// Папка существует
+					return true;
+				}
+				else
+				{
+					// Папка не существует - это не папка, а файл
+					return false;
+				}
+			}
+			// Вызов GetFileInformationByHandle() не удался
 			else
 			{
-				return false;
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Ошибка в GetFileInformationByHandle()";
+
+				Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
+
+				Исключение_Файла.Параметры_Указатели[1] = &Информация_О_Файле;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
 			}
 		}
-
-
-
-
-		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
-
-		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+		catch (...)
 		{
-			return false;
+			Закрыть_Файл();
+
+			throw;
 		}
-
-
-
-
-		Исключение_Файла Исключение_Файла;
-
-		Исключение_Файла.Сообщение = L"Ошибка в GetFileAttributesExW()";
-
-		Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-		Исключение_Файла.Файл = __FILEW__;
-
-		Исключение_Файла.Номер_Строки = __LINE__;
-
-		throw Исключение_Файла;
 	}
 
 
@@ -704,11 +944,53 @@ namespace Файл
 
 		if (!Результат)
 		{
+			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+
+
+
+			if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
+			{
+				Папка_Существует = Существует_Ли_Папка(Путь);
+
+				if (Папка_Существует == true)
+				{
+					return;
+				}
+
+
+
+
+				bool Файл_Существует = Существует_Ли_Файл(Путь);
+
+				if (Файл_Существует == true)
+				{
+					Исключение_Файла Исключение_Файла;
+
+					Исключение_Файла.Сообщение = L"Такой путь существует, но это не папка, а файл";
+
+					Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+					Исключение_Файла.GetLastError = Последняя_Ошибка;
+
+					Исключение_Файла.Файл = __FILEW__;
+
+					Исключение_Файла.Номер_Строки = __LINE__;
+
+					throw Исключение_Файла;
+				}
+			}
+
+
+
+
 			Исключение_Файла Исключение_Файла;
 
 			Исключение_Файла.Сообщение = L"Ошибка в CreateDirectoryW()";
 
 			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+			Исключение_Файла.GetLastError = Последняя_Ошибка;
 
 			Исключение_Файла.Файл = __FILEW__;
 
