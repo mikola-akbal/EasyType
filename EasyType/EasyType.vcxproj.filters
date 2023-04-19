@@ -137,9 +137,6 @@
     <ClInclude Include="Units\Sha256.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Interlocked.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Исключение.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -212,9 +209,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Sha256.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Interlocked.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Исключение.cpp">
