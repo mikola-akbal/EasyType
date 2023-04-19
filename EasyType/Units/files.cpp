@@ -201,45 +201,123 @@ file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 bool
 does_file_exist(const wchar_t * path, bool * exist, bool executing_of_error)
 {
-	Framework::WIN32_FILE_ATTRIBUTE_DATA attributes;
+	Framework::HANDLE
+	Описатель_Файла =
+	Framework::CreateFileW
+	(
+		path,										// [in]           LPCWSTR               lpFileName
+		FILE_READ_ATTRIBUTES,						// [in]           DWORD                 dwDesiredAccess
 
-	Framework::BOOL Результат = Framework::GetFileAttributesExW(path, Framework::GetFileExInfoStandard, &attributes);
+		FILE_SHARE_READ ||							// [in]           DWORD                 dwShareMode
+		FILE_SHARE_WRITE ||
+		FILE_SHARE_DELETE,
 
-	if (Результат)
+		null,										// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+		OPEN_EXISTING,								// [in]           DWORD                 dwCreationDisposition
+
+		// Требуется для открытия папки
+		FILE_FLAG_BACKUP_SEMANTICS,					// [in]           DWORD                 dwFlagsAndAttributes
+
+		null										// [in, optional] HANDLE                hTemplateFile
+	);
+
+	if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 	{
-		if (attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
 		{
+			*exist = false;
+
+			return true;
+		}
+
+
+
+
+		if (executing_of_error == false)
+		{
+			error_last();
+
+			error(L"does_file_exist() - error in CreateFileW(). path = \"", path, L"\"");
+		}
+
+
+
+
+		return false;
+	}
+
+
+
+
+	Framework::BY_HANDLE_FILE_INFORMATION Информация_О_Файле;
+
+
+
+
+	Framework::BOOL
+	Результат_GetFileInformationByHandle =
+	Framework::GetFileInformationByHandle
+	(
+		Описатель_Файла,		// [in]  HANDLE                       hFile
+		&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
+	);
+
+	if (Результат_GetFileInformationByHandle)
+	{
+		if (Информация_О_Файле.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			// Не существует - это не файл, а папка
 			*exist = false;
 		}
 		else
 		{
+			// Файл существует
 			*exist = true;
 		}
+	}
+	// Вызов GetFileInformationByHandle() не удался
+	else
+	{
+		if (executing_of_error == false)
+		{
+			error_last();
 
+			error(L"does_file_exist() - ошибка в GetFileInformationByHandle()");
+		}
+	}
+
+
+
+
+	Описатель_Файла = swap_handle(Описатель_Файла);
+
+
+
+
+	bool Результат_file_close = file_close(Описатель_Файла, executing_of_error);
+
+	if (Результат_file_close == false)
+	{
+		if (executing_of_error == false)
+		{
+			error(L"does_file_exist() - error in file_close()");
+		}
+	}
+
+
+
+
+	if (Результат_GetFileInformationByHandle)
+	{
 		return true;
 	}
-
-
-
-
-	Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
-
-	if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-		Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+	else
 	{
-		*exist = false;
-
-		return true;
+		return false;
 	}
-
-	if (executing_of_error == false)
-	{
-		error_last();
-
-		error(L"does_file_exist() - error in Framework::GetFileAttributesExW(). path = \"", path, L"\"");
-	}
-
-	return false;
 }
 
 
