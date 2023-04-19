@@ -15,13 +15,6 @@
 
 
 
-#define _CRT_SECURE_NO_WARNINGS
-
-#include <string.h>
-
-
-
-
 #include ".\Generic.h"
 #include ".\errors.h"
 #include ".\memory.h"
@@ -39,8 +32,17 @@
 
 
 
+/*	Функция GetFileAttributesExW() имеет похожие проблемы.
+	В частности, когда файл не существует, иногда возвращает ERROR_ALREADY_EXISTS.
+	Видимо, неустраняемый баг Windows.
+	От использования этой функции отказываемся.
+*/
+
+
+
+
 /* The same with Framework::INVALID_HANDLE_VALUE that can not be used because of type HANDLE inside macro */
-#define invalid_handle_value ((file_handle)(-1))
+#define INVALID_HANDLE_VALUE_ ((file_handle)(-1))
 
 /*	Improvement for better readability of code.
 	Instead of "INVALID_HANDLE_VALUE" that scares by name "INVALID", we will use usual "null".
@@ -66,8 +68,8 @@
 inlay
 file_handle
 swap_handle(const file_handle file){
-	if(file == null) return invalid_handle_value;
-	if(file == invalid_handle_value) return null;
+	if(file == null) return INVALID_HANDLE_VALUE_;
+	if(file == INVALID_HANDLE_VALUE_) return null;
 	return file;
 }
 
@@ -112,9 +114,20 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share, bool ex
 
 
 
-	Framework::HANDLE file = Framework::CreateFileW(path, access, share, null, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, null);
+	Framework::HANDLE
+	file =
+	Framework::CreateFileW
+	(
+		path,						// [in]           LPCWSTR               lpFileName
+		access,						// [in]           DWORD                 dwDesiredAccess
+		share,						// [in]           DWORD                 dwShareMode
+		null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+		OPEN_ALWAYS,				// [in]           DWORD                 dwCreationDisposition
+		FILE_ATTRIBUTE_NORMAL,		// [in]           DWORD                 dwFlagsAndAttributes
+		null						// [in, optional] HANDLE                hTemplateFile
+	);
 
-	if (file == invalid_handle_value)
+	if (file == INVALID_HANDLE_VALUE_)
 	{
 		if (executing_of_error == false)
 		{
@@ -394,7 +407,7 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 	bool Результат = false;
 
 	wchar_t * buffer = null;
-	Framework::HANDLE find_handle = invalid_handle_value;
+	Framework::HANDLE find_handle = INVALID_HANDLE_VALUE_;
 
 	do {
 		uint buffer_length = Framework::wcslen(folder) + Framework::wcslen(filter) + 1;
@@ -411,7 +424,7 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 		Framework::WIN32_FIND_DATAW find_data;
 
 		find_handle = FindFirstFileW(buffer, &find_data);
-		if(find_handle == invalid_handle_value){
+		if(find_handle == INVALID_HANDLE_VALUE_){
 			if(Framework::GetLastError() == ERROR_FILE_NOT_FOUND){
 				Результат = true;
 				break;
@@ -457,7 +470,7 @@ files_find(const wchar_t * folder, const wchar_t * filter, const file_informatio
 
 	memory_free(buffer);
 
-	if(find_handle != invalid_handle_value)
+	if(find_handle != INVALID_HANDLE_VALUE_)
 	{
 		if(!Framework::FindClose(find_handle))
 		{
