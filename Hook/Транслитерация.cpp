@@ -15,19 +15,19 @@
 
 
 
-#include ".\Units\Буфер_Обмена.h"
-#include ".\Units\Строка.h"
-#include ".\Units\Память.h"
+#include "Units\Буфер_Обмена.h"
+#include "Units\Строка.h"
+#include "Units\Память.h"
 
 
 
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include ".\Раскладки.h"
-#include ".\Окно_EasyType.h"
-#include ".\Транслитерация.h"
-#include ".\Транслитерация.Раскладки.h"
+#include "Раскладки.h"
+#include "Окно_EasyType.h"
+#include "Транслитерация.h"
+#include "Транслитерация.Раскладки.h"
 
 
 

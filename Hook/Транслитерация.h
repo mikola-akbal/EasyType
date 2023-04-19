@@ -3,13 +3,13 @@
 
 
 
-#include ".\Units\Generic.h"
-#include ".\Units\Исключение.h"
+#include "Units\Generic.h"
+#include "Units\Исключение.h"
 
 
 
 
-#include ".\Раскладки.h"
+#include "Раскладки.h"
 
 
 

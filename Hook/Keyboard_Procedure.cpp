@@ -15,16 +15,16 @@
 
 
 
-#include ".\Units\errors.h"
+#include "Units\errors.h"
 
 
 
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include ".\Окно_EasyType.h"
-#include ".\Раскладки.h"
-#include ".\Транслитерация.h"
+#include "Окно_EasyType.h"
+#include "Раскладки.h"
+#include "Транслитерация.h"
 
 
 

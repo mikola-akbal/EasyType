@@ -15,12 +15,12 @@
 
 
 
-#include ".\Units\errors.h"
+#include "Units\errors.h"
 
 
 
 
-#include ".\Транслитерация.Раскладки.h"
+#include "Транслитерация.Раскладки.h"
 
 
 
