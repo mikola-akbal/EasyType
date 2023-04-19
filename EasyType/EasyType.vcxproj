@@ -175,7 +175,6 @@
     <ClInclude Include="Units\interlocked.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\mutex.h" />
-    <ClInclude Include="Units\sha256.h" />
     <ClInclude Include="Units\strings.h" />
     <ClInclude Include="Units\targetver.h" />
     <ClInclude Include="Units\threads.h" />
@@ -205,7 +204,6 @@
     <ClCompile Include="Units\interlocked.cpp" />
     <ClCompile Include="Units\memory.cpp" />
     <ClCompile Include="Units\mutex.cpp" />
-    <ClCompile Include="Units\sha256.cpp" />
     <ClCompile Include="Units\strings.cpp" />
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
