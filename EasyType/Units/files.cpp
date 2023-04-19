@@ -79,36 +79,17 @@ swap_handle(const file_handle file){
 file_handle
 file_open(const wchar_t * path, const uint32 access, const uint32 share, bool executing_of_error)
 {
+	Framework::DWORD Creation_Disposition;
+
+	// Если файл открывается только для чтения - он должен существовать
 	if (access == access_read)
 	{
-		bool Существует;
-
-		bool Результат = does_file_exist
-		(
-			path,					// const wchar_t * path
-			&Существует,			// bool * exist
-			executing_of_error		// bool executing_of_error
-		);
-
-		if (Результат == false)
-		{
-			if (executing_of_error == false)
-			{
-				error("file_open() - error in does_file_exist()");
-			}
-
-			return null;
-		}
-
-		if (Существует == false)
-		{
-			if (executing_of_error == false)
-			{
-				error(L"file_open() - file requested for reading only does not exist. path = \"", path, L"\"");
-			}
-
-			return null;
-		}
+		Creation_Disposition = OPEN_EXISTING;
+	}
+	// Присутствует право записи - если файл не существует, он будет создан
+	else
+	{
+		Creation_Disposition = OPEN_ALWAYS;
 	}
 
 
@@ -122,7 +103,7 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share, bool ex
 		access,						// [in]           DWORD                 dwDesiredAccess
 		share,						// [in]           DWORD                 dwShareMode
 		null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
-		OPEN_ALWAYS,				// [in]           DWORD                 dwCreationDisposition
+		Creation_Disposition,		// [in]           DWORD                 dwCreationDisposition
 		FILE_ATTRIBUTE_NORMAL,		// [in]           DWORD                 dwFlagsAndAttributes
 		null						// [in, optional] HANDLE                hTemplateFile
 	);
