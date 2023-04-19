@@ -188,6 +188,7 @@
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\unique.instance.h" />
+    <ClInclude Include="Units\Исключение.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Хуки.h" />
@@ -207,6 +208,7 @@
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\unique.instance.cpp" />
+    <ClCompile Include="Units\Исключение.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />

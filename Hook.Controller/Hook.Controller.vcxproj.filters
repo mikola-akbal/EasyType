@@ -89,6 +89,9 @@
     <ClInclude Include="Units\Sha256.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Исключение.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -131,6 +134,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Sha256.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Исключение.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
