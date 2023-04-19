@@ -1,9 +1,9 @@
-﻿#include "framework.h"
+﻿#include ".\framework.h"
 
-#include "generic.h"
-#include "errors.h"
-#include "strings.h"
-#include "window.functions.h"
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\strings.h"
+#include ".\window.functions.h"
 
 #include <stdio.h>
 
@@ -168,28 +168,6 @@ get_window_rectangle(const HWND window, RECT * rectangle){
 		error("get_window_rectangle() - error in GetWindowRect()");
 		return false;
 	}
-
-	return true;
-}
-
-
-
-
-bool
-get_window_normal_placement(const HWND window, RECT * rectangle){
-	WINDOWPLACEMENT structure;
-	structure.length = sizeof(WINDOWPLACEMENT);
-
-	if(!GetWindowPlacement(window, &structure)){
-		error_last();
-		error("get_window_normal_placement() - error in GetWindowPlacement()");
-		return false;
-	}
-
-	rectangle->top = structure.rcNormalPosition.top;
-	rectangle->bottom = structure.rcNormalPosition.bottom;
-	rectangle->left = structure.rcNormalPosition.left;
-	rectangle->right = structure.rcNormalPosition.right;
 
 	return true;
 }
@@ -1299,4 +1277,34 @@ debug_window_message(uint64 WindowHandle, uint64 Message, uint64 wParam, uint64 
 	}
 
 	error(buffer);
+}
+
+
+
+
+bool
+get_window_normal_placement(const HWND window, RECT * rectangle)
+{
+	WINDOWPLACEMENT structure;
+
+	#undef length
+
+	structure.length = sizeof(WINDOWPLACEMENT);
+
+
+
+
+	if (!GetWindowPlacement(window, &structure))
+	{
+		error_last();
+		error("get_window_normal_placement() - error in GetWindowPlacement()");
+		return false;
+	}
+
+	rectangle->top = structure.rcNormalPosition.top;
+	rectangle->bottom = structure.rcNormalPosition.bottom;
+	rectangle->left = structure.rcNormalPosition.left;
+	rectangle->right = structure.rcNormalPosition.right;
+
+	return true;
 }

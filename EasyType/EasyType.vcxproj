@@ -182,6 +182,7 @@
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\unique.instance.h" />
     <ClInclude Include="Units\window.functions.h" />
+    <ClInclude Include="Units\Исключение.h" />
     <ClInclude Include="Окно_Переднего_Плана.h" />
     <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="Состояние_EasyType.h" />
@@ -211,6 +212,7 @@
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\unique.instance.cpp" />
     <ClCompile Include="Units\window.functions.cpp" />
+    <ClCompile Include="Units\Исключение.cpp" />
     <ClCompile Include="Окно_Переднего_Плана.cpp" />
     <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />

@@ -1,5 +1,8 @@
 ﻿#pragma once
 
+
+
+
 class exception
 {
 	public: const wchar_t * message;

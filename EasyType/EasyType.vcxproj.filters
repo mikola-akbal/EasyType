@@ -140,6 +140,9 @@
     <ClInclude Include="Units\Interlocked.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Исключение.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -212,6 +215,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Interlocked.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Исключение.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

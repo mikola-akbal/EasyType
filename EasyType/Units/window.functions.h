@@ -1,7 +1,10 @@
 ﻿#pragma once
 
-#include "framework.h"
-#include "generic.h"
+
+
+
+#include ".\framework.h"
+#include ".\Generic.h"
 
 
 

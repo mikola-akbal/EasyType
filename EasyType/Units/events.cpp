@@ -1,11 +1,23 @@
-﻿#include "errors.h"
-#include "memory.h"
-#include "events.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-namespace Windows {
-	#include "targetver.h"
-	#include <windows.h>
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
 }
+
+
+
+
+#include ".\errors.h"
+#include ".\memory.h"
+#include ".\events.h"
 
 
 
@@ -13,7 +25,7 @@ namespace Windows {
 event_handle
 event_create()
 {
-	Windows::HANDLE result = Windows::CreateEventW(
+	Framework::HANDLE result = Framework::CreateEventW(
 		null,	/* Default security attributes */
 		TRUE,	/* Manual reset */
 		FALSE,	/* Initial state - non-signaled */
@@ -23,7 +35,7 @@ event_create()
 	if(result) return result;
 
 	error_last();
-	error("event_create() - error in Windows::CreateEventW()");
+	error("event_create() - error in Framework::CreateEventW()");
 	return null;
 }
 
@@ -38,7 +50,7 @@ event_close(event_handle event)
 
 
 
-	Windows::BOOL result = Windows::CloseHandle(event);
+	Framework::BOOL result = Framework::CloseHandle(event);
 
 	if (result)
 	{
@@ -50,7 +62,7 @@ event_close(event_handle event)
 
 	error_last();
 
-	error("event_close() - error in Windows::CloseHandle()");
+	error("event_close() - error in Framework::CloseHandle()");
 
 	return false;
 }
@@ -61,11 +73,11 @@ event_close(event_handle event)
 bool
 event_set(event_handle event)
 {
-	Windows::BOOL result = Windows::SetEvent(event);
+	Framework::BOOL result = Framework::SetEvent(event);
 	if(result) return true;
 
 	error_last();
-	error("event_set() - error in Windows::SetEvent()");
+	error("event_set() - error in Framework::SetEvent()");
 	return false;
 }
 
@@ -75,11 +87,11 @@ event_set(event_handle event)
 bool
 event_unset(event_handle event)
 {
-	Windows::BOOL result = Windows::ResetEvent(event);
+	Framework::BOOL result = Framework::ResetEvent(event);
 	if(result) return true;
 
 	error_last();
-	error("event_unset() - error in Windows::ResetEvent()");
+	error("event_unset() - error in Framework::ResetEvent()");
 	return false;
 }
 
@@ -117,7 +129,7 @@ event_pulse(event_handle event)
 bool
 event_wait(event_handle event, const uint32 millis, bool * timeout)
 {
-	Windows::DWORD result = Windows::WaitForSingleObject(event, millis);
+	Framework::DWORD result = Framework::WaitForSingleObject(event, millis);
 
 	if(result == wait_object_0){
 		if(timeout) *timeout = false;
@@ -130,6 +142,6 @@ event_wait(event_handle event, const uint32 millis, bool * timeout)
 	}
 
 	error_last();
-	error("event_wait() - error in Windows::WaitForSingleObject()");
+	error("event_wait() - error in Framework::WaitForSingleObject()");
 	return false;
 }

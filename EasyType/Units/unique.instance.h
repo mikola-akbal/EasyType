@@ -1,4 +1,9 @@
-﻿#include "generic.h"
+﻿#pragma once
+
+
+
+
+#include ".\Generic.h"
 
 
 

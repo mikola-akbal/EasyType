@@ -1,16 +1,31 @@
-﻿#include <string.h>
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "errors.h"
-#include "executable.h"
-#include "strings.h"
-#include "sha256.h"
-#include "unique.instance.h"
-#include "exception.h"
+		#define Windows_H
 
-namespace Windows {
-	#include "targetver.h"
-	#include <windows.h>
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
 }
+
+
+
+
+#include <string.h>
+
+
+
+
+#include ".\errors.h"
+#include ".\executable.h"
+#include ".\strings.h"
+#include ".\Sha256.h"
+#include ".\unique.instance.h"
+#include ".\exception.h"
 
 
 
@@ -23,7 +38,7 @@ namespace Windows {
 
 
 
-static Windows::HANDLE Описатель_Мьютекса = null;
+static Framework::HANDLE Описатель_Мьютекса = null;
 
 
 
@@ -83,7 +98,7 @@ bool
 
 	if (!wchar_t_append(Буфер, Длина_Буфера, Исполнимый_Файл->path)) throw new exception(L"!wchar_t_append(Буфер, Длина_Буфера, executable->path)");
 
-	uint32 Длина_Пути_В_Знаках_wchar_t = (uint32)wcslen(Буфер);
+	uint32 Длина_Пути_В_Знаках_wchar_t = (uint32)Framework::wcslen(Буфер);
 
 
 
@@ -94,7 +109,7 @@ bool
 
 	byte Буфер_Хэша[Длина_Буфера_Хэша];
 
-	sha256_hash((byte *)Буфер, Длина_Пути_В_Знаках_wchar_t * sizeof(wchar_t), Буфер_Хэша);
+	Sha256::Вычислить_Хэш((byte *)Буфер, Длина_Пути_В_Знаках_wchar_t * sizeof(wchar_t), Буфер_Хэша);
 
 
 
@@ -143,7 +158,7 @@ bool
 
 
 
-	Описатель_Мьютекса = Windows::CreateMutexExW(
+	Описатель_Мьютекса = Framework::CreateMutexExW(
 		null,            // [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes,
 		Буфер,           // [in, optional] LPCWSTR lpName,
 		0,               // [in] DWORD dwFlags,
@@ -165,7 +180,7 @@ bool
 
 
 
-	Windows::DWORD Результат = Windows::WaitForSingleObject(
+	Framework::DWORD Результат = Framework::WaitForSingleObject(
 		Описатель_Мьютекса, // [in] HANDLE hHandle,
 		0                   // [in] DWORD  dwMilliseconds - без ожидания
 	);
@@ -177,7 +192,7 @@ bool
 	// Мьютекс оказался занят
 	else if (Результат == WAIT_TIMEOUT)
 	{
-		Windows::CloseHandle(Описатель_Мьютекса);
+		Framework::CloseHandle(Описатель_Мьютекса);
 
 		return false;
 	}
