@@ -157,7 +157,12 @@ namespace Файл
 
 		Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
 
-		Framework::BOOL Результат = Framework::GetFileAttributesExW
+
+
+
+		Framework::BOOL
+		Результат =
+		Framework::GetFileAttributesExW
 		(
 			Путь,
 			Framework::GetFileExInfoStandard,
@@ -170,6 +175,25 @@ namespace Файл
 
 			if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 				Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+			{
+				Файл_Не_Существует Файл_Не_Существует;
+
+				Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
+
+				Файл_Не_Существует.Файл = __FILEW__;
+
+				Файл_Не_Существует.Номер_Строки = __LINE__;
+
+				throw Файл_Не_Существует;
+			}
+
+
+
+
+			// Когда файл не существует, возвращает и такую ошибку
+			// Видимо, неустраняемый баг Windows
+
+			if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
 			{
 				Файл_Не_Существует Файл_Не_Существует;
 

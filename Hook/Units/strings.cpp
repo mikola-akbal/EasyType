@@ -149,7 +149,7 @@ convert_utf_16_le_to_utf8(const wchar_t * input, byte * output, const uint outpu
 
 	bool result = true;
 
-	/* input length in wchar_t symbols */
+	/* input Length in wchar_t symbols */
 	uint input_length = wcslen(input);
 
 	/* count of bytes already written to output */

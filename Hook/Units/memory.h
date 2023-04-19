@@ -11,16 +11,16 @@
 /*	Memory allocation and free.
 
 	Every allocated block is prepended with header that contains common_length and levelling.
-	Length of header is at least 16 bytes. If levelling is greater than 16, header
-	length is equal to levelling.
+	Length of header is at least 16 bytes.
+	If levelling is greater than 16, header length is equal to levelling.
 
-	common_length = header_length + length;
+	common_length = header_length + Length;
 
 	|--------------------------------------------------|---------------------------|
 	|                      header                      |                           |
 	|---------|-------------------|--------------------|           block           |
 	|         |   common_length   |      levelling     |                           |
-	| padding |    sizeof(uint)   |    sizeof(uint)    |        length bytes       |
+	| padding |    sizeof(uint)   |    sizeof(uint)    |        Length bytes       |
 	|         |    4 or 8 bytes   |    4 or 8 bytes    |                           |
 	|---------|-------------------|--------------------|---------------------------|
 						                                ^

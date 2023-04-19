@@ -53,7 +53,7 @@ enum symbol_encoding
 
 /// <summary>
 /// Converts from char (US-ASCII, 0x00 - 0x7F) to wchar_t.
-/// output_length - length of output buffer in symbols.
+/// output_length - Length of output buffer in symbols.
 /// If output buffer is not enough, converts so much symbols as possible, and returns false.
 /// If non US - ASCII symbol found (0x80 - 0xFF) sets bit 7 of this symbol to zero, on finish returns false.
 /// In case of symbol 0x80, it is replaced by space - for avoiding string break.
@@ -66,7 +66,7 @@ bool convert_char_to_wchar_t(const char * input, wchar_t * output, const uint ou
 
 /// <summary>
 /// Converts from wchar_t to char (US-ASCII, 0x00 - 0x7F).
-/// output_length - length of output buffer in bytes.
+/// output_length - Length of output buffer in bytes.
 /// If output buffer is not enough, converts so much symbols as possible, and returns false.
 /// If non US - ASCII symbol found (code > 0x7F) sets bit 7 and higher to zero, on finish returns false.
 /// If low 7 bits are zero, symbol is replaced by space - for avoiding string break.

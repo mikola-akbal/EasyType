@@ -14,7 +14,7 @@ memory_allocate_levelling(const uint Length, const uint levelling, bool executin
 	{
 		if (executing_of_error == false)
 		{
-			error("memory_allocate_levelling() - length can not be 0");
+			error("memory_allocate_levelling() - Length can not be 0");
 		}
 
 		return null;
@@ -51,7 +51,7 @@ memory_allocate_levelling(const uint Length, const uint levelling, bool executin
 	{
 		if (executing_of_error == false)
 		{
-			error("memory_allocate_levelling() - length > (uint)(sint)0xFFFFFFFF - header_length");
+			error("memory_allocate_levelling() - Length > (uint)(sint)0xFFFFFFFF - header_length");
 		}
 
 		return null;

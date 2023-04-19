@@ -192,7 +192,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		Результат = file_get_length
 		(
 			Имя_Файла,		// const wchar_t * path
-			&Длина_Файла,	// uint64 * length
+			&Длина_Файла,	// uint64 * Length
 			true			// bool executing_of_error
 		);
 
@@ -303,7 +303,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 			(
 				Описатель_Файла,			// file_handle file
 				Маркер_Кодировки_UTF_8,		// const byte * buffer
-				3,							// const uint32 length
+				3,							// const uint32 Length
 				true						// bool executing_of_error
 			);
 
@@ -398,7 +398,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		(
 			Описатель_Файла,						// file_handle file
 			(byte *)Буфер,							// const byte * buffer
-			(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+			(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 			true									// bool executing_of_error
 		);
 
@@ -441,7 +441,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 				(
 					Описатель_Файла,						// file_handle file
 					(byte *)Буфер,							// const byte * buffer
-					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 					true									// bool executing_of_error
 				);
 
@@ -470,7 +470,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 				(
 					Описатель_Файла,						// file_handle file
 					(byte *)Буфер,							// const byte * buffer
-					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 					true									// bool executing_of_error
 				);
 
@@ -496,7 +496,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		(
 			Описатель_Файла,								// file_handle file
 			(byte *)Новая_Строка,							// const byte * buffer
-			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 length
+			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 Length
 			true											// bool executing_of_error
 		);
 
