@@ -467,7 +467,7 @@ file_remove(const wchar_t * path, bool executing_of_error)
 	{
 		error_last();
 
-		error(L"file_remove() - error in Framework::DeleteFileW(). path = \"", path, L"\"");
+		error(L"file_remove() - error in DeleteFileW(). path = \"", path, L"\"");
 	}
 
 	return false;
@@ -482,7 +482,7 @@ file_remove(const wchar_t * path, bool executing_of_error)
 bool
 file_move(const wchar_t * existing_path, const wchar_t * new_path, bool executing_of_error)
 {
-	Framework::BOOL Результат = Framework::MoveFile
+	Framework::BOOL Результат = Framework::MoveFileW
 	(
 		existing_path,
 		new_path
@@ -500,7 +500,7 @@ file_move(const wchar_t * existing_path, const wchar_t * new_path, bool executin
 	{
 		error_last();
 
-		error(L"file_move() - error in Framework::MoveFile(). existing_path = \"", existing_path, L"\". new_path = \"", new_path, L"\".");
+		error(L"file_move() - error in MoveFileW(). existing_path = \"", existing_path, L"\". new_path = \"", new_path, L"\".");
 	}
 
 	return false;
@@ -510,27 +510,100 @@ file_move(const wchar_t * existing_path, const wchar_t * new_path, bool executin
 
 
 bool
-folder_create_if_doesnt_exist(const wchar_t * path){
-	Framework::BOOL Результат = Framework::CreateDirectoryW(path, null);
-	if(Результат) return true;
+folder_create_if_doesnt_exist(const wchar_t * path)
+{
+	bool Существует;
 
-	if(Framework::GetLastError() == ERROR_ALREADY_EXISTS){
-		Framework::WIN32_FILE_ATTRIBUTE_DATA attributes;
-		Framework::BOOL Результат = Framework::GetFileAttributesExW(path, Framework::GetFileExInfoStandard, &attributes);
-		if(!Результат){
-			error_last();
-			error(L"folder_create_if_doesnt_exist() - error in Framework::GetFileAttributesExW(). path = \"", path, L"\"");
-			return false;
-		}
 
-		if(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) return true;
 
-		error(L"folder_create_if_doesnt_exist() - path \"", path, L"\" exists and it is a FILE (NOT folder)!");
+
+	bool Результат_does_folder_exist = does_folder_exist(path, &Существует);
+
+	if (Результат_does_folder_exist == false)
+	{
+		error_last();
+
+		error(L"folder_create_if_doesnt_exist() - error in does_folder_exist()");
+
 		return false;
 	}
 
+
+
+
+	if (Существует)
+	{
+		return true;
+	}
+
+
+
+
+	Framework::BOOL Результат = Framework::CreateDirectoryW(path, null);
+
+	if (Результат)
+	{
+		return true;
+	}
+
+
+
+
+	Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+	if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
+	{
+		Результат_does_folder_exist = does_folder_exist(path, &Существует);
+
+		if (Результат_does_folder_exist == false)
+		{
+			error_last();
+
+			error(L"folder_create_if_doesnt_exist() - error in does_folder_exist()");
+
+			return false;
+		}
+
+
+
+
+		if (Существует)
+		{
+			return true;
+		}
+
+
+
+
+		bool Результат_does_file_exist = does_file_exist(path, &Существует);
+
+		if (Результат_does_file_exist == false)
+		{
+			error_last();
+
+			error(L"folder_create_if_doesnt_exist() - error in does_file_exist()");
+
+			return false;
+		}
+
+
+
+
+		if (Существует)
+		{
+			error(L"folder_create_if_doesnt_exist() - path \"", path, L"\" exists and it is a file (not folder)!");
+
+			return false;
+		}
+	}
+
+
+
+
 	error_last();
-	error(L"folder_create_if_doesnt_exist() - error in Framework::CreateDirectoryW(). path = \"", path, L"\"");
+
+	error(L"folder_create_if_doesnt_exist() - error in CreateDirectoryW(). path = \"", path, L"\"");
+
 	return false;
 }
 
