@@ -107,9 +107,6 @@
     <ClInclude Include="Units\framework.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\interlocked.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\memory.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -185,9 +182,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\files.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\interlocked.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\memory.cpp">

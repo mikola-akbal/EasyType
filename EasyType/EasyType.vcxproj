@@ -172,7 +172,6 @@
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\framework.h" />
     <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\interlocked.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\mutex.h" />
     <ClInclude Include="Units\Sha256.h" />
@@ -202,7 +201,6 @@
     <ClCompile Include="Units\executable.cpp" />
     <ClCompile Include="Units\execute.cpp" />
     <ClCompile Include="Units\files.cpp" />
-    <ClCompile Include="Units\interlocked.cpp" />
     <ClCompile Include="Units\memory.cpp" />
     <ClCompile Include="Units\mutex.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
