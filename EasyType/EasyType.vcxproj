@@ -171,6 +171,7 @@
     <ClInclude Include="Units\execute.h" />
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\framework.h" />
+    <ClInclude Include="Units\Generic.h" />
     <ClInclude Include="Units\interlocked.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\mutex.h" />
