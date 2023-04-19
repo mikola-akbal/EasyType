@@ -114,7 +114,7 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share, bool ex
 		{
 			error_last();
 
-			error(L"file_open() - error in Framework::CreateFileW(). path = \"", path, L"\"");
+			error(L"file_open() - error in CreateFileW(). path = \"", path, L"\"");
 		}
 
 		return null;
@@ -129,59 +129,31 @@ file_open(const wchar_t * path, const uint32 access, const uint32 share, bool ex
 bool
 file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 {
-	Framework::WIN32_FILE_ATTRIBUTE_DATA Атрибуты;
-
-
-
-
-	Framework::BOOL
-	Результат =
-	Framework::GetFileAttributesExW
+	Framework::HANDLE
+	Описатель_Файла =
+	Framework::CreateFileW
 	(
-		path,
-		Framework::GetFileExInfoStandard,
-		&Атрибуты
+		path,						// [in]           LPCWSTR               lpFileName
+		FILE_READ_ATTRIBUTES,		// [in]           DWORD                 dwDesiredAccess
+
+		FILE_SHARE_READ ||			// [in]           DWORD                 dwShareMode
+		FILE_SHARE_WRITE ||
+		FILE_SHARE_DELETE,
+
+		null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+		OPEN_EXISTING,				// [in]           DWORD                 dwCreationDisposition
+		FILE_ATTRIBUTE_NORMAL,		// [in]           DWORD                 dwFlagsAndAttributes
+		null						// [in, optional] HANDLE                hTemplateFile
 	);
 
-
-
-
-	if (!Результат)
+	if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 	{
-		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
-
-
-
-
-		// Файл не существует - не регистрируем
-
-		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
-		{
-			return false;
-		}
-
-
-
-
-		// Когда файл не существует, иногда возвращает и такую ошибку:
-		// 
-		// ERROR_ALREADY_EXISTS
-		// 
-		// Видимо, неустраняемый баг Windows
-
-
-
-
 		if (executing_of_error == false)
 		{
 			error_last();
 
-			error(L"file_get_length(wchar_t *) - error in Framework::GetFileAttributesExW(). path = \"", path, L"\"");
+			error(L"file_get_length(wchar_t *) - error in CreateFileW(). path = \"", path, L"\"");
 		}
-
-
-
 
 		return false;
 	}
@@ -189,10 +161,38 @@ file_get_length(const wchar_t * path, uint64 * Length, bool executing_of_error)
 
 
 
-	*((uint32 *)Length + 0) = Атрибуты.nFileSizeLow;
-	*((uint32 *)Length + 1) = Атрибуты.nFileSizeHigh;
+	Описатель_Файла = swap_handle(Описатель_Файла);
 
-	return true;
+
+
+
+	bool Результат_file_get_length = file_get_length(Описатель_Файла, Length, executing_of_error);
+
+	if (Результат_file_get_length == false)
+	{
+		if (executing_of_error == false)
+		{
+			error(L"file_get_length(wchar_t *) - error in file_get_length(file_handle)");
+		}
+	}
+
+
+
+
+	bool Результат_file_close = file_close(Описатель_Файла, executing_of_error);
+
+	if (Результат_file_close == false)
+	{
+		if (executing_of_error == false)
+		{
+			error(L"file_get_length(wchar_t *) - error in file_close()");
+		}
+	}
+
+
+
+
+	return Результат_file_get_length;
 }
 
 
