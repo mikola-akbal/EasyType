@@ -9,7 +9,7 @@
 
 namespace Windows
 {
-	#include "targetver.h"
+	#include ".\targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
 	#include <winsock2.h>
@@ -20,14 +20,15 @@ namespace Windows
 
 
 
-#include "generic.h"
-#include "time.h"
-#include "strings.h"
-#include "files.h"
-#include "mutex.h"
-#include "executable.h"
-#include "threads.h"
-#include "errors.h"
+#include ".\Generic.h"
+#include ".\time.h"
+#include ".\strings.h"
+#include ".\files.h"
+#include ".\mutex.h"
+#include ".\executable.h"
+#include ".\threads.h"
+#include ".\errors.h"
+#include ".\Исключение.h"
 
 
 
@@ -191,7 +192,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		Результат = file_get_length
 		(
 			Имя_Файла,		// const wchar_t * path
-			&Длина_Файла,	// uint64 * length
+			&Длина_Файла,	// uint64 * Length
 			true			// bool executing_of_error
 		);
 
@@ -302,7 +303,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 			(
 				Описатель_Файла,			// file_handle file
 				Маркер_Кодировки_UTF_8,		// const byte * buffer
-				3,							// const uint32 length
+				3,							// const uint32 Length
 				true						// bool executing_of_error
 			);
 
@@ -397,7 +398,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		(
 			Описатель_Файла,						// file_handle file
 			(byte *)Буфер,							// const byte * buffer
-			(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+			(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 			true									// bool executing_of_error
 		);
 
@@ -440,7 +441,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 				(
 					Описатель_Файла,						// file_handle file
 					(byte *)Буфер,							// const byte * buffer
-					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 					true									// bool executing_of_error
 				);
 
@@ -469,7 +470,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 				(
 					Описатель_Файла,						// file_handle file
 					(byte *)Буфер,							// const byte * buffer
-					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 length
+					(uint32)utf8_length_in_bytes(Буфер),	// const uint32 Length
 					true									// bool executing_of_error
 				);
 
@@ -495,7 +496,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 		(
 			Описатель_Файла,								// file_handle file
 			(byte *)Новая_Строка,							// const byte * buffer
-			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 length
+			(uint32)utf8_length_in_bytes(Новая_Строка),		// const uint32 Length
 			true											// bool executing_of_error
 		);
 
@@ -619,11 +620,45 @@ error_uint64(const wchar_t * string, const uint64 value){
 
 
 proc
-error_hexadecimal(const char * string, const uint64 value){
+error_hexadecimal(const wchar_t * const string, const uint64 value)
+{
 	const uint32 buffer_length = 50;
-	char buffer[buffer_length];
-	snprintf(buffer, buffer_length, "0x%llX", value);
+
+	wchar_t buffer[buffer_length];
+
+
+
+
+	_snwprintf(buffer, buffer_length, L"0x%llX", value);
+
 	buffer[buffer_length - 1] = 0;
+
+
+
+
+	error(string, buffer);
+}
+
+
+
+
+proc
+error_hexadecimal(const char * string, const uint64 value)
+{
+	const uint32 buffer_length = 50;
+
+	char buffer[buffer_length];
+
+
+
+
+	snprintf(buffer, buffer_length, "0x%llX", value);
+
+	buffer[buffer_length - 1] = 0;
+
+
+
+
 	error(string, buffer);
 }
 
@@ -643,11 +678,11 @@ error_real64(const char * string, const real64 value){
 
 
 proc
-error_memory(const char * string, const byte * memory, const uint length){
+error_memory(const char * string, const byte * memory, const uint Length){
 	const uint buffer_length = 8 * 1024;
 	char buffer[buffer_length];
 
-	uint memory_length = less(length, (buffer_length - 1) / 2);
+	uint memory_length = less(Length, (buffer_length - 1) / 2);
 
 	for(uint index = 0; index < memory_length; index++){
 		uint8 low = memory[index] & 0x0F;
@@ -825,21 +860,30 @@ errno_messages[] = {
 
 
 
-extern "C"
 proc
-error_errno(){
-	int saved_errno = errno;
-	error_uint64("errno = ", saved_errno);
+error_errno(readonly int Errno)
+{
+	error_uint64("Errno = ", Errno);
 
 	const char * errno_name = "";
-	if(saved_errno >= 0 && saved_errno <= 42) errno_name = errno_names_0_42[saved_errno];
-	else if(saved_errno == 80) errno_name = errno_name_80;
-	else if(saved_errno >= 100 && saved_errno <= 140) errno_name = errno_names_100_140[saved_errno - 100];
+	if (Errno >= 0 && Errno <= 42) errno_name = errno_names_0_42[Errno];
+	else if (Errno == 80) errno_name = errno_name_80;
+	else if (Errno >= 100 && Errno <= 140) errno_name = errno_names_100_140[Errno - 100];
 	error("errno_name = ", errno_name);
 
 	const char * errno_message = "Unknown error";
-	if(saved_errno >= 0 && saved_errno <= 42) errno_message = errno_messages[saved_errno];
+	if (Errno >= 0 && Errno <= 42) errno_message = errno_messages[Errno];
 	error("errno_message = ", errno_message);
+}
+
+
+
+
+extern "C"
+proc
+error_errno()
+{
+	error_errno(errno);
 }
 
 
@@ -869,10 +913,22 @@ error_format_message(const uint32 error_code){
 
 
 proc
-error_last(){
-	uint32 last_error = Windows::GetLastError();
+error_last(readonly uint32 last_error)
+{
 	error_uint64("GetLastError() = ", last_error);
+
 	error_format_message(last_error);
+}
+
+
+
+
+proc
+error_last()
+{
+	uint32 last_error = Windows::GetLastError();
+
+	error_last(last_error);
 }
 
 
@@ -1101,4 +1157,122 @@ error_common_dialog(){
 	else if(error_code == 0x4001) message = common_dialog_error_message_4001;
 	else if(error_code == 0xFFFF) message = common_dialog_error_message_FFFF;
 	error("common dialog error_message = ", message);
+}
+
+
+
+
+proc
+error_Исключение(readonly Исключение * readonly Исключение)
+{
+	if (Исключение == null)
+	{
+		error(L"Исключение == null - нет возможности записать исключение - так быть не должно");
+
+		return;
+	}
+
+
+
+
+	error(L"------------------------------------------------------");
+
+	error(L"Исключение:");
+
+	error(L"Имя_Типа = ", Исключение->Имя_Типа);
+
+	if (Исключение->Сообщение != null)
+	{
+		error(L"Сообщение = ", Исключение->Сообщение);
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Указатели); Индекс++)
+	{
+		readonly generic * readonly Параметр_Указатель = Исключение->Параметры_Указатели[Индекс];
+
+		if (Параметр_Указатель != null)
+		{
+			error_hexadecimal(L"Параметры_Указатели[Индекс] = ", (uint)Параметр_Указатель);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uint); Индекс++)
+	{
+		uint Параметр_Uint = Исключение->Параметры_Uint[Индекс];
+
+		if (Параметр_Uint != 0)
+		{
+			error_uint64(L"Параметры_Uint[Индекс] = ", Параметр_Uint);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uint64); Индекс++)
+	{
+		uint64 Параметр_Uint64 = Исключение->Параметры_Uint64[Индекс];
+
+		if (Параметр_Uint64 != 0)
+		{
+			error_uint64(L"Параметры_Uint64[Индекс] = ", Параметр_Uint64);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Uni_16_Le); Индекс++)
+	{
+		readonly uni_16_le * Параметр_Uni_16_Le = Исключение->Параметры_Uni_16_Le[Индекс];
+
+		if (Параметр_Uni_16_Le != null)
+		{
+			error(L"Параметры_Uni_16_Le[Индекс] = ", Параметр_Uni_16_Le);
+		}
+	}
+
+
+
+
+	for (uint Индекс = 0; Индекс < elemscount(Исключение->Параметры_Ascii_8); Индекс++)
+	{
+		readonly ascii8 * Параметр_Ascii_8 = Исключение->Параметры_Ascii_8[Индекс];
+
+		if (Параметр_Ascii_8 != null)
+		{
+			error("Parameters_Ascii_8[Индекс] = ", Параметр_Ascii_8);
+		}
+	}
+
+
+
+
+	if (Исключение->GetLastError != 0)
+	{
+		error_last(Исключение->GetLastError);
+	}
+
+
+
+
+	if (Исключение->Errno != 0)
+	{
+		error_errno(Исключение->Errno);
+	}
+
+
+
+
+	error(L"Файл = ", Исключение->Файл);
+
+	error_uint64(L"Номер_Строки = ", Исключение->Номер_Строки);
+
+	error(L"------------------------------------------------------");
 }
