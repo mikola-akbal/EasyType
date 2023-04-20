@@ -157,5 +157,67 @@ namespace Окно
 
 namespace Журнал
 {
-	proc Запись_Оконного_Сообщения(readonly generic * readonly Описатель_Окна, readonly uint64 Message, readonly uint64 wParam, readonly uint64 lParam);
+	/// <summary>
+	/// Возвращает мнемонику оконного сообщения.
+	/// 
+	/// Например, L"WM_COPY".
+	/// 
+	/// Возвращает null, если код сообщения неизвестен.
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Указатель на неизменяемую строку или null
+	/// </returns>
+	readonly
+	uni_16_le *
+	Мнемоника_Оконного_Сообщения(readonly Framework::UINT Сообщение);
+
+
+
+
+	/// <summary>
+	/// Формирует в буфере описание wParam, если оно доступно.
+	/// 
+	/// В любом случае, финализирует строку в буфере нулевым символом.
+	/// </summary>
+	proc
+	Сформировать_Описание_wParam
+	(
+		readonly Framework::UINT Сообщение,
+		readonly Framework::WPARAM wParam,
+		uni_16_le * readonly Буфер,
+		readonly uint Длина_Буфера_В_Символах
+	);
+
+
+
+
+	/// <summary>
+	/// Формирует в буфере описание lParam, если оно доступно.
+	/// 
+	/// В любом случае, финализирует строку в буфере нулевым символом.
+	/// </summary>
+	proc
+	Сформировать_Описание_lParam
+	(
+		readonly Framework::UINT Сообщение,
+		readonly Framework::LPARAM lParam,
+		uni_16_le * readonly Буфер,
+		readonly uint Длина_Буфера_В_Символах
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал информацию об оконном сообщении
+	/// </summary>
+	proc
+	Запись_Оконного_Сообщения
+	(
+		readonly Framework::HWND Описатель_Окна,
+		readonly Framework::UINT Сообщение,
+		readonly Framework::WPARAM wParam,
+		readonly Framework::LPARAM lParam
+	);
 }

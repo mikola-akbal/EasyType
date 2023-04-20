@@ -1,4 +1,9 @@
-﻿namespace Framework
+﻿#define _CRT_SECURE_NO_WARNINGS
+
+
+
+
+namespace Framework
 {
 	#ifndef Windows_H
 
@@ -1201,8 +1206,8 @@ namespace Окно
 		Framework::BOOL Результат = Framework::SetDlgItemTextW
 		(
 			Описатель_Диалога,		// [in] HWND   hDlg
-			id,			// [in] int    nIDDlgItem
-			string		// [in] LPCSTR lpString
+			id,						// [in] int    nIDDlgItem
+			string					// [in] LPCSTR lpString
 		);
 
 		if (!Результат)
@@ -1225,589 +1230,767 @@ namespace Окно
 
 namespace Журнал
 {
-	proc
-	Запись_Оконного_Сообщения(readonly generic * readonly Описатель_Окна, readonly uint64 Message, readonly uint64 wParam, readonly uint64 lParam)
+	readonly
+	uni_16_le *
+	Мнемоника_Оконного_Сообщения(readonly Framework::UINT Сообщение)
 	{
-		readonly uint32 buffer_length = 500;
-
-		ascii8 buffer[buffer_length];
-
-		buffer[0] = 0;
-
-
-
-
-		readonly uint32 Window_Handle_0x_Buffer_Length = 50;
-
-		ascii8 Window_Handle_0x_Buffer[Window_Handle_0x_Buffer_Length];
-
-
-
-
-		Framework::snprintf(Window_Handle_0x_Buffer, Window_Handle_0x_Buffer_Length, "0x%llX", Описатель_Окна);
-
-		Window_Handle_0x_Buffer[Window_Handle_0x_Buffer_Length - 1] = 0;
-
-
-
-
-		readonly uint32 Message_0x_Buffer_Length = 50;
-
-		ascii8 Message_0x_Buffer[Message_0x_Buffer_Length];
-
-
-
-
-		Framework::snprintf(Message_0x_Buffer, Message_0x_Buffer_Length, "0x%llX", Message);
-		Message_0x_Buffer[Message_0x_Buffer_Length - 1] = 0;
-
-
-
-
-		readonly uint32 wParam_0x_Buffer_Length = 50;
-
-		ascii8 wParam_0x_Buffer[wParam_0x_Buffer_Length];
-
-
-
-
-		Framework::snprintf(wParam_0x_Buffer, wParam_0x_Buffer_Length, "0x%llX", wParam);
-
-		wParam_0x_Buffer[wParam_0x_Buffer_Length - 1] = 0;
-
-
-
-
-		readonly uint32 lParam_0x_Buffer_Length = 50;
-
-		ascii8 lParam_0x_Buffer[lParam_0x_Buffer_Length];
-
-
-
-
-		Framework::snprintf(lParam_0x_Buffer, lParam_0x_Buffer_Length, "0x%llX", lParam);
-
-		lParam_0x_Buffer[lParam_0x_Buffer_Length - 1] = 0;
-
-
-
-
-		Строка::Ascii_8::Добавить_В_Конец
-		(
-			(ascii8 *)buffer,						// ascii8 * readonly Назначение
-			buffer_length,							// readonly uint Длина_Буфера_Назначения_В_Байтах
-			"Window Message: Framework::HWND = "	// readonly ascii8 * readonly Добавить_В_Конец
-		);
-
-		Строка::Ascii_8::Добавить_В_Конец
-		(
-			(ascii8 *)buffer,		// ascii8 * readonly Назначение
-			buffer_length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-			Window_Handle_0x_Buffer	// readonly ascii8 * readonly Добавить_В_Конец
-		);
-
-
-
-
-		if (Message != WM_GETTEXT)
+		branch (Сообщение)
 		{
-			readonly uint32 uni_16_le_buffer_length = 200;
+			equal WM_NULL: return L"WM_NULL";
 
-			uni_16_le uni_16_le_buffer[uni_16_le_buffer_length];
+			equal WM_CREATE: return L"WM_CREATE";
 
+			equal WM_DESTROY: return L"WM_DESTROY";
 
+			equal WM_MOVE: return L"WM_MOVE";
 
+			equal WM_SIZE: return L"WM_SIZE";
 
-			readonly uint32 ascii8_buffer_length = 200;
-
-			ascii8 ascii8_buffer[ascii8_buffer_length];
-
-
-
-
-			Окно::Получить_Текст((Framework::HWND)Описатель_Окна, uni_16_le_buffer, uni_16_le_buffer_length);
+			equal WM_ACTIVATE: return L"WM_ACTIVATE";
 
 
 
 
-			uni_16_le_buffer[uni_16_le_buffer_length - 1] = 0;
+			equal WM_SETFOCUS: return L"WM_SETFOCUS";
 
-			Строка::Преобразование::Uni_16_Le_В_Ascii_8
-			(
-				uni_16_le_buffer,
-				ascii8_buffer,
-				ascii8_buffer_length
-			);
+			equal WM_KILLFOCUS: return L"WM_KILLFOCUS";
+
+			equal WM_ENABLE: return L"WM_ENABLE";
+
+			equal WM_SETREDRAW: return L"WM_SETREDRAW";
+
+			equal WM_SETTEXT: return L"WM_SETTEXT";
+
+			equal WM_GETTEXT: return L"WM_GETTEXT";
+
+			equal WM_GETTEXTLENGTH: return L"WM_GETTEXTLENGTH";
+
+			equal WM_PAINT: return L"WM_PAINT";
+
+			equal WM_CLOSE: return L"WM_CLOSE";
 
 
 
 
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				(ascii8 *)buffer,		// ascii8 * readonly Назначение
-				buffer_length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-				"; Window Text = "		// readonly ascii8 * readonly Добавить_В_Конец
-			);
+			equal WM_QUERYENDSESSION: return L"WM_QUERYENDSESSION";
 
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				(ascii8 *)buffer,		// ascii8 * readonly Назначение
-				buffer_length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-				ascii8_buffer				// readonly ascii8 * readonly Добавить_В_Конец
-			);
+			equal WM_QUERYOPEN: return L"WM_QUERYOPEN";
+
+			equal WM_ENDSESSION: return L"WM_ENDSESSION";
+
+
+
+
+			equal WM_QUIT: return L"WM_QUIT";
+
+			equal WM_ERASEBKGND: return L"WM_ERASEBKGND";
+
+			equal WM_SYSCOLORCHANGE: return L"WM_SYSCOLORCHANGE";
+
+			equal WM_SHOWWINDOW: return L"WM_SHOWWINDOW";
+
+			equal WM_WININICHANGE: return L"WM_WININICHANGE";
+
+
+
+
+			equal WM_DEVMODECHANGE: return L"WM_DEVMODECHANGE";
+
+
+
+
+			equal WM_ACTIVATEAPP: return L"WM_ACTIVATEAPP";
+
+
+
+
+			equal WM_FONTCHANGE: return L"WM_FONTCHANGE";
+
+			equal WM_TIMECHANGE: return L"WM_TIMECHANGE";
+
+			equal WM_CANCELMODE: return L"WM_CANCELMODE";
+
+			equal WM_SETCURSOR: return L"WM_SETCURSOR";
+
+			equal WM_MOUSEACTIVATE: return L"WM_MOUSEACTIVATE";
+
+			equal WM_CHILDACTIVATE: return L"WM_CHILDACTIVATE";
+
+			equal WM_QUEUESYNC: return L"WM_QUEUESYNC";
+
+			equal WM_GETMINMAXINFO: return L"WM_GETMINMAXINFO";
+
+
+
+
+			equal WM_PAINTICON: return L"WM_PAINTICON";
+
+			equal WM_ICONERASEBKGND: return L"WM_ICONERASEBKGND";
+
+			equal WM_NEXTDLGCTL: return L"WM_NEXTDLGCTL";
+
+			equal WM_SPOOLERSTATUS: return L"WM_SPOOLERSTATUS";
+
+			equal WM_DRAWITEM: return L"WM_DRAWITEM";
+
+			equal WM_MEASUREITEM: return L"WM_MEASUREITEM";
+
+			equal WM_DELETEITEM: return L"WM_DELETEITEM";
+
+			equal WM_VKEYTOITEM: return L"WM_VKEYTOITEM";
+
+			equal WM_CHARTOITEM: return L"WM_CHARTOITEM";
+
+			equal WM_SETFONT: return L"WM_SETFONT";
+
+			equal WM_GETFONT: return L"WM_GETFONT";
+
+			equal WM_SETHOTKEY: return L"WM_SETHOTKEY";
+
+			equal WM_GETHOTKEY: return L"WM_GETHOTKEY";
+
+			equal WM_QUERYDRAGICON: return L"WM_QUERYDRAGICON";
+
+			equal WM_COMPAREITEM: return L"WM_COMPAREITEM";
+
+
+
+
+			equal WM_GETOBJECT: return L"WM_GETOBJECT";
+
+
+
+
+			equal WM_COMPACTING: return L"WM_COMPACTING";
+
+			equal WM_COMMNOTIFY: return L"WM_COMMNOTIFY";
+
+			equal WM_WINDOWPOSCHANGING: return L"WM_WINDOWPOSCHANGING";
+
+			equal WM_WINDOWPOSCHANGED: return L"WM_WINDOWPOSCHANGED";
+
+
+
+
+			equal WM_POWER: return L"WM_POWER";
+
+
+
+
+			equal WM_COPYDATA: return L"WM_COPYDATA";
+
+			equal WM_CANCELJOURNAL: return L"WM_CANCELJOURNAL";
+
+
+
+
+			equal WM_NOTIFY: return L"WM_NOTIFY";
+
+			equal WM_INPUTLANGCHANGEREQUEST: return L"WM_INPUTLANGCHANGEREQUEST";
+
+			equal WM_INPUTLANGCHANGE: return L"WM_INPUTLANGCHANGE";
+
+			equal WM_TCARD: return L"WM_TCARD";
+
+			equal WM_HELP: return L"WM_HELP";
+
+			equal WM_USERCHANGED: return L"WM_USERCHANGED";
+
+			equal WM_NOTIFYFORMAT: return L"WM_NOTIFYFORMAT";
+
+
+
+
+			equal WM_CONTEXTMENU: return L"WM_CONTEXTMENU";
+
+			equal WM_STYLECHANGING: return L"WM_STYLECHANGING";
+
+			equal WM_STYLECHANGED: return L"WM_STYLECHANGED";
+
+			equal WM_DISPLAYCHANGE: return L"WM_DISPLAYCHANGE";
+
+			equal WM_GETICON: return L"WM_GETICON";
+
+			equal WM_SETICON: return L"WM_SETICON";
+
+
+
+
+			equal WM_NCCREATE: return L"WM_NCCREATE";
+
+			equal WM_NCDESTROY: return L"WM_NCDESTROY";
+
+			equal WM_NCCALCSIZE: return L"WM_NCCALCSIZE";
+
+			equal WM_NCHITTEST: return L"WM_NCHITTEST";
+
+			equal WM_NCPAINT: return L"WM_NCPAINT";
+
+			equal WM_NCACTIVATE: return L"WM_NCACTIVATE";
+
+			equal WM_GETDLGCODE: return L"WM_GETDLGCODE";
+
+
+
+
+			equal WM_SYNCPAINT: return L"WM_SYNCPAINT";
+
+
+
+
+			equal WM_NCMOUSEMOVE: return L"WM_NCMOUSEMOVE";
+
+			equal WM_NCLBUTTONDOWN: return L"WM_NCLBUTTONDOWN";
+
+			equal WM_NCLBUTTONUP: return L"WM_NCLBUTTONUP";
+
+			equal WM_NCLBUTTONDBLCLK: return L"WM_NCLBUTTONDBLCLK";
+
+			equal WM_NCRBUTTONDOWN: return L"WM_NCRBUTTONDOWN";
+
+			equal WM_NCRBUTTONUP: return L"WM_NCRBUTTONUP";
+
+			equal WM_NCRBUTTONDBLCLK: return L"WM_NCRBUTTONDBLCLK";
+
+			equal WM_NCMBUTTONDOWN: return L"WM_NCMBUTTONDOWN";
+
+			equal WM_NCMBUTTONUP: return L"WM_NCMBUTTONUP";
+
+			equal WM_NCMBUTTONDBLCLK: return L"WM_NCMBUTTONDBLCLK";
+
+
+
+
+			equal WM_NCXBUTTONDOWN: return L"WM_NCXBUTTONDOWN";
+
+			equal WM_NCXBUTTONUP: return L"WM_NCXBUTTONUP";
+
+			equal WM_NCXBUTTONDBLCLK: return L"WM_NCXBUTTONDBLCLK";
+
+
+
+
+			equal WM_INPUT_DEVICE_CHANGE: return L"WM_INPUT_DEVICE_CHANGE";
+
+
+
+
+			equal WM_INPUT: return L"WM_INPUT";
+
+
+
+
+			equal WM_KEYDOWN: return L"WM_KEYDOWN";
+
+			equal WM_KEYUP: return L"WM_KEYUP";
+
+			equal WM_CHAR: return L"WM_CHAR";
+
+			equal WM_DEADCHAR: return L"WM_DEADCHAR";
+
+			equal WM_SYSKEYDOWN: return L"WM_SYSKEYDOWN";
+
+			equal WM_SYSKEYUP: return L"WM_SYSKEYUP";
+
+			equal WM_SYSCHAR: return L"WM_SYSCHAR";
+
+			equal WM_SYSDEADCHAR: return L"WM_SYSDEADCHAR";
+
+			equal WM_UNICHAR: return L"WM_UNICHAR";
+
+			equal UNICODE_NOCHAR: return L"UNICODE_NOCHAR";
+
+
+
+
+			equal WM_IME_STARTCOMPOSITION: return L"WM_IME_STARTCOMPOSITION";
+
+			equal WM_IME_ENDCOMPOSITION: return L"WM_IME_ENDCOMPOSITION";
+
+
+
+
+			equal WM_IME_COMPOSITION: return L"WM_IME_COMPOSITION";
+
+
+
+
+			equal WM_INITDIALOG: return L"WM_INITDIALOG";
+
+			equal WM_COMMAND: return L"WM_COMMAND";
+
+			equal WM_SYSCOMMAND: return L"WM_SYSCOMMAND";
+
+			equal WM_TIMER: return L"WM_TIMER";
+
+			equal WM_HSCROLL: return L"WM_HSCROLL";
+
+			equal WM_VSCROLL: return L"WM_VSCROLL";
+
+			equal WM_INITMENU: return L"WM_INITMENU";
+
+			equal WM_INITMENUPOPUP: return L"WM_INITMENUPOPUP";
+
+
+
+
+			equal WM_MENUSELECT: return L"WM_MENUSELECT";
+
+			equal WM_MENUCHAR: return L"WM_MENUCHAR";
+
+			equal WM_ENTERIDLE: return L"WM_ENTERIDLE";
+
+
+
+
+			equal WM_MENURBUTTONUP: return L"WM_MENURBUTTONUP";
+
+			equal WM_MENUDRAG: return L"WM_MENUDRAG";
+
+			equal WM_MENUGETOBJECT: return L"WM_MENUGETOBJECT";
+
+			equal WM_UNINITMENUPOPUP: return L"WM_UNINITMENUPOPUP";
+
+			equal WM_MENUCOMMAND: return L"WM_MENUCOMMAND";
+
+
+
+
+			equal WM_CHANGEUISTATE: return L"WM_CHANGEUISTATE";
+
+			equal WM_UPDATEUISTATE: return L"WM_UPDATEUISTATE";
+
+			equal WM_QUERYUISTATE: return L"WM_QUERYUISTATE";
+
+
+
+
+			equal WM_CTLCOLORMSGBOX: return L"WM_CTLCOLORMSGBOX";
+
+			equal WM_CTLCOLOREDIT: return L"WM_CTLCOLOREDIT";
+
+			equal WM_CTLCOLORLISTBOX: return L"WM_CTLCOLORLISTBOX";
+
+			equal WM_CTLCOLORBTN: return L"WM_CTLCOLORBTN";
+
+			equal WM_CTLCOLORDLG: return L"WM_CTLCOLORDLG";
+
+			equal WM_CTLCOLORSCROLLBAR: return L"WM_CTLCOLORSCROLLBAR";
+
+			equal WM_CTLCOLORSTATIC: return L"WM_CTLCOLORSTATIC";
+
+
+
+
+			equal WM_MOUSEMOVE: return L"WM_MOUSEMOVE";
+
+			equal WM_LBUTTONDOWN: return L"WM_LBUTTONDOWN";
+
+			equal WM_LBUTTONUP: return L"WM_LBUTTONUP";
+
+			equal WM_LBUTTONDBLCLK: return L"WM_LBUTTONDBLCLK";
+
+			equal WM_RBUTTONDOWN: return L"WM_RBUTTONDOWN";
+
+			equal WM_RBUTTONUP: return L"WM_RBUTTONUP";
+
+			equal WM_RBUTTONDBLCLK: return L"WM_RBUTTONDBLCLK";
+
+			equal WM_MBUTTONDOWN: return L"WM_MBUTTONDOWN";
+
+			equal WM_MBUTTONUP: return L"WM_MBUTTONUP";
+
+			equal WM_MBUTTONDBLCLK: return L"WM_MBUTTONDBLCLK";
+
+			equal WM_MOUSEWHEEL: return L"WM_MOUSEWHEEL";
+
+			equal WM_XBUTTONDOWN: return L"WM_XBUTTONDOWN";
+
+			equal WM_XBUTTONUP: return L"WM_XBUTTONUP";
+
+			equal WM_XBUTTONDBLCLK: return L"WM_XBUTTONDBLCLK";
+
+
+
+
+			equal WM_PARENTNOTIFY: return L"WM_PARENTNOTIFY";
+
+			equal WM_ENTERMENULOOP: return L"WM_ENTERMENULOOP";
+
+			equal WM_EXITMENULOOP: return L"WM_EXITMENULOOP";
+
+			equal WM_NEXTMENU: return L"WM_NEXTMENU";
+
+			equal WM_SIZING: return L"WM_SIZING";
+
+			equal WM_CAPTURECHANGED: return L"WM_CAPTURECHANGED";
+
+			equal WM_MOVING: return L"WM_MOVING";
+
+
+
+
+			equal WM_POWERBROADCAST: return L"WM_POWERBROADCAST";
+
+
+
+
+			equal WM_DEVICECHANGE: return L"WM_DEVICECHANGE";
+
+
+
+
+			equal WM_MDICREATE: return L"WM_MDICREATE";
+
+			equal WM_MDIDESTROY: return L"WM_MDIDESTROY";
+
+			equal WM_MDIACTIVATE: return L"WM_MDIACTIVATE";
+
+			equal WM_MDIRESTORE: return L"WM_MDIRESTORE";
+
+			equal WM_MDINEXT: return L"WM_MDINEXT";
+
+			equal WM_MDIMAXIMIZE: return L"WM_MDIMAXIMIZE";
+
+			equal WM_MDITILE: return L"WM_MDITILE";
+
+			equal WM_MDICASCADE: return L"WM_MDICASCADE";
+
+			equal WM_MDIICONARRANGE: return L"WM_MDIICONARRANGE";
+
+			equal WM_MDIGETACTIVE: return L"WM_MDIGETACTIVE";
+
+
+
+
+			equal WM_MDISETMENU: return L"WM_MDISETMENU";
+
+			equal WM_ENTERSIZEMOVE: return L"WM_ENTERSIZEMOVE";
+
+			equal WM_EXITSIZEMOVE: return L"WM_EXITSIZEMOVE";
+
+			equal WM_DROPFILES: return L"WM_DROPFILES";
+
+			equal WM_MDIREFRESHMENU: return L"WM_MDIREFRESHMENU";
+
+
+
+
+			equal WM_IME_SETCONTEXT: return L"WM_IME_SETCONTEXT";
+
+
+
+
+			equal WM_IME_NOTIFY: return L"WM_IME_NOTIFY";
+
+
+
+
+			equal WM_IME_CONTROL: return L"WM_IME_CONTROL";
+
+			equal WM_IME_COMPOSITIONFULL: return L"WM_IME_COMPOSITIONFULL";
+
+
+
+
+			equal WM_IME_SELECT: return L"WM_IME_SELECT";
+
+
+
+
+			equal WM_IME_CHAR: return L"WM_IME_CHAR";
+
+
+
+
+			equal WM_IME_REQUEST: return L"WM_IME_REQUEST";
+
+
+
+
+			equal WM_IME_KEYDOWN: return L"WM_IME_KEYDOWN";
+
+			equal WM_IME_KEYUP: return L"WM_IME_KEYUP";
+
+
+
+
+			equal WM_MOUSEHOVER: return L"WM_MOUSEHOVER";
+
+			equal WM_MOUSELEAVE: return L"WM_MOUSELEAVE";
+
+			equal WM_NCMOUSEHOVER: return L"WM_NCMOUSEHOVER";
+
+			equal WM_NCMOUSELEAVE: return L"WM_NCMOUSELEAVE";
+
+			equal WM_WTSSESSION_CHANGE: return L"WM_WTSSESSION_CHANGE";
+
+
+
+
+			equal WM_TABLET_FIRST: return L"WM_TABLET_FIRST";
+
+			equal WM_TABLET_LAST: return L"WM_TABLET_LAST";
+
+
+
+
+			equal WM_CUT: return L"WM_CUT";
+
+			equal WM_COPY: return L"WM_COPY";
+
+			equal WM_PASTE: return L"WM_PASTE";
+
+			equal WM_CLEAR: return L"WM_CLEAR";
+
+			equal WM_UNDO: return L"WM_UNDO";
+
+			equal WM_RENDERFORMAT: return L"WM_RENDERFORMAT";
+
+			equal WM_RENDERALLFORMATS: return L"WM_RENDERALLFORMATS";
+
+			equal WM_DESTROYCLIPBOARD: return L"WM_DESTROYCLIPBOARD";
+
+			equal WM_DRAWCLIPBOARD: return L"WM_DRAWCLIPBOARD";
+
+			equal WM_PAINTCLIPBOARD: return L"WM_PAINTCLIPBOARD";
+
+			equal WM_VSCROLLCLIPBOARD: return L"WM_VSCROLLCLIPBOARD";
+
+			equal WM_SIZECLIPBOARD: return L"WM_SIZECLIPBOARD";
+
+			equal WM_ASKCBFORMATNAME: return L"WM_ASKCBFORMATNAME";
+
+			equal WM_CHANGECBCHAIN: return L"WM_CHANGECBCHAIN";
+
+			equal WM_HSCROLLCLIPBOARD: return L"WM_HSCROLLCLIPBOARD";
+
+			equal WM_QUERYNEWPALETTE: return L"WM_QUERYNEWPALETTE";
+
+			equal WM_PALETTEISCHANGING: return L"WM_PALETTEISCHANGING";
+
+			equal WM_PALETTECHANGED: return L"WM_PALETTECHANGED";
+
+			equal WM_HOTKEY: return L"WM_HOTKEY";
+
+
+
+
+			equal WM_PRINT: return L"WM_PRINT";
+
+			equal WM_PRINTCLIENT: return L"WM_PRINTCLIENT";
+
+
+
+
+			equal WM_APPCOMMAND: return L"WM_APPCOMMAND";
+
+
+
+
+			equal WM_THEMECHANGED: return L"WM_THEMECHANGED";
+
+
+
+
+			equal WM_CLIPBOARDUPDATE: return L"WM_CLIPBOARDUPDATE";
+
+
+
+
+			equal EM_GETSEL: return L"EM_GETSEL";
+
+			equal EM_SETSEL: return L"EM_SETSEL";
+
+			equal EM_GETRECT: return L"EM_GETFramework::RECT";
+
+			equal EM_SETRECT: return L"EM_SETFramework::RECT";
+
+			equal EM_SETRECTNP: return L"EM_SETFramework::RECTNP";
+
+			equal EM_SCROLL: return L"EM_SCROLL";
+
+			equal EM_LINESCROLL: return L"EM_LINESCROLL";
+
+			equal EM_SCROLLCARET: return L"EM_SCROLLCARET";
+
+			equal EM_GETMODIFY: return L"EM_GETMODIFY";
+
+			equal EM_SETMODIFY: return L"EM_SETMODIFY";
+
+			equal EM_GETLINECOUNT: return L"EM_GETLINECOUNT";
+
+			equal EM_LINEINDEX: return L"EM_LINEINDEX";
+
+			equal EM_SETHANDLE: return L"EM_SETHANDLE";
+
+			equal EM_GETHANDLE: return L"EM_GETHANDLE";
+
+			equal EM_GETTHUMB: return L"EM_GETTHUMB";
+
+			equal EM_LINELENGTH: return L"EM_LINELENGTH";
+
+			equal EM_REPLACESEL: return L"EM_REPLACESEL";
+
+			equal EM_GETLINE: return L"EM_GETLINE";
+
+			equal EM_CANUNDO: return L"EM_CANUNDO";
+
+			equal EM_UNDO: return L"EM_UNDO";
+
+			equal EM_FMTLINES: return L"EM_FMTLINES";
+
+			equal EM_LINEFROMCHAR: return L"EM_LINEFROMCHAR";
+
+			equal EM_SETTABSTOPS: return L"EM_SETTABSTOPS";
+
+			equal EM_SETPASSWORDCHAR: return L"EM_SETPASSWORDCHAR";
+
+			equal EM_EMPTYUNDOBUFFER: return L"EM_EMPTYUNDOBUFFER";
+
+			equal EM_GETFIRSTVISIBLELINE: return L"EM_GETFIRSTVISIBLELINE";
+
+			equal EM_SETREADONLY: return L"EM_SETREADONLY";
+
+			equal EM_SETWORDBREAKPROC: return L"EM_SETWORDBREAKPROC";
+
+			equal EM_GETWORDBREAKPROC: return L"EM_GETWORDBREAKPROC";
+
+			equal EM_GETPASSWORDCHAR: return L"EM_GETPASSWORDCHAR";
+
+			equal EM_SETMARGINS: return L"EM_SETMARGINS";
+
+			equal EM_GETMARGINS: return L"EM_GETMARGINS";
+
+			equal EM_SETLIMITTEXT: return L"EM_SETLIMITTEXT";
+
+			equal EM_GETLIMITTEXT: return L"EM_GETLIMITTEXT";
+
+			equal EM_POSFROMCHAR: return L"EM_POSFROMCHAR";
+
+			equal EM_CHARFROMPOS: return L"EM_CHARFROMPOS";
+
+			equal EM_SETIMESTATUS: return L"EM_SETIMESTATUS";
+
+			equal EM_GETIMESTATUS: return L"EM_GETIMESTATUS";
+
+			other: return null;
+		}
+	}
+
+
+
+
+	proc
+	Сформировать_Описание_wParam
+	(
+		readonly Framework::UINT Сообщение,
+		readonly Framework::WPARAM wParam,
+		uni_16_le * readonly Буфер,
+		readonly uint Длина_Буфера_В_Символах
+	)
+	{
+		if (Буфер == null)
+		{
+			Исключение_Журнала Исключение_Журнала;
+
+			Исключение_Журнала.Сообщение = L"Буфер == null";
+
+			Исключение_Журнала.Файл = __FILEW__;
+
+			Исключение_Журнала.Номер_Строки = __LINE__;
+
+			throw Исключение_Журнала;
 		}
 
-		readonly ascii8 * MessageText = null;
-
-		readonly uint32 wParam_Buffer_Length = 400;
-		ascii8 wParam_Buffer[wParam_Buffer_Length];
-		wParam_Buffer[0] = 0;
-
-		readonly uint32 lParamBufferLength = 400;
-		ascii8 lParamBuffer[lParamBufferLength];
-		lParamBuffer[0] = 0;
-
-		branch (Message)
+		if (Длина_Буфера_В_Символах == 0)
 		{
-			equal WM_NULL: { MessageText = (readonly ascii8 *)"WM_NULL"; break; }
-			equal WM_CREATE: { MessageText = (readonly ascii8 *)"WM_CREATE"; break; }
-			equal WM_DESTROY: { MessageText = (readonly ascii8 *)"WM_DESTROY"; break; }
-			equal WM_MOVE: { MessageText = (readonly ascii8 *)"WM_MOVE"; break; }
-			equal WM_SIZE: { MessageText = (readonly ascii8 *)"WM_SIZE"; break; }
-			equal WM_ACTIVATE: { MessageText = (readonly ascii8 *)"WM_ACTIVATE"; break; }
+			Исключение_Журнала Исключение_Журнала;
 
-			equal WM_SETFOCUS: { MessageText = (readonly ascii8 *)"WM_SETFOCUS"; break; }
-			equal WM_KILLFOCUS: { MessageText = (readonly ascii8 *)"WM_KILLFOCUS"; break; }
-			equal WM_ENABLE: { MessageText = (readonly ascii8 *)"WM_ENABLE"; break; }
-			equal WM_SETREDRAW: { MessageText = (readonly ascii8 *)"WM_SETREDRAW"; break; }
-			equal WM_SETTEXT: { MessageText = (readonly ascii8 *)"WM_SETTEXT"; break; }
-			equal WM_GETTEXT: { MessageText = (readonly ascii8 *)"WM_GETTEXT"; break; }
-			equal WM_GETTEXTLENGTH: { MessageText = (readonly ascii8 *)"WM_GETTEXTLENGTH"; break; }
-			equal WM_PAINT: { MessageText = (readonly ascii8 *)"WM_PAINT"; break; }
-			equal WM_CLOSE: { MessageText = (readonly ascii8 *)"WM_CLOSE"; break; }
+			Исключение_Журнала.Сообщение = L"Длина_Буфера_В_Символах == 0";
 
-			equal WM_QUERYENDSESSION: { MessageText = (readonly ascii8 *)"WM_QUERYENDSESSION"; break; }
-			equal WM_QUERYOPEN: { MessageText = (readonly ascii8 *)"WM_QUERYOPEN"; break; }
-			equal WM_ENDSESSION: { MessageText = (readonly ascii8 *)"WM_ENDSESSION"; break; }
+			Исключение_Журнала.Файл = __FILEW__;
 
-			equal WM_QUIT: { MessageText = (readonly ascii8 *)"WM_QUIT"; break; }
-			equal WM_ERASEBKGND: { MessageText = (readonly ascii8 *)"WM_ERASEBKGND"; break; }
-			equal WM_SYSCOLORCHANGE: { MessageText = (readonly ascii8 *)"WM_SYSCOLORCHANGE"; break; }
-			equal WM_SHOWWINDOW: { MessageText = (readonly ascii8 *)"WM_SHOWWINDOW"; break; }
-			equal WM_WININICHANGE: { MessageText = (readonly ascii8 *)"WM_WININICHANGE"; break; }
+			Исключение_Журнала.Номер_Строки = __LINE__;
 
-			equal WM_DEVMODECHANGE: { MessageText = (readonly ascii8 *)"WM_DEVMODECHANGE"; break; }
+			throw Исключение_Журнала;
+		}
 
+
+
+
+		Буфер[0] = 0;
+
+
+
+
+		branch (Сообщение)
+		{
 			equal WM_ACTIVATEAPP:
 			{
-				MessageText = (readonly ascii8 *)"WM_ACTIVATEAPP";
-
 				if (wParam)
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						(ascii8 *)wParam_Buffer,			// ascii8 * readonly Назначение
-						wParam_Buffer_Length,				// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Window is being activated"			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,												// ascii8 * readonly Назначение
-						lParamBufferLength,													// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Id of the thread that owns the window being DEactivated = "		// readonly ascii8 * readonly Добавить_В_Конец
-					);
-
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						lParam_0x_Buffer				// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Окно активируется"				// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 				else
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						(ascii8 *)wParam_Buffer,				// ascii8 * readonly Назначение
-						wParam_Buffer_Length,					// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Window is being DEactivated"			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,											// ascii8 * readonly Назначение
-						lParamBufferLength,												// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Id of the thread that owns the window being activated = "		// readonly ascii8 * readonly Добавить_В_Конец
-					);
-
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						lParam_0x_Buffer				// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Окно деактивируется"				// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 
 				break;
 			}
 
-			equal WM_FONTCHANGE: { MessageText = (readonly ascii8 *)"WM_FONTCHANGE"; break; }
-			equal WM_TIMECHANGE: { MessageText = (readonly ascii8 *)"WM_TIMECHANGE"; break; }
-			equal WM_CANCELMODE: { MessageText = (readonly ascii8 *)"WM_CANCELMODE"; break; }
-			equal WM_SETCURSOR: { MessageText = (readonly ascii8 *)"WM_SETCURSOR"; break; }
-			equal WM_MOUSEACTIVATE: { MessageText = (readonly ascii8 *)"WM_MOUSEACTIVATE"; break; }
-			equal WM_CHILDACTIVATE: { MessageText = (readonly ascii8 *)"WM_CHILDACTIVATE"; break; }
-			equal WM_QUEUESYNC: { MessageText = (readonly ascii8 *)"WM_QUEUESYNC"; break; }
-			equal WM_GETMINMAXINFO: { MessageText = (readonly ascii8 *)"WM_GETMINMAXINFO"; break; }
 
-			equal WM_PAINTICON: { MessageText = (readonly ascii8 *)"WM_PAINTICON"; break; }
-			equal WM_ICONERASEBKGND: { MessageText = (readonly ascii8 *)"WM_ICONERASEBKGND"; break; }
-			equal WM_NEXTDLGCTL: { MessageText = (readonly ascii8 *)"WM_NEXTDLGCTL"; break; }
-			equal WM_SPOOLERSTATUS: { MessageText = (readonly ascii8 *)"WM_SPOOLERSTATUS"; break; }
-			equal WM_DRAWITEM: { MessageText = (readonly ascii8 *)"WM_DRAWITEM"; break; }
-			equal WM_MEASUREITEM: { MessageText = (readonly ascii8 *)"WM_MEASUREITEM"; break; }
-			equal WM_DELETEITEM: { MessageText = (readonly ascii8 *)"WM_DELETEITEM"; break; }
-			equal WM_VKEYTOITEM: { MessageText = (readonly ascii8 *)"WM_VKEYTOITEM"; break; }
-			equal WM_CHARTOITEM: { MessageText = (readonly ascii8 *)"WM_CHARTOITEM"; break; }
-			equal WM_SETFONT: { MessageText = (readonly ascii8 *)"WM_SETFONT"; break; }
-			equal WM_GETFONT: { MessageText = (readonly ascii8 *)"WM_GETFONT"; break; }
-			equal WM_SETHOTKEY: { MessageText = (readonly ascii8 *)"WM_SETHOTKEY"; break; }
-			equal WM_GETHOTKEY: { MessageText = (readonly ascii8 *)"WM_GETHOTKEY"; break; }
-			equal WM_QUERYDRAGICON: { MessageText = (readonly ascii8 *)"WM_QUERYDRAGICON"; break; }
-			equal WM_COMPAREITEM: { MessageText = (readonly ascii8 *)"WM_COMPAREITEM"; break; }
 
-			equal WM_GETOBJECT: { MessageText = (readonly ascii8 *)"WM_GETOBJECT"; break; }
-
-			equal WM_COMPACTING: { MessageText = (readonly ascii8 *)"WM_COMPACTING"; break; }
-			equal WM_COMMNOTIFY: { MessageText = (readonly ascii8 *)"WM_COMMNOTIFY"; break; }
-			equal WM_WINDOWPOSCHANGING: { MessageText = (readonly ascii8 *)"WM_WINDOWPOSCHANGING"; break; }
-			equal WM_WINDOWPOSCHANGED: { MessageText = (readonly ascii8 *)"WM_WINDOWPOSCHANGED"; break; }
-
-			equal WM_POWER: { MessageText = (readonly ascii8 *)"WM_POWER"; break; }
-
-			equal WM_COPYDATA: { MessageText = (readonly ascii8 *)"WM_COPYDATA"; break; }
-			equal WM_CANCELJOURNAL: { MessageText = (readonly ascii8 *)"WM_CANCELJOURNAL"; break; }
-
-			equal WM_NOTIFY: { MessageText = (readonly ascii8 *)"WM_NOTIFY"; break; }
-			equal WM_INPUTLANGCHANGEREQUEST: { MessageText = (readonly ascii8 *)"WM_INPUTLANGCHANGEREQUEST"; break; }
-			equal WM_INPUTLANGCHANGE: { MessageText = (readonly ascii8 *)"WM_INPUTLANGCHANGE"; break; }
-			equal WM_TCARD: { MessageText = (readonly ascii8 *)"WM_TCARD"; break; }
-			equal WM_HELP: { MessageText = (readonly ascii8 *)"WM_HELP"; break; }
-			equal WM_USERCHANGED: { MessageText = (readonly ascii8 *)"WM_USERCHANGED"; break; }
-			equal WM_NOTIFYFORMAT: { MessageText = (readonly ascii8 *)"WM_NOTIFYFORMAT"; break; }
-
-			equal WM_CONTEXTMENU: { MessageText = (readonly ascii8 *)"WM_CONTEXTMENU"; break; }
-			equal WM_STYLECHANGING: { MessageText = (readonly ascii8 *)"WM_STYLECHANGING"; break; }
-			equal WM_STYLECHANGED: { MessageText = (readonly ascii8 *)"WM_STYLECHANGED"; break; }
-			equal WM_DISPLAYCHANGE: { MessageText = (readonly ascii8 *)"WM_DISPLAYCHANGE"; break; }
-			equal WM_GETICON: { MessageText = (readonly ascii8 *)"WM_GETICON"; break; }
-			equal WM_SETICON: { MessageText = (readonly ascii8 *)"WM_SETICON"; break; }
-
-			equal WM_NCCREATE: { MessageText = (readonly ascii8 *)"WM_NCCREATE"; break; }
-			equal WM_NCDESTROY: { MessageText = (readonly ascii8 *)"WM_NCDESTROY"; break; }
-			equal WM_NCCALCSIZE: { MessageText = (readonly ascii8 *)"WM_NCCALCSIZE"; break; }
-			equal WM_NCHITTEST: { MessageText = (readonly ascii8 *)"WM_NCHITTEST"; break; }
-			equal WM_NCPAINT: { MessageText = (readonly ascii8 *)"WM_NCPAINT"; break; }
-			equal WM_NCACTIVATE: { MessageText = (readonly ascii8 *)"WM_NCACTIVATE"; break; }
-			equal WM_GETDLGCODE: { MessageText = (readonly ascii8 *)"WM_GETDLGCODE"; break; }
-
-			equal WM_SYNCPAINT: { MessageText = (readonly ascii8 *)"WM_SYNCPAINT"; break; }
-
-			equal WM_NCMOUSEMOVE: { MessageText = (readonly ascii8 *)"WM_NCMOUSEMOVE"; break; }
-			equal WM_NCLBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_NCLBUTTONDOWN"; break; }
-			equal WM_NCLBUTTONUP: { MessageText = (readonly ascii8 *)"WM_NCLBUTTONUP"; break; }
-			equal WM_NCLBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_NCLBUTTONDBLCLK"; break; }
-			equal WM_NCRBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_NCRBUTTONDOWN"; break; }
-			equal WM_NCRBUTTONUP: { MessageText = (readonly ascii8 *)"WM_NCRBUTTONUP"; break; }
-			equal WM_NCRBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_NCRBUTTONDBLCLK"; break; }
-			equal WM_NCMBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_NCMBUTTONDOWN"; break; }
-			equal WM_NCMBUTTONUP: { MessageText = (readonly ascii8 *)"WM_NCMBUTTONUP"; break; }
-			equal WM_NCMBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_NCMBUTTONDBLCLK"; break; }
-
-			equal WM_NCXBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_NCXBUTTONDOWN"; break; }
-			equal WM_NCXBUTTONUP: { MessageText = (readonly ascii8 *)"WM_NCXBUTTONUP"; break; }
-			equal WM_NCXBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_NCXBUTTONDBLCLK"; break; }
-
-			equal WM_INPUT_DEVICE_CHANGE: { MessageText = (readonly ascii8 *)"WM_INPUT_DEVICE_CHANGE"; break; }
-
-			equal WM_INPUT: { MessageText = (readonly ascii8 *)"WM_INPUT"; break; }
-
-			equal WM_KEYDOWN: { MessageText = (readonly ascii8 *)"WM_KEYDOWN"; break; }
-			equal WM_KEYUP: { MessageText = (readonly ascii8 *)"WM_KEYUP"; break; }
-			equal WM_CHAR: { MessageText = (readonly ascii8 *)"WM_CHAR"; break; }
-			equal WM_DEADCHAR: { MessageText = (readonly ascii8 *)"WM_DEADCHAR"; break; }
-			equal WM_SYSKEYDOWN: { MessageText = (readonly ascii8 *)"WM_SYSKEYDOWN"; break; }
-			equal WM_SYSKEYUP: { MessageText = (readonly ascii8 *)"WM_SYSKEYUP"; break; }
-			equal WM_SYSCHAR: { MessageText = (readonly ascii8 *)"WM_SYSCHAR"; break; }
-			equal WM_SYSDEADCHAR: { MessageText = (readonly ascii8 *)"WM_SYSDEADCHAR"; break; }
-			equal WM_UNICHAR: { MessageText = (readonly ascii8 *)"WM_UNICHAR"; break; }
-			equal UNICODE_NOCHAR: { MessageText = (readonly ascii8 *)"UNICODE_NOCHAR"; break; }
-
-			equal WM_IME_STARTCOMPOSITION: { MessageText = (readonly ascii8 *)"WM_IME_STARTCOMPOSITION"; break; }
-			equal WM_IME_ENDCOMPOSITION: { MessageText = (readonly ascii8 *)"WM_IME_ENDCOMPOSITION"; break; }
-
-			equal WM_IME_COMPOSITION:
-			{
-				MessageText = (readonly ascii8 *)"WM_IME_COMPOSITION";
-
-				if (lParam & GCS_COMPATTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPATTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_COMPCLAUSE)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPCLAUSE, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_COMPREADSTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPREADSTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_COMPREADATTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPREADATTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_COMPREADCLAUSE)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPREADCLAUSE, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_COMPSTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_COMPSTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_CURSORPOS)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_CURSORPOS, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_DELTASTART)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_DELTASTART, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_RESULTCLAUSE)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_RESULTCLAUSE, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_RESULTREADCLAUSE)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_RESULTREADCLAUSE, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_RESULTREADSTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_RESULTREADSTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & GCS_RESULTSTR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"GCS_RESULTSTR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & CS_INSERTCHAR)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"CS_INSERTCHAR, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				if (lParam & CS_NOMOVECARET)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						(ascii8 *)lParamBuffer,		// ascii8 * readonly Назначение
-						lParamBufferLength,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"CS_NOMOVECARET, "			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-				break;
-			}
-
-			equal WM_INITDIALOG: { MessageText = (readonly ascii8 *)"WM_INITDIALOG"; break; }
-			equal WM_COMMAND: { MessageText = (readonly ascii8 *)"WM_COMMAND"; break; }
-			equal WM_SYSCOMMAND: { MessageText = (readonly ascii8 *)"WM_SYSCOMMAND"; break; }
-			equal WM_TIMER: { MessageText = (readonly ascii8 *)"WM_TIMER"; break; }
-			equal WM_HSCROLL: { MessageText = (readonly ascii8 *)"WM_HSCROLL"; break; }
-			equal WM_VSCROLL: { MessageText = (readonly ascii8 *)"WM_VSCROLL"; break; }
-			equal WM_INITMENU: { MessageText = (readonly ascii8 *)"WM_INITMENU"; break; }
-			equal WM_INITMENUPOPUP: { MessageText = (readonly ascii8 *)"WM_INITMENUPOPUP"; break; }
-
-			equal WM_MENUSELECT: { MessageText = (readonly ascii8 *)"WM_MENUSELECT"; break; }
-			equal WM_MENUCHAR: { MessageText = (readonly ascii8 *)"WM_MENUCHAR"; break; }
-			equal WM_ENTERIDLE: { MessageText = (readonly ascii8 *)"WM_ENTERIDLE"; break; }
-
-			equal WM_MENURBUTTONUP: { MessageText = (readonly ascii8 *)"WM_MENURBUTTONUP"; break; }
-			equal WM_MENUDRAG: { MessageText = (readonly ascii8 *)"WM_MENUDRAG"; break; }
-			equal WM_MENUGETOBJECT: { MessageText = (readonly ascii8 *)"WM_MENUGETOBJECT"; break; }
-			equal WM_UNINITMENUPOPUP: { MessageText = (readonly ascii8 *)"WM_UNINITMENUPOPUP"; break; }
-			equal WM_MENUCOMMAND: { MessageText = (readonly ascii8 *)"WM_MENUCOMMAND"; break; }
-
-			equal WM_CHANGEUISTATE: { MessageText = (readonly ascii8 *)"WM_CHANGEUISTATE"; break; }
-			equal WM_UPDATEUISTATE: { MessageText = (readonly ascii8 *)"WM_UPDATEUISTATE"; break; }
-			equal WM_QUERYUISTATE: { MessageText = (readonly ascii8 *)"WM_QUERYUISTATE"; break; }
-
-			equal WM_CTLCOLORMSGBOX: { MessageText = (readonly ascii8 *)"WM_CTLCOLORMSGBOX"; break; }
-			equal WM_CTLCOLOREDIT: { MessageText = (readonly ascii8 *)"WM_CTLCOLOREDIT"; break; }
-			equal WM_CTLCOLORLISTBOX: { MessageText = (readonly ascii8 *)"WM_CTLCOLORLISTBOX"; break; }
-			equal WM_CTLCOLORBTN: { MessageText = (readonly ascii8 *)"WM_CTLCOLORBTN"; break; }
-			equal WM_CTLCOLORDLG: { MessageText = (readonly ascii8 *)"WM_CTLCOLORDLG"; break; }
-			equal WM_CTLCOLORSCROLLBAR: { MessageText = (readonly ascii8 *)"WM_CTLCOLORSCROLLBAR"; break; }
-			equal WM_CTLCOLORSTATIC: { MessageText = (readonly ascii8 *)"WM_CTLCOLORSTATIC"; break; }
-
-			equal WM_MOUSEMOVE: { MessageText = (readonly ascii8 *)"WM_MOUSEMOVE"; break; }
-			equal WM_LBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_LBUTTONDOWN"; break; }
-			equal WM_LBUTTONUP: { MessageText = (readonly ascii8 *)"WM_LBUTTONUP"; break; }
-			equal WM_LBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_LBUTTONDBLCLK"; break; }
-			equal WM_RBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_RBUTTONDOWN"; break; }
-			equal WM_RBUTTONUP: { MessageText = (readonly ascii8 *)"WM_RBUTTONUP"; break; }
-			equal WM_RBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_RBUTTONDBLCLK"; break; }
-			equal WM_MBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_MBUTTONDOWN"; break; }
-			equal WM_MBUTTONUP: { MessageText = (readonly ascii8 *)"WM_MBUTTONUP"; break; }
-			equal WM_MBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_MBUTTONDBLCLK"; break; }
-			equal WM_MOUSEWHEEL: { MessageText = (readonly ascii8 *)"WM_MOUSEWHEEL"; break; }
-			equal WM_XBUTTONDOWN: { MessageText = (readonly ascii8 *)"WM_XBUTTONDOWN"; break; }
-			equal WM_XBUTTONUP: { MessageText = (readonly ascii8 *)"WM_XBUTTONUP"; break; }
-			equal WM_XBUTTONDBLCLK: { MessageText = (readonly ascii8 *)"WM_XBUTTONDBLCLK"; break; }
-
-			equal WM_PARENTNOTIFY: { MessageText = (readonly ascii8 *)"WM_PARENTNOTIFY"; break; }
-			equal WM_ENTERMENULOOP: { MessageText = (readonly ascii8 *)"WM_ENTERMENULOOP"; break; }
-			equal WM_EXITMENULOOP: { MessageText = (readonly ascii8 *)"WM_EXITMENULOOP"; break; }
-			equal WM_NEXTMENU: { MessageText = (readonly ascii8 *)"WM_NEXTMENU"; break; }
-			equal WM_SIZING: { MessageText = (readonly ascii8 *)"WM_SIZING"; break; }
-			equal WM_CAPTURECHANGED: { MessageText = (readonly ascii8 *)"WM_CAPTURECHANGED"; break; }
-			equal WM_MOVING: { MessageText = (readonly ascii8 *)"WM_MOVING"; break; }
-
-			equal WM_POWERBROADCAST: { MessageText = (readonly ascii8 *)"WM_POWERBROADCAST"; break; }
-
-			equal WM_DEVICECHANGE: { MessageText = (readonly ascii8 *)"WM_DEVICECHANGE"; break; }
-
-			equal WM_MDICREATE: { MessageText = (readonly ascii8 *)"WM_MDICREATE"; break; }
-			equal WM_MDIDESTROY: { MessageText = (readonly ascii8 *)"WM_MDIDESTROY"; break; }
-			equal WM_MDIACTIVATE: { MessageText = (readonly ascii8 *)"WM_MDIACTIVATE"; break; }
-			equal WM_MDIRESTORE: { MessageText = (readonly ascii8 *)"WM_MDIRESTORE"; break; }
-			equal WM_MDINEXT: { MessageText = (readonly ascii8 *)"WM_MDINEXT"; break; }
-			equal WM_MDIMAXIMIZE: { MessageText = (readonly ascii8 *)"WM_MDIMAXIMIZE"; break; }
-			equal WM_MDITILE: { MessageText = (readonly ascii8 *)"WM_MDITILE"; break; }
-			equal WM_MDICASCADE: { MessageText = (readonly ascii8 *)"WM_MDICASCADE"; break; }
-			equal WM_MDIICONARRANGE: { MessageText = (readonly ascii8 *)"WM_MDIICONARRANGE"; break; }
-			equal WM_MDIGETACTIVE: { MessageText = (readonly ascii8 *)"WM_MDIGETACTIVE"; break; }
-
-			equal WM_MDISETMENU: { MessageText = (readonly ascii8 *)"WM_MDISETMENU"; break; }
-			equal WM_ENTERSIZEMOVE: { MessageText = (readonly ascii8 *)"WM_ENTERSIZEMOVE"; break; }
-			equal WM_EXITSIZEMOVE: { MessageText = (readonly ascii8 *)"WM_EXITSIZEMOVE"; break; }
-			equal WM_DROPFILES: { MessageText = (readonly ascii8 *)"WM_DROPFILES"; break; }
-			equal WM_MDIREFRESHMENU: { MessageText = (readonly ascii8 *)"WM_MDIREFRESHMENU"; break; }
 
 			equal WM_IME_SETCONTEXT:
 			{
-				MessageText = (readonly ascii8 *)"WM_IME_SETCONTEXT";
-
 				if (wParam)
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						(ascii8 *)wParam_Buffer,		// ascii8 * readonly Назначение
-						wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Window is active"				// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,							// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Window is active"				// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 				else
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						(ascii8 *)wParam_Buffer,		// ascii8 * readonly Назначение
-						wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Window is INactive"			// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,							// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Window is inactive"			// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 
 				break;
 			}
 
+
+
+
 			equal WM_IME_NOTIFY:
 			{
-				MessageText = (readonly ascii8 *)"WM_IME_NOTIFY";
-
 				branch (wParam)
 				{
 					equal IMN_CHANGECANDIDATE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_CHANGECANDIDATE"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_CHANGECANDIDATE"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1815,11 +1998,11 @@ namespace Журнал
 
 					equal IMN_CLOSECANDIDATE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_CLOSECANDIDATE"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_CLOSECANDIDATE"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1827,11 +2010,11 @@ namespace Журнал
 
 					equal IMN_CLOSESTATUSWINDOW:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_CLOSESTATUSWINDOW"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_CLOSESTATUSWINDOW"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1839,11 +2022,11 @@ namespace Журнал
 
 					equal IMN_GUIDELINE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_GUIDELINE"				// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_GUIDELINE"				// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1851,11 +2034,11 @@ namespace Журнал
 
 					equal IMN_OPENCANDIDATE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_OPENCANDIDATE"			// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_OPENCANDIDATE"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1863,11 +2046,11 @@ namespace Журнал
 
 					equal IMN_OPENSTATUSWINDOW:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_OPENSTATUSWINDOW"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_OPENSTATUSWINDOW"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1875,11 +2058,11 @@ namespace Журнал
 
 					equal IMN_SETCANDIDATEPOS:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETCANDIDATEPOS"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETCANDIDATEPOS"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1887,11 +2070,11 @@ namespace Журнал
 
 					equal IMN_SETCOMPOSITIONFONT:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,					// ascii8 * readonly Назначение
-							wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETCOMPOSITIONFONT"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETCOMPOSITIONFONT"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1899,11 +2082,11 @@ namespace Журнал
 
 					equal IMN_SETCOMPOSITIONWINDOW:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,					// ascii8 * readonly Назначение
-							wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETCOMPOSITIONWINDOW"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETCOMPOSITIONWINDOW"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1911,11 +2094,11 @@ namespace Журнал
 
 					equal IMN_SETCONVERSIONMODE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETCONVERSIONMODE"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETCONVERSIONMODE"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1923,11 +2106,11 @@ namespace Журнал
 
 					equal IMN_SETOPENSTATUS:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETOPENSTATUS"			// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETOPENSTATUS"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1935,11 +2118,11 @@ namespace Журнал
 
 					equal IMN_SETSENTENCEMODE:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETSENTENCEMODE"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETSENTENCEMODE"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1947,11 +2130,11 @@ namespace Журнал
 
 					equal IMN_SETSTATUSWINDOWPOS:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,					// ascii8 * readonly Назначение
-							wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMN_SETSTATUSWINDOWPOS"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMN_SETSTATUSWINDOWPOS"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -1961,98 +2144,47 @@ namespace Журнал
 				break;
 			}
 
-			equal WM_IME_CONTROL: { MessageText = (readonly ascii8 *)"WM_IME_CONTROL"; break; }
-			equal WM_IME_COMPOSITIONFULL: { MessageText = (readonly ascii8 *)"WM_IME_COMPOSITIONFULL"; break; }
+
+
 
 			equal WM_IME_SELECT:
 			{
-				MessageText = (readonly ascii8 *)"WM_IME_SELECT";
-
 				if (wParam)
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						wParam_Buffer,					// ascii8 * readonly Назначение
-						wParam_Buffer_Length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Specified IME is selected"		// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Specified IME is selected"		// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 				else
 				{
-					Строка::Ascii_8::Добавить_В_Конец
+					Строка::Uni_16_Le::Добавить_В_Конец
 					(
-						wParam_Buffer,								// ascii8 * readonly Назначение
-						wParam_Buffer_Length,						// readonly uint Длина_Буфера_Назначения_В_Байтах
-						"Specified IME is no longer selected"		// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-
-
-
-
-				Строка::Ascii_8::Добавить_В_Конец
-				(
-					lParamBuffer,						// ascii8 * readonly Назначение
-					lParamBufferLength,					// readonly uint Длина_Буфера_Назначения_В_Байтах
-					"Input locale identifier = "		// readonly ascii8 * readonly Добавить_В_Конец
-				);
-
-				Строка::Ascii_8::Добавить_В_Конец
-				(
-					lParamBuffer,			// ascii8 * readonly Назначение
-					lParamBufferLength,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-					lParam_0x_Buffer			// readonly ascii8 * readonly Добавить_В_Конец
-				);
-
-
-
-
-				if ((lParam & 0xFFFF) == 0x0409)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						lParamBuffer,			// ascii8 * readonly Назначение
-						lParamBufferLength,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-						" (English US)"			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-				else if ((lParam & 0xFFFF) == 0x0419)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						lParamBuffer,			// ascii8 * readonly Назначение
-						lParamBufferLength,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-						" (Russian RU)"			// readonly ascii8 * readonly Добавить_В_Конец
-					);
-				}
-				else if ((lParam & 0xFFFF) == 0x0422)
-				{
-					Строка::Ascii_8::Добавить_В_Конец
-					(
-						lParamBuffer,			// ascii8 * readonly Назначение
-						lParamBufferLength,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-						" (Ukrainian UA)"		// readonly ascii8 * readonly Добавить_В_Конец
+						Буфер,											// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"Specified IME is no longer selected"			// readonly uni_16_le * readonly Добавить_В_Конец
 					);
 				}
 
 				break;
 			}
 
-			equal WM_IME_CHAR: { MessageText = (readonly ascii8 *)"WM_IME_CHAR"; break; }
+
+
 
 			equal WM_IME_REQUEST:
 			{
-				MessageText = (readonly ascii8 *)"WM_IME_REQUEST";
-
 				branch (wParam)
 				{
 					equal IMR_CANDIDATEWINDOW:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_CANDIDATEWINDOW"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_CANDIDATEWINDOW"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2060,11 +2192,11 @@ namespace Журнал
 
 					equal IMR_COMPOSITIONFONT:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_COMPOSITIONFONT"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_COMPOSITIONFONT"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2072,11 +2204,11 @@ namespace Журнал
 
 					equal IMR_COMPOSITIONWINDOW:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_COMPOSITIONWINDOW"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_COMPOSITIONWINDOW"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2084,11 +2216,11 @@ namespace Журнал
 
 					equal IMR_CONFIRMRECONVERTSTRING:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,						// ascii8 * readonly Назначение
-							wParam_Buffer_Length,				// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_CONFIRMRECONVERTSTRING"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,								// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_CONFIRMRECONVERTSTRING"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2096,11 +2228,11 @@ namespace Журнал
 
 					equal IMR_DOCUMENTFEED:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_DOCUMENTFEED"			// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_DOCUMENTFEED"				// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2108,11 +2240,11 @@ namespace Журнал
 
 					equal IMR_QUERYCHARPOSITION:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_QUERYCHARPOSITION"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_QUERYCHARPOSITION"		// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2120,11 +2252,11 @@ namespace Журнал
 
 					equal IMR_RECONVERTSTRING:
 					{
-						Строка::Ascii_8::Добавить_В_Конец
+						Строка::Uni_16_Le::Добавить_В_Конец
 						(
-							wParam_Buffer,				// ascii8 * readonly Назначение
-							wParam_Buffer_Length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-							"IMR_RECONVERTSTRING"		// readonly ascii8 * readonly Добавить_В_Конец
+							Буфер,							// uni_16_le * readonly Назначение
+							Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+							L"IMR_RECONVERTSTRING"			// readonly uni_16_le * readonly Добавить_В_Конец
 						);
 
 						break;
@@ -2133,176 +2265,587 @@ namespace Журнал
 
 				break;
 			}
+		}
+	}
 
-			equal WM_IME_KEYDOWN: { MessageText = (readonly ascii8 *)"WM_IME_KEYDOWN"; break; }
-			equal WM_IME_KEYUP: { MessageText = (readonly ascii8 *)"WM_IME_KEYUP"; break; }
 
-			equal WM_MOUSEHOVER: { MessageText = (readonly ascii8 *)"WM_MOUSEHOVER"; break; }
-			equal WM_MOUSELEAVE: { MessageText = (readonly ascii8 *)"WM_MOUSELEAVE"; break; }
-			equal WM_NCMOUSEHOVER: { MessageText = (readonly ascii8 *)"WM_NCMOUSEHOVER"; break; }
-			equal WM_NCMOUSELEAVE: { MessageText = (readonly ascii8 *)"WM_NCMOUSELEAVE"; break; }
-			equal WM_WTSSESSION_CHANGE: { MessageText = (readonly ascii8 *)"WM_WTSSESSION_CHANGE"; break; }
 
-			equal WM_TABLET_FIRST: { MessageText = (readonly ascii8 *)"WM_TABLET_FIRST"; break; }
-			equal WM_TABLET_LAST: { MessageText = (readonly ascii8 *)"WM_TABLET_LAST"; break; }
 
-			equal WM_CUT: { MessageText = (readonly ascii8 *)"WM_CUT"; break; }
-			equal WM_COPY: { MessageText = (readonly ascii8 *)"WM_COPY"; break; }
-			equal WM_PASTE: { MessageText = (readonly ascii8 *)"WM_PASTE"; break; }
-			equal WM_CLEAR: { MessageText = (readonly ascii8 *)"WM_CLEAR"; break; }
-			equal WM_UNDO: { MessageText = (readonly ascii8 *)"WM_UNDO"; break; }
-			equal WM_RENDERFORMAT: { MessageText = (readonly ascii8 *)"WM_RENDERFORMAT"; break; }
-			equal WM_RENDERALLFORMATS: { MessageText = (readonly ascii8 *)"WM_RENDERALLFORMATS"; break; }
-			equal WM_DESTROYCLIPBOARD: { MessageText = (readonly ascii8 *)"WM_DESTROYCLIPBOARD"; break; }
-			equal WM_DRAWCLIPBOARD: { MessageText = (readonly ascii8 *)"WM_DRAWCLIPBOARD"; break; }
-			equal WM_PAINTCLIPBOARD: { MessageText = (readonly ascii8 *)"WM_PAINTCLIPBOARD"; break; }
-			equal WM_VSCROLLCLIPBOARD: { MessageText = (readonly ascii8 *)"WM_VSCROLLCLIPBOARD"; break; }
-			equal WM_SIZECLIPBOARD: { MessageText = (readonly ascii8 *)"WM_SIZECLIPBOARD"; break; }
-			equal WM_ASKCBFORMATNAME: { MessageText = (readonly ascii8 *)"WM_ASKCBFORMATNAME"; break; }
-			equal WM_CHANGECBCHAIN: { MessageText = (readonly ascii8 *)"WM_CHANGECBCHAIN"; break; }
-			equal WM_HSCROLLCLIPBOARD: { MessageText = (readonly ascii8 *)"WM_HSCROLLCLIPBOARD"; break; }
-			equal WM_QUERYNEWPALETTE: { MessageText = (readonly ascii8 *)"WM_QUERYNEWPALETTE"; break; }
-			equal WM_PALETTEISCHANGING: { MessageText = (readonly ascii8 *)"WM_PALETTEISCHANGING"; break; }
-			equal WM_PALETTECHANGED: { MessageText = (readonly ascii8 *)"WM_PALETTECHANGED"; break; }
-			equal WM_HOTKEY: { MessageText = (readonly ascii8 *)"WM_HOTKEY"; break; }
+	proc
+	Сформировать_Описание_lParam
+	(
+		readonly Framework::UINT Сообщение,
+		readonly Framework::LPARAM lParam,
+		uni_16_le * readonly Буфер,
+		readonly uint Длина_Буфера_В_Символах
+	)
+	{
+		if (Буфер == null)
+		{
+			Исключение_Журнала Исключение_Журнала;
 
-			equal WM_PRINT: { MessageText = (readonly ascii8 *)"WM_PRINT"; break; }
-			equal WM_PRINTCLIENT: { MessageText = (readonly ascii8 *)"WM_PRINTCLIENT"; break; }
+			Исключение_Журнала.Сообщение = L"Буфер == null";
 
-			equal WM_APPCOMMAND: { MessageText = (readonly ascii8 *)"WM_APPCOMMAND"; break; }
+			Исключение_Журнала.Файл = __FILEW__;
 
-			equal WM_THEMECHANGED: { MessageText = (readonly ascii8 *)"WM_THEMECHANGED"; break; }
+			Исключение_Журнала.Номер_Строки = __LINE__;
 
-			equal WM_CLIPBOARDUPDATE: { MessageText = (readonly ascii8 *)"WM_CLIPBOARDUPDATE"; break; }
-
-			equal EM_GETSEL: { MessageText = (readonly ascii8 *)"EM_GETSEL"; break; }
-			equal EM_SETSEL: { MessageText = (readonly ascii8 *)"EM_SETSEL"; break; }
-			equal EM_GETRECT: { MessageText = (readonly ascii8 *)"EM_GETFramework::RECT"; break; }
-			equal EM_SETRECT: { MessageText = (readonly ascii8 *)"EM_SETFramework::RECT"; break; }
-			equal EM_SETRECTNP: { MessageText = (readonly ascii8 *)"EM_SETFramework::RECTNP"; break; }
-			equal EM_SCROLL: { MessageText = (readonly ascii8 *)"EM_SCROLL"; break; }
-			equal EM_LINESCROLL: { MessageText = (readonly ascii8 *)"EM_LINESCROLL"; break; }
-			equal EM_SCROLLCARET: { MessageText = (readonly ascii8 *)"EM_SCROLLCARET"; break; }
-			equal EM_GETMODIFY: { MessageText = (readonly ascii8 *)"EM_GETMODIFY"; break; }
-			equal EM_SETMODIFY: { MessageText = (readonly ascii8 *)"EM_SETMODIFY"; break; }
-			equal EM_GETLINECOUNT: { MessageText = (readonly ascii8 *)"EM_GETLINECOUNT"; break; }
-			equal EM_LINEINDEX: { MessageText = (readonly ascii8 *)"EM_LINEINDEX"; break; }
-			equal EM_SETHANDLE: { MessageText = (readonly ascii8 *)"EM_SETHANDLE"; break; }
-			equal EM_GETHANDLE: { MessageText = (readonly ascii8 *)"EM_GETHANDLE"; break; }
-			equal EM_GETTHUMB: { MessageText = (readonly ascii8 *)"EM_GETTHUMB"; break; }
-			equal EM_LINELENGTH: { MessageText = (readonly ascii8 *)"EM_LINELENGTH"; break; }
-			equal EM_REPLACESEL: { MessageText = (readonly ascii8 *)"EM_REPLACESEL"; break; }
-			equal EM_GETLINE: { MessageText = (readonly ascii8 *)"EM_GETLINE"; break; }
-			equal EM_CANUNDO: { MessageText = (readonly ascii8 *)"EM_CANUNDO"; break; }
-			equal EM_UNDO: { MessageText = (readonly ascii8 *)"EM_UNDO"; break; }
-			equal EM_FMTLINES: { MessageText = (readonly ascii8 *)"EM_FMTLINES"; break; }
-			equal EM_LINEFROMCHAR: { MessageText = (readonly ascii8 *)"EM_LINEFROMCHAR"; break; }
-			equal EM_SETTABSTOPS: { MessageText = (readonly ascii8 *)"EM_SETTABSTOPS"; break; }
-			equal EM_SETPASSWORDCHAR: { MessageText = (readonly ascii8 *)"EM_SETPASSWORDCHAR"; break; }
-			equal EM_EMPTYUNDOBUFFER: { MessageText = (readonly ascii8 *)"EM_EMPTYUNDOBUFFER"; break; }
-			equal EM_GETFIRSTVISIBLELINE: { MessageText = (readonly ascii8 *)"EM_GETFIRSTVISIBLELINE"; break; }
-			equal EM_SETREADONLY: { MessageText = (readonly ascii8 *)"EM_SETREADONLY"; break; }
-			equal EM_SETWORDBREAKPROC: { MessageText = (readonly ascii8 *)"EM_SETWORDBREAKPROC"; break; }
-			equal EM_GETWORDBREAKPROC: { MessageText = (readonly ascii8 *)"EM_GETWORDBREAKPROC"; break; }
-			equal EM_GETPASSWORDCHAR: { MessageText = (readonly ascii8 *)"EM_GETPASSWORDCHAR"; break; }
-			equal EM_SETMARGINS: { MessageText = (readonly ascii8 *)"EM_SETMARGINS"; break; }
-			equal EM_GETMARGINS: { MessageText = (readonly ascii8 *)"EM_GETMARGINS"; break; }
-			equal EM_SETLIMITTEXT: { MessageText = (readonly ascii8 *)"EM_SETLIMITTEXT"; break; }
-			equal EM_GETLIMITTEXT: { MessageText = (readonly ascii8 *)"EM_GETLIMITTEXT"; break; }
-			equal EM_POSFROMCHAR: { MessageText = (readonly ascii8 *)"EM_POSFROMCHAR"; break; }
-			equal EM_CHARFROMPOS: { MessageText = (readonly ascii8 *)"EM_CHARFROMPOS"; break; }
-			equal EM_SETIMESTATUS: { MessageText = (readonly ascii8 *)"EM_SETIMESTATUS"; break; }
-			equal EM_GETIMESTATUS: { MessageText = (readonly ascii8 *)"EM_GETIMESTATUS"; break; }
+			throw Исключение_Журнала;
 		}
 
-		Строка::Ascii_8::Добавить_В_Конец
+		if (Длина_Буфера_В_Символах == 0)
+		{
+			Исключение_Журнала Исключение_Журнала;
+
+			Исключение_Журнала.Сообщение = L"Длина_Буфера_В_Символах == 0";
+
+			Исключение_Журнала.Файл = __FILEW__;
+
+			Исключение_Журнала.Номер_Строки = __LINE__;
+
+			throw Исключение_Журнала;
+		}
+
+
+
+
+		Буфер[0] = 0;
+
+
+
+
+		branch (Сообщение)
+		{
+			equal WM_ACTIVATEAPP:
+			{
+				Строка::Uni_16_Le::Добавить_В_Конец
+				(
+					Буфер,											// uni_16_le * readonly Назначение
+					Длина_Буфера_В_Символах,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+					L"Id потока, который владеет окном"				// readonly uni_16_le * readonly Добавить_В_Конец
+				);
+
+				break;
+			}
+
+
+
+
+			equal WM_IME_COMPOSITION:
+			{
+				if (lParam & GCS_COMPATTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPATTR, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_COMPCLAUSE)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPCLAUSE, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_COMPREADSTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPREADSTR, "				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_COMPREADATTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPREADATTR, "				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_COMPREADCLAUSE)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPREADCLAUSE, "				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_COMPSTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_COMPSTR, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_CURSORPOS)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_CURSORPOS, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_DELTASTART)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_DELTASTART, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_RESULTCLAUSE)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_RESULTCLAUSE, "				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_RESULTREADCLAUSE)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_RESULTREADCLAUSE, "			// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_RESULTREADSTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_RESULTREADSTR, "				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & GCS_RESULTSTR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"GCS_RESULTSTR, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & CS_INSERTCHAR)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"CS_INSERTCHAR, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				if (lParam & CS_NOMOVECARET)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,								// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L"CS_NOMOVECARET, "					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				break;
+			}
+
+
+
+
+			equal WM_IME_SELECT:
+			{
+				Строка::Uni_16_Le::Добавить_В_Конец
+				(
+					Буфер,									// uni_16_le * readonly Назначение
+					Длина_Буфера_В_Символах,				// readonly uint Длина_Буфера_Назначения_В_Байтах
+					L"Input locale identifier"				// readonly uni_16_le * readonly Добавить_В_Конец
+				);
+
+
+
+
+				if ((lParam & 0xFFFF) == 0x0409)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,							// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L" (English US)"				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+				else if ((lParam & 0xFFFF) == 0x0419)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,							// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L" (Русский)"					// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+				else if ((lParam & 0xFFFF) == 0x0422)
+				{
+					Строка::Uni_16_Le::Добавить_В_Конец
+					(
+						Буфер,							// uni_16_le * readonly Назначение
+						Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Байтах
+						L" (Українська)"				// readonly uni_16_le * readonly Добавить_В_Конец
+					);
+				}
+
+				break;
+			}
+		}
+	}
+
+
+
+
+	proc
+	Запись_Оконного_Сообщения
+	(
+		readonly Framework::HWND Описатель_Окна,
+		readonly Framework::UINT Сообщение,
+		readonly Framework::WPARAM wParam,
+		readonly Framework::LPARAM lParam
+	)
+	{
+		readonly uint Длина_Буфера = 1000;
+
+		uni_16_le Буфер[Длина_Буфера];
+
+		Буфер[0] = 0;
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
 		(
-			(ascii8 *)buffer,		// ascii8 * readonly Назначение
-			buffer_length,			// readonly uint Длина_Буфера_Назначения_В_Байтах
-			"; Message = "			// readonly ascii8 * readonly Добавить_В_Конец
+			Буфер,																	// uni_16_le * readonly Назначение
+			Длина_Буфера,															// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"--------------------------------------------------------\r\n"			// readonly uni_16_le * readonly Добавить_В_Конец
 		);
 
-		if (MessageText)
-		{
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				MessageText		// readonly ascii8 * readonly Добавить_В_Конец
-			);
-		}
-		else
-		{
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				Message_0x_Buffer		// readonly ascii8 * readonly Добавить_В_Конец
-			);
-		}
 
-		Строка::Ascii_8::Добавить_В_Конец
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
 		(
-			buffer,			// ascii8 * readonly Назначение
-			buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-			"; wParam = "		// readonly ascii8 * readonly Добавить_В_Конец
+			Буфер,									// uni_16_le * readonly Назначение
+			Длина_Буфера,							// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"Оконное сообщение:\r\n\r\n"			// readonly uni_16_le * readonly Добавить_В_Конец
 		);
 
 
 
 
-		if (Строка::Ascii_8::Длина_В_Байтах(wParam_Buffer))
-		{
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				wParam_Buffer		// readonly ascii8 * readonly Добавить_В_Конец
-			);
-		}
-		else
-		{
-			Строка::Ascii_8::Добавить_В_Конец
-			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				wParam_0x_Buffer		// readonly ascii8 * readonly Добавить_В_Конец
-			);
-		}
+		readonly uint Длина_Шестнадцатеричного_Буфера_В_Символах = 100;
 
-		Строка::Ascii_8::Добавить_В_Конец
+		uni_16_le Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера_В_Символах];
+
+
+
+
+		Framework::_snwprintf
 		(
-			buffer,			// ascii8 * readonly Назначение
-			buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-			"; lParam = "		// readonly ascii8 * readonly Добавить_В_Конец
+			Шестнадцатеричный_Буфер,
+			Длина_Шестнадцатеричного_Буфера_В_Символах,
+			L"0x%llX",
+			Описатель_Окна
+		);
+
+		Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"hWnd = "				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,								// uni_16_le * readonly Назначение
+			Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+			Шестнадцатеричный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"\r\n"					// readonly uni_16_le * readonly Добавить_В_Конец
 		);
 
 
 
 
-		if (Строка::Ascii_8::Длина_В_Байтах(lParamBuffer))
+		Framework::_snwprintf
+		(
+			Шестнадцатеричный_Буфер,
+			Длина_Шестнадцатеричного_Буфера_В_Символах,
+			L"0x%llX",
+			Сообщение
+		);
+
+		Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"Сообщение = "				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,								// uni_16_le * readonly Назначение
+			Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+			Шестнадцатеричный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"\r\n"					// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+
+
+
+		Framework::_snwprintf
+		(
+			Шестнадцатеричный_Буфер,
+			Длина_Шестнадцатеричного_Буфера_В_Символах,
+			L"0x%llX",
+			wParam
+		);
+
+		Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"wParam = "				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,								// uni_16_le * readonly Назначение
+			Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+			Шестнадцатеричный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"\r\n"					// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+
+
+
+		Framework::_snwprintf
+		(
+			Шестнадцатеричный_Буфер,
+			Длина_Шестнадцатеричного_Буфера_В_Символах,
+			L"0x%llX",
+			lParam
+		);
+
+		Шестнадцатеричный_Буфер[Длина_Шестнадцатеричного_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,					// uni_16_le * readonly Назначение
+			Длина_Буфера,			// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"lParam = "				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,								// uni_16_le * readonly Назначение
+			Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+			Шестнадцатеричный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,						// uni_16_le * readonly Назначение
+			Длина_Буфера,				// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"\r\n\r\n"					// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+
+
+
+		readonly uni_16_le * readonly Мнемоника_Сообщения = Мнемоника_Оконного_Сообщения(Сообщение);
+
+
+
+
+		if (Мнемоника_Сообщения != null)
 		{
-			Строка::Ascii_8::Добавить_В_Конец
+			Строка::Uni_16_Le::Добавить_В_Конец
 			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				lParamBuffer		// readonly ascii8 * readonly Добавить_В_Конец
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"Мнемоника сообщения = "			// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				Мнемоника_Сообщения					// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,						// uni_16_le * readonly Назначение
+				Длина_Буфера,				// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"\r\n"						// readonly uni_16_le * readonly Добавить_В_Конец
 			);
 		}
-		else
+
+
+
+
+		readonly uint Длина_Вспомогательного_Буфера_В_Символах = 500;
+
+		uni_16_le Вспомогательный_Буфер[Длина_Вспомогательного_Буфера_В_Символах];
+
+
+
+
+		Сформировать_Описание_wParam
+		(
+			Сообщение,										// readonly Framework::UINT Сообщение
+			wParam,											// readonly Framework::WPARAM wParam
+			Вспомогательный_Буфер,							// uni_16_le * readonly Буфер
+			Длина_Вспомогательного_Буфера_В_Символах		// readonly uint Длина_Буфера_В_Символах
+		);
+
+
+
+
+		if (Строка::Uni_16_Le::Длина_В_Символах(Вспомогательный_Буфер) > 0)
 		{
-			Строка::Ascii_8::Добавить_В_Конец
+			Строка::Uni_16_Le::Добавить_В_Конец
 			(
-				buffer,			// ascii8 * readonly Назначение
-				buffer_length,		// readonly uint Длина_Буфера_Назначения_В_Байтах
-				lParam_0x_Buffer		// readonly ascii8 * readonly Добавить_В_Конец
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"Описание wParam = "				// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				Вспомогательный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,						// uni_16_le * readonly Назначение
+				Длина_Буфера,				// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"\r\n"						// readonly uni_16_le * readonly Добавить_В_Конец
 			);
 		}
 
 
 
 
-		Журнал::Запись(buffer);
+		Сформировать_Описание_lParam
+		(
+			Сообщение,										// readonly Framework::UINT Сообщение
+			lParam,											// readonly Framework::LPARAM lParam
+			Вспомогательный_Буфер,							// uni_16_le * readonly Буфер
+			Длина_Вспомогательного_Буфера_В_Символах		// readonly uint Длина_Буфера_В_Символах
+		);
+
+
+
+
+		if (Строка::Uni_16_Le::Длина_В_Символах(Вспомогательный_Буфер) > 0)
+		{
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"Описание lParam = "				// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,								// uni_16_le * readonly Назначение
+				Длина_Буфера,						// readonly uint Длина_Буфера_Назначения_В_Байтах
+				Вспомогательный_Буфер				// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+
+			Строка::Uni_16_Le::Добавить_В_Конец
+			(
+				Буфер,						// uni_16_le * readonly Назначение
+				Длина_Буфера,				// readonly uint Длина_Буфера_Назначения_В_Байтах
+				L"\r\n"						// readonly uni_16_le * readonly Добавить_В_Конец
+			);
+		}
+
+
+
+
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Буфер,																											// uni_16_le * readonly Назначение
+			Длина_Буфера,																									// readonly uint Длина_Буфера_Назначения_В_Байтах
+			L"------------------------------------------------------------------------------------------------\r\n"			// readonly uni_16_le * readonly Добавить_В_Конец
+		);
+
+
+
+
+		Журнал::Запись(Буфер);
 	}
 }
 
