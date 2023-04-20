@@ -90,6 +90,9 @@
     <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Клавиша.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Window_Procedure_Return.cpp">

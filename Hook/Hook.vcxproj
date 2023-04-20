@@ -185,6 +185,7 @@
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\Буфер_Обмена.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Клавиша.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Строка.h" />
     <ClInclude Include="Units\Файл.h" />
