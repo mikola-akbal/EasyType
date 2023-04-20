@@ -45,6 +45,9 @@
     <Filter Include="Units">
       <UniqueIdentifier>{88b084f3-110b-4553-97dd-40c68d2bf8d0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Строка.amd64">
+      <UniqueIdentifier>{e723b054-0b11-4be6-9aba-2b52a9cdab9c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -140,6 +143,33 @@
     <ClInclude Include="Units\Исключение.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Окно.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Время.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Журнал.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Мьютекс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Память.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Поток.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Строка.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -212,6 +242,33 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Исключение.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Окно.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Время.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Журнал.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Мьютекс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Память.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Поток.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Строка.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Процесса.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -287,5 +344,10 @@
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="Layouts" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Строка.amd64\memory_search.asm">
+      <Filter>Units\Строка.amd64</Filter>
+    </MASM>
   </ItemGroup>
 </Project>

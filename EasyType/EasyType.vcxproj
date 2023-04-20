@@ -55,6 +55,7 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
   </ImportGroup>
   <ImportGroup Label="Shared">
   </ImportGroup>
@@ -181,7 +182,16 @@
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\unique.instance.h" />
     <ClInclude Include="Units\window.functions.h" />
+    <ClInclude Include="Units\Время.h" />
+    <ClInclude Include="Units\Журнал.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Мьютекс.h" />
+    <ClInclude Include="Units\Окно.h" />
+    <ClInclude Include="Units\Память.h" />
+    <ClInclude Include="Units\Поток.h" />
+    <ClInclude Include="Units\Строка.h" />
+    <ClInclude Include="Units\Файл.h" />
+    <ClInclude Include="Units\Файл_Процесса.h" />
     <ClInclude Include="Окно_Переднего_Плана.h" />
     <ClInclude Include="Периодический_Опрос.h" />
     <ClInclude Include="Состояние_EasyType.h" />
@@ -210,7 +220,16 @@
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\unique.instance.cpp" />
     <ClCompile Include="Units\window.functions.cpp" />
+    <ClCompile Include="Units\Время.cpp" />
+    <ClCompile Include="Units\Журнал.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Мьютекс.cpp" />
+    <ClCompile Include="Units\Окно.cpp" />
+    <ClCompile Include="Units\Память.cpp" />
+    <ClCompile Include="Units\Поток.cpp" />
+    <ClCompile Include="Units\Строка.cpp" />
+    <ClCompile Include="Units\Файл.cpp" />
+    <ClCompile Include="Units\Файл_Процесса.cpp" />
     <ClCompile Include="Окно_Переднего_Плана.cpp" />
     <ClCompile Include="Периодический_Опрос.cpp" />
     <ClCompile Include="Иконка_В_Трее.cpp" />
@@ -255,7 +274,14 @@
       <FileType>Document</FileType>
     </CopyFileToFolders>
   </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Строка.amd64\memory_search.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
   </ImportGroup>
 </Project>
