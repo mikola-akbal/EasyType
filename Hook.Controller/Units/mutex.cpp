@@ -158,7 +158,7 @@ mutex_acquire(mutex_handle mutex, const uint32 timeout, bool executing_of_error)
 
 	if (executing_of_error == false)
 	{
-		error_uint64(L"mutex_acquire() - WaitForSingleObject() возвратила что-то неизвестное. Результат = ", Результат);
+		error(L"mutex_acquire() - WaitForSingleObject() возвратила что-то неизвестное. Результат = ", Результат);
 	}
 
 	return mutex_acquire_error;
