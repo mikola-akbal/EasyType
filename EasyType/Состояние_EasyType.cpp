@@ -222,7 +222,7 @@ namespace Состояние_EasyType
 
 				error_last();
 
-				error_uint64(L"Состояние_EasyType::Установить_Битность_Хуков() - ошибка в OpenThread(). Id_Потока_Ввода = ", Id_Потока_Ввода);
+				error(L"Состояние_EasyType::Установить_Битность_Хуков() - ошибка в OpenThread(). Id_Потока_Ввода = ", Id_Потока_Ввода);
 
 				break;
 			}

@@ -70,7 +70,7 @@ memory_allocate_levelling(const uint Length, const uint levelling, bool executin
 		{
 			error_errno();
 
-			error_uint64("memory_allocate_levelling() - error in _aligned_malloc(). common_length = ", common_length);
+			error("memory_allocate_levelling() - error in _aligned_malloc(). common_length = ", common_length);
 		}
 
 		return null;

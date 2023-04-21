@@ -52,7 +52,7 @@ namespace Иконка_Раскладки
 		{
 			error_last();
 
-			error_uint64(L"Иконка_Раскладки::Взять() - error in LoadIconW(Id_Ресурса). Id_Ресурса = ", Id_Ресурса);
+			error(L"Иконка_Раскладки::Взять() - error in LoadIconW(Id_Ресурса). Id_Ресурса = ", Id_Ресурса);
 		}
 
 

@@ -387,7 +387,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 		normalize_char_to_utf8
 		(
-			Буфер,	// char * string
+			Буфер,	// char * String
 			true	// bool executing_of_error
 		);
 
@@ -430,7 +430,7 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 				normalize_char_to_utf8
 				(
-					Буфер,	// char * string
+					Буфер,	// char * String
 					true	// bool executing_of_error
 				);
 
@@ -542,85 +542,85 @@ error(const symbol_encoding encoding, const uint32 count, ...)
 
 extern "C"
 proc
-error(const char * message) { error(encoding_char, 1, message); }
+error(const char * String) { error(encoding_char, 1, String); }
 
 
 
 
 proc
-error(const char * message0, const char * message1) { error(encoding_char, 2, message0, message1); }
+error(const char * String_0, const char * String_1) { error(encoding_char, 2, String_0, String_1); }
 
 
 
 
 proc
-error(const char * message0, const char * message1, const char * message2) { error(encoding_char, 3, message0, message1, message2); }
+error(const char * String_0, const char * String_1, const char * String_2) { error(encoding_char, 3, String_0, String_1, String_2); }
 
 
 
 
 proc
-error(const wchar_t * message) { error(encoding_microsoft_wchar_t, 1, message); }
+error(const wchar_t * String) { error(encoding_microsoft_wchar_t, 1, String); }
 
 
 
 
 proc
-error(const wchar_t * message0, const wchar_t * message1) { error(encoding_microsoft_wchar_t, 2, message0, message1); }
+error(const wchar_t * String_0, const wchar_t * String_1) { error(encoding_microsoft_wchar_t, 2, String_0, String_1); }
 
 
 
 
 proc
-error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2) { error(encoding_microsoft_wchar_t, 3, message0, message1, message2); }
+error(const wchar_t * String_0, const wchar_t * String_1, const wchar_t * String_2) { error(encoding_microsoft_wchar_t, 3, String_0, String_1, String_2); }
 
 
 
 
 proc
-error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3) { error(encoding_microsoft_wchar_t, 4, message0, message1, message2, message3); }
+error(const wchar_t * String_0, const wchar_t * String_1, const wchar_t * String_2, const wchar_t * String_3) { error(encoding_microsoft_wchar_t, 4, String_0, String_1, String_2, String_3); }
 
 
 
 
 proc
-error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3, const wchar_t * message4) { error(encoding_microsoft_wchar_t, 5, message0, message1, message2, message3, message4); }
+error(const wchar_t * String_0, const wchar_t * String_1, const wchar_t * String_2, const wchar_t * String_3, const wchar_t * String_4) { error(encoding_microsoft_wchar_t, 5, String_0, String_1, String_2, String_3, String_4); }
 
 
 
 
 proc
-error(const wchar_t * message0, const wchar_t * message1, const wchar_t * message2, const wchar_t * message3, const wchar_t * message4, const wchar_t * message5) { error(encoding_microsoft_wchar_t, 6, message0, message1, message2, message3, message4, message5); }
+error(const wchar_t * String_0, const wchar_t * String_1, const wchar_t * String_2, const wchar_t * String_3, const wchar_t * String_4, const wchar_t * String_5) { error(encoding_microsoft_wchar_t, 6, String_0, String_1, String_2, String_3, String_4, String_5); }
 
 
 
 
 proc
-error_uint64(const char * string, const uint64 value){
+error(const char * String, const uint64 Value){
 	const uint32 buffer_length = 50;
 	char buffer[buffer_length];
-	snprintf(buffer, buffer_length, "%llu", value);
+	snprintf(buffer, buffer_length, "%llu", Value);
 	buffer[buffer_length - 1] = 0;
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
 
 
 proc
-error_uint64(const wchar_t * string, const uint64 value){
+error(const wchar_t * String, const uint64 Value){
 	const uint32 buffer_length = 50;
 	wchar_t buffer[buffer_length];
-	_snwprintf(buffer, buffer_length, L"%llu", value);
+	_snwprintf(buffer, buffer_length, L"%llu", Value);
 	buffer[buffer_length - 1] = 0;
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
 
 
 proc
-error_hexadecimal(const wchar_t * const string, const uint64 value)
+error_hexadecimal(const wchar_t * const String, const uint64 Value)
 {
 	const uint32 buffer_length = 50;
 
@@ -629,21 +629,21 @@ error_hexadecimal(const wchar_t * const string, const uint64 value)
 
 
 
-	_snwprintf(buffer, buffer_length, L"0x%llX", value);
+	_snwprintf(buffer, buffer_length, L"0x%llX", Value);
 
 	buffer[buffer_length - 1] = 0;
 
 
 
 
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
 
 
 proc
-error_hexadecimal(const char * string, const uint64 value)
+error_hexadecimal(const char * String, const uint64 Value)
 {
 	const uint32 buffer_length = 50;
 
@@ -652,33 +652,35 @@ error_hexadecimal(const char * string, const uint64 value)
 
 
 
-	snprintf(buffer, buffer_length, "0x%llX", value);
+	snprintf(buffer, buffer_length, "0x%llX", Value);
 
 	buffer[buffer_length - 1] = 0;
 
 
 
 
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
 
 
 proc
-error_real64(const char * string, const real64 value){
+error_real64(const char * String, const real64 Value)
+{
 	const uint32 buffer_length = 400;
 	char buffer[buffer_length];
-	snprintf(buffer, buffer_length, "%.15lf", value);
+	snprintf(buffer, buffer_length, "%.15lf", Value);
 	buffer[buffer_length - 1] = 0;
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
 
 
 proc
-error_memory(const char * string, const byte * memory, const uint Length){
+error_memory(const char * String, const byte * memory, const uint Length)
+{
 	const uint buffer_length = 8 * 1024;
 	char buffer[buffer_length];
 
@@ -696,7 +698,7 @@ error_memory(const char * string, const byte * memory, const uint Length){
 
 	buffer[2 * memory_length] = 0;
 
-	error(string, buffer);
+	error(String, buffer);
 }
 
 
@@ -863,7 +865,7 @@ errno_messages[] = {
 proc
 error_errno(readonly int Errno)
 {
-	error_uint64("Errno = ", Errno);
+	error("Errno = ", Errno);
 
 	const char * errno_name = "";
 	if (Errno >= 0 && Errno <= 42) errno_name = errno_names_0_42[Errno];
@@ -891,7 +893,8 @@ error_errno()
 
 static
 proc
-error_format_message(const uint32 error_code){
+error_format_message(const uint32 error_code)
+{
 	const uint32 buffer_length = 512;
 	wchar_t buffer[buffer_length];
 	/* MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US) */
@@ -915,7 +918,7 @@ error_format_message(const uint32 error_code){
 proc
 error_last(readonly uint32 last_error)
 {
-	error_uint64("GetLastError() = ", last_error);
+	error("GetLastError() = ", last_error);
 
 	error_format_message(last_error);
 }
@@ -936,7 +939,7 @@ error_last()
 
 proc
 error_code(uint32 code) {
-	error_uint64("error code = ", code);
+	error("error code = ", code);
 	error_format_message(code);
 }
 
@@ -948,7 +951,7 @@ proc
 error_wsa(){
 	#pragma comment(lib, "Ws2_32.lib")
 	uint32 wsa_last_error = Windows::WSAGetLastError();
-	error_uint64("WSAGetLastError() = ", wsa_last_error);
+	error("WSAGetLastError() = ", wsa_last_error);
 	error_format_message(wsa_last_error);
 }
 
@@ -1137,7 +1140,7 @@ common_dialog_error_message_FFFF = "The dialog box could not be created. The com
 proc
 error_common_dialog(){
 	uint32 error_code = Windows::CommDlgExtendedError();
-	error_uint64("CommDlgExtendedError() = ", error_code);
+	error("CommDlgExtendedError() = ", error_code);
 	error_format_message(error_code);
 
 	const char * name = "";
@@ -1208,7 +1211,7 @@ error_Исключение(readonly Исключение * readonly Исключ
 
 		if (Параметр_Uint != 0)
 		{
-			error_uint64(L"Параметры_Uint[Индекс] = ", Параметр_Uint);
+			error(L"Параметры_Uint[Индекс] = ", Параметр_Uint);
 		}
 	}
 
@@ -1221,7 +1224,7 @@ error_Исключение(readonly Исключение * readonly Исключ
 
 		if (Параметр_Uint64 != 0)
 		{
-			error_uint64(L"Параметры_Uint64[Индекс] = ", Параметр_Uint64);
+			error(L"Параметры_Uint64[Индекс] = ", Параметр_Uint64);
 		}
 	}
 
@@ -1272,7 +1275,7 @@ error_Исключение(readonly Исключение * readonly Исключ
 
 	error(L"Файл = ", Исключение->Файл);
 
-	error_uint64(L"Номер_Строки = ", Исключение->Номер_Строки);
+	error(L"Номер_Строки = ", Исключение->Номер_Строки);
 
 	error(L"------------------------------------------------------");
 }
