@@ -50,7 +50,7 @@ proc error_hexadecimal(const wchar_t * const String, const uint64 Value);
 
 
 
-proc error_real64(const char * String, const real64 Value);
+proc error_real(const char * String, const real64 Value);
 
 proc error_memory(const char * String, const byte * memory, const uint Length);
 

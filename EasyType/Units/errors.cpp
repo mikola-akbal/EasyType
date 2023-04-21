@@ -666,7 +666,7 @@ error_hexadecimal(const char * String, const uint64 Value)
 
 
 proc
-error_real64(const char * String, const real64 Value)
+error_real(const char * String, const real64 Value)
 {
 	const uint32 buffer_length = 400;
 	char buffer[buffer_length];
