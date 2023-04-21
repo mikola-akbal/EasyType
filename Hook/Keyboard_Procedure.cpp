@@ -47,7 +47,7 @@ proc
 	{
 		error(L"Исключение ...");
 		error(L"Файл = ", __FILEW__);
-		error_uint64(L"Номер строки = ", __LINE__);
+		error(L"Номер строки = ", __LINE__);
 
 		// Съедаем исключение
 	}
@@ -71,7 +71,7 @@ proc
 	{
 		error_last();
 
-		error_uint64(L"Keyboard_Procedure::Активация() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Описатель_Раскладки);
+		error(L"Keyboard_Procedure::Активация() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Описатель_Раскладки);
 
 		return;
 	}
