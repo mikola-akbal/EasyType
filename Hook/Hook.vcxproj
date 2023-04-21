@@ -207,6 +207,7 @@
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\Буфер_Обмена.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Клавиша.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Строка.cpp" />
     <ClCompile Include="Units\Файл.cpp" />
