@@ -92,6 +92,228 @@ namespace Транслитерация
 
 
 
+	static
+	proc
+	Отправить_Ctrl_C(readonly Framework::HWND Описатель_Окна)
+	{
+		readonly uint Количество_Событий_Ввода = 4;
+
+		Framework::INPUT Ввод[Количество_Событий_Ввода];
+
+
+
+
+		Память::Обнулить(Ввод, length(Ввод));
+
+
+
+
+		for (uint Индекс = 0; Индекс < Количество_Событий_Ввода; Индекс++)
+		{
+			Ввод[Индекс].type = INPUT_KEYBOARD;
+		}
+
+
+
+
+		Framework::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
+
+		Нажатие_Ctrl->wVk = VK_CONTROL;
+
+		Нажатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+
+		Нажатие_Ctrl->dwFlags = 0; // If not specified, the key is being pressed
+
+
+
+
+		Framework::KEYBDINPUT * Нажатие_C = &Ввод[1].ki;
+
+		Нажатие_C->wVk = VK_C;
+
+		Нажатие_C->wScan = Framework::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
+
+		Нажатие_C->dwFlags = 0; // If not specified, the key is being pressed
+
+
+
+
+		Framework::KEYBDINPUT * Отжатие_C = &Ввод[2].ki;
+
+		Отжатие_C->wVk = VK_C;
+
+		Отжатие_C->wScan = Framework::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
+
+		Отжатие_C->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
+
+
+
+
+		Framework::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
+
+		Отжатие_Ctrl->wVk = VK_CONTROL;
+
+		Отжатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+
+		Отжатие_Ctrl->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
+
+
+
+
+		Framework::UINT
+		Количество_Событий_Вставленных_В_Поток_Ввода =
+		Framework::SendInput
+		(
+			Количество_Событий_Ввода,
+			Ввод,
+			length(Framework::INPUT)
+		);
+
+		if (Количество_Событий_Вставленных_В_Поток_Ввода == 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода == 0 - ввод заблокирован другим потоком";
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+		if (Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода";
+
+			Исключение_Транслитерации.Параметры_Uint[0] = Количество_Событий_Вставленных_В_Поток_Ввода;
+
+			Исключение_Транслитерации.Параметры_Uint[1] = Количество_Событий_Ввода;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+	}
+
+
+
+
+	static
+	proc
+	Отправить_Ctrl_V(readonly Framework::HWND Описатель_Окна)
+	{
+		readonly uint Количество_Событий_Ввода = 4;
+
+		Framework::INPUT Ввод[Количество_Событий_Ввода];
+
+
+
+
+		Память::Обнулить(Ввод, length(Ввод));
+
+
+
+
+		for (uint Индекс = 0; Индекс < Количество_Событий_Ввода; Индекс++)
+		{
+			Ввод[Индекс].type = INPUT_KEYBOARD;
+		}
+
+
+
+
+		Framework::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
+
+		Нажатие_Ctrl->wVk = VK_CONTROL;
+
+		Нажатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+
+		Нажатие_Ctrl->dwFlags = 0; // If not specified, the key is being pressed
+
+
+
+
+		Framework::KEYBDINPUT * Нажатие_V = &Ввод[1].ki;
+
+		Нажатие_V->wVk = VK_V;
+
+		Нажатие_V->wScan = Framework::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
+
+		Нажатие_V->dwFlags = 0; // If not specified, the key is being pressed
+
+
+
+
+		Framework::KEYBDINPUT * Отжатие_V = &Ввод[2].ki;
+
+		Отжатие_V->wVk = VK_V;
+
+		Отжатие_V->wScan = Framework::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
+
+		Отжатие_V->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
+
+
+
+
+		Framework::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
+
+		Отжатие_Ctrl->wVk = VK_CONTROL;
+
+		Отжатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+
+		Отжатие_Ctrl->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
+
+
+
+
+		Framework::UINT
+		Количество_Событий_Вставленных_В_Поток_Ввода =
+		Framework::SendInput
+		(
+			Количество_Событий_Ввода,
+			Ввод,
+			length(Framework::INPUT)
+		);
+
+		if (Количество_Событий_Вставленных_В_Поток_Ввода == 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода == 0 - ввод заблокирован другим потоком";
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+		if (Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода";
+
+			Исключение_Транслитерации.Параметры_Uint[0] = Количество_Событий_Вставленных_В_Поток_Ввода;
+
+			Исключение_Транслитерации.Параметры_Uint[1] = Количество_Событий_Ввода;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+	}
+
+
+
+
 	/// <summary>
 	/// Копирует выделенный текст в буфер обмена
 	/// </summary>
@@ -117,7 +339,7 @@ namespace Транслитерация
 
 
 
-		Отправить_WM_COPY(Окно_С_Фокусом_Ввода_Клавиатуры);
+		Отправить_Ctrl_C(Окно_С_Фокусом_Ввода_Клавиатуры);
 	}
 
 
@@ -169,7 +391,7 @@ namespace Транслитерация
 
 
 
-		Отправить_WM_PASTE(Окно_С_Фокусом_Ввода_Клавиатуры);
+		Отправить_Ctrl_V(Окно_С_Фокусом_Ввода_Клавиатуры);
 	}
 
 
