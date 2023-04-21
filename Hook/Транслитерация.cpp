@@ -94,7 +94,7 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_C(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_C_SendInput(readonly Framework::HWND Описатель_Окна)
 	{
 		readonly uint Количество_Событий_Ввода = 4;
 
@@ -205,7 +205,7 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_V(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_V_SendInput(readonly Framework::HWND Описатель_Окна)
 	{
 		readonly uint Количество_Событий_Ввода = 4;
 
@@ -309,6 +309,386 @@ namespace Транслитерация
 
 			throw Исключение_Транслитерации;
 		}
+	}
+
+
+
+
+	static
+	proc
+	Отправить_WM_KEYDOWN(readonly Framework::HWND Описатель_Окна, readonly uint8 Клавиша)
+	{
+		readonly Framework::WPARAM wParam = Клавиша;
+
+
+
+
+		// The repeat count for the current message.
+		// The value is the number of times the keystroke
+		// is autorepeated as a result of the user holding down the key.
+		// If the keystroke is held long enough, multiple messages are sent.
+		// However, the repeat count is not cumulative.
+
+		readonly uint16 Количество_Повторений = 0;
+
+
+
+
+		// The scan code. The value depends on the OEM.
+
+		readonly Framework::UINT Скан_Код = Framework::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
+
+		if (Скан_Код == 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Ошибка в MapVirtualKeyW()";
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = Клавиша;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+		if (Скан_Код > 0xFF)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Скан_Код > 0xFF";
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = Скан_Код;
+
+			Исключение_Транслитерации.Параметры_Uint64[1] = Клавиша;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+
+
+
+		// Indicates whether the key is an extended key,
+		// such as the right-hand ALT and CTRL keys
+		// that appear on an enhanced 101- or 102-key keyboard.
+		// 
+		// The value is 1 if it is an extended key; otherwise, it is 0.
+		// 
+		// Сужение унниверсальности функции.
+		// Параметр "Клавиша" должен определять только нерасширенную клавишу.
+
+		readonly uint8 Расширенная_Клавиша = 0;
+
+
+
+
+		// The context code.
+		// The value is always 0 for a WM_KEYDOWN message.
+
+		readonly uint8 Код_Контекста = 0;
+
+
+
+
+		// The previous key state.
+		// The value is 1 if the key is down before the message is sent, or it is zero if the key is up.
+
+		readonly uint8 Предыдущее_Состояние = 0;
+
+
+
+
+		// The transition state.
+		// The value is always 0 for a WM_KEYDOWN message.
+
+		readonly uint8 Состояние_Перехода = 0;
+
+
+
+
+		Framework::LPARAM lParam = 0;
+
+		lParam |= (uint32)(Количество_Повторений & 0xFFFF);
+
+		lParam |= (uint32)(Скан_Код & 0x000000FF) << 16;
+
+		lParam |= (uint32)(Расширенная_Клавиша & 0x01) << 24;
+
+		lParam |= (uint32)(Код_Контекста & 0x01) << 29;
+
+		lParam |= (uint32)(Предыдущее_Состояние & 0x01) << 30;
+
+		lParam |= (uint32)(Состояние_Перехода & 0x01) << 31;
+
+
+
+
+		Framework::LRESULT
+		Результат =
+		Framework::SendMessageW
+		(
+			Описатель_Окна,		// [in] HWND   hWnd
+			WM_KEYDOWN,			// [in] UINT   Msg
+			wParam,				// [in] WPARAM wParam
+			lParam				// [in] LPARAM lParam
+		);
+
+		// WM_KEYDOWN - An application should return zero if it processes this message.
+
+		if (Результат != 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Ошибка обработки сообщения WM_KEYDOWN";
+
+			Исключение_Транслитерации.Параметры_Указатели[0] = Описатель_Окна;
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = wParam;
+
+			Исключение_Транслитерации.Параметры_Uint64[1] = lParam;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+	}
+
+
+
+
+	static
+	proc
+	Отправить_WM_KEYUP(readonly Framework::HWND Описатель_Окна, readonly uint8 Клавиша)
+	{
+		readonly Framework::WPARAM wParam = Клавиша;
+
+
+
+
+		// The repeat count for the current message.
+		// The value is the number of times the keystroke
+		// is autorepeated as a result of the user holding down the key.
+		// If the keystroke is held long enough, multiple messages are sent.
+		// However, the repeat count is not cumulative.
+
+		readonly uint16 Количество_Повторений = 0;
+
+
+
+
+		// The scan code. The value depends on the OEM.
+
+		readonly Framework::UINT Скан_Код = Framework::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
+
+		if (Скан_Код == 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Ошибка в MapVirtualKeyW()";
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = Клавиша;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+		if (Скан_Код > 0xFF)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Скан_Код > 0xFF";
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = Скан_Код;
+
+			Исключение_Транслитерации.Параметры_Uint64[1] = Клавиша;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+
+
+
+
+		// Indicates whether the key is an extended key,
+		// such as the right-hand ALT and CTRL keys
+		// that appear on an enhanced 101- or 102-key keyboard.
+		// 
+		// The value is 1 if it is an extended key; otherwise, it is 0.
+		// 
+		// Сужение унниверсальности функции.
+		// Параметр "Клавиша" должен определять только нерасширенную клавишу.
+
+		readonly uint8 Расширенная_Клавиша = 0;
+
+
+
+
+		// The context code.
+		// The value is always 0 for a WM_KEYUP message.
+
+		readonly uint8 Код_Контекста = 0;
+
+
+
+
+		// The previous key state.
+		// The value is always 1 for a WM_KEYUP message.
+
+		readonly uint8 Предыдущее_Состояние = 1;
+
+
+
+
+		// The transition state.
+		// The value is always 1 for a WM_KEYUP message.
+
+		readonly uint8 Состояние_Перехода = 1;
+
+
+
+
+		Framework::LPARAM lParam = 0;
+
+		lParam |= (uint32)(Количество_Повторений & 0xFFFF);
+
+		lParam |= (uint32)(Скан_Код & 0x000000FF) << 16;
+
+		lParam |= (uint32)(Расширенная_Клавиша & 0x01) << 24;
+
+		lParam |= (uint32)(Код_Контекста & 0x01) << 29;
+
+		lParam |= (uint32)(Предыдущее_Состояние & 0x01) << 30;
+
+		lParam |= (uint32)(Состояние_Перехода & 0x01) << 31;
+
+
+
+
+		Framework::LRESULT
+		Результат =
+		Framework::SendMessageW
+		(
+			Описатель_Окна,		// [in] HWND   hWnd
+			WM_KEYUP,			// [in] UINT   Msg
+			wParam,				// [in] WPARAM wParam
+			lParam				// [in] LPARAM lParam
+		);
+
+		// WM_KEYUP - An application should return zero if it processes this message.
+
+		if (Результат != 0)
+		{
+			Исключение_Транслитерации Исключение_Транслитерации;
+
+			Исключение_Транслитерации.Сообщение = L"Ошибка обработки сообщения WM_KEYUP";
+
+			Исключение_Транслитерации.Параметры_Указатели[0] = Описатель_Окна;
+
+			Исключение_Транслитерации.Параметры_Uint64[0] = wParam;
+
+			Исключение_Транслитерации.Параметры_Uint64[1] = lParam;
+
+			Исключение_Транслитерации.Файл = __FILEW__;
+
+			Исключение_Транслитерации.Номер_Строки = __LINE__;
+
+			throw Исключение_Транслитерации;
+		}
+	}
+
+
+
+
+	static
+	proc
+	Отправить_Ctrl_C(readonly Framework::HWND Описатель_Окна)
+	{
+		Отправить_WM_KEYDOWN
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_CONTROL			// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYDOWN
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_C				// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYUP
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_C				// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYUP
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_CONTROL			// readonly uint8 Клавиша
+		);
+	}
+
+
+
+
+	static
+	proc
+	Отправить_Ctrl_V(readonly Framework::HWND Описатель_Окна)
+	{
+		Отправить_WM_KEYDOWN
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_CONTROL			// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYDOWN
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_V				// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYUP
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_V				// readonly uint8 Клавиша
+		);
+
+
+
+
+		Отправить_WM_KEYUP
+		(
+			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			VK_CONTROL			// readonly uint8 Клавиша
+		);
 	}
 
 
