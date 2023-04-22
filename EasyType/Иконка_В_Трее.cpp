@@ -1,4 +1,45 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+
+
+
+
+	#ifndef Shlwapi_H
+
+		#define Shlwapi_H
+
+		#include <shlwapi.h>
+
+	#endif
+
+
+
+
+	#ifndef Shellapi_H
+
+		#define Shellapi_H
+
+		#include <shellapi.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Журнал.h"
+#include "Units\Строка.h"
+#include "Units\Мьютекс.h"
 
 #include "..\Коммуникация\Коммуникация.h"
 
@@ -6,10 +47,6 @@
 #include "Окно_Коммуникации.h"
 #include "Иконка_В_Трее.h"
 #include "Иконка_Раскладки.h"
-
-#include "units\errors.h"
-#include "units\strings.h"
-#include "units\mutex.h"
 
 
 
@@ -19,37 +56,43 @@ namespace Иконка_В_Трее
 	namespace Структура_NOTIFYICONDATAW
 	{
 		/// <summary>
-		/// Длина буфера структуры NOTIFYICONDATAW
+		/// Длина буфера структуры Framework::NOTIFYICONDATAW
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Длина структуры NOTIFYICONDATAW в разных версиях shell32.dll:
+		/// Длина структуры Framework::NOTIFYICONDATAW в разных версиях shell32.dll:
 		/// 
-		/// sizeof(NOTIFYICONDATAW) = 976
-		/// NOTIFYICONDATAW_V3_SIZE = 968
-		/// NOTIFYICONDATAW_V2_SIZE = 952
-		/// NOTIFYICONDATAW_V1_SIZE = 168
+		/// length(Framework::NOTIFYICONDATAW) = 976
+		/// Framework::NOTIFYICONDATAW_V3_SIZE = 968
+		/// Framework::NOTIFYICONDATAW_V2_SIZE = 952
+		/// Framework::NOTIFYICONDATAW_V1_SIZE = 168
 		/// </remarks>
-		const uint32 Длина_Буфера = 1000;
+		readonly
+		uint32
+		Длина_Буфера = 1000;
 
 
 
 
 		/* MSDN говорит, что с разными версиями shell32.dll нужно
-		 * указывать соотвецтвующую длину структуры NOTIFYICONDATAW,
+		 * указывать соответствующую длину структуры Framework::NOTIFYICONDATAW,
 		 * чтобы не иметь ошибок
 		*/
-		static uint32 длина = 0;
+		static
+		uint32
+		длина = 0;
 
 
 
 
 		/// <summary>
-		/// Возвращает длину структуры NOTIFYICONDATAW в данной операционной системе
+		/// Возвращает длину структуры Framework::NOTIFYICONDATAW в данной операционной системе
 		/// </summary>
-		static uint32 Длина()
+		static
+		uint32
+		Длина()
 		{
-			if (длина)
+			if (длина != 0)
 			{
 				return длина;
 			}
@@ -57,52 +100,83 @@ namespace Иконка_В_Трее
 
 
 
-			HMODULE Описатель_Модуля = GetModuleHandleW(L"shell32.dll");
+			Framework::HMODULE Описатель_Модуля = Framework::GetModuleHandleW(L"shell32.dll");
 
-			if (!Описатель_Модуля)
+			if (Описатель_Модуля == null)
 			{
-				error_last();
+				Исключение Исключение;
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in GetModuleHandleW(L\"shell32.dll\")");
+				Исключение.Сообщение = L"Ошибка в GetModuleHandleW(shell32.dll)";
 
-				return 0;
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
 
 
-			DLLGETVERSIONPROC DllGetVersion = (DLLGETVERSIONPROC)GetProcAddress(Описатель_Модуля, "DllGetVersion");
+			Framework::DLLGETVERSIONPROC DllGetVersion = (Framework::DLLGETVERSIONPROC)Framework::GetProcAddress(Описатель_Модуля, "DllGetVersion");
 
-			if (!DllGetVersion)
+			if (DllGetVersion == null)
 			{
-				error_last();
+				Исключение Исключение;
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in GetProcAddress(\"DllGetVersion\")");
+				Исключение.Сообщение = L"Ошибка в GetProcAddress(DllGetVersion)";
 
-				return 0;
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
 
 
-			DLLVERSIONINFO DllVersionInfo;
+			Framework::DLLVERSIONINFO DllVersionInfo;
 
-			memset(&DllVersionInfo, 0, sizeof(DLLVERSIONINFO));
+			Память::Обнулить(&DllVersionInfo, length(Framework::DLLVERSIONINFO));
 
-			DllVersionInfo.cbSize = sizeof(DLLVERSIONINFO);
-
-
+			DllVersionInfo.cbSize = length(Framework::DLLVERSIONINFO);
 
 
-			HRESULT Результат = DllGetVersion(&DllVersionInfo);
 
-			if (Результат != S_OK)
+
+			Framework::HRESULT Результат = DllGetVersion(&DllVersionInfo);
+
+
+
+
+			/// <summary>
+			/// S_OK
+			/// </summary>
+			/// 
+			/// <remarks>
+			/// winerror.h:
+			/// 
+			/// #define S_OK ((HRESULT)0L)
+			/// </remarks>
+			#define S_OK_ (0)
+
+
+
+
+			if (Результат != S_OK_)
 			{
-				error_code(Результат);
+				Исключение Исключение;
 
-				error(L"Структура_NOTIFYICONDATAW::Длина() - error in DllGetVersion()");
+				Исключение.Сообщение = L"Ошибка в DllGetVersion()";
 
-				return 0;
+				Исключение.Параметры_Uint[0] = Результат;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
@@ -110,37 +184,78 @@ namespace Иконка_В_Трее
 
 			/*  |             Shell32.dll Version           |         cbSize          |
 				-----------------------------------------------------------------------
-				| 6.0.6 or higher (Windows Vista and later)	| sizeof(NOTIFYICONDATAW) |
-				| 6.0 (Windows XP)	                        | NOTIFYICONDATAW_V3_SIZE |
-				| 5.0 (Windows 2000)                        | NOTIFYICONDATAW_V2_SIZE |
-				| Versions lower than 5.0                   | NOTIFYICONDATAW_V1_SIZE |
+				| 6.0.6 or higher (Windows Vista and later)	| length(Framework::NOTIFYICONDATAW) |
+				| 6.0 (Windows XP)	                        | Framework::NOTIFYICONDATAW_V3_SIZE |
+				| 5.0 (Windows 2000)                        | Framework::NOTIFYICONDATAW_V2_SIZE |
+				| Versions lower than 5.0                   | Framework::NOTIFYICONDATAW_V1_SIZE |
 			*/
 
-			if (DllVersionInfo.dwMajorVersion > 6) {
-				длина = sizeof(NOTIFYICONDATAW);
+			if (DllVersionInfo.dwMajorVersion > 6)
+			{
+				длина = length(Framework::NOTIFYICONDATAW);
 			}
-			else if (DllVersionInfo.dwMajorVersion == 6) {
-				if (DllVersionInfo.dwMinorVersion > 0) {
-					длина = sizeof(NOTIFYICONDATAW);
+			else if (DllVersionInfo.dwMajorVersion == 6)
+			{
+				if (DllVersionInfo.dwMinorVersion > 0)
+				{
+					длина = length(Framework::NOTIFYICONDATAW);
 				}
 				// dwMinorVersion == 0
-				else {
-					if (DllVersionInfo.dwBuildNumber >= 6) {
-						длина = sizeof(NOTIFYICONDATAW);
+				else
+				{
+					if (DllVersionInfo.dwBuildNumber >= 6)
+					{
+						длина = length(Framework::NOTIFYICONDATAW);
 					}
 					// Windows XP
-					else {
-						длина = NOTIFYICONDATAW_V3_SIZE;
+					else
+					{
+						/// <summary>
+						/// NOTIFYICONDATAW_V3_SIZE
+						/// </summary>
+						/// 
+						/// <remarks>
+						/// shellapi.h:
+						/// 
+						/// #define NOTIFYICONDATAW_V3_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, hBalloonIcon)
+						/// </remarks>
+						#define NOTIFYICONDATAW_V3_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->hBalloonIcon)))
+
+						длина = NOTIFYICONDATAW_V3_SIZE_;
 					}
 				}
 			}
 			// Windows 2000
-			else if (DllVersionInfo.dwMajorVersion == 5) {
-				длина = NOTIFYICONDATAW_V2_SIZE;
+			else if (DllVersionInfo.dwMajorVersion == 5)
+			{
+				/// <summary>
+				/// NOTIFYICONDATAW_V2_SIZE
+				/// </summary>
+				/// 
+				/// <remarks>
+				/// shellapi.h:
+				/// 
+				/// #define NOTIFYICONDATAW_V2_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, guidItem)
+				/// </remarks>
+				#define NOTIFYICONDATAW_V2_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->guidItem)))
+
+				длина = NOTIFYICONDATAW_V2_SIZE_;
 			}
 			// Versions lower than 5.0
-			else {
-				длина = NOTIFYICONDATAW_V1_SIZE;
+			else
+			{
+				/// <summary>
+				/// NOTIFYICONDATAW_V1_SIZE
+				/// </summary>
+				/// 
+				/// <remarks>
+				/// shellapi.h:
+				/// 
+				/// #define NOTIFYICONDATAW_V1_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, szTip[64])
+				/// </remarks>
+				#define NOTIFYICONDATAW_V1_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->szTip[64])))
+
+				длина = NOTIFYICONDATAW_V1_SIZE_;
 			}
 
 
@@ -156,7 +271,9 @@ namespace Иконка_В_Трее
 	/// <summary>
 	/// Создана ли иконка в трее
 	/// </summary>
-	static bool Создана = false;
+	static
+	bool
+	Создана = false;
 
 
 
@@ -164,41 +281,37 @@ namespace Иконка_В_Трее
 	/// <summary>
 	/// Мьютекс для установки иконки только одним потоком
 	/// </summary>
-	static mutex_handle Мьютекс = null;
+	static
+	Мьютекс::Описатель_Мьютекса
+	Мьютекс = null;
 
 
 
 
-	bool Создать()
+	proc
+	Создать()
 	{
 		if (Создана == true)
 		{
-			return true;
+			return;
 		}
 
 
 
 
-		Мьютекс = mutex_create();
-
-		if (Мьютекс == null)
-		{
-			error(L"Иконка_В_Трее::Создать() - error in mutex_create()");
-
-			return false;
-		}
+		Мьютекс = Мьютекс::Создать();
 
 
 
 
 		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
-		memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
+		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
 
 
 
 
-		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
+		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -210,36 +323,49 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->uCallbackMessage = WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ;
 
-		const wchar_t * Tip = L"EasyType";
+
+
+
+		readonly uni_16_le * Tip = L"EasyType";
 
 		Tray_Icon_Data->szTip[0] = 0;
 
-		wchar_t_append(Tray_Icon_Data->szTip, sizeof(Tray_Icon_Data->szTip) / sizeof(wchar_t), Tip);
+		Строка::Uni_16_Le::Добавить_В_Конец
+		(
+			Tray_Icon_Data->szTip,									// uni_16_le * readonly Назначение
+			length(Tray_Icon_Data->szTip) / length(uni_16_le),		// readonly uint Длина_Буфера_Назначения_В_Символах
+			Tip														// readonly uni_16_le * readonly Добавить_В_Конец
+		);
 
 
 
 
-		if (!Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data))
+		Framework::BOOL Результат = Framework::Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data);
+
+		if (!Результат)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"Иконка_В_Трее::Создать() - error in Shell_NotifyIconW(NIM_ADD)");
+			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_ADD)";
 
-			return false;
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
 
 
 		Создана = true;
-
-		return true;
 	}
 
 
 
 
-	proc Освободить()
+	proc
+	Освободить()
 	{
 		if (Создана == false)
 		{
@@ -249,10 +375,7 @@ namespace Иконка_В_Трее
 
 
 
-		if (!mutex_close(Мьютекс))
-		{
-			error(L"Иконка_В_Трее::Освободить() - error in mutex_close(Мьютекс)");
-		}
+		Мьютекс::Закрыть(Мьютекс);
 
 		Мьютекс = null;
 
@@ -261,12 +384,12 @@ namespace Иконка_В_Трее
 
 		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
-		memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
+		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
 
 
 
 
-		NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
+		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -277,16 +400,16 @@ namespace Иконка_В_Трее
 
 
 
-		BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
+		Framework::BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
 
-		if (Результат == FALSE)
+		if (!Результат)
 		{
 
 			/*
 
 				Возникает такая ошибка:
 
-				GetLastError() = 2147500037
+				Framework::GetLastError() = 2147500037
 				error_message = Unspecified error
 
 				Это, видимо, из-за того, что клик по пункту меню "Закрыть" отправляет WM_CLOSE,
@@ -295,7 +418,7 @@ namespace Иконка_В_Трее
 
 			*/
 
-			DWORD Последняя_Ошибка = GetLastError();
+			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
 
 			if (Последняя_Ошибка == 2147500037)
 			{
@@ -303,9 +426,17 @@ namespace Иконка_В_Трее
 			}
 			else
 			{
-				error_last();
+				Исключение Исключение;
 
-				error(L"Иконка_В_Трее::Освободить() - error in Shell_NotifyIconW(NIM_DELETE)");
+				Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_DELETE)";
+
+				Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 		}
 
@@ -321,123 +452,133 @@ namespace Иконка_В_Трее
 	/// <summary>
 	/// Текущая иконка
 	/// </summary>
-	static HICON Текущая_Иконка = null;
+	static
+	Framework::HICON
+	Текущая_Иконка = null;
 
 
 
 
 	static
 	proc
-	Установить(HICON Иконка)
+	Установить_При_Занятом_Мьютексе(Framework::HICON Иконка)
 	{
-		mutex_acquire_result Результат = mutex_acquire
-		(
-			Мьютекс,		// mutex_handle mutex
-			5 * 1000		// const uint32 timeout - миллисекунды
-		);
+		// Иконка та же самая - устанавливать не нужно
 
-		if (Результат == mutex_acquire_error)
+		if (Иконка == Текущая_Иконка)
 		{
-			error(L"Иконка_В_Трее::Установить() - ошибка в mutex_acquire()");
-
 			return;
 		}
 
-		if (Результат == mutex_acquire_timeout)
+
+
+
+		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+
+		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
+
+
+
+
+		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
+
+		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
+
+		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+
+		Tray_Icon_Data->uID = 0;
+
+		Tray_Icon_Data->uFlags = NIF_ICON;
+
+		Tray_Icon_Data->hIcon = Иконка;
+
+
+
+
+		Framework::BOOL Результат = Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
+
+		if (!Результат)
 		{
-			error(L"Иконка_В_Трее::Установить() - таймаут mutex_acquire()");
+			/* Постоянно возникает следующая ошибка:
+			*
+			*  Framework::GetLastError() = 2147500037
+			*  error_message = Unspecified error
+			*
+			*  Выяснение природы этой ошибки - слишком сложная задача :)
+			*  Может, права доступа?
+			*
+			*  Ошибка загромождает файл ошибок - 45 MiB.
+			*  Просто игнорируем.
+			*/
 
-			return;
-		}
+			uint32 Последняя_Ошибка = Framework::GetLastError();
 
-		// mutex_acquire_success
-
-
-
-
-		do
-		{
-			// Иконка та же самая - устанавливать не нужно
-			if (Иконка == Текущая_Иконка)
+			if (Последняя_Ошибка == 2147500037)
 			{
-				break;
+				return;
 			}
 
 
 
 
-			byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+			Исключение Исключение;
 
-			memset(Буфер_Структуры, 0, Структура_NOTIFYICONDATAW::Длина_Буфера);
+			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_MODIFY)";
 
+			Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
 
+			Исключение.Файл = __FILEW__;
 
+			Исключение.Номер_Строки = __LINE__;
 
-			NOTIFYICONDATAW * Tray_Icon_Data = (NOTIFYICONDATAW *)Буфер_Структуры;
-
-			Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
-
-			Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
-
-			Tray_Icon_Data->uID = 0;
-
-			Tray_Icon_Data->uFlags = NIF_ICON;
-
-			Tray_Icon_Data->hIcon = Иконка;
+			throw Исключение;
+		}
 
 
 
 
-			BOOL Результат = Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
-
-			if (Результат == FALSE)
-			{
-				/* Постоянно возникает следующая ошибка:
-				*
-				*  GetLastError() = 2147500037
-				*  error_message = Unspecified error
-				*
-				*  Выяснение природы этой ошибки - слишком сложная задача :)
-				*  Может, права доступа?
-				*
-				*  Ошибка загромождает файл ошибок - 45 MiB.
-				*  Просто игнорируем.
-				*/
-
-				uint32 Последняя_Ошибка = GetLastError();
-
-				if (Последняя_Ошибка == 2147500037)
-				{
-					break;
-				}
-
-
-
-
-				error_last();
-
-				error(L"Иконка_В_Трее::Установить() - error in Shell_NotifyIconW(NIM_MODIFY)");
-
-				break;
-			}
-
-
-
-
-			Текущая_Иконка = Иконка;
-
-		} while (false);
-
-
-
-
-		mutex_release(Мьютекс);
+		Текущая_Иконка = Иконка;
 	}
 
 
 
 
-	proc Установить(HKL Раскладка_Клавиатуры)
+	static
+	proc
+	Установить(Framework::HICON Иконка)
+	{
+		Мьютекс::Занять(Мьютекс);
+
+
+
+
+		#define Освободить_Мьютекс() Мьютекс::Освободить(Мьютекс);
+
+
+
+
+		try
+		{
+			Установить_При_Занятом_Мьютексе(Иконка);
+		}
+		catch (...)
+		{
+			Освободить_Мьютекс();
+
+			throw;
+		}
+
+
+
+
+		Освободить_Мьютекс();
+	}
+
+
+
+
+	proc 
+	Установить(readonly Framework::HKL Раскладка_Клавиатуры)
 	{
 		uint8 Id_Первичного_Языка = (uint8)(uint)Раскладка_Клавиатуры;
 
@@ -446,7 +587,7 @@ namespace Иконка_В_Трее
 
 
 
-		HICON Иконка = Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
+		Framework::HICON Иконка = Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
 
 		Установить(Иконка);
 	}
@@ -454,9 +595,10 @@ namespace Иконка_В_Трее
 
 
 
-	proc Установить_Неизвестную()
+	proc
+	Установить_Неизвестную()
 	{
-		HICON Иконка = Иконка_Раскладки::Неизвестная();
+		Framework::HICON Иконка = Иконка_Раскладки::Неизвестная();
 
 		Установить(Иконка);
 	}

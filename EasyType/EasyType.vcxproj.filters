@@ -170,6 +170,15 @@
     <ClInclude Include="Units\Файл_Процесса.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Процесс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Событие.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -269,6 +278,15 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Файл_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Процесс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Событие.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

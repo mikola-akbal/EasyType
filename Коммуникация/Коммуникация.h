@@ -1,10 +1,32 @@
-﻿/// Коммуникация между частями решения EasyType
+﻿#pragma once
 
-#define Хук_Контроллер_64_Имя_Оконного_Класса (L"Hook.Controller.64.9C9A63F636E54685887172BEC782F064")
 
-#define Хук_Контроллер_32_Имя_Оконного_Класса (L"Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32")
 
-#define EasyType_Имя_Оконного_Класса (L"EasyType.EAA37DFE85B344BC8E35834635235179")
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+/// Коммуникация между частями решения EasyType
+
+#define Хук_Контроллер_64_Имя_Оконного_Класса (L"Window.Class.Hook.Controller.64.9C9A63F636E54685887172BEC782F064")
+
+#define Хук_Контроллер_32_Имя_Оконного_Класса (L"Window.Class.Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32")
+
+#define EasyType_Имя_Оконного_Класса (L"Window.Class.EasyType.EAA37DFE85B344BC8E35834635235179")
 
 
 
@@ -14,9 +36,9 @@
 
 
 
-#define WM_УСТАНОВИТЬ_ХУКИ (WM_APP + 22)
+#define WM_Команда_Хук_Контроллеру_Установить_Хуки (WM_APP + 22)
 
-#define WM_УБРАТЬ_ХУКИ (WM_APP + 24)
+#define WM_Команда_Хук_Контроллеру_Убрать_Хуки (WM_APP + 24)
 
 
 
@@ -40,11 +62,9 @@
 
 
 
-#define LRESULT_УСПЕХ		((LRESULT)0x05738444)
+#define LRESULT_Команды_Хук_Контроллера_Успех		(0x55738444)
 
-#define LRESULT_НЕУДАЧА		((LRESULT)0x0DD0F07B)
-
-#define LRESULT_НЕИЗВЕСТЕН	((LRESULT)0x0A7FD222)
+#define LRESULT_Команды_Хук_Контроллера_Неудача		(0x7DD0F07B)
 
 
 

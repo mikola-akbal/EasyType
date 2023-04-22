@@ -1,8 +1,26 @@
 ﻿#pragma once
 
-#include "framework.h"
 
-#include "units\generic.h"
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -15,7 +33,7 @@ namespace Окно_Коммуникации
 	/// <summary>
 	/// Создаёт окно коммуникации
 	/// </summary>
-	bool Создать();
+	proc Создать();
 
 
 
@@ -31,5 +49,5 @@ namespace Окно_Коммуникации
 	/// <summary>
 	/// Описатель окна коммуникации
 	/// </summary>
-	extern HWND Описатель;
+	extern Framework::HWND Описатель;
 }

@@ -1,7 +1,22 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\generic.h"
-#include "units\errors.h"
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
+#include "Units\Журнал.h"
 
 #include "Состояние_EasyType.h"
 
@@ -19,7 +34,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_SYSTEM_FOREGROUND
 		/// </summary>
 		static
-		HWINEVENTHOOK
+		Framework::HWINEVENTHOOK
 		System_Foreground = null;
 
 
@@ -29,7 +44,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_OBJECT_FOCUS
 		/// </summary>
 		static
-		HWINEVENTHOOK
+		Framework::HWINEVENTHOOK
 		Object_Focus = null;
 
 
@@ -39,7 +54,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_SYSTEM_MINIMIZEEND
 		/// </summary>
 		static
-		HWINEVENTHOOK
+		Framework::HWINEVENTHOOK
 		System_Minimize_End = null;
 	}
 
@@ -54,33 +69,94 @@ namespace События_Windows
 	__stdcall
 	Обработчик
 	(
-		HWINEVENTHOOK hWinEventHook,
-		DWORD event,
-		HWND hwnd,
-		LONG idObject,
-		LONG idChild,
-		DWORD idEventThread,
-		DWORD dwmsEventTime
+		Framework::HWINEVENTHOOK HWINEVENTHOOK,
+		Framework::DWORD event,
+		Framework::HWND hWnd,
+		Framework::LONG idObject,
+		Framework::LONG idChild,
+		Framework::DWORD idEventThread,
+		Framework::DWORD dwmsEventTime
 	)
 	{
-		DWORD Id_Потока = GetWindowThreadProcessId
-		(
-			hwnd,	// [in] HWND hWnd
-			null	// [out, optional] LPDWORD lpdwProcessId
-		);
+		try
+		{
+			Framework::DWORD Id_Потока = Framework::GetWindowThreadProcessId
+			(
+				hWnd,	// [in]            HWND    hWnd
+				null	// [out, optional] LPDWORD lpdwProcessId
+			);
+
+			if (Id_Потока == 0)
+			{
+				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+				// Время от времени возникает следующая ошибка:
+				// 
+				// Invalid window handle.
+				// 
+				// Вероятно, к моменту вызова обработчика окно уже разрушено.
+
+				if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
+				{
+					return;
+				}
 
 
 
 
-		Состояние_EasyType::Обновить(Id_Потока);
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
+
+				Исключение.Параметры_Указатели[0] = hWnd;
+
+				Исключение.Параметры_Uint64[0] = event;
+
+				Исключение.Параметры_Uint64[1] = idObject;
+
+				Исключение.Параметры_Uint64[2] = idChild;
+
+				Исключение.Параметры_Uint64[3] = idEventThread;
+
+				Исключение.Параметры_Uint64[4] = dwmsEventTime;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			Состояние_EasyType::Обновить(Id_Потока);
+		}
+		catch (readonly Исключение & Исключение)
+		{
+			Журнал::Запись_Исключения(&Исключение);
+
+			// Съедаем исключение чтобы не мешать другим обработчикам
+		}
+		catch (...)
+		{
+			Журнал::Запись(L"Исключение ...");
+
+			Журнал::Запись(L"Файл = ", __FILEW__);
+
+			Журнал::Запись(L"Номер строки = ", __LINE__);
+
+			// Съедаем исключение чтобы не мешать другим обработчикам
+		}
 	}
 
 
 
 
-	bool Прослушивать()
+	proc
+	Прослушивать()
 	{
-		Описатели::System_Foreground = SetWinEventHook
+		Описатели::System_Foreground = Framework::SetWinEventHook
 		(
 			EVENT_SYSTEM_FOREGROUND,	// eventMin
 			EVENT_SYSTEM_FOREGROUND,	// eventMax
@@ -93,17 +169,23 @@ namespace События_Windows
 
 		if (Описатели::System_Foreground == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_FOREGROUND)");
+			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_FOREGROUND)";
 
-			return false;
+			Исключение.Параметры_Указатели[0] = Обработчик;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
 
 
-		Описатели::Object_Focus = SetWinEventHook
+		Описатели::Object_Focus = Framework::SetWinEventHook
 		(
 			EVENT_OBJECT_FOCUS,		// eventMin
 			EVENT_OBJECT_FOCUS,		// eventMax
@@ -116,17 +198,23 @@ namespace События_Windows
 
 		if (Описатели::Object_Focus == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_OBJECT_FOCUS)");
+			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_OBJECT_FOCUS)";
 
-			return false;
+			Исключение.Параметры_Указатели[0] = Обработчик;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
 
 
-		Описатели::System_Minimize_End = SetWinEventHook
+		Описатели::System_Minimize_End = Framework::SetWinEventHook
 		(
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMin
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMax
@@ -139,31 +227,41 @@ namespace События_Windows
 
 		if (Описатели::System_Minimize_End == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"События_Windows::Прослушивать() - error in SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)");
+			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)";
 
-			return false;
+			Исключение.Параметры_Указатели[0] = Обработчик;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
-
-
-
-
-		return true;
 	}
 
 
 
 
-	proc Остановить_Прослушивание()
+	proc
+	Остановить_Прослушивание()
 	{
 		if (Описатели::System_Foreground != null)
 		{
-			if (!UnhookWinEvent(Описатели::System_Foreground))
-			{
-				error_last();
+			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::System_Foreground);
 
-				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Foreground)");
+			if (!Результат)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Foreground)";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
@@ -177,11 +275,19 @@ namespace События_Windows
 
 		if (Описатели::Object_Focus != null)
 		{
-			if (!UnhookWinEvent(Описатели::Object_Focus))
-			{
-				error_last();
+			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::Object_Focus);
 
-				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(Object_Focus)");
+			if (!Результат)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(Object_Focus)";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
@@ -195,11 +301,19 @@ namespace События_Windows
 
 		if (Описатели::System_Minimize_End != null)
 		{
-			if (!UnhookWinEvent(Описатели::System_Minimize_End))
-			{
-				error_last();
+			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::System_Minimize_End);
 
-				error(L"События_Windows::Остановить_Прослушивание() - error in UnhookWinEvent(System_Minimize_End)");
+			if (!Результат)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Minimize_End)";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 

@@ -1,8 +1,26 @@
 ﻿#pragma once
 
-#include "framework.h"
 
-#include "units\generic.h"
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -15,7 +33,7 @@ namespace Иконка_Раскладки
 	/// <summary>
 	/// Получает и возвращает иконку раскладки для указанного основного языка и подъязыка
 	/// </summary>
-	HICON Получить(uint8 Id_Основного_Языка, uint8 Id_Подъязыка);
+	Framework::HICON Получить(readonly uint8 Id_Основного_Языка, readonly uint8 Id_Подъязыка);
 
 
 
@@ -23,5 +41,5 @@ namespace Иконка_Раскладки
 	/// <summary>
 	/// Возвращает иконку неизвестной раскладки
 	/// </summary>
-	HICON Неизвестная();
+	Framework::HICON Неизвестная();
 }

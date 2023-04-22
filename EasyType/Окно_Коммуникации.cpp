@@ -1,7 +1,22 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\errors.h"
-#include "units\strings.h"
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Журнал.h"
+#include "Units\Строка.h"
 
 #include "..\Коммуникация\Коммуникация.h"
 
@@ -16,9 +31,15 @@
 
 namespace Окно_Коммуникации
 {
-	static ATOM Window_Class_Atom = null;
+	static
+	Framework::ATOM
+	Window_Class_Atom = null;
 
-	HWND Описатель = null;
+
+
+
+	Framework::HWND
+	Описатель = null;
 
 
 
@@ -31,38 +52,69 @@ namespace Окно_Коммуникации
 		/// <summary>
 		/// Описатель меню в трее
 		/// </summary>
-		static HMENU Описатель = null;
+		static
+		Framework::HMENU
+		Описатель = null;
 
 
 
 
-		static bool Подготовить()
+		static
+		proc
+		Инициализировать()
 		{
-			Меню_В_Трее::Описатель = LoadMenuW(EasyType::Описатель_Экземпляра, MAKEINTRESOURCE(IDR_TRAYMENU));
+			Меню_В_Трее::Описатель = Framework::LoadMenuW
+			(
+				EasyType::Описатель_Экземпляра,
+				(readonly uni_16_le *)IDR_TRAYMENU
+			);
 
-			if (!Меню_В_Трее::Описатель)
+			if (Меню_В_Трее::Описатель == null)
 			{
-				error_last();
+				Исключение Исключение;
 
-				error(L"Окно_Коммуникации::Меню_В_Трее::Подготовить() - error in LoadMenuW(IDR_TRAYMENU)");
+				Исключение.Сообщение = L"Ошибка в LoadMenuW()";
 
-				return false;
+				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+
+				Исключение.Параметры_Uint64[0] = IDR_TRAYMENU;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
-
-
-
-
-			return true;
 		}
 
 
 
 
-		static proc Освободить()
+		static
+		proc
+		Освободить()
 		{
-			if (Меню_В_Трее::Описатель)
+			if (Меню_В_Трее::Описатель != null)
 			{
-				DestroyMenu(Меню_В_Трее::Описатель);
+				Framework::BOOL Результат = DestroyMenu(Меню_В_Трее::Описатель);
+
+				if (!Результат)
+				{
+					Исключение Исключение;
+
+					Исключение.Сообщение = L"Ошибка в DestroyMenu()";
+
+					Исключение.Параметры_Указатели[0] = Меню_В_Трее::Описатель;
+
+					Исключение.Файл = __FILEW__;
+
+					Исключение.Номер_Строки = __LINE__;
+
+					throw Исключение;
+				}
+
+
+
 
 				Меню_В_Трее::Описатель = null;
 			}
@@ -73,58 +125,112 @@ namespace Окно_Коммуникации
 
 
 	static
-	LRESULT
+	Framework::LRESULT
 	CALLBACK
-	Оконная_Процедура(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+	Оконная_Процедура(Framework::HWND hWnd, Framework::UINT Message, Framework::WPARAM wParam, Framework::LPARAM lParam)
 	{
-		switch (Message)
+		branch (Message)
 		{
-			case WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ:
+			equal WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ:
 			{
 				if (lParam == WM_RBUTTONUP)
 				{
-					HMENU SubMenu = GetSubMenu(Меню_В_Трее::Описатель, 0);
+					Framework::HMENU Подменю = GetSubMenu(Меню_В_Трее::Описатель, 0);
 
-					if (!SubMenu)
+					if (Подменю == null)
 					{
-						error_last();
+						Исключение Исключение;
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetSubMenu()");
+						Исключение.Сообщение = L"Ошибка в GetSubMenu()";
 
-						break;
+						Исключение.Параметры_Указатели[0] = Меню_В_Трее::Описатель;
+
+						Исключение.Файл = __FILEW__;
+
+						Исключение.Номер_Строки = __LINE__;
+
+						throw Исключение;
 					}
 
 
 
 
-					POINT Point;
+					Framework::POINT Точка;
 
-					if (!GetCursorPos(&Point))
+					Framework::BOOL Результат = Framework::GetCursorPos(&Точка);
+
+					if (!Результат)
 					{
-						error_last();
+						Исключение Исключение;
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in GetCursorPos()");
+						Исключение.Сообщение = L"Ошибка в GetCursorPos()";
 
-						break;
+						Исключение.Параметры_Указатели[0] = &Точка;
+
+						Исключение.Файл = __FILEW__;
+
+						Исключение.Номер_Строки = __LINE__;
+
+						throw Исключение;
 					}
 
 
 
 
-					/* Если не сделать окном переднего плана,
-					 * менюшка не будет исчезать при клике вне её
-					*/
-					if (!SetForegroundWindow(Описатель))
-					{
-						error_last();
+					// Если не сделать окном переднего плана,
+					// менюшка не будет исчезать при клике вне её
 
-						error(L"Окно_Коммуникации::Оконная_Процедура() - error in SetForegroundWindow()");
+					Результат = SetForegroundWindow(Описатель);
+
+					if (!Результат)
+					{
+						Исключение Исключение;
+
+						Исключение.Сообщение = L"Ошибка в SetForegroundWindow()";
+
+						Исключение.Параметры_Указатели[0] = Описатель;
+
+						Исключение.Файл = __FILEW__;
+
+						Исключение.Номер_Строки = __LINE__;
+
+						throw Исключение;
 					}
 
 
 
 
-					TrackPopupMenu(SubMenu, TPM_RIGHTBUTTON, Point.x, Point.y, 0, Описатель, NULL);
+					Результат = TrackPopupMenu
+					(
+						Подменю,
+						TPM_RIGHTBUTTON,
+						Точка.x,
+						Точка.y,
+						0,
+						Описатель,
+						NULL
+					);
+
+					if (!Результат)
+					{
+						Исключение Исключение;
+
+						Исключение.Сообщение = L"Ошибка в TrackPopupMenu()";
+
+						Исключение.Параметры_Указатели[0] = Подменю;
+
+						Исключение.Параметры_Указатели[1] = Описатель;
+
+						Исключение.Параметры_Uint64[0] = Точка.x;
+
+						Исключение.Параметры_Uint64[1] = Точка.y;
+
+						Исключение.Файл = __FILEW__;
+
+						Исключение.Номер_Строки = __LINE__;
+
+						throw Исключение;
+					}
 				}
 
 				break;
@@ -133,9 +239,9 @@ namespace Окно_Коммуникации
 
 
 
-			case WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ:
+			equal WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ:
 			{
-				DWORD Id_Потока_Ввода = (DWORD)wParam;
+				Framework::DWORD Id_Потока_Ввода = (Framework::DWORD)wParam;
 
 				Состояние_EasyType::Обновить(Id_Потока_Ввода);
 
@@ -145,12 +251,13 @@ namespace Окно_Коммуникации
 
 
 
-			case WM_COMMAND:
+			equal WM_COMMAND:
 			{
-				WORD Command = LOWORD(wParam);
-				switch (Command)
+				Framework::WORD Команда = (uint16)wParam;
+
+				branch (Команда)
 				{
-					case IDCLOSE:
+					equal IDCLOSE:
 					{
 						SendMessageW(hWnd, WM_CLOSE, 0, 0);
 
@@ -160,7 +267,7 @@ namespace Окно_Коммуникации
 
 
 
-					case ID_MENU_ITEM_ABOUT:
+					equal ID_MENU_ITEM_ABOUT:
 					{
 						Диалог_О_Программе::Показать();
 
@@ -170,7 +277,7 @@ namespace Окно_Коммуникации
 
 
 
-					default:
+					other:
 					{
 						return DefWindowProc(hWnd, Message, wParam, lParam);
 					}
@@ -185,9 +292,9 @@ namespace Окно_Коммуникации
 
 
 
-			case WM_DESTROY:
+			equal WM_DESTROY:
 			{
-				PostQuitMessage(0);
+				Framework::PostQuitMessage(0);
 
 				break;
 			}
@@ -195,7 +302,7 @@ namespace Окно_Коммуникации
 
 
 
-			default:
+			other:
 			{
 				return DefWindowProc(hWnd, Message, wParam, lParam);
 			}
@@ -211,85 +318,140 @@ namespace Окно_Коммуникации
 
 
 	static
-	bool
+	proc
 	Зарегистрировать_Оконный_Класс()
 	{
-		WNDCLASSEXW Window_Class_Ex;
-		memset(&Window_Class_Ex, 0, sizeof(WNDCLASSEX));
+		Framework::WNDCLASSEXW Window_Class_Ex;
 
-		Window_Class_Ex.cbSize = sizeof(WNDCLASSEX);
+		Память::Обнулить(&Window_Class_Ex, length(Framework::WNDCLASSEX));
+
+
+
+
+		Window_Class_Ex.cbSize = length(Framework::WNDCLASSEX);
 
 		Window_Class_Ex.style = CS_HREDRAW | CS_VREDRAW;
+
 		Window_Class_Ex.lpfnWndProc = Оконная_Процедура;
+
 		Window_Class_Ex.hInstance = EasyType::Описатель_Экземпляра;
-		Window_Class_Ex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+
+		Window_Class_Ex.hbrBackground = (Framework::HBRUSH)(COLOR_WINDOW + 1);
+
 		Window_Class_Ex.lpszClassName = EasyType_Имя_Оконного_Класса;
 
-		Window_Class_Atom = RegisterClassExW(&Window_Class_Ex);
 
-		if (!Window_Class_Atom)
+
+
+		Window_Class_Atom = Framework::RegisterClassExW(&Window_Class_Ex);
+
+		if (Window_Class_Atom == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&Window_Class_Ex)");
+			Исключение.Сообщение = L"Ошибка в RegisterClassExW()";
 
-			return false;
+			Исключение.Параметры_Указатели[0] = &Window_Class_Ex;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
-
-		return true;
 	}
 
 
 
 
-	bool Создать()
+	proc
+	Создать()
 	{
-		if (!Зарегистрировать_Оконный_Класс())
+		Зарегистрировать_Оконный_Класс();
+
+
+
+
+		Окно_Коммуникации::Описатель = CreateWindowExW
+		(
+			0,
+			EasyType_Имя_Оконного_Класса,
+			L"",
+			WS_OVERLAPPEDWINDOW,
+			CW_USEDEFAULT,
+			0,
+			CW_USEDEFAULT,
+			0,
+			nullptr,
+			nullptr,
+			EasyType::Описатель_Экземпляра,
+			nullptr
+		);
+
+		if (Окно_Коммуникации::Описатель == null)
 		{
-			return false;
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
+
+			Исключение.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
+
+			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
 
 
-		Окно_Коммуникации::Описатель = CreateWindowW(EasyType_Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, EasyType::Описатель_Экземпляра, nullptr);
-
-		if (!Окно_Коммуникации::Описатель)
-		{
-			error_last();
-
-			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
-
-			return false;
-		}
-
-
-
-
-		if (!Меню_В_Трее::Подготовить())
-		{
-			return false;
-		}
-
-
-
-
-		return true;
+		Меню_В_Трее::Инициализировать();
 	}
 
 
 
 
-	proc Закрыть()
+	proc
+	Закрыть()
 	{
 		Меню_В_Трее::Освободить();
 
 
 
 
-		if (Окно_Коммуникации::Описатель)
+		if (Окно_Коммуникации::Описатель != null)
 		{
-			DestroyWindow(Окно_Коммуникации::Описатель);
+			Framework::BOOL Результат = Framework::DestroyWindow(Окно_Коммуникации::Описатель);
+
+			if (!Результат)
+			{
+				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+				if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
+				{
+					// Окно уже закрыто сообщением WM_CLOSE, которое посылает меню в трее
+				}
+				else
+				{
+					Исключение Исключение;
+
+					Исключение.Сообщение = L"Ошибка в DestroyWindow()";
+
+					Исключение.Параметры_Указатели[0] = Окно_Коммуникации::Описатель;
+
+					Исключение.Файл = __FILEW__;
+
+					Исключение.Номер_Строки = __LINE__;
+
+					throw Исключение;
+				}
+			}
+
+
+
 
 			Окно_Коммуникации::Описатель = null;
 		}
@@ -297,14 +459,33 @@ namespace Окно_Коммуникации
 
 
 
-		if (Window_Class_Atom)
+		if (Window_Class_Atom != null)
 		{
-			if (!UnregisterClassW(EasyType_Имя_Оконного_Класса, EasyType::Описатель_Экземпляра))
-			{
-				error_last();
+			Framework::BOOL Результат = Framework::UnregisterClassW
+			(
+				EasyType_Имя_Оконного_Класса,
+				EasyType::Описатель_Экземпляра
+			);
 
-				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+			if (!Результат)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в UnregisterClassW()";
+
+				Исключение.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
+
+				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
+
+
+
 
 			Window_Class_Atom = null;
 		}

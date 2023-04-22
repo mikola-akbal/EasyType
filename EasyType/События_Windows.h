@@ -1,6 +1,9 @@
 ﻿#pragma once
 
-#include "units\generic.h"
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -17,7 +20,7 @@ namespace События_Windows
 	/// <summary>
 	/// Запустить прослушивание событий Windows
 	/// </summary>
-	bool Прослушивать();
+	proc Прослушивать();
 
 
 

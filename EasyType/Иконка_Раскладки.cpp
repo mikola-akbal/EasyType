@@ -1,44 +1,85 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Журнал.h"
+
+
+
 
 #include "EasyType.h"
-
-#include "units\errors.h"
 
 
 
 
 namespace Иконка_Раскладки
 {
-	static struct
+	static
+	struct
 	{
-		HICON США = null;
-		HICON Россия = null;
-		HICON Украина = null;
-		HICON Португалия = null;
-		HICON Испания = null;
-		HICON Франция = null;
-		HICON Италия = null;
-		HICON Германия = null;
-		HICON Беларусь = null;
-		HICON Эстония = null;
-		HICON Финляндия = null;
-		HICON Венгрия = null;
-		HICON Латвия = null;
-		HICON Литва = null;
-		HICON Польша = null;
-		HICON Румыния = null;
-		HICON Словакия = null;
-		HICON Швеция = null;
+		Framework::HICON США = null;
 
-		HICON Неизвестно = null;
+		Framework::HICON Россия = null;
+
+		Framework::HICON Украина = null;
+
+		Framework::HICON Португалия = null;
+
+		Framework::HICON Испания = null;
+
+		Framework::HICON Франция = null;
+
+		Framework::HICON Италия = null;
+
+		Framework::HICON Германия = null;
+
+		Framework::HICON Беларусь = null;
+
+		Framework::HICON Эстония = null;
+
+		Framework::HICON Финляндия = null;
+
+		Framework::HICON Венгрия = null;
+
+		Framework::HICON Латвия = null;
+
+		Framework::HICON Литва = null;
+
+		Framework::HICON Польша = null;
+
+		Framework::HICON Румыния = null;
+
+		Framework::HICON Словакия = null;
+
+		Framework::HICON Швеция = null;
+
+
+
+
+		Framework::HICON Неизвестная = null;
 	} Иконки;
 
 
 
 
-	static HICON Взять(HICON * Описатель_Иконки, uint16 Id_Ресурса)
+	static
+	Framework::HICON
+	Взять(Framework::HICON * readonly Описатель_Иконки, readonly uint16 Id_Ресурса)
 	{
-		if (*Описатель_Иконки)
+		if (*Описатель_Иконки != null)
 		{
 			return *Описатель_Иконки;
 		}
@@ -46,13 +87,29 @@ namespace Иконка_Раскладки
 
 
 
-		*Описатель_Иконки = LoadIconW(EasyType::Описатель_Экземпляра, MAKEINTRESOURCEW(Id_Ресурса));
+		*Описатель_Иконки = Framework::LoadIconW
+		(
+			EasyType::Описатель_Экземпляра,
+			(readonly uni_16_le *)Id_Ресурса
+		);
 
 		if (*Описатель_Иконки == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"Иконка_Раскладки::Взять() - error in LoadIconW(Id_Ресурса). Id_Ресурса = ", Id_Ресурса);
+			Исключение.Сообщение = L"*Описатель_Иконки == null";
+
+			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+
+			Исключение.Параметры_Указатели[1] = Описатель_Иконки;
+
+			Исключение.Параметры_Uint64[0] = Id_Ресурса;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
@@ -64,96 +121,97 @@ namespace Иконка_Раскладки
 
 
 
-	HICON Получить(uint8 Id_Основного_Языка, uint8 Id_Подъязыка)
+	Framework::HICON
+	Получить(readonly uint8 Id_Основного_Языка, readonly uint8 Id_Подъязыка)
 	{
-		switch (Id_Основного_Языка)
+		branch (Id_Основного_Языка)
 		{
-			case LANG_ENGLISH:
+			equal LANG_ENGLISH:
 			{
 				return Взять(&Иконки.США, IDI_USA);
 			}
 
-			case LANG_RUSSIAN:
+			equal LANG_RUSSIAN:
 			{
 				return Взять(&Иконки.Россия, IDI_RUSSIA);
 			}
 
-			case LANG_UKRAINIAN:
+			equal LANG_UKRAINIAN:
 			{
 				return Взять(&Иконки.Украина, IDI_UKRAINE);
 			}
 
-			case LANG_PORTUGUESE:
+			equal LANG_PORTUGUESE:
 			{
 				return Взять(&Иконки.Португалия, IDI_PORTUGAL);
 			}
 
-			case LANG_SPANISH:
+			equal LANG_SPANISH:
 			{
 				return Взять(&Иконки.Испания, IDI_SPAIN);
 			}
 
-			case LANG_FRENCH:
+			equal LANG_FRENCH:
 			{
 				return Взять(&Иконки.Франция, IDI_FRANCE);
 			}
 
-			case LANG_ITALIAN:
+			equal LANG_ITALIAN:
 			{
 				return Взять(&Иконки.Италия, IDI_ITALY);
 			}
 
-			case LANG_GERMAN:
+			equal LANG_GERMAN:
 			{
 				return Взять(&Иконки.Германия, IDI_GERMANY);
 			}
 
-			case LANG_BELARUSIAN:
+			equal LANG_BELARUSIAN:
 			{
 				return Взять(&Иконки.Беларусь, IDI_BELARUS);
 			}
 
-			case LANG_ESTONIAN:
+			equal LANG_ESTONIAN:
 			{
 				return Взять(&Иконки.Эстония, IDI_ESTONIA);
 			}
 
-			case LANG_FINNISH:
+			equal LANG_FINNISH:
 			{
 				return Взять(&Иконки.Финляндия, IDI_FINLAND);
 			}
 
-			case LANG_HUNGARIAN:
+			equal LANG_HUNGARIAN:
 			{
 				return Взять(&Иконки.Венгрия, IDI_HUNGARY);
 			}
 
-			case LANG_LATVIAN:
+			equal LANG_LATVIAN:
 			{
 				return Взять(&Иконки.Латвия, IDI_LATVIA);
 			}
 
-			case LANG_LITHUANIAN:
+			equal LANG_LITHUANIAN:
 			{
 				return Взять(&Иконки.Литва, IDI_LITHUANIA);
 			}
 
-			case LANG_POLISH:
+			equal LANG_POLISH:
 			{
 				return Взять(&Иконки.Польша, IDI_POLAND);
 			}
 
-			case LANG_ROMANIAN:
+			equal LANG_ROMANIAN:
 			{
 				return Взять(&Иконки.Румыния, IDI_ROMANIA);
 			}
 
-			case LANG_SLOVAK:
+			equal LANG_SLOVAK:
 			{
 				return Взять(&Иконки.Словакия, IDI_SLOVAKIA);
 			}
 
-			case LANG_SWEDISH:
+			equal LANG_SWEDISH:
 			{
 				return Взять(&Иконки.Швеция, IDI_SWEDEN);
 			}
@@ -162,14 +220,15 @@ namespace Иконка_Раскладки
 
 
 
-		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
+		return Взять(&Иконки.Неизвестная, IDI_UNKNOWN);
 	}
 
 
 
 
-	HICON Неизвестная()
+	Framework::HICON
+	Неизвестная()
 	{
-		return Взять(&Иконки.Неизвестно, IDI_UNKNOWN);
+		return Взять(&Иконки.Неизвестная, IDI_UNKNOWN);
 	}
 }

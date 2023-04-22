@@ -1,6 +1,9 @@
 ﻿#pragma once
 
-#include "units\generic.h"
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -26,7 +29,7 @@ namespace Периодический_Опрос
 	/// <summary>
 	/// Запускает периодический опрос
 	/// </summary>
-	bool Запустить();
+	proc Запустить();
 
 
 

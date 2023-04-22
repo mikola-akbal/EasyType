@@ -1,26 +1,53 @@
-﻿#include "framework.h"
-#include "EasyType.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\generic.h"
-#include "units\errors.h"
-#include "units\window.functions.h"
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
+#include "Units\Журнал.h"
+#include "Units\Окно.h"
+
+
+
+
+#include "EasyType.h"
 
 
 
 
 namespace Диалог_О_Программе
 {
-	static HWND Описатель = null;
+	static
+	Framework::HWND
+	Описатель = null;
 
 
 
 
-	static const wchar_t * Заголовок = L"О программе EasyType";
+	static
+	readonly
+	uni_16_le *
+	Заголовок = L"О программе EasyType";
 
 
 
 
-	static const wchar_t * Текст_О_Программе =
+	static
+	readonly
+	uni_16_le *
+	Текст_О_Программе =
 L"\
 EasyType, Версия 4.0\r\n\
 Mikola Akbal̆ © 2023\r\n\
@@ -30,45 +57,75 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 	static
-	INT_PTR
+	Framework::INT_PTR
 	__stdcall
-	Оконная_Процедура_Диалога(HWND hDlg, UINT Message, WPARAM wParam, LPARAM lParam)
+	Оконная_Процедура_Диалога(Framework::HWND hDlg, Framework::UINT Message, Framework::WPARAM wParam, Framework::LPARAM lParam)
 	{
 		UNREFERENCED_PARAMETER(lParam);
 
-		switch (Message)
+
+
+
+		branch (Message)
 		{
-			case WM_INITDIALOG:
+			equal WM_INITDIALOG:
 			{
 				Диалог_О_Программе::Описатель = hDlg;
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (LPARAM)EasyType::Иконка_Приложения);
 
-				SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (LPARAM)EasyType::Иконка_Приложения);
 
-				window_set_standard_font(Диалог_О_Программе::Описатель);
 
-				window_set_text(Диалог_О_Программе::Описатель, Заголовок);
+				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Framework::LPARAM)EasyType::Иконка_Приложения);
 
-				dialog_item_set_text(Диалог_О_Программе::Описатель, IDC_ABOUT_TEXT, Текст_О_Программе);
+				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Framework::LPARAM)EasyType::Иконка_Приложения);
 
-				return (INT_PTR)TRUE;
+				Окно::Установить_Стандартный_Шрифт(Диалог_О_Программе::Описатель);
+
+				Окно::Установить_Текст(Диалог_О_Программе::Описатель, Заголовок);
+
+				Окно::Установить_Текст_Элемента_Диалога(Диалог_О_Программе::Описатель, IDC_ABOUT_TEXT, Текст_О_Программе);
+
+				return (Framework::INT_PTR)TRUE;
 			}
 
 
 
 
-			case WM_COMMAND:
+			equal WM_COMMAND:
 			{
-				WORD Command = LOWORD(wParam);
+				Framework::WORD Команда = (uint16)wParam;
 
-				if (Command == IDOK || Command == IDCANCEL)
+				if (Команда == IDOK ||
+					Команда == IDCANCEL)
 				{
-					EndDialog(Диалог_О_Программе::Описатель, Command);
+					Framework::BOOL Результат = Framework::EndDialog(Диалог_О_Программе::Описатель, Команда);
+
+					if (!Результат)
+					{
+						Исключение Исключение;
+
+						Исключение.Сообщение = L"Ошибка в EndDialog()";
+
+						Исключение.Параметры_Указатели[0] = Диалог_О_Программе::Описатель;
+
+						Исключение.Параметры_Uint64[0] = Команда;
+
+						Исключение.Файл = __FILEW__;
+
+						Исключение.Номер_Строки = __LINE__;
+
+						throw Исключение;
+					}
+
+
+
 
 					Диалог_О_Программе::Описатель = null;
 
-					return (INT_PTR)TRUE;
+
+
+
+					return (Framework::INT_PTR)TRUE;
 				}
 
 				break;
@@ -78,47 +135,75 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-		return (INT_PTR)FALSE;
+		return (Framework::INT_PTR)FALSE;
 	}
 
 
 
 
-	proc Показать()
+	proc
+	Показать()
 	{
-		if (Диалог_О_Программе::Описатель)
+		if (Диалог_О_Программе::Описатель != null)
 		{
-			if (!SetForegroundWindow(Диалог_О_Программе::Описатель))
-			{
-				error_last();
+			Framework::BOOL Результат = Framework::SetForegroundWindow(Диалог_О_Программе::Описатель);
 
-				error(L"Диалог_О_Программе::Показать() - error in SetForegroundWindow()");
+			if (!Результат)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в SetForegroundWindow()";
+
+				Исключение.Параметры_Указатели[0] = Диалог_О_Программе::Описатель;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 		}
 		else
 		{
-			HWND описатель_диалога = CreateDialogParamW
+			Framework::HWND Описатель_Диалога = Framework::CreateDialogParamW
 			(
 				EasyType::Описатель_Экземпляра,
-				MAKEINTRESOURCE(IDD_ABOUT),
+				(readonly uni_16_le *)IDD_ABOUT,
 				null,
 				Оконная_Процедура_Диалога,
 				0
 			);
 
-			if (описатель_диалога == null)
+			if (Описатель_Диалога == null)
 			{
-				error_last();
+				Исключение Исключение;
 
-				error(L"Диалог_О_Программе::Показать() - error in CreateDialogParamW()");
+				Исключение.Сообщение = L"Ошибка в CreateDialogParamW()";
 
-				return;
+				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+
+				Исключение.Параметры_Указатели[1] = Оконная_Процедура_Диалога;
+
+				Исключение.Параметры_Uint64[0] = IDD_ABOUT;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
 			}
 
 
 
 
-			ShowWindow(описатель_диалога, SW_SHOWNORMAL);
+			// Значение, возвращаемое ShowWindow():
+			// 
+			// If the window was previously visible, the return value is nonzero.
+			// If the window was previously hidden, the return value is zero.
+			// 
+			// Возвращаемое значение не сообщает об ошибке.
+
+			Framework::ShowWindow(Описатель_Диалога, SW_SHOWNORMAL);
 		}
 	}
 }

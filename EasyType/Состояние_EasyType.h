@@ -1,8 +1,26 @@
 ﻿#pragma once
 
-#include "framework.h"
 
-#include "units\generic.h"
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -18,7 +36,7 @@ namespace Состояние_EasyType
 	/// <summary>
 	/// Инициализирует Состояние EasyType
 	/// </summary>
-	bool Инициализировать();
+	proc Инициализировать();
 
 
 
@@ -36,5 +54,5 @@ namespace Состояние_EasyType
 	/// Обновляет состояние EasyType (битность хуков, иконка)
 	/// в соответствии с битностью активного процесса и текущей раскладкой
 	/// </summary>
-	proc Обновить(DWORD Id_Потока_Ввода);
+	proc Обновить(Framework::DWORD Id_Потока_Ввода);
 }

@@ -1,5 +1,25 @@
 ﻿#pragma once
 
+
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
 #include "resource.h"
 
 
@@ -13,7 +33,7 @@ namespace EasyType
 	/// <summary>
 	/// Описатель экземпляра EasyType
 	/// </summary>
-	extern HINSTANCE Описатель_Экземпляра;
+	extern Framework::HINSTANCE Описатель_Экземпляра;
 
 
 
@@ -21,5 +41,5 @@ namespace EasyType
 	/// <summary>
 	/// Иконка приложения EasyType
 	/// </summary>
-	extern HICON Иконка_Приложения;
+	extern Framework::HICON Иконка_Приложения;
 }
