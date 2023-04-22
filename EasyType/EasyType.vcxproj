@@ -165,23 +165,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Units\errors.h" />
-    <ClInclude Include="Units\events.h" />
-    <ClInclude Include="Units\exception.h" />
-    <ClInclude Include="Units\executable.h" />
-    <ClInclude Include="Units\execute.h" />
-    <ClInclude Include="Units\files.h" />
-    <ClInclude Include="Units\framework.h" />
     <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\memory.h" />
-    <ClInclude Include="Units\mutex.h" />
     <ClInclude Include="Units\Sha256.h" />
-    <ClInclude Include="Units\strings.h" />
-    <ClInclude Include="Units\targetver.h" />
-    <ClInclude Include="Units\threads.h" />
-    <ClInclude Include="Units\time.h" />
-    <ClInclude Include="Units\unique.instance.h" />
-    <ClInclude Include="Units\window.functions.h" />
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Units\Журнал.h" />
@@ -210,19 +195,7 @@
     <ClInclude Include="Иконка_В_Трее.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\errors.cpp" />
-    <ClCompile Include="Units\events.cpp" />
-    <ClCompile Include="Units\executable.cpp" />
-    <ClCompile Include="Units\execute.cpp" />
-    <ClCompile Include="Units\files.cpp" />
-    <ClCompile Include="Units\memory.cpp" />
-    <ClCompile Include="Units\mutex.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
-    <ClCompile Include="Units\strings.cpp" />
-    <ClCompile Include="Units\threads.cpp" />
-    <ClCompile Include="Units\time.cpp" />
-    <ClCompile Include="Units\unique.instance.cpp" />
-    <ClCompile Include="Units\window.functions.cpp" />
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Units\Журнал.cpp" />

@@ -89,51 +89,6 @@
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClInclude>
-    <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\events.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\exception.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\executable.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\execute.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\files.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\framework.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\memory.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\strings.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\threads.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\time.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\unique.instance.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\window.functions.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Generic.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -210,42 +165,6 @@
     </ClCompile>
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\errors.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\events.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\executable.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\execute.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\files.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\mutex.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\strings.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\threads.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\time.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\unique.instance.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\window.functions.cpp">
-      <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Sha256.cpp">
       <Filter>Units</Filter>

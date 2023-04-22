@@ -62,10 +62,10 @@ namespace Иконка_В_Трее
 		/// <remarks>
 		/// Длина структуры Framework::NOTIFYICONDATAW в разных версиях shell32.dll:
 		/// 
-		/// length(Framework::NOTIFYICONDATAW) = 976
-		/// Framework::NOTIFYICONDATAW_V3_SIZE = 968
-		/// Framework::NOTIFYICONDATAW_V2_SIZE = 952
-		/// Framework::NOTIFYICONDATAW_V1_SIZE = 168
+		/// length(Framework::NOTIFYICONDATAW        ) = 976
+		/// length(Framework::NOTIFYICONDATAW_V3_SIZE) = 968
+		/// length(Framework::NOTIFYICONDATAW_V2_SIZE) = 952
+		/// length(Framework::NOTIFYICONDATAW_V1_SIZE) = 168
 		/// </remarks>
 		readonly
 		uint32
