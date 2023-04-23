@@ -78,33 +78,6 @@
     <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\executable.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\memory.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\strings.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\threads.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\time.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\files.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp">
@@ -162,30 +135,6 @@
       <Filter>Транслитерация</Filter>
     </ClCompile>
     <ClCompile Include="Units\Буфер_Обмена.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\errors.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\executable.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\mutex.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\strings.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\threads.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\time.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\files.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
