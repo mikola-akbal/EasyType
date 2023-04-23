@@ -1,6 +1,26 @@
 ﻿#pragma once
 
-#include "units\generic.h"
+
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -13,7 +33,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Загружает Dll с хуками
 	/// </summary>
-	bool Загрузить();
+	proc Загрузить();
 
 
 
@@ -29,7 +49,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Описатель Dll с хуками
 	/// </summary>
-	extern HMODULE Описатель;
+	extern Framework::HMODULE Описатель;
 
 
 
@@ -37,7 +57,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Указатель на Keyboard_Procedure()
 	/// </summary>
-	extern HOOKPROC Keyboard_Procedure;
+	extern Framework::HOOKPROC Keyboard_Procedure;
 
 
 
@@ -45,5 +65,5 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Указатель на Window_Procedure_Return()
 	/// </summary>
-	extern HOOKPROC Window_Procedure_Return;
+	extern Framework::HOOKPROC Window_Procedure_Return;
 }

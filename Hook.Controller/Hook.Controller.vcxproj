@@ -174,41 +174,37 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Units\errors.h" />
-    <ClInclude Include="Units\exception.h" />
-    <ClInclude Include="Units\executable.h" />
-    <ClInclude Include="Units\files.h" />
-    <ClInclude Include="Units\framework.h" />
+    <ClInclude Include="targetver.h" />
     <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\memory.h" />
-    <ClInclude Include="Units\mutex.h" />
     <ClInclude Include="Units\Sha256.h" />
-    <ClInclude Include="Units\strings.h" />
-    <ClInclude Include="Units\targetver.h" />
-    <ClInclude Include="Units\threads.h" />
-    <ClInclude Include="Units\time.h" />
-    <ClInclude Include="Units\unique.instance.h" />
+    <ClInclude Include="Units\Время.h" />
+    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Units\Журнал.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Мьютекс.h" />
+    <ClInclude Include="Units\Память.h" />
+    <ClInclude Include="Units\Поток.h" />
+    <ClInclude Include="Units\Строка.h" />
+    <ClInclude Include="Units\Файл.h" />
+    <ClInclude Include="Units\Файл_Процесса.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
-    <ClInclude Include="framework.h" />
     <ClInclude Include="Хуки.h" />
     <ClInclude Include="Hook.Controller.h" />
     <ClInclude Include="Dll_С_Хуками.h" />
     <ClInclude Include="Resource.h" />
-    <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\errors.cpp" />
-    <ClCompile Include="Units\executable.cpp" />
-    <ClCompile Include="Units\files.cpp" />
-    <ClCompile Include="Units\memory.cpp" />
-    <ClCompile Include="Units\mutex.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
-    <ClCompile Include="Units\strings.cpp" />
-    <ClCompile Include="Units\threads.cpp" />
-    <ClCompile Include="Units\time.cpp" />
-    <ClCompile Include="Units\unique.instance.cpp" />
+    <ClCompile Include="Units\Время.cpp" />
+    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Units\Журнал.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Мьютекс.cpp" />
+    <ClCompile Include="Units\Память.cpp" />
+    <ClCompile Include="Units\Поток.cpp" />
+    <ClCompile Include="Units\Строка.cpp" />
+    <ClCompile Include="Units\Файл.cpp" />
+    <ClCompile Include="Units\Файл_Процесса.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />

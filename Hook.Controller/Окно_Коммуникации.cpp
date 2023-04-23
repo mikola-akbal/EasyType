@@ -1,12 +1,30 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "..\Коммуникация\Коммуникация.h"
+
+#include "Units\Строка.h"
+#include "Units\Журнал.h"
+
+
+
 
 #include "Hook.Controller.h"
 #include "Хуки.h"
-
-#include "units\errors.h"
-#include "units\strings.h"
-
-#include "..\Коммуникация\Коммуникация.h"
 
 
 
@@ -22,54 +40,69 @@ namespace Окно_Коммуникации
 
 
 
-	static ATOM Window_Class_Atom = null;
-
-	static HWND Описатель = null;
+	/// <summary>
+	/// Флаг, показывающий, что окно коммуникации создано
+	/// </summary>
+	static
+	bool
+	Создано = false;
 
 
 
 
 	static
-	LRESULT
+	Framework::ATOM
+	Window_Class_Atom = null;
+
+
+
+
+	static
+	Framework::HWND
+	Описатель = null;
+
+
+
+
+	static
+	Framework::LRESULT
 	CALLBACK
-	Оконная_Процедура(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+	Оконная_Процедура(Framework::HWND hWnd, Framework::UINT Message, Framework::WPARAM wParam, Framework::LPARAM lParam)
 	{
 		switch (Message)
 		{
-			case WM_УСТАНОВИТЬ_ХУКИ:
+			case WM_Команда_Хук_Контроллеру_Установить_Хуки:
 			{
-				bool Результат = Хуки::Установить();
-
-
-
-
-				if (Результат == true)
+				try
 				{
-					return LRESULT_УСПЕХ;
+					Хуки::Установить();
+
+					return LRESULT_Команды_Хук_Контроллера_Успех;
 				}
-				else
+				catch (readonly Хуки::Исключение_Хука & Исключение_Хука)
 				{
-					return LRESULT_НЕУДАЧА;
+					Журнал::Запись_Исключения(&Исключение_Хука);
+
+					return LRESULT_Команды_Хук_Контроллера_Неудача;
 				}
 			}
 
 
 
 
-			case WM_УБРАТЬ_ХУКИ:
+			case WM_Команда_Хук_Контроллеру_Убрать_Хуки:
 			{
-				bool Результат = Хуки::Убрать();
-
-
-
-
-				if (Результат == true)
+				try
 				{
-					return LRESULT_УСПЕХ;
+					Хуки::Убрать();
+
+					return LRESULT_Команды_Хук_Контроллера_Успех;
 				}
-				else
+				catch (readonly Хуки::Исключение_Хука & Исключение_Хука)
 				{
-					return LRESULT_НЕУДАЧА;
+					Журнал::Запись_Исключения(&Исключение_Хука);
+
+					return LRESULT_Команды_Хук_Контроллера_Неудача;
 				}
 			}
 
@@ -78,7 +111,7 @@ namespace Окно_Коммуникации
 
 			case WM_DESTROY:
 			{
-				PostQuitMessage(0);
+				Framework::PostQuitMessage(0);
 
 				break;
 			}
@@ -101,18 +134,27 @@ namespace Окно_Коммуникации
 
 
 
-	static bool Зарегистрировать_Оконный_Класс()
+	static
+	proc
+	Зарегистрировать_Оконный_Класс()
 	{
-		WNDCLASSEXW WindowClassEx;
+		Framework::WNDCLASSEXW WindowClassEx;
 
-		memset(&WindowClassEx, 0, sizeof(WNDCLASSEX));
+		Память::Обнулить(&WindowClassEx, length(Framework::WNDCLASSEX));
 
-		WindowClassEx.cbSize = sizeof(WNDCLASSEX);
+
+
+
+		WindowClassEx.cbSize = length(Framework::WNDCLASSEX);
 
 		WindowClassEx.style = CS_HREDRAW | CS_VREDRAW;
+
 		WindowClassEx.lpfnWndProc = Оконная_Процедура;
+
 		WindowClassEx.hInstance = Хук_Контроллер::Описатель_Экземпляра;
-		WindowClassEx.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+
+		WindowClassEx.hbrBackground = (Framework::HBRUSH)(COLOR_WINDOW + 1);
+
 		WindowClassEx.lpszClassName = Имя_Оконного_Класса;
 
 
@@ -120,76 +162,145 @@ namespace Окно_Коммуникации
 
 		Window_Class_Atom = RegisterClassExW(&WindowClassEx);
 
-		if (!Window_Class_Atom)
+		if (Window_Class_Atom == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"Окно_Коммуникации::Зарегистрировать_Оконный_Класс() - error in RegisterClassExW(&WindowClassEx)");
+			Исключение.Сообщение = L"Ошибка в RegisterClassExW()";
 
-			return false;
+			Исключение.Параметры_Указатели[0] = &WindowClassEx;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
-
-
-
-
-		return true;
 	}
 
 
 
 
-	bool Создать()
+	proc
+	Создать()
 	{
-		if (!Зарегистрировать_Оконный_Класс())
+		if (Создано == true)
 		{
-			return false;
+			return;
 		}
 
 
 
 
-		Описатель = CreateWindowW(Имя_Оконного_Класса, L"", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, Хук_Контроллер::Описатель_Экземпляра, nullptr);
+		Зарегистрировать_Оконный_Класс();
 
-		if (!Описатель)
+
+
+
+		Описатель = Framework::CreateWindowExW
+		(
+			0,
+			Имя_Оконного_Класса,
+			L"",
+			WS_OVERLAPPEDWINDOW,
+			CW_USEDEFAULT,
+			0,
+			CW_USEDEFAULT,
+			0,
+			nullptr,
+			nullptr,
+			Хук_Контроллер::Описатель_Экземпляра,
+			nullptr
+		);
+
+		if (Описатель == null)
 		{
-			error_last();
+			Исключение Исключение;
 
-			error(L"Окно_Коммуникации::Создать() - error in CreateWindowW(Имя_Оконного_Класса, ...)");
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			return false;
+			Исключение.Параметры_Uni_16_Le[0] = Имя_Оконного_Класса;
+
+			Исключение.Параметры_Указатели[0] = Хук_Контроллер::Описатель_Экземпляра;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
 
 
 
-		return true;
+		Создано = true;
 	}
 
 
 
 
-	proc Закрыть()
+	proc
+	Закрыть()
 	{
-		if (Описатель != null)
+		if (Создано == false)
 		{
-			DestroyWindow(Описатель);
-
-			Описатель = null;
+			return;
 		}
 
 
 
 
-		if (Window_Class_Atom)
+		Framework::BOOL Результат = Framework::DestroyWindow(Описатель);
+
+		if (!Результат)
 		{
-			if (!UnregisterClassW(Имя_Оконного_Класса, Хук_Контроллер::Описатель_Экземпляра))
+			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+
+			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
-				error_last();
-
-				error(L"Окно_Коммуникации::Закрыть() - error in UnregisterClassW(Имя_Оконного_Класса, Описатель_Экземпляра)");
+				// Окно уже может быть разрушено сообщением WM_CLOSE
 			}
+			else
+			{
+				Исключение Исключение;
 
-			Window_Class_Atom = null;
+				Исключение.Сообщение = L"Ошибка в DestroyWindow()";
+
+				Исключение.Параметры_Указатели[0] = Описатель;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
 		}
+
+
+
+
+		Результат = Framework::UnregisterClassW(Имя_Оконного_Класса, Хук_Контроллер::Описатель_Экземпляра);
+
+		if (!Результат)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в UnregisterClassW()";
+
+			Исключение.Параметры_Uni_16_Le[0] = Имя_Оконного_Класса;
+
+			Исключение.Параметры_Указатели[0] = Хук_Контроллер::Описатель_Экземпляра;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		Создано = false;
 	}
 }

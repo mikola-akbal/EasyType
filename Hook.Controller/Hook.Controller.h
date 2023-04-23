@@ -1,6 +1,21 @@
 ﻿#pragma once
 
-#include "resource.h"
+
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
 
 
 
@@ -13,5 +28,5 @@ namespace Хук_Контроллер
 	/// <summary>
 	/// Описатель экземпляра Хук-Контроллера
 	/// </summary>
-	extern HINSTANCE Описатель_Экземпляра;
+	extern Framework::HINSTANCE Описатель_Экземпляра;
 }

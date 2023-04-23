@@ -1,6 +1,22 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "units\errors.h"
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
+#include "Units\Исключение.h"
 
 
 
@@ -24,80 +40,38 @@ namespace Dll_С_Хуками
 
 
 
-	HMODULE Описатель = null;
+	/// <summary>
+	/// Флаг, показывающий, что Dll с хуками загружена
+	/// </summary>
+	static
+	bool
+	Загружена = false;
 
-	HOOKPROC Keyboard_Procedure = null;
-
-	HOOKPROC Window_Procedure_Return = null;
 
 
 
+	Framework::HMODULE
+	Описатель = null;
 
-	bool Загрузить()
+
+
+
+	Framework::HOOKPROC
+	Keyboard_Procedure = null;
+
+
+
+
+	Framework::HOOKPROC
+	Window_Procedure_Return = null;
+
+
+
+
+	proc
+	Загрузить()
 	{
-		if (Описатель)
-		{
-			return true;
-		}
-
-
-
-
-		Описатель = LoadLibraryW(Имя_Файла);
-
-		if (Описатель == null)
-		{
-			error_last();
-
-			error(L"Dll_С_Хуками::Загрузить() - error in LoadLibraryW(\"", Имя_Файла, L"\")");
-
-			return false;
-		}
-
-
-
-
-		Keyboard_Procedure = (HOOKPROC)GetProcAddress(Описатель, Keyboard_Procedure_Имя);
-
-		if (Keyboard_Procedure == null)
-		{
-			error_last();
-
-			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
-
-			error("Keyboard_Procedure Name = ", Keyboard_Procedure_Имя);
-
-			return false;
-		}
-
-
-
-
-		Window_Procedure_Return = (HOOKPROC)GetProcAddress(Описатель, Window_Procedure_Return_Имя);
-
-		if (Window_Procedure_Return == null)
-		{
-			error_last();
-
-			error(L"Dll_С_Хуками::Загрузить() - error in GetProcAddress()");
-
-			error("Window_Procedure_Return Name = ", Window_Procedure_Return_Имя);
-
-			return false;
-		}
-
-
-
-
-		return true;
-	}
-
-
-
-
-	proc Освободить()
-	{
-		if (!Описатель)
+		if (Загружена == true)
 		{
 			return;
 		}
@@ -105,13 +79,107 @@ namespace Dll_С_Хуками
 
 
 
-		if (!FreeLibrary(Описатель))
-		{
-			error_last();
+		Описатель = Framework::LoadLibraryW(Имя_Файла);
 
-			error(L"Dll_С_Хуками::Освободить() - error in FreeLibrary()");
+		if (Описатель == null)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в LoadLibraryW()";
+
+			Исключение.Параметры_Uni_16_Le[0] = Имя_Файла;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
 		}
 
-		Описатель = null;
+
+
+
+		Keyboard_Procedure = (Framework::HOOKPROC)Framework::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+
+		if (Keyboard_Procedure == null)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
+
+			Исключение.Параметры_Указатели[0] = Описатель;
+
+			Исключение.Параметры_Ascii_8[0] = Keyboard_Procedure_Имя;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		Window_Procedure_Return = (Framework::HOOKPROC)Framework::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
+
+		if (Window_Procedure_Return == null)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
+
+			Исключение.Параметры_Указатели[0] = Описатель;
+
+			Исключение.Параметры_Ascii_8[0] = Window_Procedure_Return_Имя;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		Загружена = true;
+	}
+
+
+
+
+	proc
+	Освободить()
+	{
+		if (Загружена == false)
+		{
+			return;
+		}
+
+
+
+
+		Framework::BOOL Результат = Framework::FreeLibrary(Описатель);
+
+		if (!Результат)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в FreeLibrary()";
+
+			Исключение.Параметры_Указатели[0] = Описатель;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		Загружена = false;
 	}
 }

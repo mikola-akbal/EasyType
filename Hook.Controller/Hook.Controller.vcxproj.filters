@@ -22,16 +22,10 @@
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
     <Filter Include="Units">
-      <UniqueIdentifier>{54d5d64f-a00b-4003-8ab3-e448c533799d}</UniqueIdentifier>
+      <UniqueIdentifier>{9ff4229c-fa39-4c2b-9f00-588e2e0cee1e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h">
-      <Filter>Заголовочные файлы</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>Заголовочные файлы</Filter>
-    </ClInclude>
     <ClInclude Include="Resource.h">
       <Filter>Заголовочные файлы</Filter>
     </ClInclude>
@@ -47,49 +41,43 @@
     <ClInclude Include="Хуки.h">
       <Filter>Хуки</Filter>
     </ClInclude>
-    <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\exception.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\executable.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\files.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\framework.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\memory.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\strings.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\threads.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\time.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\unique.instance.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Generic.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Sha256.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Время.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Журнал.h">
+      <Filter>Units</Filter>
+    </ClInclude>
     <ClInclude Include="Units\Исключение.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Мьютекс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Память.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Поток.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Строка.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Заголовочные файлы</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл_Процесса.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -106,37 +94,37 @@
     <ClCompile Include="Хуки.cpp">
       <Filter>Хуки</Filter>
     </ClCompile>
-    <ClCompile Include="Units\errors.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\executable.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\files.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\mutex.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\strings.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\threads.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\time.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\unique.instance.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\Sha256.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Время.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Журнал.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Мьютекс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Память.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Поток.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Строка.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
     <ClCompile Include="Units\Исключение.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Процесса.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

@@ -1,6 +1,9 @@
 ﻿#pragma once
 
-#include "units\generic.h"
+
+
+
+#include "Units\Generic.h"
 
 
 
@@ -13,7 +16,7 @@ namespace Окно_Коммуникации
 	/// <summary>
 	/// Создаёт окно коммуникации
 	/// </summary>
-	bool Создать();
+	proc Создать();
 
 
 

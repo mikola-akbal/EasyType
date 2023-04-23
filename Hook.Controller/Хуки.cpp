@@ -1,8 +1,22 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
 
 #include "Dll_С_Хуками.h"
-
-#include "units\errors.h"
+#include "Хуки.h"
 
 
 
@@ -12,66 +26,83 @@
 /// </summary>
 namespace Хук_Клавиатуры
 {
-	static HHOOK Описатель = null;
+	static
+	Framework::HHOOK
+	Описатель = null;
 
 
 
 
-	static bool Установить()
+	static
+	proc
+	Установить()
 	{
 		if (Описатель != null)
 		{
-			return true;
+			return;
 		}
 
 
 
 
-		Описатель = SetWindowsHookExW(WH_KEYBOARD, Dll_С_Хуками::Keyboard_Procedure, Dll_С_Хуками::Описатель, 0);
+		Описатель = Framework::SetWindowsHookExW(WH_KEYBOARD, Dll_С_Хуками::Keyboard_Procedure, Dll_С_Хуками::Описатель, 0);
 
 		if (Описатель == null)
 		{
-			error_last();
+			Хуки::Исключение_Хука Исключение_Хука;
 
-			error(L"Хук_Клавиатуры::Установить() - error in SetWindowsHookExW(WH_KEYBOARD, Dll_С_Хуками::Keyboard_Procedure, Dll_С_Хуками::Описатель, 0)");
+			Исключение_Хука.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			return false;
+			Исключение_Хука.Параметры_Uint64[0] = WH_KEYBOARD;
+
+			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Keyboard_Procedure;
+
+			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Описатель;
+
+			Исключение_Хука.Файл = __FILEW__;
+
+			Исключение_Хука.Номер_Строки = __LINE__;
+
+			throw Исключение_Хука;
 		}
-
-
-
-
-		return true;
 	}
 
 
 
 
-	static bool Убрать()
+	static
+	proc
+	Убрать()
 	{
 		if (Описатель == null)
 		{
-			return true;
+			return;
 		}
 
 
 
 
-		if (!UnhookWindowsHookEx(Описатель))
+		Framework::BOOL Результат = Framework::UnhookWindowsHookEx(Описатель);
+
+		if (!Результат)
 		{
-			error_last();
+			Хуки::Исключение_Хука Исключение_Хука;
 
-			error(L"Хук_Клавиатуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			Исключение_Хука.Сообщение = L"Ошибка в UnhookWindowsHookEx()";
 
-			return false;
+			Исключение_Хука.Параметры_Указатели[0] = Описатель;
+
+			Исключение_Хука.Файл = __FILEW__;
+
+			Исключение_Хука.Номер_Строки = __LINE__;
+
+			throw Исключение_Хука;
 		}
 
 
 
 
 		Описатель = null;
-
-		return true;
 	}
 }
 
@@ -83,66 +114,83 @@ namespace Хук_Клавиатуры
 /// </summary>
 namespace Хук_Возврата_Из_Оконной_Процедуры
 {
-	static HHOOK Описатель = null;
+	static
+	Framework::HHOOK
+	Описатель = null;
 
 
 
 
-	static bool Установить()
+	static
+	proc
+	Установить()
 	{
 		if (Описатель != null)
 		{
-			return true;
+			return;
 		}
 
 
 
 
-		Описатель = SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Хуками::Window_Procedure_Return, Dll_С_Хуками::Описатель, 0);
+		Описатель = Framework::SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Хуками::Window_Procedure_Return, Dll_С_Хуками::Описатель, 0);
 
 		if (Описатель == null)
 		{
-			error_last();
+			Хуки::Исключение_Хука Исключение_Хука;
 
-			error(L"Хук_Возврата_Из_Оконной_Процедуры::Установить() - error in SetWindowsHookExW(WH_CALLWNDPROCRET, Dll_С_Хуками::Window_Procedure_Return, Dll_С_Хуками::Описатель, 0)");
+			Исключение_Хука.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			return false;
+			Исключение_Хука.Параметры_Uint64[0] = WH_CALLWNDPROCRET;
+
+			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Window_Procedure_Return;
+
+			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Описатель;
+
+			Исключение_Хука.Файл = __FILEW__;
+
+			Исключение_Хука.Номер_Строки = __LINE__;
+
+			throw Исключение_Хука;
 		}
-
-
-
-
-		return true;
 	}
 
 
 
 
-	static bool Убрать()
+	static
+	proc
+	Убрать()
 	{
 		if (Описатель == null)
 		{
-			return true;
+			return;
 		}
 
 
 
 
-		if (!UnhookWindowsHookEx(Описатель))
+		Framework::BOOL Результат = Framework::UnhookWindowsHookEx(Описатель);
+
+		if (!Результат)
 		{
-			error_last();
+			Хуки::Исключение_Хука Исключение_Хука;
 
-			error(L"Хук_Возврата_Из_Оконной_Процедуры::Убрать() - error in UnhookWindowsHookEx(Описатель)");
+			Исключение_Хука.Сообщение = L"Ошибка в UnhookWindowsHookEx()";
 
-			return false;
+			Исключение_Хука.Параметры_Указатели[0] = Описатель;
+
+			Исключение_Хука.Файл = __FILEW__;
+
+			Исключение_Хука.Номер_Строки = __LINE__;
+
+			throw Исключение_Хука;
 		}
 
 
 
 
 		Описатель = null;
-
-		return true;
 	}
 }
 
@@ -151,52 +199,22 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 namespace Хуки
 {
-	bool Установить()
+	proc
+	Установить()
 	{
-		bool Результат = true;
+		Хук_Клавиатуры::Установить();
 
-
-
-
-		if (Хук_Клавиатуры::Установить() == false)
-		{
-			Результат = false;
-		}
-
-		if (Хук_Возврата_Из_Оконной_Процедуры::Установить() == false)
-		{
-			Результат = false;
-		}
-
-
-
-
-		return Результат;
+		Хук_Возврата_Из_Оконной_Процедуры::Установить();
 	}
 
 
 
 
-	bool Убрать()
+	proc
+	Убрать()
 	{
-		bool Результат = true;
+		Хук_Клавиатуры::Убрать();
 
-
-
-
-		if (Хук_Клавиатуры::Убрать() == false)
-		{
-			Результат = false;
-		}
-
-		if (Хук_Возврата_Из_Оконной_Процедуры::Убрать() == false)
-		{
-			Результат = false;
-		}
-
-
-
-
-		return Результат;
+		Хук_Возврата_Из_Оконной_Процедуры::Убрать();
 	}
 }

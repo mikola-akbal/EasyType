@@ -1,71 +1,140 @@
-﻿#include "framework.h"
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Единственный_Экземпляр_Процесса.h"
+#include "Units\Журнал.h"
+
+
+
 
 #include "Hook.Controller.h"
 #include "Окно_Коммуникации.h"
 #include "Dll_С_Хуками.h"
 #include "Хуки.h"
 
-#include "units\unique.instance.h"
-
 
 
 
 namespace Хук_Контроллер
 {
-	HINSTANCE Описатель_Экземпляра = null;
+	Framework::HINSTANCE
+	Описатель_Экземпляра = null;
 
 
 
 
-	static proc Главная_Функция(HINSTANCE hInstance)
+	static
+	proc
+	Запустить()
 	{
-		Описатель_Экземпляра = hInstance;
+		Dll_С_Хуками::Загрузить();
+
+		Окно_Коммуникации::Создать();
+	}
 
 
 
 
-		do
-		{
-			if (unique_instance_in_logon_session_acquire() == false) break;
-
-			if (Dll_С_Хуками::Загрузить() == false) break;
-
-			if (Окно_Коммуникации::Создать() == false) break;
-
-
-
-
-			MSG Сообщение;
-
-			while (GetMessageW(&Сообщение, nullptr, 0, 0))
-			{
-				TranslateMessage(&Сообщение);
-
-				DispatchMessageW(&Сообщение);
-			}
-
-		} while (false);
-
-
-
-
+	static
+	proc
+	Освободить()
+	{
 		Окно_Коммуникации::Закрыть();
 
 		Хуки::Убрать();
 
 		Dll_С_Хуками::Освободить();
 	}
+
+
+
+
+	static
+	proc
+	Главная_Функция(readonly Framework::HINSTANCE hInstance)
+	{
+		try
+		{
+			try
+			{
+				Единственный_Экземпляр_Процесса::Занять_В_Сеансе();
+			}
+			catch (readonly Единственный_Экземпляр_Процесса::Уже_Запущен &)
+			{
+				return;
+			}
+
+
+
+
+			Хук_Контроллер::Описатель_Экземпляра = hInstance;
+
+
+
+
+			Запустить();
+
+
+
+
+			Framework::MSG Сообщение;
+
+			while (Framework::GetMessageW(&Сообщение, nullptr, 0, 0))
+			{
+				Framework::TranslateMessage(&Сообщение);
+
+				Framework::DispatchMessageW(&Сообщение);
+			}
+
+
+
+
+			Освободить();
+		}
+		catch (readonly Исключение & Исключение)
+		{
+			Журнал::Запись_Исключения(&Исключение);
+
+			// Съедаем исключение
+		}
+		catch (...)
+		{
+			Журнал::Запись(L"Исключение ...");
+
+			Журнал::Запись(L"Файл = ", __FILEW__);
+
+			Журнал::Запись_Строка_Uint64(L"Номер строки = ", __LINE__);
+
+			// Съедаем исключение
+		}
+	}
 }
 
 
 
 
-
-
-int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
-					 _In_opt_ HINSTANCE hPrevInstance,
-					 _In_ LPWSTR lpCmdLine,
-					 _In_ int nCmdShow)
+int
+APIENTRY
+wWinMain
+(
+	_In_ Framework::HINSTANCE hInstance,
+	_In_opt_ Framework::HINSTANCE hPrevInstance,
+	_In_ Framework::LPWSTR lpCmdLine,
+	_In_ int nCmdShow)
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
