@@ -1992,7 +1992,10 @@ namespace Строка
 
 
 
-			readonly uni_16_le * Первое_Вхождение = Framework::wcsstr
+			readonly
+			uni_16_le *
+			Первое_Вхождение =
+			Framework::wcsstr
 			(
 				Строка,			// const wchar_t * str
 				Подстрока		// const wchar_t * strSearch
@@ -2039,7 +2042,10 @@ namespace Строка
 
 
 
-			uni_16_le * Первое_Вхождение = Framework::wcsstr
+			uni_16_le *
+			readonly
+			Первое_Вхождение =
+			Framework::wcsstr
 			(
 				Строка,			//       wchar_t * str
 				Подстрока		// const wchar_t * strSearch
@@ -2073,7 +2079,9 @@ namespace Строка
 
 
 
-			readonly uni_16_le * Текущий_Указатель = Строка;
+			readonly
+			uni_16_le *
+			Текущий_Указатель = Строка;
 
 
 
