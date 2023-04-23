@@ -278,6 +278,11 @@ namespace Журнал
 
 	proc Запись_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 value);
 
+	proc Запись_Шестнадцатеричное(readonly uni_16_le * readonly Строка, readonly uint64 Число);
+
+
+
+
 	proc Запись_Вещественное(readonly ascii8 * readonly Строка, readonly real64 value);
 
 	proc Запись_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина);
