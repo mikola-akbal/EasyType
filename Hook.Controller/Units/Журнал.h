@@ -28,86 +28,274 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Для ассемблерных модулей, которым требуется имя ASCII
+	/// </summary>
 	extern "C" proc journal_record(readonly ascii8 * readonly Строка);
 
 
 
 
+	/// <summary>
+	/// Записывает в Журнал информацию об Исключении
+	/// </summary>
 	proc Запись_Исключения(readonly::Исключение * readonly Исключение);
 
 
 
 
+	/// <summary>
+	/// Записывает в Журнал строку
+	/// </summary>
 	proc Запись(readonly ascii8 * readonly Строка);
 
-	proc Запись(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1);
-
-	proc Запись(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2);
-
-	proc Запись(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2, readonly ascii8 * readonly Строка_3);
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly ascii8 * readonly Строка_0,
+		readonly ascii8 * readonly Строка_1
+	);
 
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly ascii8 * readonly Строка_0,
+		readonly ascii8 * readonly Строка_1,
+		readonly ascii8 * readonly Строка_2
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly ascii8 * readonly Строка_0,
+		readonly ascii8 * readonly Строка_1,
+		readonly ascii8 * readonly Строка_2,
+		readonly ascii8 * readonly Строка_3
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал строку
+	/// </summary>
 	proc Запись(readonly uni_16_le * readonly Строка);
 
-	proc Запись(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1);
-
-	proc Запись(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2);
-
-	proc Запись(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2, readonly uni_16_le * readonly Строка_3);
-
-	proc Запись(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2, readonly uni_16_le * readonly Строка_3, readonly uni_16_le * readonly Строка_4);
-
-	proc Запись(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2, readonly uni_16_le * readonly Строка_3, readonly uni_16_le * readonly Строка_4, readonly uni_16_le * readonly Строка_5);
 
 
 
-
-	proc Запись(readonly uni_16_le * readonly Строка_Uni_16_Le, readonly ascii8 * readonly Строка_Ascii_8);
-
-
-
-
-	proc Запись_Строка_Uint64(readonly ascii8 * readonly Строка, readonly uint64 Значение);
-
-	proc Запись_Строка_Uint64(readonly uni_16_le * readonly Строка, readonly uint64 Значение);
-
-
-
-
-	proc Запись_Строка_Uint64_Строка(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1);
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uni_16_le * readonly Строка_1
+	);
 
 
 
-
-	proc Запись_Строка_Uint64_Строка_Строка(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2);
-
-	proc Запись_Строка_Uint64_Строка_Строка(readonly ascii8 * readonly Строка_0, readonly uint64 Значение, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2);
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2
+	);
 
 
 
 
-	proc Запись_Строка_Uint64_Строка_Uint64(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение_0, readonly uni_16_le * readonly Строка_1, readonly uint64 Значение_1);
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2,
+		readonly uni_16_le * readonly Строка_3
+	);
 
 
 
 
-	proc Запись_Строка_Uint64_Строка_Указатель(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1, readonly generic * readonly Указатель);
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2,
+		readonly uni_16_le * readonly Строка_3,
+		readonly uni_16_le * readonly Строка_4
+	);
 
 
 
 
-	proc Запись_Строка_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 value);
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2,
+		readonly uni_16_le * readonly Строка_3,
+		readonly uni_16_le * readonly Строка_4,
+		readonly uni_16_le * readonly Строка_5
+	);
 
-	proc Запись_Строка_Real64(readonly ascii8 * readonly Строка, readonly real64 value);
-
-	proc Запись_Строка_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина);
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию указанных строк
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_Uni_16_Le,
+		readonly ascii8 * readonly Строка_Ascii_8
+	);
 
-	proc Запись_Errno(int Errno);
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и десятичного представления числа
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly ascii8 * readonly Строка,
+		readonly uint64 Число
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и десятичного представления числа
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка,
+		readonly uint64 Число
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и десятичного представления числа
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и десятичного представления числа
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и десятичного представления числа
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly ascii8 * readonly Строка_0,
+		readonly uint64 Число,
+		readonly ascii8 * readonly Строка_1,
+		readonly ascii8 * readonly Строка_2
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и десятичных представлений чисел
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uint64 Число_1
+	);
+
+
+
+
+	proc
+	Запись_Число_Указатель
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly generic * readonly Указатель
+	);
+
+
+
+
+	proc Запись_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 value);
+
+	proc Запись_Вещественное(readonly ascii8 * readonly Строка, readonly real64 value);
+
+	proc Запись_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина);
+
+
+
+
+	proc Запись_Errno(readonly int Errno);
 
 	proc Запись_Errno();
 

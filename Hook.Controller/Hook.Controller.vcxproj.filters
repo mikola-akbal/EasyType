@@ -24,6 +24,9 @@
     <Filter Include="Units">
       <UniqueIdentifier>{9ff4229c-fa39-4c2b-9f00-588e2e0cee1e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Строка.amd64">
+      <UniqueIdentifier>{6ec606f7-10bc-46d7-8ed1-b75e9c01a8aa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -140,5 +143,10 @@
     <Image Include="Hook.Controller.64.ico">
       <Filter>Ресурсы</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Строка.amd64\memory_search.asm">
+      <Filter>Units\Строка.amd64</Filter>
+    </MASM>
   </ItemGroup>
 </Project>

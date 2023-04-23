@@ -1024,7 +1024,7 @@ namespace Журнал
 
 			if (Параметр_Указатель != null)
 			{
-				Запись_Строка_Uint64_Строка_Указатель(L"Параметры_Указатели[", Индекс, L"] = ", Параметр_Указатель);
+				Запись_Число_Указатель(L"Параметры_Указатели[", Индекс, L"] = ", Параметр_Указатель);
 			}
 		}
 
@@ -1037,7 +1037,7 @@ namespace Журнал
 
 			if (Параметр_Uint != 0)
 			{
-				Запись_Строка_Uint64_Строка_Uint64(L"Параметры_Uint[", Индекс, L"] = ", Параметр_Uint);
+				Запись(L"Параметры_Uint[", Индекс, L"] = ", Параметр_Uint);
 			}
 		}
 
@@ -1050,7 +1050,7 @@ namespace Журнал
 
 			if (Параметр_Uint64 != 0)
 			{
-				Запись_Строка_Uint64_Строка_Uint64(L"Параметры_Uint64[", Индекс, L"] = ", Параметр_Uint64);
+				Запись(L"Параметры_Uint64[", Индекс, L"] = ", Параметр_Uint64);
 			}
 		}
 
@@ -1063,7 +1063,7 @@ namespace Журнал
 
 			if (Параметр_Uni_16_Le != null)
 			{
-				Запись_Строка_Uint64_Строка_Строка(L"Параметры_Uni_16_Le[", Индекс, L"] = ", Параметр_Uni_16_Le);
+				Запись(L"Параметры_Uni_16_Le[", Индекс, L"] = ", Параметр_Uni_16_Le);
 			}
 		}
 
@@ -1076,24 +1076,8 @@ namespace Журнал
 
 			if (Параметр_Ascii_8 != null)
 			{
-				Запись_Строка_Uint64_Строка_Строка("Параметры_Ascii_8[", Индекс, "] = ", Параметр_Ascii_8);
+				Запись("Параметры_Ascii_8[", Индекс, "] = ", Параметр_Ascii_8);
 			}
-		}
-
-
-
-
-		if (Исключение->Файл != null)
-		{
-			Запись(L"Файл = ", Исключение->Файл);
-		}
-
-
-
-
-		if (Исключение->Номер_Строки != 0)
-		{
-			Запись_Строка_Uint64(L"Номер строки = ", Исключение->Номер_Строки);
 		}
 
 
@@ -1110,6 +1094,22 @@ namespace Журнал
 		if (Исключение->Errno != 0)
 		{
 			Запись_Errno(Исключение->Errno);
+		}
+
+
+
+
+		if (Исключение->Файл != null)
+		{
+			Запись(L"Файл = ", Исключение->Файл);
+		}
+
+
+
+
+		if (Исключение->Номер_Строки != 0)
+		{
+			Запись(L"Номер строки = ", Исключение->Номер_Строки);
 		}
 
 
@@ -1157,9 +1157,6 @@ namespace Журнал
 
 
 
-	/// <summary>
-	/// Для ассемблерных модулей, которым требуется имя ASCII
-	/// </summary>
 	extern "C"
 	proc
 	journal_record(readonly ascii8 * readonly Строка)
@@ -1734,7 +1731,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64(readonly ascii8 * readonly Строка, readonly uint64 Значение)
+	Запись(readonly ascii8 * readonly Строка, readonly uint64 Число)
 	{
 		readonly uint Длина_Буфера_В_Байтах = 50;
 
@@ -1748,7 +1745,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Байтах,
 			"%llu",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Байтах - 1] = 0;
@@ -1763,7 +1760,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64(readonly uni_16_le * readonly Строка, readonly uint64 Значение)
+	Запись(readonly uni_16_le * readonly Строка, readonly uint64 Число)
 	{
 		readonly uint Длина_Буфера_В_Символах = 50;
 
@@ -1777,7 +1774,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Символах - 1] = 0;
@@ -1792,7 +1789,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64_Строка(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1)
+	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1)
 	{
 		readonly uint Длина_Буфера_В_Символах = 50;
 
@@ -1806,7 +1803,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Символах - 1] = 0;
@@ -1821,7 +1818,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64_Строка_Строка(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2)
+	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2)
 	{
 		readonly uint Длина_Буфера_В_Символах = 50;
 
@@ -1835,7 +1832,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Символах - 1] = 0;
@@ -1850,7 +1847,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64_Строка_Строка(readonly ascii8 * readonly Строка_0, readonly uint64 Значение, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2)
+	Запись(readonly ascii8 * readonly Строка_0, readonly uint64 Число, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2)
 	{
 		readonly uint Длина_Буфера_В_Байтах = 50;
 
@@ -1864,7 +1861,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Байтах,
 			"%llu",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Байтах - 1] = 0;
@@ -1879,7 +1876,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64_Строка_Uint64(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение_0, readonly uni_16_le * readonly Строка_1, readonly uint64 Значение_1)
+	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число_0, readonly uni_16_le * readonly Строка_1, readonly uint64 Число_1)
 	{
 		readonly uint Длина_Буфера_В_Символах = 50;
 
@@ -1895,7 +1892,7 @@ namespace Журнал
 			Буфер_0,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение_0
+			Число_0
 		);
 
 		Буфер_0[Длина_Буфера_В_Символах - 1] = 0;
@@ -1908,7 +1905,7 @@ namespace Журнал
 			Буфер_1,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение_1
+			Число_1
 		);
 
 		Буфер_1[Длина_Буфера_В_Символах - 1] = 0;
@@ -1923,7 +1920,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Uint64_Строка_Указатель(readonly uni_16_le * readonly Строка_0, readonly uint64 Значение, readonly uni_16_le * readonly Строка_1, readonly generic * readonly Указатель)
+	Запись_Число_Указатель(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1, readonly generic * readonly Указатель)
 	{
 		readonly uint Длина_Буфера_В_Символах = 50;
 
@@ -1939,7 +1936,7 @@ namespace Журнал
 			Буфер_Значения,
 			Длина_Буфера_В_Символах,
 			L"%llu",
-			Значение
+			Число
 		);
 
 		Буфер_Значения[Длина_Буфера_В_Символах - 1] = 0;
@@ -1967,7 +1964,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 Значение)
+	Запись_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 Число)
 	{
 		readonly uint32 Длина_Буфера_В_Байтах = 50;
 
@@ -1981,7 +1978,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Байтах,
 			"0x%llX",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Байтах - 1] = 0;
@@ -1996,7 +1993,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Real64(readonly ascii8 * readonly Строка, readonly real64 Значение)
+	Запись_Вещественное(readonly ascii8 * readonly Строка, readonly real64 Число)
 	{
 		readonly uint32 Длина_Буфера_В_Байтах = 100;
 
@@ -2010,7 +2007,7 @@ namespace Журнал
 			Буфер,
 			Длина_Буфера_В_Байтах,
 			"%.15lf",
-			Значение
+			Число
 		);
 
 		Буфер[Длина_Буфера_В_Байтах - 1] = 0;
@@ -2025,7 +2022,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Строка_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина)
+	Запись_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина)
 	{
 		readonly uint Длина_Буфера_В_Байтах = 8 * 1024;
 
@@ -2247,9 +2244,9 @@ namespace Журнал
 
 
 	proc
-	Запись_Errno(int Errno)
+	Запись_Errno(readonly int Errno)
 	{
-		Запись_Строка_Uint64(L"Errno = ", Errno);
+		Запись(L"Errno = ", Errno);
 
 
 
@@ -2384,7 +2381,7 @@ namespace Журнал
 
 		if (Результат == 0)
 		{
-			Запись_Строка_Uint64(L"Запись_Описания_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки);
+			Запись(L"Запись_Описания_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки);
 
 			return;
 		}
@@ -2424,7 +2421,7 @@ namespace Журнал
 	proc
 	Запись_GetLastError(readonly uint32 Последняя_Ошибка)
 	{
-		Запись_Строка_Uint64(L"GetLastError() = ", Последняя_Ошибка);
+		Запись(L"GetLastError() = ", Последняя_Ошибка);
 
 		Запись_Описания_Ошибки(Последняя_Ошибка);
 	}
@@ -2446,7 +2443,7 @@ namespace Журнал
 	proc
 	Запись_Кода_И_Описания_Ошибки(readonly uint32 Код_Ошибки)
 	{
-		Запись_Строка_Uint64(L"Код ошибки = ", Код_Ошибки);
+		Запись(L"Код ошибки = ", Код_Ошибки);
 
 		Запись_Описания_Ошибки(Код_Ошибки);
 	}
@@ -2461,7 +2458,7 @@ namespace Журнал
 
 		readonly uint32 Последняя_Ошибка_Wsa = Framework::WSAGetLastError();
 
-		Запись_Строка_Uint64(L"WSAGetLastError() = ", Последняя_Ошибка_Wsa);
+		Запись(L"WSAGetLastError() = ", Последняя_Ошибка_Wsa);
 
 		Запись_Описания_Ошибки(Последняя_Ошибка_Wsa);
 	}
@@ -2679,7 +2676,7 @@ namespace Журнал
 	{
 		readonly uint32 Код_Ошибки = Framework::CommDlgExtendedError();
 
-		Запись_Строка_Uint64(L"CommDlgExtendedError() = ", Код_Ошибки);
+		Запись(L"CommDlgExtendedError() = ", Код_Ошибки);
 
 
 

@@ -2324,7 +2324,7 @@ namespace Строка
 
 				// Буфер должен содержать завершающий нулевой символ.
 				// 
-				// Сумма длины файла и length(uni_16_le) должна быть меньше или равна Максимальное_Значение_Uint.
+				// Сумма длины файла и length(uni_16_le) должна быть меньше или равна максимальному значению uint.
 
 				readonly uint Максимальная_Длина_Файла_В_Байтах = Максимальное_Значение_Uint - length(uni_16_le);
 
@@ -2852,67 +2852,6 @@ namespace Строка
 
 
 
-	#if defined(_M_AMD64)
-
-		/* Реализация в отдельном ассемблерном модуле */
-
-	#else
-
-		extern "C"
-		byte *
-		memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
-		{
-			if (memory_length < search_length)
-			{
-				return null;
-			}
-
-
-
-
-			readonly byte * last = memory + memory_length - search_length;
-
-			uint segments = search_length / length(uint);
-
-			uint residue = search_length % length(uint);
-
-			for (; memory <= last; memory++)
-			{
-				bool nested_continue = false;
-
-				for (uint index = 0; index < segments; index++)
-				{
-					if (*((uint *)memory + index) != *((uint *)search + index))
-					{
-						nested_continue = true;
-						break;
-					}
-				}
-
-				if (nested_continue) continue;
-
-				for (uint index = 0; index < residue; index++)
-				{
-					if(*(memory + segments * length(uint) + index) != *(search + segments * length(uint) + index))
-					{
-						nested_continue = true;
-						break;
-					}
-				}
-
-				if (nested_continue) continue;
-
-				return (byte *)memory;
-			}
-
-			return null;
-		}
-
-	#endif
-
-
-
-
 	uint16
 	swap16(readonly uint16 value)
 	{
@@ -2964,6 +2903,69 @@ namespace Строка
 
 
 
+#if defined(_M_AMD64)
+
+	/* Реализация в отдельном ассемблерном модуле */
+
+	extern "C" byte * memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
+
+#else
+
+	extern "C"
+	byte *
+	memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
+	{
+		if (memory_length < search_length)
+		{
+			return null;
+		}
+
+
+
+
+		readonly byte * last = memory + memory_length - search_length;
+
+		uint segments = search_length / length(uint);
+
+		uint residue = search_length % length(uint);
+
+		for (; memory <= last; memory++)
+		{
+			bool nested_continue = false;
+
+			for (uint index = 0; index < segments; index++)
+			{
+				if (*((uint *)memory + index) != *((uint *)search + index))
+				{
+					nested_continue = true;
+					break;
+				}
+			}
+
+			if (nested_continue) continue;
+
+			for (uint index = 0; index < residue; index++)
+			{
+				if(*(memory + segments * length(uint) + index) != *(search + segments * length(uint) + index))
+				{
+					nested_continue = true;
+					break;
+				}
+			}
+
+			if (nested_continue) continue;
+
+			return (byte *)memory;
+		}
+
+		return null;
+	}
+
+#endif
+
+
+
+
 namespace Память
 {
 	proc
@@ -2989,5 +2991,14 @@ namespace Память
 			Источник,		// const void * src
 			Длина			// size_t count
 		);
+	}
+
+
+
+
+	byte *
+	Найти(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
+	{
+		return memory_search(memory, memory_length, search, search_length);
 	}
 }
