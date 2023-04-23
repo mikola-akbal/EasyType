@@ -199,18 +199,18 @@ namespace Окно_Коммуникации
 
 		Описатель = Framework::CreateWindowExW
 		(
-			0,
-			Имя_Оконного_Класса,
-			L"",
-			WS_OVERLAPPEDWINDOW,
-			CW_USEDEFAULT,
-			0,
-			CW_USEDEFAULT,
-			0,
-			nullptr,
-			nullptr,
-			Хук_Контроллер::Описатель_Экземпляра,
-			nullptr
+			0,											// [in]           DWORD     dwExStyle
+			Имя_Оконного_Класса,						// [in, optional] LPCWSTR   lpClassName
+			null,										// [in, optional] LPCWSTR   lpWindowName
+			WS_OVERLAPPEDWINDOW,						// [in]           DWORD     dwStyle
+			CW_USEDEFAULT,								// [in]           int       X
+			0,											// [in]           int       Y
+			CW_USEDEFAULT,								// [in]           int       nWidth
+			0,											// [in]           int       nHeight
+			nullptr,									// [in, optional] HWND      hWndParent
+			nullptr,									// [in, optional] HMENU     hMenu
+			Хук_Контроллер::Описатель_Экземпляра,		// [in, optional] HINSTANCE hInstance
+			nullptr										// [in, optional] LPVOID    lpParam
 		);
 
 		if (Описатель == null)
