@@ -63,36 +63,62 @@ static
 proc
 Активация(readonly ::Раскладки::Раскладка * readonly Раскладка)
 {
-	Framework::HKL Предыдущая_Раскладка = Framework::ActivateKeyboardLayout(Раскладка->Описатель, 0);
-
-	/* The return value is of type HKL.
-	   If the function succeeds, the return value is the previous input locale identifier.
-	   Otherwise, it is zero.
-	*/
-
-	if (Предыдущая_Раскладка == null)
+	try
 	{
-		Исключение Исключение;
+		Framework::HKL
+		Предыдущая_Раскладка =
+		Framework::ActivateKeyboardLayout(Раскладка->Описатель, 0);
 
-		Исключение.Сообщение = L"Ошибка в ActivateKeyboardLayout()";
+		/* The return value is of type HKL.
+		   If the function succeeds, the return value is the previous input locale identifier.
+		   Otherwise, it is zero.
+		*/
 
-		Исключение.Параметры_Указатели[0] = Раскладка->Описатель;
+		if (Предыдущая_Раскладка == null)
+		{
+			Исключение Исключение;
 
-		Исключение.Параметры_Uni_16_Le[0] = Раскладка->Id;
+			Исключение.Сообщение = L"Ошибка в ActivateKeyboardLayout()";
 
-		Исключение.Файл = __FILEW__;
+			Исключение.Параметры_Указатели[0] = Раскладка->Описатель;
 
-		Исключение.Номер_Строки = __LINE__;
+			Исключение.Параметры_Uni_16_Le[0] = Раскладка->Id;
 
-		throw Исключение;
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		readonly uint32 Id_Текущего_Потока = Поток::Id_Текущего();
+
+		Окно_EasyType::Отправить_Сообщение
+		(
+			WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ,
+			(Framework::WPARAM)Id_Текущего_Потока,
+			0
+		);
 	}
+	catch (readonly Исключение & Исключение)
+	{
+		Журнал::Запись_Исключения(&Исключение);
 
+		// Съедаем исключение
+	}
+	catch (...)
+	{
+		Журнал::Запись(L"Исключение ...");
 
+		Журнал::Запись(L"Файл = ", __FILEW__);
 
+		Журнал::Запись(L"Номер строки = ", __LINE__);
 
-	readonly uint32 Id_Текущего_Потока = Поток::Id_Текущего();
-
-	Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
+		// Съедаем исключение
+	}
 }
 
 
