@@ -321,7 +321,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->uFlags = NIF_MESSAGE | NIF_TIP;
 
-		Tray_Icon_Data->uCallbackMessage = WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ;
+		Tray_Icon_Data->uCallbackMessage = WM_Сообщение_Из_Трея;
 
 
 

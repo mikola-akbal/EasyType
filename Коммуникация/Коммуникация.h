@@ -22,16 +22,16 @@ namespace Framework
 
 /// Коммуникация между частями решения EasyType
 
-#define Хук_Контроллер_64_Имя_Оконного_Класса (L"Window.Class.Hook.Controller.64.9C9A63F636E54685887172BEC782F064")
+#define Хук_Контроллер_64_Имя_Оконного_Класса (L"Hook.Controller.64.9C9A63F636E54685887172BEC782F064")
 
-#define Хук_Контроллер_32_Имя_Оконного_Класса (L"Window.Class.Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32")
+#define Хук_Контроллер_32_Имя_Оконного_Класса (L"Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32")
 
-#define EasyType_Имя_Оконного_Класса (L"Window.Class.EasyType.EAA37DFE85B344BC8E35834635235179")
-
-
+#define EasyType_Имя_Оконного_Класса (L"EasyType.EAA37DFE85B344BC8E35834635235179")
 
 
-#define WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ (WM_APP + 12)
+
+
+#define WM_Сообщение_Из_Трея (WM_APP + 12)
 
 
 
@@ -62,9 +62,9 @@ namespace Framework
 
 
 
-#define LRESULT_Команды_Хук_Контроллера_Успех		(0x55738444)
+#define LRESULT_Успех_Команды_Хук_Контроллера		(0x55738444)
 
-#define LRESULT_Команды_Хук_Контроллера_Неудача		(0x7DD0F07B)
+#define LRESULT_Неудача_Команды_Хук_Контроллера		(0x7DD0F07B)
 
 
 
@@ -85,4 +85,4 @@ namespace Framework
 ///     typedef unsigned int UINT_PTR;
 /// #endif
 /// </summary>
-#define WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ (WM_APP + 28)
+#define WM_Изменилась_Раскладка_Клавиатуры (WM_APP + 28)

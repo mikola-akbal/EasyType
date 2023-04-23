@@ -131,7 +131,7 @@ namespace Окно_Коммуникации
 	{
 		branch (Message)
 		{
-			equal WM_СООБЩЕНИЕ_ИЗ_ТРЕЯ:
+			equal WM_Сообщение_Из_Трея:
 			{
 				if (lParam == WM_RBUTTONUP)
 				{
@@ -239,7 +239,7 @@ namespace Окно_Коммуникации
 
 
 
-			equal WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ:
+			equal WM_Изменилась_Раскладка_Клавиатуры:
 			{
 				Framework::DWORD Id_Потока_Ввода = (Framework::DWORD)wParam;
 
