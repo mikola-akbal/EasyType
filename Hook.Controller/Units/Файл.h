@@ -552,11 +552,3 @@ namespace Файл
 
 	bool comm_purge(Описатель_Файла comm, readonly uint32 flags);
 }
-
-
-
-
-namespace Журнал
-{
-	proc Запись_Оконного_Сообщения(readonly generic * readonly Описатель_Окна, readonly uint64 Message, readonly uint64 wParam, readonly uint64 lParam);
-}
