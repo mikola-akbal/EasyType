@@ -172,7 +172,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Units\errors.h" />
+    <ClInclude Include="Units\executable.h" />
+    <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\Generic.h" />
+    <ClInclude Include="Units\memory.h" />
+    <ClInclude Include="Units\mutex.h" />
+    <ClInclude Include="Units\strings.h" />
+    <ClInclude Include="Units\targetver.h" />
+    <ClInclude Include="Units\threads.h" />
+    <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\Буфер_Обмена.h" />
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Журнал.h" />
@@ -192,6 +201,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
+    <ClCompile Include="Units\errors.cpp" />
+    <ClCompile Include="Units\executable.cpp" />
+    <ClCompile Include="Units\files.cpp" />
+    <ClCompile Include="Units\memory.cpp" />
+    <ClCompile Include="Units\mutex.cpp" />
+    <ClCompile Include="Units\strings.cpp" />
+    <ClCompile Include="Units\threads.cpp" />
+    <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\Буфер_Обмена.cpp" />
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Журнал.cpp" />
