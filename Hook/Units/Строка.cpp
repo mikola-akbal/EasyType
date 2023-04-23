@@ -461,7 +461,12 @@ namespace Строка
 	namespace Преобразование
 	{
 		proc
-		Ascii_8_В_Uni_16_Le(readonly ascii8 * readonly Входная_Строка_Ascii_8, uni_16_le * readonly Выходной_Буфер_Uni_16_Le, readonly uint Длина_Выходного_Буфера_В_Символах)
+		Ascii_8_В_Uni_16_Le
+		(
+			readonly ascii8 * readonly Входная_Строка_Ascii_8,
+			uni_16_le * readonly Выходной_Буфер_Uni_16_Le,
+			readonly uint Длина_Выходного_Буфера_В_Символах
+		)
 		{
 			if (Входная_Строка_Ascii_8 == null)
 			{
@@ -544,7 +549,12 @@ namespace Строка
 
 
 		proc
-		Uni_16_Le_В_Ascii_8(readonly uni_16_le * readonly Входная_Строка_Uni_16_Le, ascii8 * readonly Выходной_Буфер_Ascii_8, readonly uint Длина_Выходного_Буфера_В_Байтах)
+		Uni_16_Le_В_Ascii_8
+		(
+			readonly uni_16_le * readonly Входная_Строка_Uni_16_Le,
+			ascii8 * readonly Выходной_Буфер_Ascii_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		)
 		{
 			if (Входная_Строка_Uni_16_Le == null)
 			{
@@ -645,7 +655,12 @@ namespace Строка
 
 
 		proc
-		Uni_16_Le_В_Uni_8(readonly uni_16_le * readonly Входная_Строка_Uni_16_Le, byte * readonly Выходной_Буфер_Uni_8, readonly uint Длина_Выходного_Буфера_В_Байтах)
+		Uni_16_Le_В_Uni_8
+		(
+			readonly uni_16_le * readonly Входная_Строка_Uni_16_Le,
+			byte * readonly Выходной_Буфер_Uni_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		)
 		{
 			if (Входная_Строка_Uni_16_Le == null)
 			{
@@ -986,7 +1001,12 @@ namespace Строка
 
 
 		proc
-		Ascii_8_В_Uni_8(readonly ascii8 * readonly Входная_Строка_Ascii_8, byte * readonly Выходной_Буфер_Uni_8, readonly uint Длина_Выходного_Буфера_В_Байтах)
+		Ascii_8_В_Uni_8
+		(
+			readonly ascii8 * readonly Входная_Строка_Ascii_8,
+			byte * readonly Выходной_Буфер_Uni_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		)
 		{
 			if (Входная_Строка_Ascii_8 == null)
 			{
@@ -1189,7 +1209,11 @@ namespace Строка
 
 
 		int32
-		Строка_В_Int32(readonly uni_16_le * readonly Строка, readonly uint8 Основание)
+		Строка_В_Int32
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1262,7 +1286,11 @@ namespace Строка
 
 
 		int32
-		Строка_В_Int32(readonly ascii8 * readonly Строка, readonly uint8 Основание)
+		Строка_В_Int32
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1335,7 +1363,11 @@ namespace Строка
 
 
 		uint32
-		Строка_В_Uint32(readonly uni_16_le * readonly Строка, readonly uint8 Основание)
+		Строка_В_Uint32
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1408,7 +1440,11 @@ namespace Строка
 
 
 		uint32
-		Строка_В_Uint32(readonly ascii8 * readonly Строка, readonly uint8 Основание)
+		Строка_В_Uint32
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1481,7 +1517,11 @@ namespace Строка
 
 
 		int64
-		Строка_В_Int64(readonly uni_16_le * readonly Строка, readonly uint8 Основание)
+		Строка_В_Int64
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1554,7 +1594,11 @@ namespace Строка
 
 
 		int64
-		Строка_В_Int64(readonly ascii8 * readonly Строка, readonly uint8 Основание)
+		Строка_В_Int64
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1627,7 +1671,11 @@ namespace Строка
 
 
 		uint64
-		Строка_В_Uint64(readonly uni_16_le * readonly Строка, readonly uint8 Основание)
+		Строка_В_Uint64
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1700,7 +1748,11 @@ namespace Строка
 
 
 		uint64
-		Строка_В_Uint64(readonly ascii8 * readonly Строка, readonly uint8 Основание)
+		Строка_В_Uint64
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		)
 		{
 			if (Строка == null)
 			{
@@ -1797,7 +1849,12 @@ namespace Строка
 
 
 		proc
-		Добавить_В_Конец(uni_16_le * readonly Назначение, readonly uint Длина_Буфера_Назначения_В_Символах, readonly uni_16_le * readonly Добавить_В_Конец)
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавить_В_Конец
+		)
 		{
 			if (Назначение == null)
 			{
@@ -1897,7 +1954,11 @@ namespace Строка
 
 
 		bool
-		Одинаковые(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1)
+		Одинаковые
+		(
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1
+		)
 		{
 			if (Строка_0 == null)
 			{
@@ -1951,7 +2012,11 @@ namespace Строка
 
 
 		bool
-		Различаются(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1)
+		Различаются
+		(
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1
+		)
 		{
 			return not Одинаковые(Строка_0, Строка_1);
 		}
@@ -1961,7 +2026,11 @@ namespace Строка
 
 		readonly
 		uni_16_le *
-		Найти_Первое_Вхождение(readonly uni_16_le * readonly Строка, readonly uni_16_le * readonly Подстрока)
+		Найти_Первое_Вхождение
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uni_16_le * readonly Подстрока
+		)
 		{
 			if (Строка == null)
 			{
@@ -2011,7 +2080,11 @@ namespace Строка
 
 
 		uni_16_le *
-		Найти_Первое_Вхождение(uni_16_le * readonly Строка, readonly uni_16_le * readonly Подстрока)
+		Найти_Первое_Вхождение
+		(
+			uni_16_le * readonly Строка,
+			readonly uni_16_le * readonly Подстрока
+		)
 		{
 			if (Строка == null)
 			{
@@ -2607,7 +2680,12 @@ namespace Строка
 
 
 		proc
-		Добавить_В_Конец(ascii8 * readonly Назначение, readonly uint Длина_Буфера_Назначения_В_Байтах, readonly ascii8 * readonly Добавить_В_Конец)
+		Добавить_В_Конец
+		(
+			ascii8 * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Байтах,
+			readonly ascii8 * readonly Добавить_В_Конец
+		)
 		{
 			if (Назначение == null)
 			{
@@ -2704,7 +2782,11 @@ namespace Строка
 
 
 		bool
-		Одинаковые(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1)
+		Одинаковые
+		(
+			readonly ascii8 * readonly Строка_0,
+			readonly ascii8 * readonly Строка_1
+		)
 		{
 			if (Строка_0 == null)
 			{
@@ -2758,7 +2840,11 @@ namespace Строка
 
 
 		bool
-		Различаются(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1)
+		Различаются
+		(
+			readonly ascii8 * readonly Строка_0,
+			readonly ascii8 * readonly Строка_1
+		)
 		{
 			return not Одинаковые(Строка_0, Строка_1);
 		}
@@ -2768,7 +2854,11 @@ namespace Строка
 
 		readonly
 		ascii8 *
-		Найти_Первое_Вхождение(readonly ascii8 * readonly Строка, readonly ascii8 * readonly Подстрока)
+		Найти_Первое_Вхождение
+		(
+			readonly ascii8 * readonly Строка,
+			readonly ascii8 * readonly Подстрока
+		)
 		{
 			if (Строка == null)
 			{
@@ -2815,7 +2905,11 @@ namespace Строка
 
 
 		ascii8 *
-		Найти_Первое_Вхождение(ascii8 * readonly Строка, readonly ascii8 * readonly Подстрока)
+		Найти_Первое_Вхождение
+		(
+			ascii8 * readonly Строка,
+			readonly ascii8 * readonly Подстрока
+		)
 		{
 			if (Строка == null)
 			{
@@ -2979,7 +3073,11 @@ namespace Строка
 namespace Память
 {
 	proc
-	Обнулить(generic * readonly Назначение, readonly uint Длина)
+	Обнулить
+	(
+		generic * readonly Назначение,
+		readonly uint Длина
+	)
 	{
 		Framework::memset
 		(
@@ -2993,7 +3091,12 @@ namespace Память
 
 
 	proc
-	Копировать(generic * readonly Назначение, readonly generic * readonly Источник, readonly uint Длина)
+	Копировать
+	(
+		generic * readonly Назначение,
+		readonly generic * readonly Источник,
+		readonly uint Длина
+	)
 	{
 		Framework::memcpy
 		(
@@ -3007,7 +3110,13 @@ namespace Память
 
 
 	byte *
-	Найти(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
+	Найти
+	(
+		readonly byte * memory,
+		readonly uint memory_length,
+		readonly byte * readonly search,
+		readonly uint search_length
+	)
 	{
 		return memory_search(memory, memory_length, search, search_length);
 	}

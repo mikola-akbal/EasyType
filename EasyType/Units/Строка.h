@@ -95,7 +95,13 @@ namespace Строка
 		/// <param name="Входная_Строка_Ascii_8">Входная строка Ascii_8</param>
 		/// <param name="Выходной_Буфер_Uni_16_Le">Выходной буфер Uni_16_Le</param>
 		/// <param name="Длина_Выходного_Буфера_В_Символах">Длина выходного буфера в символах Uni_16_Le</param>
-		proc Ascii_8_В_Uni_16_Le(readonly ascii8 * readonly Входная_Строка_Ascii_8, uni_16_le * readonly Выходной_Буфер_Uni_16_Le, readonly uint Длина_Выходного_Буфера_В_Символах);
+		proc
+		Ascii_8_В_Uni_16_Le
+		(
+			readonly ascii8 * readonly Входная_Строка_Ascii_8,
+			uni_16_le * readonly Выходной_Буфер_Uni_16_Le,
+			readonly uint Длина_Выходного_Буфера_В_Символах
+		);
 
 
 
@@ -111,7 +117,13 @@ namespace Строка
 		/// <param name="Входная_Строка_Uni_16_Le">Входная строка Uni_16_Le</param>
 		/// <param name="Выходной_Буфер_Ascii_8">Выходной буфер Ascii_8</param>
 		/// <param name="Длина_Выходного_Буфера_В_Байтах">Длина выходного буфера в байтах</param>
-		proc Uni_16_Le_В_Ascii_8(readonly uni_16_le * readonly Входная_Строка_Uni_16_Le, ascii8 * readonly Выходной_Буфер_Ascii_8, readonly uint Длина_Выходного_Буфера_В_Байтах);
+		proc
+		Uni_16_Le_В_Ascii_8
+		(
+			readonly uni_16_le * readonly Входная_Строка_Uni_16_Le,
+			ascii8 * readonly Выходной_Буфер_Ascii_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		);
 
 
 
@@ -125,7 +137,13 @@ namespace Строка
 		/// <param name="Входная_Строка_Uni_16_Le">Входная строка Uni_16_Le</param>
 		/// <param name="Выходной_Буфер_Uni_8">Выходной буфер Uni_8</param>
 		/// <param name="Длина_Выходного_Буфера_В_Байтах">Длина выходного буфера в байтах</param>
-		proc Uni_16_Le_В_Uni_8(readonly uni_16_le * readonly Входная_Строка_Uni_16_Le, byte * readonly Выходной_Буфер_Uni_8, readonly uint Длина_Выходного_Буфера_В_Байтах);
+		proc
+		Uni_16_Le_В_Uni_8
+		(
+			readonly uni_16_le * readonly Входная_Строка_Uni_16_Le,
+			byte * readonly Выходной_Буфер_Uni_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		);
 
 
 
@@ -139,7 +157,13 @@ namespace Строка
 		/// <param name="Входная_Строка_Ascii_8">Входная строка Ascii_8</param>
 		/// <param name="Выходной_Буфер_Uni_8">Выходной буфер Uni_8</param>
 		/// <param name="Длина_Выходного_Буфера_В_Байтах">Длина выходного буфера в байтах</param>
-		proc Ascii_8_В_Uni_8(readonly ascii8 * readonly Входная_Строка_Ascii_8, byte * readonly Выходной_Буфер_Uni_8, readonly uint Длина_Выходного_Буфера_В_Байтах);
+		proc
+		Ascii_8_В_Uni_8
+		(
+			readonly ascii8 * readonly Входная_Строка_Ascii_8,
+			byte * readonly Выходной_Буфер_Uni_8,
+			readonly uint Длина_Выходного_Буфера_В_Байтах
+		);
 
 
 
@@ -154,7 +178,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число int32</returns>
-		int32 Строка_В_Int32(readonly uni_16_le * readonly Строка, readonly uint8 Основание);
+		int32
+		Строка_В_Int32
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -169,7 +198,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число int32</returns>
-		int32 Строка_В_Int32(readonly ascii8 * readonly Строка, readonly uint8 Основание);
+		int32
+		Строка_В_Int32
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -184,7 +218,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число uint32</returns>
-		uint32 Строка_В_Uint32(readonly uni_16_le * readonly Строка, readonly uint8 Основание);
+		uint32
+		Строка_В_Uint32
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -199,7 +238,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число uint32</returns>
-		uint32 Строка_В_Uint32(readonly ascii8 * readonly Строка, readonly uint8 Основание);
+		uint32
+		Строка_В_Uint32
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -214,7 +258,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число int64</returns>
-		int64 Строка_В_Int64(readonly uni_16_le * readonly Строка, readonly uint8 Основание);
+		int64
+		Строка_В_Int64
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -229,7 +278,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число int64</returns>
-		int64 Строка_В_Int64(readonly ascii8 * readonly Строка, readonly uint8 Основание);
+		int64
+		Строка_В_Int64
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -244,7 +298,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число uint64</returns>
-		uint64 Строка_В_Uint64(readonly uni_16_le * readonly Строка, readonly uint8 Основание);
+		uint64
+		Строка_В_Uint64
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uint8 Основание
+		);
 
 
 
@@ -259,7 +318,12 @@ namespace Строка
 		/// <param name="Основание">Основание системы счисления: 2...36</param>
 		/// 
 		/// <returns>Число uint64</returns>
-		uint64 Строка_В_Uint64(readonly ascii8 * readonly Строка, readonly uint8 Основание);
+		uint64
+		Строка_В_Uint64
+		(
+			readonly ascii8 * readonly Строка,
+			readonly uint8 Основание
+		);
 	}
 
 
@@ -297,7 +361,13 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		proc Добавить_В_Конец(uni_16_le * readonly Назначение, readonly uint Длина_Буфера_Назначения_В_Символах, readonly uni_16_le * readonly Добавить_В_Конец);
+		proc
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавить_В_Конец
+		);
 
 
 
@@ -310,7 +380,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		bool Одинаковые(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1);
+		bool
+		Одинаковые
+		(
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1
+		);
 
 
 
@@ -323,7 +398,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		bool Различаются(readonly uni_16_le * readonly Строка_0, readonly uni_16_le * readonly Строка_1);
+		bool
+		Различаются
+		(
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1
+		);
 
 
 
@@ -335,7 +415,13 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		readonly uni_16_le * Найти_Первое_Вхождение(readonly uni_16_le * readonly Строка, readonly uni_16_le * readonly Подстрока);
+		readonly
+		uni_16_le *
+		Найти_Первое_Вхождение
+		(
+			readonly uni_16_le * readonly Строка,
+			readonly uni_16_le * readonly Подстрока
+		);
 
 
 
@@ -347,7 +433,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		uni_16_le * Найти_Первое_Вхождение(uni_16_le * readonly Строка, readonly uni_16_le * readonly Подстрока);
+		uni_16_le *
+		Найти_Первое_Вхождение
+		(
+			uni_16_le * readonly Строка,
+			readonly uni_16_le * readonly Подстрока
+		);
 
 
 
@@ -401,7 +492,13 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		proc Добавить_В_Конец(ascii8 * readonly Назначение, readonly uint Длина_Буфера_Назначения_В_Байтах, readonly ascii8 * readonly Добавить_В_Конец);
+		proc
+		Добавить_В_Конец
+		(
+			ascii8 * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Байтах,
+			readonly ascii8 * readonly Добавить_В_Конец
+		);
 
 
 
@@ -414,7 +511,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		bool Одинаковые(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1);
+		bool
+		Одинаковые
+		(
+			readonly ascii8 * readonly Строка_0,
+			readonly ascii8 * readonly Строка_1
+		);
 
 
 
@@ -427,7 +529,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		bool Различаются(readonly ascii8 * readonly Строка_0, readonly ascii8 * readonly Строка_1);
+		bool
+		Различаются
+		(
+			readonly ascii8 * readonly Строка_0,
+			readonly ascii8 * readonly Строка_1
+		);
 
 
 
@@ -439,7 +546,13 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		readonly ascii8 * Найти_Первое_Вхождение(readonly ascii8 * readonly Строка, readonly ascii8 * readonly Подстрока);
+		readonly
+		ascii8 *
+		Найти_Первое_Вхождение
+		(
+			readonly ascii8 * readonly Строка,
+			readonly ascii8 * readonly Подстрока
+		);
 
 
 
@@ -451,7 +564,12 @@ namespace Строка
 		/// 
 		/// В случае ошибки выбрасывает Исключение_Строки.
 		/// </summary>
-		ascii8 * Найти_Первое_Вхождение(ascii8 * readonly Строка, readonly ascii8 * readonly Подстрока);
+		ascii8 *
+		Найти_Первое_Вхождение
+		(
+			ascii8 * readonly Строка,
+			readonly ascii8 * readonly Подстрока
+		);
 	}
 
 
@@ -478,7 +596,12 @@ namespace Память
 	/// 
 	/// <param name="Назначение">Адрес в памяти</param>
 	/// <param name="Длина">Длина в байтах</param>
-	proc Обнулить(generic * readonly Назначение, readonly uint Длина);
+	proc
+	Обнулить
+	(
+		generic * readonly Назначение,
+		readonly uint Длина
+	);
 
 
 
@@ -492,7 +615,13 @@ namespace Память
 	/// <param name="Назначение">Адрес назначения</param>
 	/// <param name="Источник">Адрес источника</param>
 	/// <param name="Длина">Длина в байтах</param>
-	proc Копировать(generic * readonly Назначение, readonly generic * readonly Источник, readonly uint Длина);
+	proc
+	Копировать
+	(
+		generic * readonly Назначение,
+		readonly generic * readonly Источник,
+		readonly uint Длина
+	);
 
 
 
@@ -501,5 +630,12 @@ namespace Память
 	/// Searches for memory in memory.
 	/// Returns pointer if block is found, null otherwise.
 	/// </summary>
-	byte * Найти(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
+	byte *
+	Найти
+	(
+		readonly byte * memory,
+		readonly uint memory_length,
+		readonly byte * readonly search,
+		readonly uint search_length
+	);
 }
