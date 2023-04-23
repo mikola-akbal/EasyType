@@ -15,7 +15,11 @@
 
 
 
-#include "Units\errors.h"
+#include "Units\Журнал.h"
+#include "Units\Поток.h"
+
+
+
 
 #include "..\Коммуникация\Коммуникация.h"
 
@@ -24,6 +28,40 @@
 
 
 
+static
+proc
+Получено_Сообщение_WM_INPUTLANGCHANGE()
+{
+	try
+	{
+		readonly uint32 Id_Текущего_Потока = Поток::Id_Текущего();
+
+		Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
+	}
+	catch (readonly Исключение & Исключение)
+	{
+		Журнал::Запись_Исключения(&Исключение);
+
+		// Съедаем исключение
+	}
+	catch (...)
+	{
+		Журнал::Запись(L"Исключение ...");
+
+		Журнал::Запись(L"Файл = ", __FILEW__);
+
+		Журнал::Запись(L"Номер строки = ", __LINE__);
+
+		// Съедаем исключение
+	}
+}
+
+
+
+
+/// <remarks>
+/// Эта функция должна быть компактной и абсолютно надёжной
+/// </remarks>
 extern "C"
 __declspec(dllexport)
 Framework::LRESULT
@@ -46,9 +84,7 @@ Window_Procedure_Return(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Frame
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
-				Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
-
-				Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
+				Получено_Сообщение_WM_INPUTLANGCHANGE();
 			}
 		}
 	}

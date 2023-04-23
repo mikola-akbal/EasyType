@@ -15,9 +15,15 @@
 
 
 
-#include "Units\errors.h"
+#include "Units\Generic.h"
+#include "Units\Строка.h"
+
+
+
 
 #include "..\Коммуникация\Коммуникация.h"
+
+#include "Окно_EasyType.h"
 
 
 
@@ -35,7 +41,9 @@ namespace Окно_EasyType
 
 
 	/// <summary>
-	/// Найти окно EasyType
+	/// Находит окно EasyType и возвращает его описатель, который гарантированно не равен null.
+	/// 
+	/// В случае, если окно не найдено, выбрасывает Исключение_Окна_EasyType.
 	/// </summary>
 	static
 	Framework::HWND
@@ -45,11 +53,17 @@ namespace Окно_EasyType
 
 		if (Описатель_Окна == null)
 		{
-			error_last();
+			Исключение_Окна_EasyType Исключение_Окна_EasyType;
 
-			error(L"Окно_EasyType::Найти_Окно_EasyType() - не найдено окно с классом \"", EasyType_Имя_Оконного_Класса, L"\"");
+			Исключение_Окна_EasyType.Сообщение = L"Не найдено окно с указанным классом";
 
-			return null;
+			Исключение_Окна_EasyType.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
+
+			Исключение_Окна_EasyType.Файл = __FILEW__;
+
+			Исключение_Окна_EasyType.Номер_Строки = __LINE__;
+
+			throw Исключение_Окна_EasyType;
 		}
 
 
@@ -62,7 +76,9 @@ namespace Окно_EasyType
 
 
 	/// <summary>
-	/// Получает и возвращает описатель окна EasyType
+	/// Получает и возвращает описатель окна EasyType, который гарантированно не равен null.
+	/// 
+	/// В случае ошибки или если окно не найдено, выбрасывает Исключение_Окна_EasyType.
 	/// </summary>
 	static
 	Framework::HWND
@@ -78,18 +94,18 @@ namespace Окно_EasyType
 
 
 
-		readonly int Длина_Буфера = 100;
+		readonly uint Длина_Буфера_В_Символах = 200;
 
-		uni_16_le Имя_Оконного_Класса[Длина_Буфера];
-
-
+		uni_16_le Имя_Оконного_Класса[Длина_Буфера_В_Символах];
 
 
-		int Длина_Имени_Оконного_Класса = GetClassNameW
+
+
+		readonly int Длина_Имени_Оконного_Класса = GetClassNameW
 		(
-			Последний_Описатель,	// [in]  HWND   hWnd
-			Имя_Оконного_Класса,	// [out] LPTSTR lpClassName
-			Длина_Буфера			// [in]  int    nMaxCount
+			Последний_Описатель,		// [in]  HWND   hWnd
+			Имя_Оконного_Класса,		// [out] LPTSTR lpClassName
+			Длина_Буфера_В_Символах		// [in]  int    nMaxCount
 		);
 
 		// Если получить имя оконного класса не удалось
@@ -98,7 +114,8 @@ namespace Окно_EasyType
 			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
 
 			// Видимо, этого окна уже нет
-			if (Последняя_Ошибка == ERROR_INVALID_HANDLE)
+
+			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
 				Последний_Описатель = Найти_Окно_EasyType();
 
@@ -108,24 +125,34 @@ namespace Окно_EasyType
 
 
 
-			error_last();
+			Исключение_Окна_EasyType Исключение_Окна_EasyType;
 
-			error(L"Окно_EasyType::Получить_Окно_EasyType() - ошибка в GetClassNameW(Окно_EasyType::Последний_Описатель)");
+			Исключение_Окна_EasyType.Сообщение = L"Ошибка в GetClassNameW()";
 
+			Исключение_Окна_EasyType.Параметры_Указатели[0] = Последний_Описатель;
 
+			Исключение_Окна_EasyType.Параметры_Указатели[1] = Имя_Оконного_Класса;
 
+			Исключение_Окна_EasyType.Параметры_Uint[0] = Длина_Буфера_В_Символах;
 
-			Последний_Описатель = Найти_Окно_EasyType();
+			Исключение_Окна_EasyType.Файл = __FILEW__;
 
-			return Последний_Описатель;
+			Исключение_Окна_EasyType.Номер_Строки = __LINE__;
+
+			throw Исключение_Окна_EasyType;
 		}
 
 
 
 
-		Имя_Оконного_Класса[Длина_Буфера - 1] = 0;
+		// На всякий случай, завершаем буфер нулевым символом
 
-		if (Framework::wcscmp(Имя_Оконного_Класса, EasyType_Имя_Оконного_Класса) != 0)
+		Имя_Оконного_Класса[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		if (Строка::Uni_16_Le::Различаются(Имя_Оконного_Класса, EasyType_Имя_Оконного_Класса))
 		{
 			Последний_Описатель = Найти_Окно_EasyType();
 
@@ -141,16 +168,10 @@ namespace Окно_EasyType
 
 
 
-	bool Отправить_Сообщение(Framework::UINT Сообщение, Framework::WPARAM wParam, Framework::LPARAM lParam)
+	proc
+	Отправить_Сообщение(readonly Framework::UINT Сообщение, readonly Framework::WPARAM wParam, readonly Framework::LPARAM lParam)
 	{
 		Framework::HWND Окно_EasyType = Получить_Окно_EasyType();
-
-		if (Окно_EasyType == null)
-		{
-			error(L"Окно_EasyType::Отправить_Сообщение() - Окно_EasyType == null");
-
-			return false;
-		}
 
 
 
@@ -159,32 +180,40 @@ namespace Окно_EasyType
 
 		Framework::BOOL Результат = Framework::SendNotifyMessageW
 		(
-			Окно_EasyType,	// [in] HWND   hWnd
-			Сообщение,		// [in] UINT   Msg
-			wParam,			// [in] WPARAM wParam
-			lParam			// [in] LPARAM lParam
+			Окно_EasyType,		// [in] HWND   hWnd
+			Сообщение,			// [in] UINT   Msg
+			wParam,				// [in] WPARAM wParam
+			lParam				// [in] LPARAM lParam
 		);
 
 		if (!Результат)
 		{
-			error_last();
+			Исключение_Окна_EasyType Исключение_Окна_EasyType;
 
-			error(L"Окно_EasyType::Отправить_Сообщение() - ошибка в SendNotifyMessageW()");
+			Исключение_Окна_EasyType.Сообщение = L"Ошибка в SendNotifyMessageW()";
 
-			return false;
+			Исключение_Окна_EasyType.Параметры_Указатели[0] = Окно_EasyType;
+
+			Исключение_Окна_EasyType.Параметры_Uint64[0] = Сообщение;
+
+			Исключение_Окна_EasyType.Параметры_Uint[0] = wParam;
+
+			Исключение_Окна_EasyType.Параметры_Uint[1] = lParam;
+
+			Исключение_Окна_EasyType.Файл = __FILEW__;
+
+			Исключение_Окна_EasyType.Номер_Строки = __LINE__;
+
+			throw Исключение_Окна_EasyType;
 		}
-
-
-
-
-		return true;
 	}
 
 
 
 
-	bool Отправить_Сообщение(Framework::UINT Сообщение)
+	proc
+	Отправить_Сообщение(readonly Framework::UINT Сообщение)
 	{
-		return Отправить_Сообщение(Сообщение, 0, 0);
+		Отправить_Сообщение(Сообщение, 0, 0);
 	}
 }

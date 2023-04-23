@@ -1,4 +1,9 @@
-﻿namespace Framework
+﻿#pragma once
+
+
+
+
+namespace Framework
 {
 	#ifndef Windows_H
 
@@ -15,15 +20,26 @@
 
 
 
+#include "Units\Исключение.h"
+
+
+
+
 /// <summary>
 /// Окно EasyType
 /// </summary>
 namespace Окно_EasyType
 {
 	/// <summary>
-	/// Отправить сообщение окну EasyType
+	/// Исключение окна EasyType
 	/// </summary>
-	bool Отправить_Сообщение(Framework::UINT Сообщение, Framework::WPARAM wParam, Framework::LPARAM lParam);
+	class Исключение_Окна_EasyType : public Исключение
+	{
+		public: Исключение_Окна_EasyType() : Исключение()
+		{
+			Имя_Типа = L"Исключение_Окна_EasyType";
+		}
+	};
 
 
 
@@ -31,5 +47,13 @@ namespace Окно_EasyType
 	/// <summary>
 	/// Отправить сообщение окну EasyType
 	/// </summary>
-	bool Отправить_Сообщение(Framework::UINT Сообщение);
+	proc Отправить_Сообщение(readonly Framework::UINT Сообщение, readonly Framework::WPARAM wParam, readonly Framework::LPARAM lParam);
+
+
+
+
+	/// <summary>
+	/// Отправить сообщение окну EasyType
+	/// </summary>
+	proc Отправить_Сообщение(readonly Framework::UINT Сообщение);
 }

@@ -15,7 +15,8 @@
 
 
 
-#include "Units\errors.h"
+#include "Units\Журнал.h"
+#include "Units\Поток.h"
 
 
 
@@ -39,15 +40,17 @@ proc
 	}
 	catch (readonly Исключение & Исключение)
 	{
-		error_Исключение(&Исключение);
+		Журнал::Запись_Исключения(&Исключение);
 
 		// Съедаем исключение
 	}
 	catch (...)
 	{
-		error(L"Исключение ...");
-		error(L"Файл = ", __FILEW__);
-		error(L"Номер строки = ", __LINE__);
+		Журнал::Запись(L"Исключение ...");
+
+		Журнал::Запись(L"Файл = ", __FILEW__);
+
+		Журнал::Запись(L"Номер строки = ", __LINE__);
 
 		// Съедаем исключение
 	}
@@ -58,9 +61,9 @@ proc
 
 static
 proc
-Активация(readonly Framework::HKL Описатель_Раскладки)
+Активация(readonly ::Раскладки::Раскладка * readonly Раскладка)
 {
-	Framework::HKL Предыдущая_Раскладка = Framework::ActivateKeyboardLayout(Описатель_Раскладки, 0);
+	Framework::HKL Предыдущая_Раскладка = Framework::ActivateKeyboardLayout(Раскладка->Описатель, 0);
 
 	/* The return value is of type HKL.
 	   If the function succeeds, the return value is the previous input locale identifier.
@@ -69,17 +72,25 @@ proc
 
 	if (Предыдущая_Раскладка == null)
 	{
-		error_last();
+		Исключение Исключение;
 
-		error(L"Keyboard_Procedure::Активация() - ошибка в ActivateKeyboardLayout(). Описатель = ", (uint64)Описатель_Раскладки);
+		Исключение.Сообщение = L"Ошибка в ActivateKeyboardLayout()";
 
-		return;
+		Исключение.Параметры_Указатели[0] = Раскладка->Описатель;
+
+		Исключение.Параметры_Uni_16_Le[0] = Раскладка->Id;
+
+		Исключение.Файл = __FILEW__;
+
+		Исключение.Номер_Строки = __LINE__;
+
+		throw Исключение;
 	}
 
 
 
 
-	Framework::DWORD Id_Текущего_Потока = Framework::GetCurrentThreadId();
+	readonly uint32 Id_Текущего_Потока = Поток::Id_Текущего();
 
 	Окно_EasyType::Отправить_Сообщение(WM_ИЗМЕНИЛАСЬ_РАСКЛАДКА_КЛАВИАТУРЫ, (Framework::WPARAM)Id_Текущего_Потока, 0);
 }
@@ -88,7 +99,7 @@ proc
 
 
 /// <remarks>
-/// Для этой процедуры желательна компактность
+/// Эта функция должна быть компактной и абсолютно надёжной
 /// </remarks>
 extern "C"
 __declspec(dllexport)
@@ -97,6 +108,7 @@ CALLBACK
 Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework::LPARAM lParam)
 {
 	// If code is less than zero, the hook procedure must return the value returned by CallNextHookEx
+
 	if (code < 0)
 	{
 		return Framework::CallNextHookEx(NULL, code, wParam, lParam);
@@ -171,7 +183,7 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 				// Только активация раскладки
 				else
 				{
-					Активация(Текущая_Раскладка->Описатель);
+					Активация(Текущая_Раскладка);
 				}
 			}
 

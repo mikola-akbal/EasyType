@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="DllMain">
+      <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Keyboard_Procedure">
       <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
     </Filter>
@@ -14,16 +17,13 @@
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
     <Filter Include="Units">
-      <UniqueIdentifier>{b93ad0c6-15c0-423b-8e15-9be3b70e4ab3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="DllMain">
-      <UniqueIdentifier>{bb6f47db-9b9f-406f-8346-9969a218e5aa}</UniqueIdentifier>
+      <UniqueIdentifier>{8da69b67-48d4-48cd-91ca-d1c9845e3efa}</UniqueIdentifier>
     </Filter>
     <Filter Include="Units\Строка.amd64">
-      <UniqueIdentifier>{7af3c44c-d096-423d-b9bd-8b55cdb72c16}</UniqueIdentifier>
+      <UniqueIdentifier>{d5c427ce-dfab-4b02-ba19-63083ba57f31}</UniqueIdentifier>
     </Filter>
     <Filter Include="Транслитерация">
-      <UniqueIdentifier>{08abcc05-e11f-48bd-b57b-39117bc9d16d}</UniqueIdentifier>
+      <UniqueIdentifier>{aaf470c2-62c2-4eb4-a98f-efd3c4858887}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -33,37 +33,13 @@
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
     </ClInclude>
-    <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\executable.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\files.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\framework.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\memory.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\strings.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\threads.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\time.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Время.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Журнал.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Исключение.h">
@@ -72,13 +48,25 @@
     <ClInclude Include="Units\Файл_Модуля.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Мьютекс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
     <ClInclude Include="Units\Память.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Поток.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Строка.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Файл.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Клавиша.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Транслитерация.h">
@@ -90,11 +78,11 @@
     <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Клавиша.h">
-      <Filter>Units</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="DllMain.cpp">
+      <Filter>DllMain</Filter>
+    </ClCompile>
     <ClCompile Include="Window_Procedure_Return.cpp">
       <Filter>Window_Procedure_Return</Filter>
     </ClCompile>
@@ -107,32 +95,11 @@
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
     </ClCompile>
-    <ClCompile Include="Units\errors.cpp">
+    <ClCompile Include="Units\Время.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\executable.cpp">
+    <ClCompile Include="Units\Журнал.cpp">
       <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\files.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\mutex.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\strings.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\threads.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\time.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="DllMain.cpp">
-      <Filter>DllMain</Filter>
     </ClCompile>
     <ClCompile Include="Units\Исключение.cpp">
       <Filter>Units</Filter>
@@ -140,13 +107,25 @@
     <ClCompile Include="Units\Файл_Модуля.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Мьютекс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
     <ClCompile Include="Units\Память.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Поток.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Строка.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Файл.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Клавиша.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Транслитерация.cpp">
@@ -156,9 +135,6 @@
       <Filter>Транслитерация</Filter>
     </ClCompile>
     <ClCompile Include="Units\Буфер_Обмена.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Клавиша.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
