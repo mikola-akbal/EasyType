@@ -385,6 +385,9 @@ namespace Хук_Контроллеры
 						null											// [in, optional] LPCWSTR lpWindowName
 					);
 
+					// Похоже, FindWindowW() подвержена той же ошибке, что и GetFileAttributesExW() -
+					// Может просто не находить окно, устанавливая последнюю ошибку в ERROR_ALREADY_EXISTS.
+
 					if (Окно_Контроллера == null)
 					{
 						Framework::DWORD Последняя_Ошибка = Framework::GetLastError();

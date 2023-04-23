@@ -2053,7 +2053,53 @@ namespace Журнал
 
 
 	proc
-	Запись_Число_Указатель(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1, readonly generic * readonly Указатель)
+	Запись_Указатель
+	(
+		readonly uni_16_le * readonly Строка,
+		readonly generic * readonly Указатель
+	)
+	{
+		try
+		{
+			readonly uint Длина_Буфера_В_Символах = 50;
+
+			uni_16_le Буфер[Длина_Буфера_В_Символах];
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер,
+				Длина_Буфера_В_Символах,
+				L"0x%llX",
+				(uint64)(uint)Указатель
+			);
+
+			Буфер[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+			Запись(Строка, Буфер);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
+
+
+
+
+	proc
+	Запись_Число_Указатель
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly generic * readonly Указатель
+	)
 	{
 		try
 		{
@@ -2104,7 +2150,11 @@ namespace Журнал
 
 
 	proc
-	Запись_Шестнадцатеричное(readonly ascii8 * readonly Строка, readonly uint64 Число)
+	Запись_Шестнадцатеричное
+	(
+		readonly ascii8 * readonly Строка,
+		readonly uint64 Число
+	)
 	{
 		try
 		{
@@ -2140,7 +2190,51 @@ namespace Журнал
 
 
 	proc
-	Запись_Вещественное(readonly ascii8 * readonly Строка, readonly real64 Число)
+	Запись_Шестнадцатеричное
+	(
+		readonly uni_16_le * readonly Строка,
+		readonly uint64 Число
+	)
+	{
+		try
+		{
+			readonly uint32 Длина_Буфера_В_Байтах = 50;
+
+			uni_16_le Буфер[Длина_Буфера_В_Байтах];
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер,
+				Длина_Буфера_В_Байтах,
+				L"0x%llX",
+				Число
+			);
+
+			Буфер[Длина_Буфера_В_Байтах - 1] = 0;
+
+
+
+
+			Запись(Строка, Буфер);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
+
+
+
+
+	proc
+	Запись_Вещественное
+	(
+		readonly ascii8 * readonly Строка,
+		readonly real64 Число
+	)
 	{
 		try
 		{
@@ -2176,7 +2270,12 @@ namespace Журнал
 
 
 	proc
-	Запись_Память(readonly ascii8 * readonly Строка, readonly byte * readonly Память, readonly uint Длина)
+	Запись_Память
+	(
+		readonly ascii8 * readonly Строка,
+		readonly byte * readonly Память,
+		readonly uint Длина
+	)
 	{
 		try
 		{
