@@ -56,7 +56,12 @@ namespace Файл
 
 
 	Описатель_Файла
-	Открыть(readonly uni_16_le * readonly Путь, readonly uint32 Доступ, readonly uint32 Совместный_Доступ)
+	Открыть
+	(
+		readonly uni_16_le * readonly Путь,
+		readonly uint32 Доступ,
+		readonly uint32 Совместный_Доступ
+	)
 	{
 		if (Путь == null)
 		{
@@ -322,7 +327,12 @@ namespace Файл
 
 
 	proc
-	Установить_Позицию(readonly Описатель_Файла Описатель_Файла, readonly uint32 Отсчёт_Смещения, readonly int64 Смещение)
+	Установить_Позицию
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly uint32 Отсчёт_Смещения,
+		readonly int64 Смещение
+	)
 	{
 		Framework::LARGE_INTEGER Смещение_LARGE_INTEGER;
 
@@ -368,7 +378,11 @@ namespace Файл
 
 
 	proc
-	Установить_Длину(readonly Описатель_Файла Описатель_Файла, readonly uint64 Длина)
+	Установить_Длину
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly uint64 Длина
+	)
 	{
 		Установить_Позицию
 		(
@@ -404,7 +418,12 @@ namespace Файл
 
 
 	uint32
-	Прочитать(readonly Описатель_Файла Описатель_Файла, byte * readonly Буфер, readonly uint32 Длина)
+	Прочитать
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		byte * readonly Буфер,
+		readonly uint32 Длина
+	)
 	{
 		Framework::DWORD Количество_Прочитанных_Байт;
 
@@ -449,7 +468,12 @@ namespace Файл
 
 
 	proc
-	Записать(readonly Описатель_Файла Описатель_Файла, readonly byte * readonly Буфер, readonly uint32 Длина)
+	Записать
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly byte * readonly Буфер,
+		readonly uint32 Длина
+	)
 	{
 		Framework::DWORD Количество_Записанных_Байт;
 
@@ -889,7 +913,11 @@ namespace Файл
 
 
 	proc
-	Переместить_Файл_Или_Папку_Вместе_С_Содержимым(readonly uni_16_le * readonly Существующий_Путь, readonly uni_16_le * readonly Новый_Путь)
+	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
+	(
+		readonly uni_16_le * readonly Существующий_Путь,
+		readonly uni_16_le * readonly Новый_Путь
+	)
 	{
 		Framework::BOOL Результат = Framework::MoveFileW
 		(

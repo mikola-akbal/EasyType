@@ -166,7 +166,13 @@ namespace Файл
 	/// <returns>
 	/// Описатель файла, который гарантированно не равен null
 	/// </returns>
-	Описатель_Файла Открыть(readonly uni_16_le * readonly Путь, readonly uint32 Доступ, readonly uint32 Совместный_Доступ);
+	Описатель_Файла
+	Открыть
+	(
+		readonly uni_16_le * readonly Путь,
+		readonly uint32 Доступ,
+		readonly uint32 Совместный_Доступ
+	);
 
 
 
@@ -175,7 +181,15 @@ namespace Файл
 
 	uint64 Получить_Длину(readonly Описатель_Файла Описатель_Файла);
 
-	proc Установить_Длину(readonly Описатель_Файла Описатель_Файла, readonly uint64 Длина);
+
+
+
+	proc
+	Установить_Длину
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly uint64 Длина
+	);
 
 
 
@@ -234,7 +248,13 @@ namespace Файл
 
 
 
-	proc Установить_Позицию(readonly Описатель_Файла Описатель_Файла, readonly uint32 Отсчёт_Смещения, readonly int64 Смещение);
+	proc
+	Установить_Позицию
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly uint32 Отсчёт_Смещения,
+		readonly int64 Смещение
+	);
 
 
 
@@ -256,12 +276,24 @@ namespace Файл
 	/// Фактическое количество прочитанных байт,
 	/// которое может быть меньше запрошенного (например, в случае труб).
 	/// </returns>
-	uint32 Прочитать(readonly Описатель_Файла Описатель_Файла, byte * readonly Буфер, readonly uint32 Длина);
+	uint32
+	Прочитать
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		byte * readonly Буфер,
+		readonly uint32 Длина
+	);
 
 
 
 
-	proc Записать(readonly Описатель_Файла Описатель_Файла, readonly byte * readonly Буфер, readonly uint32 Длина);
+	proc
+	Записать
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly byte * readonly Буфер,
+		readonly uint32 Длина
+	);
 
 
 
@@ -283,7 +315,12 @@ namespace Файл
 
 
 
-	proc Переместить_Файл_Или_Папку_Вместе_С_Содержимым(readonly uni_16_le * readonly Существующий_Путь, readonly uni_16_le * readonly Новый_Путь);
+	proc
+	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
+	(
+		readonly uni_16_le * readonly Существующий_Путь,
+		readonly uni_16_le * readonly Новый_Путь
+	);
 
 
 
