@@ -27,6 +27,9 @@
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{6ec606f7-10bc-46d7-8ed1-b75e9c01a8aa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Сокет_Коммуникации">
+      <UniqueIdentifier>{d479b3b3-fc75-41ef-aceb-2e61e1d43e84}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -86,6 +89,9 @@
     <ClInclude Include="Units\Сокет.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Сокет_Коммуникации.h">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -135,6 +141,9 @@
     </ClCompile>
     <ClCompile Include="Units\Сокет.cpp">
       <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Сокет_Коммуникации.cpp">
+      <Filter>Сокет_Коммуникации</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

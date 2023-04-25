@@ -190,6 +190,7 @@
     <ClInclude Include="Units\Файл.h" />
     <ClInclude Include="Units\Файл_Процесса.h" />
     <ClInclude Include="Окно_Коммуникации.h" />
+    <ClInclude Include="Сокет_Коммуникации.h" />
     <ClInclude Include="Хуки.h" />
     <ClInclude Include="Hook.Controller.h" />
     <ClInclude Include="Dll_С_Хуками.h" />
@@ -209,6 +210,7 @@
     <ClCompile Include="Units\Файл.cpp" />
     <ClCompile Include="Units\Файл_Процесса.cpp" />
     <ClCompile Include="Окно_Коммуникации.cpp" />
+    <ClCompile Include="Сокет_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
     <ClCompile Include="Dll_С_Хуками.cpp" />
