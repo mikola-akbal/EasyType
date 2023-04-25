@@ -27,5 +27,23 @@
 
 namespace Сокет_EasyType
 {
+	proc
+	Сокет()
+	{
 
+	}
+
+
+
+
+	static
+	proc
+	Отправить_Сообщение
+	(
+		readonly byte * readonly Буфер,
+		readonly uint32 Длина
+	)
+	{
+
+	}
 }
