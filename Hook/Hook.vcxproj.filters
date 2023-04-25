@@ -84,6 +84,9 @@
     <ClInclude Include="Сокет_EasyType.h">
       <Filter>Сокет_EasyType</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Сокет.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp">
@@ -145,6 +148,9 @@
     </ClCompile>
     <ClCompile Include="Сокет_EasyType.cpp">
       <Filter>Сокет_EasyType</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Сокет.cpp">
+      <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

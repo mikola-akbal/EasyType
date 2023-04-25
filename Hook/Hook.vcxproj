@@ -181,6 +181,7 @@
     <ClInclude Include="Units\Мьютекс.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Поток.h" />
+    <ClInclude Include="Units\Сокет.h" />
     <ClInclude Include="Units\Строка.h" />
     <ClInclude Include="Units\Файл.h" />
     <ClInclude Include="Units\Файл_Модуля.h" />
@@ -201,6 +202,7 @@
     <ClCompile Include="Units\Мьютекс.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Поток.cpp" />
+    <ClCompile Include="Units\Сокет.cpp" />
     <ClCompile Include="Units\Строка.cpp" />
     <ClCompile Include="Units\Файл.cpp" />
     <ClCompile Include="Units\Файл_Модуля.cpp" />
