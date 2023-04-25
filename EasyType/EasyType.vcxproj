@@ -177,6 +177,7 @@
     <ClInclude Include="Units\Поток.h" />
     <ClInclude Include="Units\Процесс.h" />
     <ClInclude Include="Units\Событие.h" />
+    <ClInclude Include="Units\Сокет.h" />
     <ClInclude Include="Units\Строка.h" />
     <ClInclude Include="Units\Файл.h" />
     <ClInclude Include="Units\Файл_Процесса.h" />
@@ -206,6 +207,7 @@
     <ClCompile Include="Units\Поток.cpp" />
     <ClCompile Include="Units\Процесс.cpp" />
     <ClCompile Include="Units\Событие.cpp" />
+    <ClCompile Include="Units\Сокет.cpp" />
     <ClCompile Include="Units\Строка.cpp" />
     <ClCompile Include="Units\Файл.cpp" />
     <ClCompile Include="Units\Файл_Процесса.cpp" />

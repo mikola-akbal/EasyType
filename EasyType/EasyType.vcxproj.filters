@@ -134,6 +134,9 @@
     <ClInclude Include="Units\Событие.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Сокет.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -206,6 +209,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Событие.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Сокет.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
