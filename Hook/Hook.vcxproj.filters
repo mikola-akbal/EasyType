@@ -25,6 +25,9 @@
     <Filter Include="Транслитерация">
       <UniqueIdentifier>{aaf470c2-62c2-4eb4-a98f-efd3c4858887}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Сокет_EasyType">
+      <UniqueIdentifier>{6703565a-c18e-40bb-9ee5-294f55aa1409}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Окно_EasyType.h">
@@ -77,6 +80,9 @@
     </ClInclude>
     <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Сокет_EasyType.h">
+      <Filter>Сокет_EasyType</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -136,6 +142,9 @@
     </ClCompile>
     <ClCompile Include="Units\Буфер_Обмена.cpp">
       <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Сокет_EasyType.cpp">
+      <Filter>Сокет_EasyType</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
