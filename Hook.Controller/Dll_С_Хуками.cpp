@@ -87,6 +87,8 @@ namespace Dll_С_Хуками
 
 			Исключение.Сообщение = L"Ошибка в LoadLibraryW()";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Параметры_Uni_16_Le[0] = Имя_Файла;
 
 			Исключение.Файл = __FILEW__;
@@ -106,6 +108,8 @@ namespace Dll_С_Хуками
 			Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
@@ -128,6 +132,8 @@ namespace Dll_С_Хуками
 			Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
@@ -167,6 +173,8 @@ namespace Dll_С_Хуками
 			Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в FreeLibrary()";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 

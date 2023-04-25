@@ -73,6 +73,8 @@ namespace Окно_Переднего_Плана
 
 			Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Параметры_Указатели[0] = Окно_Переднего_Плана;
 
 			Исключение.Файл = __FILEW__;

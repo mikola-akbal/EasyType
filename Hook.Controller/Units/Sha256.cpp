@@ -35,25 +35,32 @@
 
 
 
+/// <summary>
+/// То же, что STATUS_SUCCESS
+/// </summary>
+/// 
+/// <remarks>
+/// ntstatus.h:
+/// 
+/// #define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
+/// </remarks>
+#define STATUS_SUCCESS_ (0)
+
+
+
+
 namespace Sha256
 {
-	/// <summary>
-	/// STATUS_SUCCESS
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// ntstatus.h:
-	/// 
-	/// #define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
-	/// </remarks>
-	#define STATUS_SUCCESS_ (0)
-
-
-
-
-	proc Вычислить_Хэш(readonly byte * readonly Сообщение, readonly uint32 Длина, byte * readonly Хэш)
+	proc
+	Вычислить_Хэш
+	(
+		readonly byte * readonly Сообщение,
+		readonly uint32 Длина,
+		byte * readonly Хэш
+	)
 	{
-		Framework::BCRYPT_ALG_HANDLE Описатель_Криптографического_Алгоритма = null;
+		Framework::BCRYPT_ALG_HANDLE
+		Описатель_Криптографического_Алгоритма = null;
 
 
 
@@ -61,19 +68,21 @@ namespace Sha256
 		#define Освободить_Описатель_Криптографического_Алгоритма()											\
 			if (Описатель_Криптографического_Алгоритма != null)												\
 			{																								\
-				Framework::NTSTATUS Результат_Освобождения = Framework::BCryptCloseAlgorithmProvider		\
+				Framework::NTSTATUS																			\
+				Результат =																					\
+				Framework::BCryptCloseAlgorithmProvider														\
 				(																							\
 					Описатель_Криптографического_Алгоритма,													\
 					0																						\
 				);																							\
 																											\
-				if (Результат_Освобождения != STATUS_SUCCESS_)												\
+				if (Результат != STATUS_SUCCESS_)															\
 				{																							\
 					Исключение_Sha256 Исключение_Sha256;													\
 																											\
 					Исключение_Sha256.Сообщение = L"Ошибка в BCryptCloseAlgorithmProvider()";				\
 																											\
-					Исключение_Sha256.Параметры_Uint64[0] = Результат_Освобождения;							\
+					Исключение_Sha256.Код_Ошибки = Результат;												\
 																											\
 					Исключение_Sha256.Файл = __FILEW__;														\
 																											\
@@ -88,7 +97,9 @@ namespace Sha256
 
 		try
 		{
-			Framework::NTSTATUS Результат = Framework::BCryptOpenAlgorithmProvider
+			Framework::NTSTATUS
+			Результат =
+			Framework::BCryptOpenAlgorithmProvider
 			(
 				&Описатель_Криптографического_Алгоритма,	// [out] BCRYPT_ALG_HANDLE * phAlgorithm
 				L"SHA256",									// [in]  LPCWSTR             pszAlgId
@@ -102,7 +113,7 @@ namespace Sha256
 
 				Исключение_Sha256.Сообщение = L"Ошибка в BCryptOpenAlgorithmProvider()";
 
-				Исключение_Sha256.Параметры_Uint64[0] = Результат;
+				Исключение_Sha256.Код_Ошибки = Результат;
 
 				Исключение_Sha256.Файл = __FILEW__;
 
@@ -131,7 +142,7 @@ namespace Sha256
 
 				Исключение_Sha256.Сообщение = L"Ошибка в BCryptHash()";
 
-				Исключение_Sha256.Параметры_Uint64[0] = Результат;
+				Исключение_Sha256.Код_Ошибки = Результат;
 
 				Исключение_Sha256.Файл = __FILEW__;
 

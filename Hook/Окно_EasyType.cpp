@@ -57,6 +57,8 @@ namespace Окно_EasyType
 
 			Исключение_Окна_EasyType.Сообщение = L"Не найдено окно с указанным классом";
 
+			Исключение_Окна_EasyType.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна_EasyType.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
 
 			Исключение_Окна_EasyType.Файл = __FILEW__;
@@ -129,6 +131,8 @@ namespace Окно_EasyType
 
 			Исключение_Окна_EasyType.Сообщение = L"Ошибка в GetClassNameW()";
 
+			Исключение_Окна_EasyType.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна_EasyType.Параметры_Указатели[0] = Последний_Описатель;
 
 			Исключение_Окна_EasyType.Параметры_Указатели[1] = Имя_Оконного_Класса;
@@ -191,6 +195,8 @@ namespace Окно_EasyType
 			Исключение_Окна_EasyType Исключение_Окна_EasyType;
 
 			Исключение_Окна_EasyType.Сообщение = L"Ошибка в SendNotifyMessageW()";
+
+			Исключение_Окна_EasyType.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна_EasyType.Параметры_Указатели[0] = Окно_EasyType;
 

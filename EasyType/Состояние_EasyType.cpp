@@ -112,7 +112,9 @@ namespace Состояние_EasyType
 		{
 			Исключение Исключение;
 
-			Исключение.Сообщение = L"Ошибка в GetKeyboardLayout() - Раскладка_Клавиатуры == null";
+			Исключение.Сообщение = L"Ошибка в GetKeyboardLayout()";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Uint64[0] = Id_Потока_Ввода;
 
@@ -165,6 +167,8 @@ namespace Состояние_EasyType
 																							\
 					Исключение.Сообщение = L"Ошибка в CloseHandle(Описатель_Потока)";		\
 																							\
+					Исключение.GetLastError = Framework::GetLastError();					\
+																							\
 					Исключение.Параметры_Указатели[0] = Описатель_Потока;					\
 																							\
 					Исключение.Файл = __FILEW__;											\
@@ -198,6 +202,8 @@ namespace Состояние_EasyType
 					Исключение Исключение;													\
 																							\
 					Исключение.Сообщение = L"Ошибка в CloseHandle(Описатель_Процесса)";		\
+																							\
+					Исключение.GetLastError = Framework::GetLastError();					\
 																							\
 					Исключение.Параметры_Указатели[0] = Описатель_Процесса;					\
 																							\
@@ -305,6 +311,8 @@ namespace Состояние_EasyType
 
 					Исключение.Сообщение = L"Ошибка в OpenThread()";
 
+					Исключение.GetLastError = Framework::GetLastError();
+
 					Исключение.Параметры_Uint64[0] = Id_Потока_Ввода;
 
 					Исключение.Параметры_Uint64[1] = Последняя_Ошибка;
@@ -329,6 +337,8 @@ namespace Состояние_EasyType
 					Исключение Исключение;
 
 					Исключение.Сообщение = L"Ошибка в GetProcessIdOfThread()";
+
+					Исключение.GetLastError = Framework::GetLastError();
 
 					Исключение.Параметры_Указатели[0] = Описатель_Потока;
 
@@ -374,6 +384,8 @@ namespace Состояние_EasyType
 
 					Исключение.Сообщение = L"Ошибка в OpenProcess()";
 
+					Исключение.GetLastError = Framework::GetLastError();
+
 					Исключение.Параметры_Uint64[0] = Id_Процесса;
 
 					Исключение.Файл = __FILEW__;
@@ -397,6 +409,8 @@ namespace Состояние_EasyType
 					Исключение Исключение;
 
 					Исключение.Сообщение = L"Ошибка в IsWow64Process()";
+
+					Исключение.GetLastError = Framework::GetLastError();
 
 					Исключение.Параметры_Указатели[0] = Описатель_Процесса;
 

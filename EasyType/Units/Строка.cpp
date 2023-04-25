@@ -598,7 +598,10 @@ namespace Строка
 
 
 
-			readonly uint Длина_Входной_Строки_В_Символах = Uni_16_Le::Длина_В_Символах(Входная_Строка_Uni_16_Le);
+			readonly
+			uint
+			Длина_Входной_Строки_В_Символах =
+			Uni_16_Le::Длина_В_Символах(Входная_Строка_Uni_16_Le);
 
 			if (Длина_Входной_Строки_В_Символах > Длина_Выходного_Буфера_В_Байтах - 1)
 			{
@@ -1256,7 +1259,10 @@ namespace Строка
 				Основание		//       int        base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1333,7 +1339,10 @@ namespace Строка
 				Основание		//       int     base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1410,7 +1419,10 @@ namespace Строка
 				Основание		//       int        base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1487,7 +1499,10 @@ namespace Строка
 				Основание		//       int     base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1564,7 +1579,10 @@ namespace Строка
 				Основание		//       int        base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1641,7 +1659,10 @@ namespace Строка
 				Основание		//       int     base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1718,7 +1739,10 @@ namespace Строка
 				Основание		//       int        base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -1795,7 +1819,10 @@ namespace Строка
 				Основание		//       int     base
 			);
 
-			readonly int Errno = *Framework::_errno();
+			readonly
+			int
+			Errno =
+			*Framework::_errno();
 
 
 
@@ -2798,7 +2825,10 @@ namespace Строка
 
 
 
-			readonly uint Длина_Назначения_В_Байтах = Ascii_8::Длина_В_Байтах(Назначение);
+			readonly
+			uint
+			Длина_Назначения_В_Байтах =
+			Ascii_8::Длина_В_Байтах(Назначение);
 
 			if (Длина_Назначения_В_Байтах >= Длина_Буфера_Назначения_В_Байтах)
 			{
@@ -2822,7 +2852,10 @@ namespace Строка
 
 
 
-			readonly uint Длина_Добавляемой_Строки_В_Байтах = Ascii_8::Длина_В_Байтах(Добавить_В_Конец);
+			readonly
+			uint
+			Длина_Добавляемой_Строки_В_Байтах =
+			Ascii_8::Длина_В_Байтах(Добавить_В_Конец);
 
 			if (Длина_Назначения_В_Байтах + Длина_Добавляемой_Строки_В_Байтах + 1 > Длина_Буфера_Назначения_В_Байтах)
 			{

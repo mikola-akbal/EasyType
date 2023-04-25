@@ -92,13 +92,18 @@ namespace Окно
 
 
 
-		Framework::BOOL Результат = Framework::InitCommonControlsEx(&Init_Common_Controls_Ex);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::InitCommonControlsEx(&Init_Common_Controls_Ex);
 
 		if (!Результат)
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в InitCommonControlsEx()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -134,6 +139,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateFontW()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -159,6 +166,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -179,6 +188,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -198,6 +209,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -221,6 +234,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetDesktopWindow()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -233,6 +248,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -254,6 +271,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetClientRect()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -273,6 +292,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -331,6 +352,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -363,6 +386,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -394,6 +419,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -440,6 +467,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -496,6 +525,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в EnumChildWindows()";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -517,6 +548,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в UpdateWindow()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -561,6 +594,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_ADDSTRING)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -578,6 +613,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETITEMDATA)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -600,6 +637,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETCOUNT)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -628,6 +667,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETITEMDATA)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -723,6 +764,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXTLEN)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -754,6 +797,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXT)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -780,6 +825,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_FINDSTRINGEXACT)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -817,6 +864,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETCURSEL)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -846,6 +895,8 @@ namespace Окно
 					Исключение_Окна Исключение_Окна;
 
 					Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_DELETESTRING)";
+
+					Исключение_Окна.GetLastError = Framework::GetLastError();
 
 					Исключение_Окна.Файл = __FILEW__;
 
@@ -885,6 +936,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_ADDSTRING)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -902,6 +955,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETITEMDATA)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -924,6 +979,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_DELETESTRING)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -956,6 +1013,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETCURSEL)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -978,6 +1037,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETITEMDATA)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1031,6 +1092,8 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXTLEN)";
 
+			Исключение_Окна.GetLastError = Framework::GetLastError();
+
 			Исключение_Окна.Файл = __FILEW__;
 
 			Исключение_Окна.Номер_Строки = __LINE__;
@@ -1046,6 +1109,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"String buffer is not enough";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1064,6 +1129,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXT)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1093,6 +1160,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETCOUNT)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1129,13 +1198,17 @@ namespace Окно
 
 
 
-		Framework::LRESULT Результат = Framework::SendMessageW(window, WM_GETTEXT, (Framework::WPARAM)buffer_length, (Framework::LPARAM)buffer);
+		Framework::LRESULT
+		Результат =
+		Framework::SendMessageW(window, WM_GETTEXT, (Framework::WPARAM)buffer_length, (Framework::LPARAM)buffer);
 
 		if (Результат < 0)
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_GETTEXT)";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Параметры_Uint[0] = Результат;
 
@@ -1171,6 +1244,8 @@ namespace Окно
 		Исключение_Окна Исключение_Окна;
 
 		Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_SETTEXT)";
+
+		Исключение_Окна.GetLastError = Framework::GetLastError();
 
 		Исключение_Окна.Файл = __FILEW__;
 
@@ -1215,6 +1290,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetDlgItemTextW()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -2890,6 +2967,8 @@ namespace Окно
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowPlacement()";
+
+			Исключение_Окна.GetLastError = Framework::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 

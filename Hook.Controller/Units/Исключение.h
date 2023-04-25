@@ -74,22 +74,6 @@ class Исключение
 
 
 	/// <summary>
-	/// Файл
-	/// </summary>
-	public: readonly uni_16_le * Файл = null;
-
-
-
-
-	/// <summary>
-	/// Номер строки
-	/// </summary>
-	public: uint32 Номер_Строки = 0;
-
-
-
-
-	/// <summary>
 	/// Значение, возвращённое функцией GetLastError()
 	/// </summary>
 	public: uint32 GetLastError = 0;
@@ -117,6 +101,22 @@ class Исключение
 	/// Значение кода ошибки
 	/// </summary>
 	public: uint32 Код_Ошибки = 0;
+
+
+
+
+	/// <summary>
+	/// Файл
+	/// </summary>
+	public: readonly uni_16_le * Файл = null;
+
+
+
+
+	/// <summary>
+	/// Номер строки
+	/// </summary>
+	public: uint32 Номер_Строки = 0;
 
 
 

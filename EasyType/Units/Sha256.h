@@ -35,5 +35,11 @@ namespace Sha256
 	/// <param name="Сообщение">Сообщение, хэш которого вычисляется</param>
 	/// <param name="Длина">Длина Сообщения в байтах</param>
 	/// <param name="Хэш">Буфер, принимающий 32 байта хэша</param>
-	proc Вычислить_Хэш(readonly byte * readonly Сообщение, readonly uint32 Длина, byte * readonly Хэш);
+	proc
+	Вычислить_Хэш
+	(
+		readonly byte * readonly Сообщение,
+		readonly uint32 Длина,
+		byte * readonly Хэш
+	);
 }

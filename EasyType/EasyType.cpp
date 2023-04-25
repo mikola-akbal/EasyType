@@ -63,6 +63,8 @@ namespace EasyType
 
 			Исключение.Сообщение = L"Ошибка в LoadIconW()";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
 
 			Исключение.Параметры_Uint64[0] = IDI_EASYTYPE;

@@ -108,6 +108,8 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
+				Исключение.GetLastError = Framework::GetLastError();
+
 				Исключение.Параметры_Указатели[0] = hWnd;
 
 				Исключение.Параметры_Uint64[0] = event;
@@ -173,6 +175,8 @@ namespace События_Windows
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_FOREGROUND)";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
 			Исключение.Файл = __FILEW__;
@@ -201,6 +205,8 @@ namespace События_Windows
 			Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_OBJECT_FOCUS)";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
@@ -231,6 +237,8 @@ namespace События_Windows
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
 			Исключение.Файл = __FILEW__;
@@ -256,6 +264,8 @@ namespace События_Windows
 				Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Foreground)";
+
+				Исключение.GetLastError = Framework::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -283,6 +293,8 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(Object_Focus)";
 
+				Исключение.GetLastError = Framework::GetLastError();
+
 				Исключение.Файл = __FILEW__;
 
 				Исключение.Номер_Строки = __LINE__;
@@ -308,6 +320,8 @@ namespace События_Windows
 				Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Minimize_End)";
+
+				Исключение.GetLastError = Framework::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 

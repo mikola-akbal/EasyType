@@ -108,6 +108,8 @@ namespace Иконка_В_Трее
 
 				Исключение.Сообщение = L"Ошибка в GetModuleHandleW(shell32.dll)";
 
+				Исключение.GetLastError = Framework::GetLastError();
+
 				Исключение.Файл = __FILEW__;
 
 				Исключение.Номер_Строки = __LINE__;
@@ -125,6 +127,8 @@ namespace Иконка_В_Трее
 				Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в GetProcAddress(DllGetVersion)";
+
+				Исключение.GetLastError = Framework::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -169,6 +173,8 @@ namespace Иконка_В_Трее
 				Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в DllGetVersion()";
+
+				Исключение.GetLastError = Framework::GetLastError();
 
 				Исключение.Параметры_Uint[0] = Результат;
 
@@ -348,6 +354,8 @@ namespace Иконка_В_Трее
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_ADD)";
 
+			Исключение.GetLastError = Framework::GetLastError();
+
 			Исключение.Файл = __FILEW__;
 
 			Исключение.Номер_Строки = __LINE__;
@@ -429,6 +437,8 @@ namespace Иконка_В_Трее
 				Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_DELETE)";
+
+				Исключение.GetLastError = Framework::GetLastError();
 
 				Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
 
@@ -524,6 +534,8 @@ namespace Иконка_В_Трее
 			Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_MODIFY)";
+
+			Исключение.GetLastError = Framework::GetLastError();
 
 			Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
 

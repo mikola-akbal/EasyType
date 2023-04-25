@@ -104,7 +104,8 @@ namespace Время
 
 
 
-		Framework::SYSTEMTIME Системное_Время;
+		Framework::SYSTEMTIME
+		Системное_Время;
 
 		Framework::GetLocalTime
 		(
@@ -146,13 +147,18 @@ namespace Время
 		{
 			// ucrt/time.h: __time64_t __cdecl _time64(__time64_t * _Time);
 
-			int64 Результат = Framework::_time64(null);
+			readonly
+			int64
+			Результат =
+			Framework::_time64(null);
 
 			if (Результат == (int64)(-1))
 			{
 				Исключение_Времени Исключение_Времени;
 
 				Исключение_Времени.Сообщение = L"Ошибка в _time64()";
+
+				Исключение_Времени.Errno = *Framework::_errno();
 
 				Исключение_Времени.Файл = __FILEW__;
 
@@ -189,18 +195,25 @@ namespace Время
 
 
 
-			struct Framework::_timespec64 Time_Spec;
+			struct
+			Framework::_timespec64
+			Time_Spec;
 
 
 
 
-			int Результат = Framework::_timespec64_get(&Time_Spec, TIME_UTC);
+			readonly
+			int
+			Результат =
+			Framework::_timespec64_get(&Time_Spec, TIME_UTC);
 
 			if (Результат == 0)
 			{
 				Исключение_Времени Исключение_Времени;
 
 				Исключение_Времени.Сообщение = L"Ошибка в _timespec64_get()";
+
+				Исключение_Времени.Errno = *Framework::_errno();
 
 				Исключение_Времени.Файл = __FILEW__;
 
@@ -253,13 +266,18 @@ namespace Время
 
 
 
-			int Результат = Framework::_timespec64_get(&Time_Spec, TIME_UTC);
+			readonly
+			int
+			Результат =
+			Framework::_timespec64_get(&Time_Spec, TIME_UTC);
 
 			if (Результат == 0)
 			{
 				Исключение_Времени Исключение_Времени;
 
 				Исключение_Времени.Сообщение = L"Ошибка в _timespec64_get()";
+
+				Исключение_Времени.Errno = *Framework::_errno();
 
 				Исключение_Времени.Файл = __FILEW__;
 
@@ -310,7 +328,10 @@ namespace Время
 
 
 
-			Framework::errno_t Результат = Framework::_localtime64_s
+			readonly
+			Framework::errno_t
+			Результат =
+			Framework::_localtime64_s
 			(
 				&Структура,		// struct tm * tmDest,
 				&Time_64		// __time64_t const * sourceTime
@@ -322,7 +343,7 @@ namespace Время
 
 				Исключение_Времени.Сообщение = L"Ошибка в _localtime64_s()";
 
-				Исключение_Времени.Параметры_Uint64[0] = Результат;
+				Исключение_Времени.Errno = Результат;
 
 				Исключение_Времени.Файл = __FILEW__;
 
@@ -381,7 +402,10 @@ namespace Время
 
 
 
-			Framework::errno_t Результат = Framework::_gmtime64_s
+			readonly
+			Framework::errno_t
+			Результат =
+			Framework::_gmtime64_s
 			(
 				&Структура,		// struct tm * tmDest
 				&Time_64		// const __time64_t * sourceTime
@@ -393,7 +417,7 @@ namespace Время
 
 				Исключение_Времени.Сообщение = L"Ошибка в _gmtime64_s()";
 
-				Исключение_Времени.Параметры_Uint64[0] = Результат;
+				Исключение_Времени.Errno = Результат;
 
 				Исключение_Времени.Файл = __FILEW__;
 

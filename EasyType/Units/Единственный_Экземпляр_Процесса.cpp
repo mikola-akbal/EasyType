@@ -65,7 +65,7 @@ namespace Единственный_Экземпляр_Процесса
 	/// </summary>
 	static
 	ascii8
-	Значение_Шестнадцатеричной_Цифры_В_Код_ASCII(byte Значение)
+	Значение_Шестнадцатеричной_Цифры_В_Код_ASCII(readonly byte Значение)
 	{
 		ascii8 Шестнадцатеричная_Цифра;
 
@@ -223,7 +223,8 @@ namespace Единственный_Экземпляр_Процесса
 
 
 
-		Описатель_Мьютекса = Framework::CreateMutexExW
+		Описатель_Мьютекса =
+		Framework::CreateMutexExW
 		(
 			null,				// [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes
 			Буфер,				// [in, optional] LPCWSTR               lpName
@@ -240,6 +241,8 @@ namespace Единственный_Экземпляр_Процесса
 
 			Исключение_Единственного_Экземпляра_Процесса.Сообщение = L"Ошибка в CreateMutexExW()";
 
+			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Framework::GetLastError();
+
 			Исключение_Единственного_Экземпляра_Процесса.Файл = __FILEW__;
 
 			Исключение_Единственного_Экземпляра_Процесса.Номер_Строки = __LINE__;
@@ -250,7 +253,10 @@ namespace Единственный_Экземпляр_Процесса
 
 
 
-		Framework::DWORD Результат = Framework::WaitForSingleObject
+		readonly
+		Framework::DWORD
+		Результат =
+		Framework::WaitForSingleObject
 		(
 			Описатель_Мьютекса,		// [in] HANDLE hHandle
 			0						// [in] DWORD dwMilliseconds - без ожидания
@@ -278,6 +284,8 @@ namespace Единственный_Экземпляр_Процесса
 			Исключение_Единственного_Экземпляра_Процесса Исключение_Единственного_Экземпляра_Процесса;
 
 			Исключение_Единственного_Экземпляра_Процесса.Сообщение = L"Ошибка в WaitForSingleObject()";
+
+			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Framework::GetLastError();
 
 			Исключение_Единственного_Экземпляра_Процесса.Параметры_Uint64[0] = Результат;
 

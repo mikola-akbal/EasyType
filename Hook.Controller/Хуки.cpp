@@ -53,6 +53,8 @@ namespace Хук_Клавиатуры
 
 			Исключение_Хука.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
+			Исключение_Хука.GetLastError = Framework::GetLastError();
+
 			Исключение_Хука.Параметры_Uint64[0] = WH_KEYBOARD;
 
 			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Keyboard_Procedure;
@@ -89,6 +91,8 @@ namespace Хук_Клавиатуры
 			Хуки::Исключение_Хука Исключение_Хука;
 
 			Исключение_Хука.Сообщение = L"Ошибка в UnhookWindowsHookEx()";
+
+			Исключение_Хука.GetLastError = Framework::GetLastError();
 
 			Исключение_Хука.Параметры_Указатели[0] = Описатель;
 
@@ -141,6 +145,8 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 			Исключение_Хука.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
+			Исключение_Хука.GetLastError = Framework::GetLastError();
+
 			Исключение_Хука.Параметры_Uint64[0] = WH_CALLWNDPROCRET;
 
 			Исключение_Хука.Параметры_Указатели[0] = Dll_С_Хуками::Window_Procedure_Return;
@@ -177,6 +183,8 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 			Хуки::Исключение_Хука Исключение_Хука;
 
 			Исключение_Хука.Сообщение = L"Ошибка в UnhookWindowsHookEx()";
+
+			Исключение_Хука.GetLastError = Framework::GetLastError();
 
 			Исключение_Хука.Параметры_Указатели[0] = Описатель;
 
