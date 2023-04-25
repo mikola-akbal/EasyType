@@ -48,6 +48,9 @@
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{e723b054-0b11-4be6-9aba-2b52a9cdab9c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Сокет_Коммуникации">
+      <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -137,6 +140,9 @@
     <ClInclude Include="Units\Сокет.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Сокет_Коммуникации.h">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Окно_Коммуникации.cpp">
@@ -213,6 +219,9 @@
     </ClCompile>
     <ClCompile Include="Units\Сокет.cpp">
       <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Сокет_Коммуникации.cpp">
+      <Filter>Сокет_Коммуникации</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
