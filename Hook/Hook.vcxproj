@@ -186,7 +186,6 @@
     <ClInclude Include="Units\Файл.h" />
     <ClInclude Include="Units\Файл_Модуля.h" />
     <ClInclude Include="Units\Файл_Процесса.h" />
-    <ClInclude Include="Окно_EasyType.h" />
     <ClInclude Include="Раскладки.h" />
     <ClInclude Include="Сокет_EasyType.h" />
     <ClInclude Include="Транслитерация.h" />
@@ -207,7 +206,6 @@
     <ClCompile Include="Units\Файл.cpp" />
     <ClCompile Include="Units\Файл_Модуля.cpp" />
     <ClCompile Include="Units\Файл_Процесса.cpp" />
-    <ClCompile Include="Окно_EasyType.cpp" />
     <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="Window_Procedure_Return.cpp" />
     <ClCompile Include="Раскладки.cpp" />

@@ -20,6 +20,11 @@ namespace Framework
 
 
 
+#include "Units\Generic.h"
+
+
+
+
 /// <summary>
 /// Коммуникация
 /// </summary>

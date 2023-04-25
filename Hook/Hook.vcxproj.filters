@@ -10,9 +10,6 @@
     <Filter Include="Window_Procedure_Return">
       <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Окно_EasyType">
-      <UniqueIdentifier>{4547c378-4443-4ffa-a285-d00e7492e0c9}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
@@ -30,9 +27,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Окно_EasyType.h">
-      <Filter>Окно_EasyType</Filter>
-    </ClInclude>
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
     </ClInclude>
@@ -97,9 +91,6 @@
     </ClCompile>
     <ClCompile Include="Keyboard_Procedure.cpp">
       <Filter>Keyboard_Procedure</Filter>
-    </ClCompile>
-    <ClCompile Include="Окно_EasyType.cpp">
-      <Filter>Окно_EasyType</Filter>
     </ClCompile>
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
