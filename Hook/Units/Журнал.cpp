@@ -47,6 +47,8 @@
 
 		#define Winsock2_H
 
+		#pragma comment(lib, "Ws2_32.lib")
+
 		#include <winsock2.h>
 
 	#endif
@@ -1096,6 +1098,22 @@ namespace Журнал
 			if (Исключение->Errno != 0)
 			{
 				Запись_Errno(Исключение->Errno);
+			}
+
+
+
+
+			if (Исключение->WSAGetLastError != 0)
+			{
+				Запись_WSAGetLastError(Исключение->WSAGetLastError);
+			}
+
+
+
+
+			if (Исключение->Код_Ошибки != 0)
+			{
+				Запись_Код_И_Описание_Ошибки(Исключение->Код_Ошибки);
 			}
 
 
@@ -2706,13 +2724,13 @@ namespace Журнал
 
 
 	proc
-	Запись_GetLastError(readonly uint32 Последняя_Ошибка)
+	Запись_GetLastError(readonly uint32 GetLastError)
 	{
 		try
 		{
-			Запись(L"GetLastError() = ", Последняя_Ошибка);
+			Запись(L"GetLastError() = ", GetLastError);
 
-			Запись_Описание_Ошибки(Последняя_Ошибка);
+			Запись_Описание_Ошибки(GetLastError);
 		}
 		catch (...)
 		{
@@ -2760,17 +2778,31 @@ namespace Журнал
 
 
 	proc
-	Запись_Ошибка_Wsa()
+	Запись_WSAGetLastError(readonly int32 WSAGetLastError)
 	{
 		try
 		{
-			#pragma comment(lib, "Ws2_32.lib")
+			Запись(L"WSAGetLastError() = ", WSAGetLastError);
 
-			readonly uint32 Последняя_Ошибка_Wsa = Framework::WSAGetLastError();
+			Запись_Описание_Ошибки(WSAGetLastError);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
 
-			Запись(L"WSAGetLastError() = ", Последняя_Ошибка_Wsa);
 
-			Запись_Описание_Ошибки(Последняя_Ошибка_Wsa);
+
+
+	proc
+	Запись_WSAGetLastError()
+	{
+		try
+		{
+			readonly int32 WSAGetLastError = Framework::WSAGetLastError();
+
+			Запись_WSAGetLastError(WSAGetLastError);
 		}
 		catch (...)
 		{

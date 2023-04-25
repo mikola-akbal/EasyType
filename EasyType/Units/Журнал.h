@@ -334,7 +334,7 @@ namespace Журнал
 
 
 
-	proc Запись_GetLastError(readonly uint32 Последняя_Ошибка);
+	proc Запись_GetLastError(readonly uint32 GetLastError);
 
 	proc Запись_GetLastError();
 
@@ -345,7 +345,15 @@ namespace Журнал
 
 	proc Запись_Описание_Ошибки(readonly uint32 Код_Ошибки);
 
-	proc Запись_Ошибка_Wsa();
+
+
+
+	proc Запись_WSAGetLastError(readonly int32 WSAGetLastError);
+
+	proc Запись_WSAGetLastError();
+
+
+
 
 	proc Запись_Ошибка_Общего_Диалога();
 }

@@ -324,6 +324,39 @@ namespace Строка
 			readonly ascii8 * readonly Строка,
 			readonly uint8 Основание
 		);
+
+
+
+
+		/// <summary>
+		/// Порядок байтов
+		/// </summary>
+		namespace Порядок_Байтов
+		{
+			/// <summary>
+			/// Возвращает uint16 с обратным порядком байтов
+			/// </summary>
+			uint16
+			Поменять_На_Обратный(readonly uint16 Значение);
+
+
+
+
+			/// <summary>
+			/// Возвращает uint32 с обратным порядком байтов
+			/// </summary>
+			uint32
+			Поменять_На_Обратный(readonly uint32 Значение);
+
+
+
+
+			/// <summary>
+			/// Возвращает uint64 с обратным порядком байтов
+			/// </summary>
+			uint64
+			Поменять_На_Обратный(readonly uint64 Значение);
+		}
 	}
 
 
@@ -571,15 +604,6 @@ namespace Строка
 			readonly ascii8 * readonly Подстрока
 		);
 	}
-
-
-
-
-	uint16 swap16(readonly uint16 value);
-
-	uint32 swap32(readonly uint32 value);
-
-	uint64 swap64(readonly uint64 value);
 }
 
 

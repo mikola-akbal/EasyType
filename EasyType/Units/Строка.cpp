@@ -1820,6 +1820,88 @@ namespace Строка
 
 			return Результат;
 		}
+
+
+
+
+		namespace Порядок_Байтов
+		{
+			uint16
+			Поменять_На_Обратный(readonly uint16 Значение)
+			{
+				uint16 Результат;
+
+
+
+
+				*((uint8 *)&Результат + 0) = *((uint8 *)&Значение + 1);
+
+				*((uint8 *)&Результат + 1) = *((uint8 *)&Значение + 0);
+
+
+
+
+				return Результат;
+			}
+
+
+
+
+			uint32
+			Поменять_На_Обратный(readonly uint32 Значение)
+			{
+				uint32 Результат;
+
+
+
+
+				*((uint8 *)&Результат + 0) = *((uint8 *)&Значение + 3);
+
+				*((uint8 *)&Результат + 1) = *((uint8 *)&Значение + 2);
+
+				*((uint8 *)&Результат + 2) = *((uint8 *)&Значение + 1);
+
+				*((uint8 *)&Результат + 3) = *((uint8 *)&Значение + 0);
+
+
+
+
+				return Результат;
+			}
+
+
+
+
+			uint64
+			Поменять_На_Обратный(readonly uint64 Значение)
+			{
+				uint64 Результат;
+
+
+
+
+				*((uint8 *)&Результат + 0) = *((uint8 *)&Значение + 7);
+
+				*((uint8 *)&Результат + 1) = *((uint8 *)&Значение + 6);
+
+				*((uint8 *)&Результат + 2) = *((uint8 *)&Значение + 5);
+
+				*((uint8 *)&Результат + 3) = *((uint8 *)&Значение + 4);
+
+				*((uint8 *)&Результат + 4) = *((uint8 *)&Значение + 3);
+
+				*((uint8 *)&Результат + 5) = *((uint8 *)&Значение + 2);
+
+				*((uint8 *)&Результат + 6) = *((uint8 *)&Значение + 1);
+
+				*((uint8 *)&Результат + 7) = *((uint8 *)&Значение + 0);
+
+
+
+
+				return Результат;
+			}
+		}
 	}
 
 
@@ -2951,56 +3033,6 @@ namespace Строка
 
 			return Первое_Вхождение;
 		}
-	}
-
-
-
-
-	uint16
-	swap16(readonly uint16 value)
-	{
-		uint16 result;
-
-		*((uint8 *)&result + 0) = *((uint8 *)&value + 1);
-		*((uint8 *)&result + 1) = *((uint8 *)&value + 0);
-
-		return result;
-	}
-
-
-
-
-	uint32
-	swap32(readonly uint32 value)
-	{
-		uint32 result;
-
-		*((uint8 *)&result + 0) = *((uint8 *)&value + 3);
-		*((uint8 *)&result + 1) = *((uint8 *)&value + 2);
-		*((uint8 *)&result + 2) = *((uint8 *)&value + 1);
-		*((uint8 *)&result + 3) = *((uint8 *)&value + 0);
-
-		return result;
-	}
-
-
-
-
-	uint64
-	swap64(readonly uint64 value)
-	{
-		uint64 result;
-
-		*((uint8 *)&result + 0) = *((uint8 *)&value + 7);
-		*((uint8 *)&result + 1) = *((uint8 *)&value + 6);
-		*((uint8 *)&result + 2) = *((uint8 *)&value + 5);
-		*((uint8 *)&result + 3) = *((uint8 *)&value + 4);
-		*((uint8 *)&result + 4) = *((uint8 *)&value + 3);
-		*((uint8 *)&result + 5) = *((uint8 *)&value + 2);
-		*((uint8 *)&result + 6) = *((uint8 *)&value + 1);
-		*((uint8 *)&result + 7) = *((uint8 *)&value + 0);
-
-		return result;
 	}
 }
 
