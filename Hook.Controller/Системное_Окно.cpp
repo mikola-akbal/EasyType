@@ -29,7 +29,7 @@
 namespace Системное_Окно
 {
 	/// <summary>
-	/// Флаг, показывающий, что окно коммуникации создано
+	/// Флаг, показывающий, что системное окно создано
 	/// </summary>
 	static
 	bool
@@ -38,13 +38,9 @@ namespace Системное_Окно
 
 
 
-	static
-	Framework::ATOM
-	Window_Class_Atom = null;
-
-
-
-
+	/// <summary>
+	/// Описатель системного окна
+	/// </summary>
 	static
 	Framework::HWND
 	Описатель = null;
@@ -125,7 +121,10 @@ namespace Системное_Окно
 
 
 
-		Window_Class_Atom = RegisterClassExW(&WindowClassEx);
+		readonly
+		Framework::ATOM
+		Window_Class_Atom =
+		RegisterClassExW(&WindowClassEx);
 
 		if (Window_Class_Atom == null)
 		{
@@ -226,7 +225,10 @@ namespace Системное_Окно
 
 		if (!Результат)
 		{
-			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+			readonly
+			Framework::DWORD
+			Последняя_Ошибка =
+			Framework::GetLastError();
 
 			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
@@ -249,6 +251,11 @@ namespace Системное_Окно
 				throw Исключение;
 			}
 		}
+
+
+
+
+		Описатель = null;
 
 
 
@@ -283,5 +290,60 @@ namespace Системное_Окно
 
 
 		Создано = false;
+	}
+
+
+
+
+	proc
+	Отправить_Сообщение_WM_CLOSE()
+	{
+		readonly
+		Framework::HWND
+		Локальный_Описатель = Описатель;
+
+
+
+
+		if (Локальный_Описатель == null)
+		{
+			return;
+		}
+
+
+
+
+		readonly
+		Framework::LRESULT
+		Результат =
+		Framework::SendMessageW
+		(
+			Локальный_Описатель,		// [in] HWND   hWnd
+			WM_CLOSE,					// [in] UINT   Msg
+			0,							// [in] WPARAM wParam
+			0							// [in] LPARAM lParam
+		);
+
+
+
+
+		// WM_CLOSE - If an application processes this message, it should return zero
+
+		if (Результат != 0)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в SendMessageW(WM_CLOSE)";
+
+			Исключение.GetLastError = Framework::GetLastError();
+
+			Исключение.Параметры_Указатели[0] = Локальный_Описатель;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
 	}
 }
