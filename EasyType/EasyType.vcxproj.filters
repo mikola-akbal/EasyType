@@ -51,6 +51,9 @@
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Сокет_Хук_Контроллера">
+      <UniqueIdentifier>{21a2bf47-ccda-4785-8c1b-a94409667a31}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -143,6 +146,9 @@
     <ClInclude Include="Сокет_Коммуникации.h">
       <Filter>Сокет_Коммуникации</Filter>
     </ClInclude>
+    <ClInclude Include="Сокет_Хук_Контроллера.h">
+      <Filter>Сокет_Хук_Контроллера</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -222,6 +228,9 @@
     </ClCompile>
     <ClCompile Include="Сокет_Коммуникации.cpp">
       <Filter>Сокет_Коммуникации</Filter>
+    </ClCompile>
+    <ClCompile Include="Сокет_Хук_Контроллера.cpp">
+      <Filter>Сокет_Хук_Контроллера</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
