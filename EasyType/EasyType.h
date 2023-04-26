@@ -43,3 +43,10 @@ namespace EasyType
 	/// </summary>
 	extern Framework::HICON Иконка_Приложения;
 }
+
+
+
+
+#define EasyType_Имя_Оконного_Класса (L"EasyType.EAA37DFE85B344BC8E35834635235179")
+
+#define WM_Сообщение_Из_Трея (WM_APP + 12)
