@@ -15,31 +15,19 @@
 
 
 
-#include "..\Коммуникация\Коммуникация.h"
-
+#include "Units\Исключение.h"
 #include "Units\Строка.h"
-#include "Units\Журнал.h"
 
 
 
 
 #include "Hook.Controller.h"
-#include "Хуки.h"
 
 
 
 
-namespace Окно_Коммуникации
+namespace Системное_Окно
 {
-	#if defined(_WIN64)
-		#define Имя_Оконного_Класса Хук_Контроллер_64_Имя_Оконного_Класса
-	#else
-		#define Имя_Оконного_Класса Хук_Контроллер_32_Имя_Оконного_Класса
-	#endif
-
-
-
-
 	/// <summary>
 	/// Флаг, показывающий, что окно коммуникации создано
 	/// </summary>
@@ -67,48 +55,16 @@ namespace Окно_Коммуникации
 	static
 	Framework::LRESULT
 	CALLBACK
-	Оконная_Процедура(Framework::HWND hWnd, Framework::UINT Message, Framework::WPARAM wParam, Framework::LPARAM lParam)
+	Оконная_Процедура
+	(
+		Framework::HWND hWnd,
+		Framework::UINT Message,
+		Framework::WPARAM wParam,
+		Framework::LPARAM lParam
+	)
 	{
 		switch (Message)
 		{
-			case WM_Команда_Хук_Контроллеру_Установить_Хуки:
-			{
-				try
-				{
-					Хуки::Установить();
-
-					return LRESULT_Успех_Команды_Хук_Контроллера;
-				}
-				catch (readonly Хуки::Исключение_Хука & Исключение_Хука)
-				{
-					Журнал::Запись_Исключение(&Исключение_Хука);
-
-					return LRESULT_Неудача_Команды_Хук_Контроллера;
-				}
-			}
-
-
-
-
-			case WM_Команда_Хук_Контроллеру_Убрать_Хуки:
-			{
-				try
-				{
-					Хуки::Убрать();
-
-					return LRESULT_Успех_Команды_Хук_Контроллера;
-				}
-				catch (readonly Хуки::Исключение_Хука & Исключение_Хука)
-				{
-					Журнал::Запись_Исключение(&Исключение_Хука);
-
-					return LRESULT_Неудача_Команды_Хук_Контроллера;
-				}
-			}
-
-
-
-
 			case WM_DESTROY:
 			{
 				Framework::PostQuitMessage(0);
@@ -130,6 +86,15 @@ namespace Окно_Коммуникации
 
 		return 0;
 	}
+
+
+
+
+	#if defined(_WIN64)
+		#define Имя_Оконного_Класса (L"Hook.Controller.64.9C9A63F636E54685887172BEC782F064")
+	#else
+		#define Имя_Оконного_Класса (L"Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32")
+	#endif
 
 
 
@@ -199,7 +164,8 @@ namespace Окно_Коммуникации
 
 
 
-		Описатель = Framework::CreateWindowExW
+		Описатель =
+		Framework::CreateWindowExW
 		(
 			0,											// [in]           DWORD     dwExStyle
 			Имя_Оконного_Класса,						// [in, optional] LPCWSTR   lpClassName
@@ -254,7 +220,9 @@ namespace Окно_Коммуникации
 
 
 
-		Framework::BOOL Результат = Framework::DestroyWindow(Описатель);
+		Framework::BOOL
+		Результат =
+		Framework::DestroyWindow(Описатель);
 
 		if (!Результат)
 		{
@@ -285,7 +253,12 @@ namespace Окно_Коммуникации
 
 
 
-		Результат = Framework::UnregisterClassW(Имя_Оконного_Класса, Хук_Контроллер::Описатель_Экземпляра);
+		Результат =
+		Framework::UnregisterClassW
+		(
+			Имя_Оконного_Класса,
+			Хук_Контроллер::Описатель_Экземпляра
+		);
 
 		if (!Результат)
 		{

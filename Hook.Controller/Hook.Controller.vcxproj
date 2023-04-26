@@ -189,7 +189,7 @@
     <ClInclude Include="Units\Строка.h" />
     <ClInclude Include="Units\Файл.h" />
     <ClInclude Include="Units\Файл_Процесса.h" />
-    <ClInclude Include="Окно_Коммуникации.h" />
+    <ClInclude Include="Системное_Окно.h" />
     <ClInclude Include="Сокет_Коммуникации.h" />
     <ClInclude Include="Хуки.h" />
     <ClInclude Include="Hook.Controller.h" />
@@ -209,7 +209,7 @@
     <ClCompile Include="Units\Строка.cpp" />
     <ClCompile Include="Units\Файл.cpp" />
     <ClCompile Include="Units\Файл_Процесса.cpp" />
-    <ClCompile Include="Окно_Коммуникации.cpp" />
+    <ClCompile Include="Системное_Окно.cpp" />
     <ClCompile Include="Сокет_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
