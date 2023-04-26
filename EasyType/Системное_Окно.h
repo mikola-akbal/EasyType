@@ -1,0 +1,66 @@
+﻿#pragma once
+
+
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
+#include "Units\Generic.h"
+
+
+
+
+/// <summary>
+/// Системное окно
+/// </summary>
+namespace Системное_Окно
+{
+	/// <summary>
+	/// Создаёт системное окно
+	/// </summary>
+	proc
+	Создать();
+
+
+
+
+	/// <summary>
+	/// Закрывает системное окно
+	/// </summary>
+	proc
+	Закрыть();
+
+
+
+
+	/// <summary>
+	/// Описатель системного окна
+	/// </summary>
+	extern
+	Framework::HWND
+	Описатель;
+
+
+
+
+	/// <summary>
+	/// Отправляет системному окну сообщение WM_CLOSE
+	/// </summary>
+	proc
+	Отправить_Сообщение_WM_CLOSE();
+}

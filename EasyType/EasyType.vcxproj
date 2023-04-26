@@ -191,7 +191,7 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="Хук_Контроллеры.h" />
     <ClInclude Include="Иконка_Раскладки.h" />
-    <ClInclude Include="Окно_Коммуникации.h" />
+    <ClInclude Include="Системное_Окно.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Иконка_В_Трее.h" />
@@ -222,7 +222,7 @@
     <ClCompile Include="События_Windows.cpp" />
     <ClCompile Include="Хук_Контроллеры.cpp" />
     <ClCompile Include="Иконка_Раскладки.cpp" />
-    <ClCompile Include="Окно_Коммуникации.cpp" />
+    <ClCompile Include="Системное_Окно.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EasyType.rc" />

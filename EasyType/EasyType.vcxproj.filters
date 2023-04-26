@@ -7,9 +7,6 @@
     <Filter Include="Иконка_В_Трее">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Окно_Коммуникации">
-      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="События_Windows">
       <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
     </Filter>
@@ -51,6 +48,9 @@
     <Filter Include="Сокет_Коммуникации">
       <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Системное_Окно">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -62,8 +62,8 @@
     <ClInclude Include="Resource.h">
       <Filter>Заголовочные файлы</Filter>
     </ClInclude>
-    <ClInclude Include="Окно_Коммуникации.h">
-      <Filter>Окно_Коммуникации</Filter>
+    <ClInclude Include="Системное_Окно.h">
+      <Filter>Системное_Окно</Filter>
     </ClInclude>
     <ClInclude Include="Иконка_В_Трее.h">
       <Filter>Иконка_В_Трее</Filter>
@@ -145,8 +145,8 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Окно_Коммуникации.cpp">
-      <Filter>Окно_Коммуникации</Filter>
+    <ClCompile Include="Системное_Окно.cpp">
+      <Filter>Системное_Окно</Filter>
     </ClCompile>
     <ClCompile Include="EasyType.cpp">
       <Filter>EasyType</Filter>

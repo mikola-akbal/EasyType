@@ -44,7 +44,7 @@
 #include "..\Коммуникация\Коммуникация.h"
 
 #include "EasyType.h"
-#include "Окно_Коммуникации.h"
+#include "Системное_Окно.h"
 #include "Иконка_В_Трее.h"
 #include "Иконка_Раскладки.h"
 
@@ -321,7 +321,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+		Tray_Icon_Data->hWnd = Системное_Окно::Описатель;
 
 		Tray_Icon_Data->uID = 0;
 
@@ -401,7 +401,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+		Tray_Icon_Data->hWnd = Системное_Окно::Описатель;
 
 		Tray_Icon_Data->uID = 0;
 
@@ -494,7 +494,7 @@ namespace Иконка_В_Трее
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
-		Tray_Icon_Data->hWnd = Окно_Коммуникации::Описатель;
+		Tray_Icon_Data->hWnd = Системное_Окно::Описатель;
 
 		Tray_Icon_Data->uID = 0;
 
