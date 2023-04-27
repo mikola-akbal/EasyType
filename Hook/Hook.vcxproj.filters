@@ -48,9 +48,6 @@
     <ClInclude Include="Units\Файл_Модуля.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Мьютекс.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Память.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -114,9 +111,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Файл_Модуля.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Мьютекс.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Память.cpp">
