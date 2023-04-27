@@ -39,9 +39,11 @@
 
 #include "Units\Журнал.h"
 #include "Units\Строка.h"
-#include "Units\Мьютекс.h"
+#include "Units\Байтовый_Замок.h"
+#include "Units\Критическая_Секция.h"
 
-#include "..\Коммуникация\Коммуникация.h"
+
+
 
 #include "EasyType.h"
 #include "Системное_Окно.h"
@@ -53,6 +55,9 @@
 
 namespace Иконка_В_Трее
 {
+	/// <summary>
+	/// Структура NOTIFYICONDATAW
+	/// </summary>
 	namespace Структура_NOTIFYICONDATAW
 	{
 		/// <summary>
@@ -275,21 +280,11 @@ namespace Иконка_В_Трее
 
 
 	/// <summary>
-	/// Создана ли иконка в трее
+	/// Флаг, показывающий создана ли иконка в трее
 	/// </summary>
 	static
 	bool
 	Создана = false;
-
-
-
-
-	/// <summary>
-	/// Мьютекс для установки иконки только одним потоком
-	/// </summary>
-	static
-	Мьютекс::Описатель_Мьютекса
-	Мьютекс = null;
 
 
 
@@ -305,11 +300,6 @@ namespace Иконка_В_Трее
 
 
 
-		Мьютекс = Мьютекс::Создать();
-
-
-
-
 		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
 		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
@@ -317,7 +307,11 @@ namespace Иконка_В_Трее
 
 
 
-		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
+		Framework::NOTIFYICONDATAW *
+		readonly
+		Tray_Icon_Data =
+		(Framework::NOTIFYICONDATAW *)
+		Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -332,7 +326,10 @@ namespace Иконка_В_Трее
 
 
 
-		readonly uni_16_le * Tip = L"EasyType";
+		readonly
+		uni_16_le *
+		Tip =
+		L"EasyType";
 
 		Tray_Icon_Data->szTip[0] = 0;
 
@@ -346,7 +343,10 @@ namespace Иконка_В_Трее
 
 
 
-		Framework::BOOL Результат = Framework::Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data);
 
 		if (!Результат)
 		{
@@ -379,13 +379,6 @@ namespace Иконка_В_Трее
 		{
 			return;
 		}
-
-
-
-
-		Мьютекс::Закрыть(Мьютекс);
-
-		Мьютекс = null;
 
 
 
@@ -471,7 +464,7 @@ namespace Иконка_В_Трее
 
 	static
 	proc
-	Установить_При_Занятом_Мьютексе(Framework::HICON Иконка)
+	Установить_При_Занятой_Критической_Секции(readonly Framework::HICON Иконка)
 	{
 		// Иконка та же самая - устанавливать не нужно
 
@@ -490,7 +483,11 @@ namespace Иконка_В_Трее
 
 
 
-		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
+		Framework::NOTIFYICONDATAW *
+		readonly
+		Tray_Icon_Data =
+		(Framework::NOTIFYICONDATAW *)
+		Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -505,7 +502,10 @@ namespace Иконка_В_Трее
 
 
 
-		Framework::BOOL Результат = Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
+		readonly
+		Framework::BOOL
+		Результат =
+		Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
 
 		if (!Результат)
 		{
@@ -521,7 +521,10 @@ namespace Иконка_В_Трее
 			*  Просто игнорируем.
 			*/
 
-			uint32 Последняя_Ошибка = Framework::GetLastError();
+			readonly
+			uint32
+			Последняя_Ошибка =
+			Framework::GetLastError();
 
 			if (Последняя_Ошибка == 2147500037)
 			{
@@ -555,27 +558,125 @@ namespace Иконка_В_Трее
 
 
 
+	/// <summary>
+	/// Критическая секция для установки иконки только одним потоком
+	/// </summary>
+	static
+	::Критическая_Секция::Тело
+	Критическая_Секция;
+
+
+
+
+	/// <summary>
+	/// Инициализация
+	/// </summary>
+	namespace Инициализация
+	{
+		/// <summary>
+		/// Флаг, показывающий, что инициализация выполнена
+		/// </summary>
+		static
+		bool
+		Выполнена = false;
+
+
+
+
+		/// <summary>
+		/// Байтовый замок инициализации
+		/// </summary>
+		static
+		byte
+		Байтовый_Замок =
+		::Байтовый_Замок::Свободен;
+
+
+
+
+		/// <summary>
+		/// Инициализация, которая требуется модулю
+		/// </summary>
+		static
+		proc
+		Инициализация()
+		{
+			::Критическая_Секция::Инициализировать(&Критическая_Секция, 100);
+		}
+
+
+
+
+		/// <summary>
+		/// Выполняет инициализацию, занимая байтовый замок
+		/// </summary>
+		static
+		proc
+		Выполнить()
+		{
+			Байтовый_Замок::Занять(&Байтовый_Замок);
+
+			if (Выполнена == false)
+			{
+				Инициализация();
+
+				Выполнена = true;
+			}
+
+			Байтовый_Замок::Освободить(&Байтовый_Замок);
+		}
+
+
+
+
+		/// <summary>
+		/// Выполняет инициализацию, если она ещё не сделана
+		/// </summary>
+		static
+		proc
+		Выполнить_Если_Не_Сделана()
+		{
+			if (Выполнена == true)
+			{
+				return;
+			}
+
+
+
+
+			Выполнить();
+		}
+	}
+
+
+
+
 	static
 	proc
-	Установить(Framework::HICON Иконка)
+	Установить(readonly Framework::HICON Иконка)
 	{
-		Мьютекс::Занять(Мьютекс);
+		Инициализация::Выполнить_Если_Не_Сделана();
 
 
 
 
-		#define Освободить_Мьютекс() Мьютекс::Освободить(Мьютекс);
+		::Критическая_Секция::Занять(&Критическая_Секция);
+
+
+
+
+		#define Освободить_Критическую_Секцию() ::Критическая_Секция::Освободить(&Критическая_Секция);
 
 
 
 
 		try
 		{
-			Установить_При_Занятом_Мьютексе(Иконка);
+			Установить_При_Занятой_Критической_Секции(Иконка);
 		}
 		catch (...)
 		{
-			Освободить_Мьютекс();
+			Освободить_Критическую_Секцию();
 
 			throw;
 		}
@@ -583,7 +684,7 @@ namespace Иконка_В_Трее
 
 
 
-		Освободить_Мьютекс();
+		Освободить_Критическую_Секцию();
 	}
 
 
@@ -592,14 +693,29 @@ namespace Иконка_В_Трее
 	proc 
 	Установить(readonly Framework::HKL Раскладка_Клавиатуры)
 	{
-		uint8 Id_Первичного_Языка = (uint8)(uint)Раскладка_Клавиатуры;
+		readonly
+		uint8
+		Id_Первичного_Языка =
+		(uint8)(uint)Раскладка_Клавиатуры;
 
-		uint8 Id_Подъязыка = (uint8)((uint)Раскладка_Клавиатуры >> 8);
+
+
+
+		readonly
+		uint8
+		Id_Подъязыка =
+		(uint8)((uint)Раскладка_Клавиатуры >> 8);
 
 
 
 
-		Framework::HICON Иконка = Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
+		readonly
+		Framework::HICON
+		Иконка =
+		Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
+
+
+
 
 		Установить(Иконка);
 	}
@@ -610,7 +726,13 @@ namespace Иконка_В_Трее
 	proc
 	Установить_Неизвестную()
 	{
-		Framework::HICON Иконка = Иконка_Раскладки::Неизвестная();
+		readonly
+		Framework::HICON
+		Иконка =
+		Иконка_Раскладки::Неизвестная();
+
+
+
 
 		Установить(Иконка);
 	}
