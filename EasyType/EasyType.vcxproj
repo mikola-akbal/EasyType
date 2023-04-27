@@ -191,7 +191,6 @@
     <ClInclude Include="Диалог_О_Программе.h" />
     <ClInclude Include="EasyType.h" />
     <ClInclude Include="События_Windows.h" />
-    <ClInclude Include="framework.h" />
     <ClInclude Include="Хук_Контроллеры.h" />
     <ClInclude Include="Иконка_Раскладки.h" />
     <ClInclude Include="Системное_Окно.h" />
