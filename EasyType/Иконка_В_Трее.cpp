@@ -691,12 +691,23 @@ namespace Иконка_В_Трее
 
 
 	proc 
-	Установить(readonly Framework::HKL Раскладка_Клавиатуры)
+	Установить(readonly uint32 Раскладка_Клавиатуры)
 	{
+		// The low word contains a Language Identifier for the input language
+		// and the high word contains a device handle to the physical layout of the keyboard.
+
+		readonly
+		uint16
+		Id_Языка =
+		(uint16)Раскладка_Клавиатуры;
+
+
+
+
 		readonly
 		uint8
 		Id_Первичного_Языка =
-		(uint8)(uint)Раскладка_Клавиатуры;
+		(uint8)Id_Языка;
 
 
 
@@ -704,7 +715,7 @@ namespace Иконка_В_Трее
 		readonly
 		uint8
 		Id_Подъязыка =
-		(uint8)((uint)Раскладка_Клавиатуры >> 8);
+		(uint8)(Id_Языка >> 8);
 
 
 

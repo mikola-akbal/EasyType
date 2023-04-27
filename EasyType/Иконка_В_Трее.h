@@ -3,23 +3,6 @@
 
 
 
-namespace Framework
-{
-	#ifndef Windows_H
-
-		#define Windows_H
-
-		// Исключение редко используемых компонентов из заголовков Windows
-		#define WIN32_LEAN_AND_MEAN
-
-		#include <windows.h>
-
-	#endif
-}
-
-
-
-
 #include "Units\Generic.h"
 
 
@@ -52,7 +35,7 @@ namespace Иконка_В_Трее
 	/// Устанавливает иконку, соответствующую раскладке клавиатуры
 	/// </summary>
 	proc
-	Установить(readonly Framework::HKL Раскладка_Клавиатуры);
+	Установить(readonly uint32 Раскладка_Клавиатуры);
 
 
 

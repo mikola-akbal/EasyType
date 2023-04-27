@@ -33,7 +33,12 @@ namespace Иконка_Раскладки
 	/// <summary>
 	/// Получает и возвращает иконку раскладки для указанного основного языка и подъязыка
 	/// </summary>
-	Framework::HICON Получить(readonly uint8 Id_Основного_Языка, readonly uint8 Id_Подъязыка);
+	Framework::HICON
+	Получить
+	(
+		readonly uint8 Id_Основного_Языка,
+		readonly uint8 Id_Подъязыка
+	);
 
 
 
@@ -41,5 +46,6 @@ namespace Иконка_Раскладки
 	/// <summary>
 	/// Возвращает иконку неизвестной раскладки
 	/// </summary>
-	Framework::HICON Неизвестная();
+	Framework::HICON
+	Неизвестная();
 }

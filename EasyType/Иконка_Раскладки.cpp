@@ -77,7 +77,11 @@ namespace Иконка_Раскладки
 
 	static
 	Framework::HICON
-	Взять(Framework::HICON * readonly Описатель_Иконки, readonly uint16 Id_Ресурса)
+	Взять
+	(
+		Framework::HICON * readonly Описатель_Иконки,
+		readonly uint16 Id_Ресурса
+	)
 	{
 		if (*Описатель_Иконки != null)
 		{
@@ -124,7 +128,11 @@ namespace Иконка_Раскладки
 
 
 	Framework::HICON
-	Получить(readonly uint8 Id_Основного_Языка, readonly uint8 Id_Подъязыка)
+	Получить
+	(
+		readonly uint8 Id_Основного_Языка,
+		readonly uint8 Id_Подъязыка
+	)
 	{
 		branch (Id_Основного_Языка)
 		{
