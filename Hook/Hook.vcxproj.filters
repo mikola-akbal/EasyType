@@ -25,6 +25,9 @@
     <Filter Include="Сокет_EasyType">
       <UniqueIdentifier>{6703565a-c18e-40bb-9ee5-294f55aa1409}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Байтовый_Замок.amd64">
+      <UniqueIdentifier>{c072c992-b8f1-4763-8cfc-10d10eefcfb3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Раскладки.h">
@@ -79,6 +82,12 @@
       <Filter>Сокет_EasyType</Filter>
     </ClInclude>
     <ClInclude Include="Units\Сокет.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Байтовый_Замок.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Критическая_Секция.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -143,10 +152,19 @@
     <ClCompile Include="Units\Сокет.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Байтовый_Замок.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Критическая_Секция.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\Строка.amd64\Memory_Search.asm">
       <Filter>Units\Строка.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+      <Filter>Units\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
 </Project>
