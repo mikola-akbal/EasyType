@@ -836,18 +836,20 @@ namespace Транслитерация
 	/// </summary>
 	static
 	proc
-	Получить_Id_Текущей_Раскладки(uni_16_le * Буфер)
+	Получить_Id_Текущей_Раскладки(uni_16_le * readonly Буфер)
 	{
+		readonly
 		Framework::HKL
 		Текущая_Раскладка =
 		Framework::GetKeyboardLayout
 		(
-			null	// [in] DWORD idThread - текущий поток
+			0		// [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
 		);
 
-		/* В документации по GetKeyboardLayout() ошибки в исполнении этой функции не указаны.
-		 * Похоже, что последняя ошибка не устанавливается.
-		*/
+		// В документации по GetKeyboardLayout() ошибки в исполнении этой функции не указаны,
+		// но практика показывает, что она может возвращать 0.
+		// Последняя ошибка, при этом, устанавливается в ERROR_ALREADY_EXISTS.
+
 		if (Текущая_Раскладка == 0)
 		{
 			Исключение_Транслитерации Исключение_Транслитерации;
@@ -866,6 +868,7 @@ namespace Транслитерация
 
 
 
+		readonly
 		Framework::BOOL
 		Результат =
 		Framework::GetKeyboardLayoutNameW
