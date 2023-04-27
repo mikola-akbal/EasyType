@@ -18,6 +18,7 @@
 #include "Units\Generic.h"
 #include "Units\Сокет.h"
 #include "Units\Поток.h"
+#include "Units\Журнал.h"
 
 
 
@@ -130,6 +131,50 @@ namespace Сокет_EasyType
 
 
 		Изменилась_Раскладка_Клавиатуры.Id_Потока = Id_Текущего_Потока;
+
+
+
+
+		readonly
+		Framework::HKL
+		Раскладка_Клавиатуры =
+		Framework::GetKeyboardLayout
+		(
+			0		// [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
+		);
+
+		// В документации по GetKeyboardLayout() ошибки в исполнении этой функции не указаны,
+		// но практика показывает, что она может возвращать 0.
+		// Последняя ошибка, при этом, устанавливается в ERROR_ALREADY_EXISTS.
+
+		if (Раскладка_Клавиатуры == null)
+		{
+			Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в GetKeyboardLayout()";
+
+			Исключение.GetLastError = Framework::GetLastError();
+
+			Исключение.Параметры_Uint64[0] = Id_Текущего_Потока;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			// Вместо выбрасывания исключения записываем информацию о нём здесь и продолжаем исполнение -
+			// чтобы EasyType был отправлен хотя бы Id потока ввода
+
+			Журнал::Запись_Исключение(&Исключение);
+		}
+
+
+
+
+		// HKL is the input locale identifier for the thread.
+		// The low word contains a Language Identifier for the input language
+		// and the high word contains a device handle to the physical layout of the keyboard.
+
+		Изменилась_Раскладка_Клавиатуры.Раскладка_Клавиатуры = (uint32)(uint)Раскладка_Клавиатуры;
 
 
 
