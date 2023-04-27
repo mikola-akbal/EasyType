@@ -54,6 +54,9 @@
     <Filter Include="Сокет_Хук_Контроллера">
       <UniqueIdentifier>{21a2bf47-ccda-4785-8c1b-a94409667a31}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Байтовый_Замок.amd64">
+      <UniqueIdentifier>{ba11680a-a3ef-49c2-8547-2e35931df6ae}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -149,6 +152,12 @@
     <ClInclude Include="Сокет_Хук_Контроллера.h">
       <Filter>Сокет_Хук_Контроллера</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Байтовый_Замок.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Критическая_Секция.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -232,6 +241,12 @@
     <ClCompile Include="Сокет_Хук_Контроллера.cpp">
       <Filter>Сокет_Хук_Контроллера</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Байтовый_Замок.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Критическая_Секция.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EasyType.rc">
@@ -309,6 +324,9 @@
   <ItemGroup>
     <MASM Include="Units\Строка.amd64\Memory_Search.asm">
       <Filter>Units\Строка.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+      <Filter>Units\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
 </Project>
