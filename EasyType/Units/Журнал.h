@@ -21,7 +21,9 @@ namespace Журнал
 	/// <summary>
 	/// Для ассемблерных модулей, которым требуется имя ASCII
 	/// </summary>
-	extern "C" proc journal_record(readonly ascii8 * readonly Строка);
+	extern "C"
+	proc
+	journal_record(readonly ascii8 * readonly Строка);
 
 
 
@@ -29,7 +31,8 @@ namespace Журнал
 	/// <summary>
 	/// Записывает в Журнал информацию об Исключении
 	/// </summary>
-	proc Запись_Исключение(readonly::Исключение * readonly Исключение);
+	proc
+	Запись_Исключение(readonly::Исключение * readonly Исключение);
 
 
 
@@ -37,7 +40,8 @@ namespace Журнал
 	/// <summary>
 	/// Записывает в Журнал строку
 	/// </summary>
-	proc Запись(readonly ascii8 * readonly Строка);
+	proc
+	Запись(readonly ascii8 * readonly Строка);
 
 
 
@@ -87,7 +91,8 @@ namespace Журнал
 	/// <summary>
 	/// Записывает в Журнал строку
 	/// </summary>
-	proc Запись(readonly uni_16_le * readonly Строка);
+	proc
+	Запись(readonly uni_16_le * readonly Строка);
 
 
 
@@ -264,6 +269,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и шестнадцатеричного представления указателя
+	/// </summary>
 	proc
 	Запись_Указатель
 	(
@@ -274,6 +282,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк, десятичного представления числа и шестнадцатеричного представления указателя
+	/// </summary>
 	proc
 	Запись_Число_Указатель
 	(
@@ -286,6 +297,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и шестнадцатеричного представления числа
+	/// </summary>
 	proc
 	Запись_Шестнадцатеричное
 	(
@@ -296,6 +310,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и шестнадцатеричного представления числа
+	/// </summary>
 	proc
 	Запись_Шестнадцатеричное
 	(
@@ -306,6 +323,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и десятичного представления вещественного числа
+	/// </summary>
 	proc
 	Запись_Вещественное
 	(
@@ -316,6 +336,9 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строки и содержимого памяти в шестнадцатеричном виде
+	/// </summary>
 	proc
 	Запись_Память
 	(
@@ -327,33 +350,81 @@ namespace Журнал
 
 
 
-	proc Запись_Errno(readonly int Errno);
-
-	proc Запись_Errno();
-
-
-
-
-	proc Запись_GetLastError(readonly uint32 GetLastError);
-
-	proc Запись_GetLastError();
+	/// <summary>
+	/// Записывает в Журнал информацию об ошибке errno
+	/// </summary>
+	proc
+	Запись_Errno(readonly int Errno);
 
 
 
 
-	proc Запись_Код_И_Описание_Ошибки(readonly uint32 Код_Ошибки);
-
-	proc Запись_Описание_Ошибки(readonly uint32 Код_Ошибки);
-
-
-
-
-	proc Запись_WSAGetLastError(readonly int32 WSAGetLastError);
-
-	proc Запись_WSAGetLastError();
+	/// <summary>
+	/// Записывает в Журнал информацию об ошибке errno
+	/// </summary>
+	proc
+	Запись_Errno();
 
 
 
 
-	proc Запись_Ошибка_Общего_Диалога();
+	/// <summary>
+	/// Записывает в Журнал информацию о последней ошибке Windows
+	/// </summary>
+	proc
+	Запись_GetLastError(readonly uint32 GetLastError);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал информацию о последней ошибке Windows
+	/// </summary>
+	proc
+	Запись_GetLastError();
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал код и описание ошибки
+	/// </summary>
+	proc
+	Запись_Код_И_Описание_Ошибки(readonly uint32 Код_Ошибки);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал описание ошибки
+	/// </summary>
+	proc
+	Запись_Описание_Ошибки(readonly uint32 Код_Ошибки);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал информацию о последней ошибке WSA
+	/// </summary>
+	proc
+	Запись_WSAGetLastError(readonly int32 WSAGetLastError);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал информацию о последней ошибке WSA
+	/// </summary>
+	proc
+	Запись_WSAGetLastError();
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал информацию об ошибке общего диалога
+	/// </summary>
+	proc
+	Запись_CommDlgExtendedError();
 }
