@@ -179,6 +179,21 @@ namespace Сокет_EasyType
 
 
 
+		readonly
+		uint8
+		Битность =
+			#if defined(_WIN64)
+				64
+			#else
+				32
+			#endif
+		;
+
+		Изменилась_Раскладка_Клавиатуры.Битность = Битность;
+
+
+
+
 		Отправить_Сообщение
 		(
 			(readonly byte *)&Изменилась_Раскладка_Клавиатуры,			// readonly byte * readonly Буфер
