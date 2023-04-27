@@ -689,15 +689,26 @@ namespace Память
 
 
 	/// <summary>
-	/// Searches for memory in memory.
-	/// Returns pointer if block is found, null otherwise.
+	/// Ищет память в памяти.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Строки.
 	/// </summary>
+	/// 
+	/// <param name="Область_Поиска">Указатель на область поиска</param>
+	/// <param name="Длина_Области_Поиска">Длина области поиска в байтах</param>
+	/// <param name="Искомое">Указатель на искомую память</param>
+	/// <param name="Длина_Искомого">Длина искомой памяти в байтах</param>
+	/// 
+	/// <returns>
+	/// Указатель - если искомая память найдена.
+	/// null - если искомая память не найдена.
+	/// </returns>
 	byte *
 	Найти
 	(
-		readonly byte * memory,
-		readonly uint memory_length,
-		readonly byte * readonly search,
-		readonly uint search_length
+		readonly byte * readonly Область_Поиска,
+		readonly uint Длина_Области_Поиска,
+		readonly byte * readonly Искомое,
+		readonly uint Длина_Искомого
 	);
 }

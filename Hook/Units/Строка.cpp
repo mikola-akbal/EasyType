@@ -3076,15 +3076,40 @@ namespace Строка
 
 	/* Реализация в отдельном ассемблерном модуле */
 
-	extern "C" byte * memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
+	extern "C"
+	byte *
+	Memory_Search
+	(
+		readonly byte * readonly Область_Поиска,
+		readonly uint Длина_Области_Поиска,
+		readonly byte * readonly Искомое,
+		readonly uint Длина_Искомого
+	);
 
 #else
 
 	extern "C"
 	byte *
-	memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
+	Memory_Search
+	(
+		readonly byte * readonly Область_Поиска,
+		readonly uint Длина_Области_Поиска,
+		readonly byte * readonly Искомое,
+		readonly uint Длина_Искомого
+	)
 	{
-		if (memory_length < search_length)
+		// Если длина искомого равна 0,
+		// считаем, что найдено в начале области поиска
+
+		if (Длина_Искомого == 0)
+		{
+			return (byte *)Область_Поиска;
+		}
+
+
+
+
+		if (Длина_Области_Поиска < Длина_Искомого)
 		{
 			return null;
 		}
@@ -3092,40 +3117,84 @@ namespace Строка
 
 
 
-		readonly byte * last = memory + memory_length - search_length;
+		readonly
+		byte *
+		readonly
+		Последний_Указатель =
+		Область_Поиска + Длина_Области_Поиска - Длина_Искомого;
 
-		uint segments = search_length / length(uint);
 
-		uint residue = search_length % length(uint);
 
-		for (; memory <= last; memory++)
+
+		readonly
+		uint
+		Количество_Сегментов =
+		Длина_Искомого / length(uint);
+
+
+
+
+		readonly
+		uint
+		Остаток =
+		Длина_Искомого % length(uint);
+
+
+
+
+		readonly
+		byte *
+		Текущий_Указатель =
+		Область_Поиска;
+
+
+
+
+		for (; Текущий_Указатель <= Последний_Указатель; Текущий_Указатель++)
 		{
-			bool nested_continue = false;
+			bool Продолжить = false;
 
-			for (uint index = 0; index < segments; index++)
+			for (uint Индекс = 0; Индекс < Количество_Сегментов; Индекс++)
 			{
-				if (*((uint *)memory + index) != *((uint *)search + index))
+				if (*((uint *)Текущий_Указатель + Индекс) != *((uint *)Искомое + Индекс))
 				{
-					nested_continue = true;
+					Продолжить = true;
+
 					break;
 				}
 			}
 
-			if (nested_continue) continue;
-
-			for (uint index = 0; index < residue; index++)
+			if (Продолжить)
 			{
-				if(*(memory + segments * length(uint) + index) != *(search + segments * length(uint) + index))
+				continue;
+			}
+
+
+
+
+			for (uint Индекс = 0; Индекс < Остаток; Индекс++)
+			{
+				if(*(Текущий_Указатель + Количество_Сегментов * length(uint) + Индекс) != *(Искомое + Количество_Сегментов * length(uint) + Индекс))
 				{
-					nested_continue = true;
+					Продолжить = true;
+
 					break;
 				}
 			}
 
-			if (nested_continue) continue;
+			if (Продолжить)
+			{
+				continue;
+			}
 
-			return (byte *)memory;
+
+
+
+			return (byte *)Текущий_Указатель;
 		}
+
+
+
 
 		return null;
 	}
@@ -3337,12 +3406,48 @@ namespace Память
 	byte *
 	Найти
 	(
-		readonly byte * memory,
-		readonly uint memory_length,
-		readonly byte * readonly search,
-		readonly uint search_length
+		readonly byte * readonly Область_Поиска,
+		readonly uint Длина_Области_Поиска,
+		readonly byte * readonly Искомое,
+		readonly uint Длина_Искомого
 	)
 	{
-		return memory_search(memory, memory_length, search, search_length);
+		if (Область_Поиска == null)
+		{
+			Строка::Исключение_Строки Исключение_Строки;
+
+			Исключение_Строки.Сообщение = L"Область_Поиска == null";
+
+			Исключение_Строки.Файл = __FILEW__;
+
+			Исключение_Строки.Номер_Строки = __LINE__;
+
+			throw Исключение_Строки;
+		}
+
+		if (Искомое == null)
+		{
+			Строка::Исключение_Строки Исключение_Строки;
+
+			Исключение_Строки.Сообщение = L"Искомое == null";
+
+			Исключение_Строки.Файл = __FILEW__;
+
+			Исключение_Строки.Номер_Строки = __LINE__;
+
+			throw Исключение_Строки;
+		}
+
+
+
+
+		return
+		Memory_Search
+		(
+			Область_Поиска,				// readonly byte * readonly Область_Поиска
+			Длина_Области_Поиска,		// readonly uint Длина_Области_Поиска
+			Искомое,					// readonly byte * readonly Искомое
+			Длина_Искомого				// readonly uint Длина_Искомого
+		);
 	}
 }

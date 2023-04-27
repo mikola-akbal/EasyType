@@ -17,111 +17,130 @@ _TEXT SEGMENT
 	PUBLIC Memory_Search
 	Memory_Search PROC
 
-				; assign aliases of arguments
-				memory_ TEXTEQU <rcx>
-				memory_length TEXTEQU <rdx>
-				search TEXTEQU <r8>
-				search_length TEXTEQU <r9>
+				; Назначаем алиасы для аргументов
+				Oblast_Poiska TEXTEQU <rcx>
+				Dlina_Oblasti_Poiska TEXTEQU <rdx>
+				Iskomoe TEXTEQU <r8>
+				Dlina_Iskomogo TEXTEQU <r9>
 
-		; save non-volatile registers
+		; Сохранить неизменяемые регистры
 		push rsi
 		push rdi
 
-		; if(memory_length < search_length) return null;
-		cmp memory_length, search_length
-		jb zero
+		; Если длина искомого равна 0,
+		; считаем, что найдено в начале области поиска
+		; 
+		; if (Длина_Искомого == 0) return (byte *)Область_Поиска;
+		test Dlina_Iskomogo, Dlina_Iskomogo
+		jnz Sleduusaya_Proverka
 
-				; rdx - reassign for "last"
-				memory_length TEXTEQU <undef>
-				last TEXTEQU <rdx>
+			; Длина_Искомого == 0
 
-		; const byte * last = memory + memory_length - search_length;
-		sub last, search_length
-		add last, memory_
+			; Результат = Oblast_Poiska
+			mov rax, Oblast_Poiska
+			jmp Exit
 
-				; r10 - assign for "segments"
-				segments TEXTEQU <r10>
-				; r11 - assign for "residue"
-				residue TEXTEQU <r11>
+	Sleduusaya_Proverka:
 
-		; uint segments = search_length / sizeof(uint);
-		mov segments, search_length
-		shr segments, 3
+		; if (Dlina_Oblasti_Poiska < Dlina_Iskomogo) return null;
+		cmp Dlina_Oblasti_Poiska, Dlina_Iskomogo
+		jb Null
 
-		; uint residue = search_length % sizeof(uint);
-		mov residue, search_length
-		and residue, 7
+				; rdx - переназначить для "Posledniy_Ukazatel"
+				Dlina_Oblasti_Poiska TEXTEQU <undef>
+				Posledniy_Ukazatel TEXTEQU <rdx>
 
-		; search_length = memory_ (before reassign)
-		mov search_length, memory_
+		; readonly byte * readonly Posledniy_Ukazatel = Oblast_Poiska + Dlina_Oblasti_Poiska - Dlina_Iskomogo;
+		sub Posledniy_Ukazatel, Dlina_Iskomogo
+		add Posledniy_Ukazatel, Oblast_Poiska
 
-				; r9 - reassign for "memory"
-				search_length TEXTEQU <undef>
-				memory_ TEXTEQU <undef>
-				memory_ TEXTEQU <r9>
+				; r10 - назначить для "Kolicestvo_Segmentov"
+				Kolicestvo_Segmentov TEXTEQU <r10>
 
-	;************************* search cycle *****************************
+				; r11 - назначить для "Ostatok"
+				Ostatok TEXTEQU <r11>
 
-			; for(; memory <= last; memory++){
+		; readonly uint Kolicestvo_Segmentov = Dlina_Iskomogo / length(uint);
+		mov Kolicestvo_Segmentov, Dlina_Iskomogo
+		shr Kolicestvo_Segmentov, 3
 
-	search_cycle:
+		; readonly uint Ostatok = Dlina_Iskomogo % length(uint);
+		mov Ostatok, Dlina_Iskomogo
+		and Ostatok, 7
 
-					; rsi - assign for "source"
-					source TEXTEQU <rsi>
-					; rdi - assign for "destination"
-					destination TEXTEQU <rdi>
+		; Dlina_Iskomogo = Oblast_Poiska (перед переназначением)
+		mov Dlina_Iskomogo, Oblast_Poiska
 
-			; source = search
-			mov source, search
-			; destination = memory
-			mov destination, memory_
+				; r9 - переназначить для "Tekusiy_Ukazatel"
+				Dlina_Iskomogo TEXTEQU <undef>
+				Oblast_Poiska TEXTEQU <undef>
+				Tekusiy_Ukazatel TEXTEQU <r9>
 
-					; rcx - assign for "counter" in REP
-					counter TEXTEQU <rcx>
+	;************************* Цикл поиска *****************************
 
-			; counter = segments
-			mov counter, segments
+			; for(; Tekusiy_Ukazatel <= Posledniy_Ukazatel; Tekusiy_Ukazatel++){
 
-			; set Zero Flag to 0 - for case (segments == 0) - cmpsq is not executed in this case
+	Search_Cycle:
+
+					; rsi - назначить для "Source"
+					Source TEXTEQU <rsi>
+
+					; rdi - назначить для "Destination"
+					Destination TEXTEQU <rdi>
+
+			; Source = Iskomoe
+			mov Source, Iskomoe
+
+			; Destination = Tekusiy_Ukazatel
+			mov Destination, Tekusiy_Ukazatel
+
+					; rcx - назначить для "Counter" в REP
+					Counter TEXTEQU <rcx>
+
+			; Counter = Kolicestvo_Segmentov
+			mov Counter, Kolicestvo_Segmentov
+
+			; Установить Zero Flag в 0 - для случая (Kolicestvo_Segmentov == 0) - cmpsq не исполняется в этом случае
 			xor rax, rax
 
-			; repeat "cmpsq" segments times or until non-equal segment found
+			; Повторить "cmpsq" Kolicestvo_Segmentov раз пока сегменты равны
 			repe cmpsq
 
-			; if(non-equal segment found) goto continue;
-			jne continue
+			; if (найден неравный сегмент) goto Continue;
+			jne Continue
 
-			; counter = residue
-			mov counter, residue
+			; Counter = Ostatok
+			mov Counter, Ostatok
 
-			; repeat "cmpsb" residue times or until non-equal byte found
+			; Повторить "cmpsb" Ostatok раз пока байты равны
 			repe cmpsb
 
-			; if(non-equal byte found) goto continue;
-			jne continue
+			; if (найден неравный байт) goto Continue;
+			jne Continue
 
-			; result = memory
-			mov rax, memory_
-			jmp exit
+			; Результат = Tekusiy_Ukazatel
+			mov rax, Tekusiy_Ukazatel
+			jmp Exit
 
-	continue:
+	Continue:
 
-			; memory++
-			inc memory_
-			; if(memory <= last) goto search_cycle
-			cmp memory_, last
-			jbe search_cycle
+			; Tekusiy_Ukazatel++
+			inc Tekusiy_Ukazatel
 
-	;********************** search cycle - end **************************
+			; if (Tekusiy_Ukazatel <= Posledniy_Ukazatel) goto Search_Cycle
+			cmp Tekusiy_Ukazatel, Posledniy_Ukazatel
+			jbe Search_Cycle
 
-	zero:
+	;********************** Цикл поиска - конец **************************
 
-		; result = null
+	Null:
+
+		; Результат = null
 		xor rax, rax
 
-	exit:
+	Exit:
 
-		; restore non-volatile registers
+		; Восстановить неизменяемые регистры
 		pop rdi
 		pop rsi
 
