@@ -99,7 +99,8 @@ namespace Окно_Переднего_Плана
 		Состояние_EasyType::Обновить
 		(
 			Id_Потока,		// readonly uint32 Id_Потока_Ввода
-			0				// readonly uint32 Раскладка_Клавиатуры
+			0,				// readonly uint32 Раскладка_Клавиатуры
+			0				// readonly uint8 Битность
 		);
 	}
 }

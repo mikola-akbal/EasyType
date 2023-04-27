@@ -24,6 +24,7 @@ namespace Состояние_EasyType
 	Обновить
 	(
 		readonly uint32 Id_Потока_Ввода,
-		readonly uint32 Раскладка_Клавиатуры
+		readonly uint32 Раскладка_Клавиатуры,
+		readonly uint8 Битность
 	);
 }

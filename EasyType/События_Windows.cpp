@@ -141,7 +141,8 @@ namespace События_Windows
 			Состояние_EasyType::Обновить
 			(
 				Id_Потока,		// readonly uint32 Id_Потока_Ввода
-				0				// readonly uint32 Раскладка_Клавиатуры
+				0,				// readonly uint32 Раскладка_Клавиатуры
+				0				// readonly uint8 Битность
 			);
 		}
 		catch (readonly Исключение & Исключение)
