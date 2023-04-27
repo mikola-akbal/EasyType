@@ -80,7 +80,10 @@ namespace События_Windows
 	{
 		try
 		{
-			Framework::DWORD Id_Потока = Framework::GetWindowThreadProcessId
+			readonly
+			Framework::DWORD
+			Id_Потока =
+			Framework::GetWindowThreadProcessId
 			(
 				hWnd,	// [in]            HWND    hWnd
 				null	// [out, optional] LPDWORD lpdwProcessId
@@ -88,7 +91,10 @@ namespace События_Windows
 
 			if (Id_Потока == 0)
 			{
-				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+				readonly
+				Framework::DWORD
+				Последняя_Ошибка =
+				Framework::GetLastError();
 
 				// Время от времени возникает следующая ошибка:
 				// 
@@ -132,7 +138,11 @@ namespace События_Windows
 
 
 
-			Состояние_EasyType::Обновить(Id_Потока);
+			Состояние_EasyType::Обновить
+			(
+				Id_Потока,		// readonly uint32 Id_Потока_Ввода
+				0				// readonly uint32 Раскладка_Клавиатуры
+			);
 		}
 		catch (readonly Исключение & Исключение)
 		{
@@ -158,7 +168,8 @@ namespace События_Windows
 	proc
 	Прослушивать()
 	{
-		Описатели::System_Foreground = Framework::SetWinEventHook
+		Описатели::System_Foreground =
+		Framework::SetWinEventHook
 		(
 			EVENT_SYSTEM_FOREGROUND,	// eventMin
 			EVENT_SYSTEM_FOREGROUND,	// eventMax
@@ -189,7 +200,8 @@ namespace События_Windows
 
 
 
-		Описатели::Object_Focus = Framework::SetWinEventHook
+		Описатели::Object_Focus =
+		Framework::SetWinEventHook
 		(
 			EVENT_OBJECT_FOCUS,		// eventMin
 			EVENT_OBJECT_FOCUS,		// eventMax
@@ -220,7 +232,8 @@ namespace События_Windows
 
 
 
-		Описатели::System_Minimize_End = Framework::SetWinEventHook
+		Описатели::System_Minimize_End =
+		Framework::SetWinEventHook
 		(
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMin
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMax
@@ -257,7 +270,10 @@ namespace События_Windows
 	{
 		if (Описатели::System_Foreground != null)
 		{
-			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::System_Foreground);
+			readonly
+			Framework::BOOL
+			Результат =
+			Framework::UnhookWinEvent(Описатели::System_Foreground);
 
 			if (!Результат)
 			{
@@ -285,7 +301,10 @@ namespace События_Windows
 
 		if (Описатели::Object_Focus != null)
 		{
-			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::Object_Focus);
+			readonly
+			Framework::BOOL
+			Результат =
+			Framework::UnhookWinEvent(Описатели::Object_Focus);
 
 			if (!Результат)
 			{
@@ -313,7 +332,10 @@ namespace События_Windows
 
 		if (Описатели::System_Minimize_End != null)
 		{
-			Framework::BOOL Результат = Framework::UnhookWinEvent(Описатели::System_Minimize_End);
+			readonly
+			Framework::BOOL
+			Результат =
+			Framework::UnhookWinEvent(Описатели::System_Minimize_End);
 
 			if (!Результат)
 			{

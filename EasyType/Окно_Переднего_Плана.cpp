@@ -32,7 +32,10 @@ namespace Окно_Переднего_Плана
 	proc
 	Обновить_Состояние_EasyType()
 	{
-		Framework::HWND Окно_Переднего_Плана = Framework::GetForegroundWindow();
+		readonly
+		Framework::HWND
+		Окно_Переднего_Плана =
+		Framework::GetForegroundWindow();
 
 		/* The foreground window can be NULL in certain circumstances,
 		 * such as when a window is losing activation
@@ -49,7 +52,10 @@ namespace Окно_Переднего_Плана
 
 
 
-		Framework::DWORD Id_Потока = GetWindowThreadProcessId
+		readonly
+		Framework::DWORD
+		Id_Потока =
+		GetWindowThreadProcessId
 		(
 			Окно_Переднего_Плана,	// [in]            HWND    hWnd
 			null					// [out, optional] LPDWORD lpdwProcessId
@@ -57,7 +63,10 @@ namespace Окно_Переднего_Плана
 
 		if (Id_Потока == 0)
 		{
-			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+			readonly
+			Framework::DWORD
+			Последняя_Ошибка =
+			Framework::GetLastError();
 
 			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
@@ -87,6 +96,10 @@ namespace Окно_Переднего_Плана
 
 
 
-		Состояние_EasyType::Обновить(Id_Потока);
+		Состояние_EasyType::Обновить
+		(
+			Id_Потока,		// readonly uint32 Id_Потока_Ввода
+			0				// readonly uint32 Раскладка_Клавиатуры
+		);
 	}
 }
