@@ -144,4 +144,9 @@
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\Строка.amd64\Memory_Search.asm">
+      <Filter>Units\Строка.amd64</Filter>
+    </MASM>
+  </ItemGroup>
 </Project>
