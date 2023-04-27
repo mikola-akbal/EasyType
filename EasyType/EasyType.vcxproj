@@ -173,7 +173,6 @@
     <ClInclude Include="Units\Журнал.h" />
     <ClInclude Include="Units\Исключение.h" />
     <ClInclude Include="Units\Критическая_Секция.h" />
-    <ClInclude Include="Units\Мьютекс.h" />
     <ClInclude Include="Units\Окно.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Поток.h" />
@@ -206,7 +205,6 @@
     <ClCompile Include="Units\Журнал.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
     <ClCompile Include="Units\Критическая_Секция.cpp" />
-    <ClCompile Include="Units\Мьютекс.cpp" />
     <ClCompile Include="Units\Окно.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Поток.cpp" />
