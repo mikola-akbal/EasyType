@@ -159,9 +159,4 @@
       <Filter>Ресурсы</Filter>
     </Image>
   </ItemGroup>
-  <ItemGroup>
-    <MASM Include="Units\Строка.amd64\memory_search.asm">
-      <Filter>Units\Строка.amd64</Filter>
-    </MASM>
-  </ItemGroup>
 </Project>
