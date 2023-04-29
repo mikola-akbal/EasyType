@@ -68,6 +68,7 @@ namespace Sha256
 		#define Освободить_Описатель_Криптографического_Алгоритма()											\
 			if (Описатель_Криптографического_Алгоритма != null)												\
 			{																								\
+				readonly																					\
 				Framework::NTSTATUS																			\
 				Результат =																					\
 				Framework::BCryptCloseAlgorithmProvider														\
@@ -125,7 +126,8 @@ namespace Sha256
 
 
 
-			Результат = Framework::BCryptHash
+			Результат =
+			Framework::BCryptHash
 			(
 				Описатель_Криптографического_Алгоритма,		// BCRYPT_ALG_HANDLE hAlgorithm
 				null,										// PUCHAR            pbSecret
@@ -150,6 +152,11 @@ namespace Sha256
 
 				throw Исключение_Sha256;
 			}
+
+
+
+
+			Освободить_Описатель_Криптографического_Алгоритма();
 		}
 		catch (...)
 		{
@@ -157,10 +164,5 @@ namespace Sha256
 
 			throw;
 		}
-
-
-
-
-		Освободить_Описатель_Криптографического_Алгоритма();
 	}
 }

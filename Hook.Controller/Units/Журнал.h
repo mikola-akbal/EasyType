@@ -342,7 +342,7 @@ namespace Журнал
 	proc
 	Запись_Память
 	(
-		readonly ascii8 * readonly Строка,
+		readonly uni_16_le * readonly Строка,
 		readonly byte * readonly Память,
 		readonly uint Длина
 	);
