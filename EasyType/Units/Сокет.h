@@ -12,7 +12,8 @@
 /// <summary>
 /// Сокет
 /// </summary>
-class Сокет
+class
+Сокет
 {
 	/// <summary>
 	/// Исключение сокета
@@ -205,7 +206,8 @@ class Сокет
 	static
 	readonly
 	uint
-	Недействительный_Описатель = ((uint)(sint)(-1));
+	Недействительный_Описатель =
+	((uint)(sint)(-1));
 
 
 
@@ -246,7 +248,8 @@ class Сокет
 	/// </remarks>
 	private:
 	uint
-	Описатель = Недействительный_Описатель;
+	Описатель =
+	Недействительный_Описатель;
 
 
 
@@ -393,7 +396,7 @@ class Сокет
 	Отправить
 	(
 		readonly byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -410,11 +413,11 @@ class Сокет
 	/// Количество принятых байт
 	/// </returns>
 	public:
-	uint32
+	uint
 	Принять
 	(
 		byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -427,7 +430,11 @@ class Сокет
 	/// <param name="Адрес">Адрес IPv4, обычный порядок байтов</param>
 	/// <param name="Порт">Порт, обычный порядок байтов</param>
 	/// <param name="Датаграмма">Указатель на буфер, содержащий датаграмму</param>
-	/// <param name="Длина">Длина датаграммы в байтах</param>
+	/// 
+	/// <param name="Длина">
+	/// Длина датаграммы в байтах.
+	/// Максимальная длина - 0x7FFFFFFF байт.
+	/// </param>
 	public:
 	proc
 	Отправить
@@ -435,7 +442,7 @@ class Сокет
 		readonly uint32 Адрес,
 		readonly uint16 Порт,
 		readonly byte * readonly Датаграмма,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -458,19 +465,23 @@ class Сокет
 	/// </param>
 	/// 
 	/// <param name="Датаграмма">Указатель на буфер, принимающий датаграмму</param>
-	/// <param name="Длина">Длина буфера датаграммы в байтах</param>
+	/// 
+	/// <param name="Длина">
+	/// Длина буфера датаграммы в байтах.
+	/// Максимальная длина - 0x7FFFFFFF байт.
+	/// </param>
 	/// 
 	/// <returns>
 	/// Длина полученной датаграммы
 	/// </returns>
 	public:
-	uint32
+	uint
 	Принять
 	(
 		uint32 * readonly Адрес,
 		uint16 * readonly Порт,
 		byte * readonly Датаграмма,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
