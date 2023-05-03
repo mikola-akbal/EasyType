@@ -254,7 +254,7 @@ class
 
 
 
-	public:
+	private:
 	static
 	generic *
 	operator new(readonly uint Длина_В_Байтах);
@@ -262,30 +262,10 @@ class
 
 
 
-	public:
+	private:
 	static
 	proc
 	operator delete(generic * readonly Указатель);
-
-
-
-
-	/// <summary>
-	/// Создаёт сокет с указанной семьёй, типом и протоколом.
-	/// 
-	/// В случае ошибки выбрасывает Исключение_Сокета.
-	/// </summary>
-	/// 
-	/// <param name="Семья">Семья сокета</param>
-	/// <param name="Тип">Тип сокета</param>
-	/// <param name="Протокол">Протокол сокета</param>
-	public:
-	Сокет
-	(
-		readonly int32 Семья,
-		readonly int32 Тип,
-		readonly int32 Протокол
-	);
 
 
 
@@ -315,10 +295,27 @@ class
 
 
 	/// <summary>
-	/// Деструктор
+	/// Создаёт сокет с указанной семьёй, типом и протоколом.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Сокета.
 	/// </summary>
+	/// 
+	/// <param name="Семья">Семья сокета</param>
+	/// <param name="Тип">Тип сокета</param>
+	/// <param name="Протокол">Протокол сокета</param>
+	/// 
+	/// <returns>
+	/// Указатель на Сокет, который гарантированно не равен null
+	/// </returns>
 	public:
-	~Сокет();
+	static
+	Сокет *
+	Создать
+	(
+		readonly int32 Семья,
+		readonly int32 Тип,
+		readonly int32 Протокол
+	);
 
 
 
@@ -328,9 +325,14 @@ class
 	/// 
 	/// В случае ошибки выбрасывает Исключение_Сокета.
 	/// </summary>
+	/// 
+	/// <remarks>
+	/// Закрывате сокет и освобождает экземпляр класса Сокет
+	/// </remarks>
 	public:
+	static
 	proc
-	Закрыть();
+	Закрыть(::Сокет * readonly Сокет);
 
 
 
