@@ -100,7 +100,7 @@ namespace Сокет_Коммуникации
 		(
 			readonly uint32 Адрес_Источника,
 			readonly byte * readonly Буфер,
-			readonly uint32 Длина
+			readonly uint Длина
 		)
 		{
 			if (Буфер == null)
@@ -204,7 +204,7 @@ namespace Сокет_Коммуникации
 			try
 			{
 				readonly
-				uint32
+				uint
 				Длина_Буфера = length(Коммуникация::EasyType::Изменилась_Раскладка_Клавиатуры);
 
 
@@ -232,7 +232,7 @@ namespace Сокет_Коммуникации
 
 
 
-					uint32
+					uint
 					Длина_Сообщения;
 
 
@@ -246,7 +246,7 @@ namespace Сокет_Коммуникации
 							&Адрес_Источника,		// uint32 * readonly Адрес
 							null,					// uint16 * readonly Порт
 							Буфер,					// byte * readonly Датаграмма
-							Длина_Буфера			// readonly uint32 Длина
+							Длина_Буфера			// readonly uint Длина
 						);
 					}
 					catch (readonly Сокет::Исключение_Сокета & Исключение_Сокета)
@@ -288,7 +288,7 @@ namespace Сокет_Коммуникации
 					(
 						Адрес_Источника,		// readonly uint32 Адрес_Источника
 						Буфер,					// readonly byte * readonly Буфер
-						Длина_Сообщения			// readonly uint32 Длина
+						Длина_Сообщения			// readonly uint Длина
 					);
 				}
 			}

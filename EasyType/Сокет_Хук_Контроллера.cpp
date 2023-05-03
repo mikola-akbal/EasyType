@@ -44,7 +44,7 @@ namespace Сокет_Хук_Контроллера
 	(
 		readonly uint8 Битность,
 		readonly byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	)
 	{
 		::Сокет *
@@ -122,7 +122,7 @@ namespace Сокет_Хук_Контроллера
 				Адрес_Коммуникации,			// readonly uint32 Адрес
 				Порт_Хук_Контроллера,		// readonly uint16 Порт
 				Буфер,						// readonly byte * readonly Датаграмма
-				Длина						// readonly uint32 Длина
+				Длина						// readonly uint Длина
 			);
 
 

@@ -44,7 +44,7 @@ namespace Сокет_EasyType
 	Отправить_Сообщение
 	(
 		readonly byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	)
 	{
 		::Сокет *
@@ -94,7 +94,7 @@ namespace Сокет_EasyType
 				Адрес_Коммуникации,					// readonly uint32 Адрес
 				Коммуникация::EasyType::Порт,		// readonly uint16 Порт
 				Буфер,								// readonly byte * readonly Датаграмма
-				Длина								// readonly uint32 Длина
+				Длина								// readonly uint Длина
 			);
 
 
