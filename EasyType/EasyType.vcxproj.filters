@@ -47,9 +47,6 @@
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Сокет_Хук_Контроллера">
-      <UniqueIdentifier>{21a2bf47-ccda-4785-8c1b-a94409667a31}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\Байтовый_Замок.amd64">
       <UniqueIdentifier>{ba11680a-a3ef-49c2-8547-2e35931df6ae}</UniqueIdentifier>
     </Filter>
@@ -132,9 +129,6 @@
     </ClInclude>
     <ClInclude Include="Сокет_Коммуникации.h">
       <Filter>Сокет_Коммуникации</Filter>
-    </ClInclude>
-    <ClInclude Include="Сокет_Хук_Контроллера.h">
-      <Filter>Сокет_Хук_Контроллера</Filter>
     </ClInclude>
     <ClInclude Include="Units\Байтовый_Замок.h">
       <Filter>Units</Filter>
@@ -227,9 +221,6 @@
     </ClCompile>
     <ClCompile Include="Сокет_Коммуникации.cpp">
       <Filter>Сокет_Коммуникации</Filter>
-    </ClCompile>
-    <ClCompile Include="Сокет_Хук_Контроллера.cpp">
-      <Filter>Сокет_Хук_Контроллера</Filter>
     </ClCompile>
     <ClCompile Include="Units\Байтовый_Замок.cpp">
       <Filter>Units</Filter>
