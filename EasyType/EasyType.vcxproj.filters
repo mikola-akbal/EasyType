@@ -148,6 +148,9 @@
     <ClInclude Include="Resource.h">
       <Filter>Ресурсы</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Канал_Сообщений.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -232,6 +235,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Критическая_Секция.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Канал_Сообщений.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>

@@ -172,6 +172,7 @@
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Units\Журнал.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Канал_Сообщений.h" />
     <ClInclude Include="Units\Критическая_Секция.h" />
     <ClInclude Include="Units\Окно.h" />
     <ClInclude Include="Units\Память.h" />
@@ -204,6 +205,7 @@
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Units\Журнал.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Канал_Сообщений.cpp" />
     <ClCompile Include="Units\Критическая_Секция.cpp" />
     <ClCompile Include="Units\Окно.cpp" />
     <ClCompile Include="Units\Память.cpp" />
