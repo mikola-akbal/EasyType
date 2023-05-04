@@ -462,9 +462,9 @@ proc
 	Результат =
 	Framework::bind
 	(
-		Описатель,										// [in]       SOCKET     s
-		(struct Framework::sockaddr*)&Sockaddr_In,		//      const sockaddr * addr
-		length(Sockaddr_In)								// [in]       int        namelen
+		Описатель,													// [in]       SOCKET     s
+		(readonly struct Framework::sockaddr *)&Sockaddr_In,		//      const sockaddr * addr
+		length(Sockaddr_In)											// [in]       int        namelen
 	);
 
 
@@ -502,7 +502,7 @@ proc
 	{
 		Исключение_Сокета Исключение_Сокета;
 
-		Исключение_Сокета.Сообщение = L"bind() возвратила неожиданный результат";
+		Исключение_Сокета.Сообщение = L"bind() возвратила неизвестный результат";
 
 		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
 
@@ -608,7 +608,7 @@ proc
 	{
 		Исключение_Сокета Исключение_Сокета;
 
-		Исключение_Сокета.Сообщение = L"listen() возвратила неожиданный результат";
+		Исключение_Сокета.Сообщение = L"listen() возвратила неизвестный результат";
 
 		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
 
@@ -704,6 +704,116 @@ proc
 
 
 proc
+Сокет::Установить_Соединение
+(
+	readonly uint32 Адрес,
+	readonly uint16 Порт
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	struct
+	Framework::sockaddr_in
+	Sockaddr_In;
+
+	Память::Обнулить(&Sockaddr_In, length(Sockaddr_In));
+
+	Sockaddr_In.sin_family = AF_INET;
+
+	Sockaddr_In.sin_addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
+
+	Sockaddr_In.sin_port = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Порт);
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::connect
+	(
+		Описатель,													// [in] SOCKET         s
+		(readonly struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *name
+		length(Sockaddr_In)											// [in] int            namelen
+	);
+
+
+
+
+	if (Результат == 0)
+	{
+		// Успешно
+	}
+	else if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в connect()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Адрес;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Порт;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+	else
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"connect() возвратила неизвестный результат";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Адрес;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Порт;
+
+		Исключение_Сокета.Параметры_Uint64[2] = (int64)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+}
+
+
+
+
+proc
 Сокет::Остановить_Приём_И_Передачу()
 {
 	// Если сокет уже закрыт - не делаем ничего
@@ -754,7 +864,7 @@ proc
 	{
 		Исключение_Сокета Исключение_Сокета;
 
-		Исключение_Сокета.Сообщение = L"shutdown() возвратила неожиданный результат";
+		Исключение_Сокета.Сообщение = L"shutdown() возвратила неизвестный результат";
 
 		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
 
@@ -1471,12 +1581,12 @@ proc
 	Результат =
 	Framework::sendto
 	(
-		Описатель,										// [in] SOCKET         s
-		(readonly char *)Датаграмма,					// [in] const char     *buf
-		(int32)Длина,									// [in] int            len
-		0,												// [in] int            flags
-		(struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
-		length(Sockaddr_In)								// [in] int            tolen
+		Описатель,													// [in] SOCKET         s
+		(readonly char *)Датаграмма,								// [in] const char     *buf
+		(int32)Длина,												// [in] int            len
+		0,															// [in] int            flags
+		(readonly struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
+		length(Sockaddr_In)											// [in] int            tolen
 	);
 
 
