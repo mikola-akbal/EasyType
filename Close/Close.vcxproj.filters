@@ -110,7 +110,7 @@
     <Image Include="Ресурсы\Close.ico">
       <Filter>Ресурсы</Filter>
     </Image>
-    <Image Include="Ресурсы\cross.png">
+    <Image Include="Ресурсы\close.png">
       <Filter>Ресурсы</Filter>
     </Image>
   </ItemGroup>
