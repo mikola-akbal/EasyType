@@ -14,6 +14,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Коммуникация", 
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Hook.Controller", "Hook.Controller\Hook.Controller.vcxproj", "{34967AFB-2236-42D7-8574-5A6595EE0AA4}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Close", "Close\Close.vcxproj", "{8E98BB68-8ADC-4E5F-9178-7E2765BD045C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|x64 = Release|x64
@@ -31,6 +33,9 @@ Global
 		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x64.Build.0 = Release|x64
 		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x86.ActiveCfg = Release|Win32
 		{34967AFB-2236-42D7-8574-5A6595EE0AA4}.Release|x86.Build.0 = Release|Win32
+		{8E98BB68-8ADC-4E5F-9178-7E2765BD045C}.Release|x64.ActiveCfg = Release|x64
+		{8E98BB68-8ADC-4E5F-9178-7E2765BD045C}.Release|x64.Build.0 = Release|x64
+		{8E98BB68-8ADC-4E5F-9178-7E2765BD045C}.Release|x86.ActiveCfg = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
