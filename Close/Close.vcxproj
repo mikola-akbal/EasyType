@@ -181,7 +181,6 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="Close.ico" />
-    <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">

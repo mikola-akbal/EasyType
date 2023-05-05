@@ -65,9 +65,6 @@
     <Image Include="Close.ico">
       <Filter>Ресурсы</Filter>
     </Image>
-    <Image Include="small.ico">
-      <Filter>Ресурсы</Filter>
-    </Image>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Close.cpp">
