@@ -62,11 +62,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Close.ico">
-      <Filter>Ресурсы</Filter>
-    </Image>
-  </ItemGroup>
-  <ItemGroup>
     <ClCompile Include="Close.cpp">
       <Filter>Close</Filter>
     </ClCompile>
@@ -113,5 +108,13 @@
     <ResourceCompile Include="Close.rc">
       <Filter>Ресурсы</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Ресурсы\Close.ico">
+      <Filter>Ресурсы</Filter>
+    </Image>
+    <Image Include="Ресурсы\cross.png">
+      <Filter>Ресурсы</Filter>
+    </Image>
   </ItemGroup>
 </Project>
