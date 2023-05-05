@@ -270,6 +270,23 @@ namespace Журнал
 
 
 	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и десятичных представлений чисел
+	/// </summary>
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uint64 Число_1,
+		readonly uni_16_le * readonly Строка_2,
+		readonly uint64 Число_2
+	);
+
+
+
+
+	/// <summary>
 	/// Записывает в Журнал конкатенацию строки и шестнадцатеричного представления указателя
 	/// </summary>
 	proc
@@ -318,6 +335,35 @@ namespace Журнал
 	(
 		readonly uni_16_le * readonly Строка,
 		readonly uint64 Число
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и шестнадцатеричного представления числа
+	/// </summary>
+	proc
+	Запись_Шестнадцатеричное
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в Журнал конкатенацию строк и шестнадцатеричного представления числа
+	/// </summary>
+	proc
+	Запись_Шестнадцатеричное
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2
 	);
 
 

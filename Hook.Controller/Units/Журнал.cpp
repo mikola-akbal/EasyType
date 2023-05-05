@@ -1444,6 +1444,11 @@ namespace Журнал
 		try
 		{
 			Запись_При_Занятой_Критической_Секции(Строки);
+
+
+
+
+			Освободить_Критическую_Секцию();
 		}
 		catch (...)
 		{
@@ -1451,11 +1456,6 @@ namespace Журнал
 
 			throw;
 		}
-
-
-
-
-		Освободить_Критическую_Секцию();
 	}
 
 
@@ -2782,7 +2782,11 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly ascii8 * readonly Строка, readonly uint64 Число)
+	Запись
+	(
+		readonly ascii8 * readonly Строка,
+		readonly uint64 Число
+	)
 	{
 		try
 		{
@@ -2834,7 +2838,11 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly uni_16_le * readonly Строка, readonly uint64 Число)
+	Запись
+	(
+		readonly uni_16_le * readonly Строка,
+		readonly uint64 Число
+	)
 	{
 		try
 		{
@@ -2886,7 +2894,12 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1)
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1
+	)
 	{
 		try
 		{
@@ -2951,7 +2964,13 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число, readonly uni_16_le * readonly Строка_1, readonly uni_16_le * readonly Строка_2)
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2
+	)
 	{
 		try
 		{
@@ -3029,7 +3048,13 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly ascii8 * readonly Строка_0, readonly uint64 Число, readonly ascii8 * readonly Строка_1, readonly ascii8 * readonly Строка_2)
+	Запись
+	(
+		readonly ascii8 * readonly Строка_0,
+		readonly uint64 Число,
+		readonly ascii8 * readonly Строка_1,
+		readonly ascii8 * readonly Строка_2
+	)
 	{
 		try
 		{
@@ -3107,7 +3132,13 @@ namespace Журнал
 
 
 	proc
-	Запись(readonly uni_16_le * readonly Строка_0, readonly uint64 Число_0, readonly uni_16_le * readonly Строка_1, readonly uint64 Число_1)
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uint64 Число_1
+	)
 	{
 		try
 		{
@@ -3176,6 +3207,122 @@ namespace Журнал
 
 
 			Запись(Строка_0, Буфер_0, Строка_1, Буфер_1);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
+
+
+
+
+	proc
+	Запись
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число_0,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uint64 Число_1,
+		readonly uni_16_le * readonly Строка_2,
+		readonly uint64 Число_2
+	)
+	{
+		try
+		{
+			if (Строка_0 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_0 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Строка_1 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_1 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Строка_2 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_2 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			readonly uint Длина_Буфера_В_Символах = 50;
+
+			uni_16_le Буфер_0[Длина_Буфера_В_Символах];
+
+			uni_16_le Буфер_1[Длина_Буфера_В_Символах];
+
+			uni_16_le Буфер_2[Длина_Буфера_В_Символах];
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер_0,
+				Длина_Буфера_В_Символах,
+				L"%llu",
+				Число_0
+			);
+
+			Буфер_0[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер_1,
+				Длина_Буфера_В_Символах,
+				L"%llu",
+				Число_1
+			);
+
+			Буфер_1[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер_2,
+				Длина_Буфера_В_Символах,
+				L"%llu",
+				Число_2
+			);
+
+			Буфер_2[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+			Запись(Строка_0, Буфер_0, Строка_1, Буфер_1, Строка_2, Буфер_2);
 		}
 		catch (...)
 		{
@@ -3441,6 +3588,160 @@ namespace Журнал
 
 
 	proc
+	Запись_Шестнадцатеричное
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1
+	)
+	{
+		try
+		{
+			if (Строка_0 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_0 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Строка_1 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_1 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			readonly uint Длина_Буфера_В_Байтах = 50;
+
+			uni_16_le Буфер[Длина_Буфера_В_Байтах];
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер,
+				Длина_Буфера_В_Байтах,
+				L"0x%llX",
+				Число
+			);
+
+			Буфер[Длина_Буфера_В_Байтах - 1] = 0;
+
+
+
+
+			Запись(Строка_0, Буфер, Строка_1);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
+
+
+
+
+	proc
+	Запись_Шестнадцатеричное
+	(
+		readonly uni_16_le * readonly Строка_0,
+		readonly uint64 Число,
+		readonly uni_16_le * readonly Строка_1,
+		readonly uni_16_le * readonly Строка_2
+	)
+	{
+		try
+		{
+			if (Строка_0 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_0 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Строка_1 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_1 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Строка_2 == null)
+			{
+				Исключение Исключение;
+
+				Исключение.Сообщение = L"Строка_2 == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			readonly uint Длина_Буфера_В_Байтах = 50;
+
+			uni_16_le Буфер[Длина_Буфера_В_Байтах];
+
+
+
+
+			Framework::_snwprintf
+			(
+				Буфер,
+				Длина_Буфера_В_Байтах,
+				L"0x%llX",
+				Число
+			);
+
+			Буфер[Длина_Буфера_В_Байтах - 1] = 0;
+
+
+
+
+			Запись(Строка_0, Буфер, Строка_1, Строка_2);
+		}
+		catch (...)
+		{
+			// Съедаем исключение
+		}
+	}
+
+
+
+
+	proc
 	Запись_Вещественное
 	(
 		readonly ascii8 * readonly Строка,
@@ -3465,7 +3766,7 @@ namespace Журнал
 
 
 
-			readonly uint32 Длина_Буфера_В_Байтах = 100;
+			readonly uint Длина_Буфера_В_Байтах = 100;
 
 			ascii8 Буфер[Длина_Буфера_В_Байтах];
 
@@ -4172,84 +4473,125 @@ namespace Журнал
 
 
 
+	static
+	proc
+	Запись_Описание_Ошибки
+	(
+		readonly uint32 Код_Ошибки,
+		readonly uint16 Id_Языка
+	)
+	{
+		readonly
+		uint
+		Длина_Буфера_В_Символах = 2000;
+
+
+
+
+		uni_16_le
+		Буфер[Длина_Буфера_В_Символах];
+
+
+
+
+		readonly
+		Framework::DWORD
+		Результат =
+		Framework::FormatMessageW
+		(
+			FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,		// [in]           DWORD   dwFlags
+			null,															// [in, optional] LPCVOID lpSource
+			Код_Ошибки,														// [in]           DWORD   dwMessageId
+			Id_Языка,														// [in]           DWORD   dwLanguageId
+			(Framework::LPWSTR)Буфер,										// [out]          LPWSTR  lpBuffer
+			Длина_Буфера_В_Символах,										// [in]           DWORD   nSize
+			null															// [in, optional] va_list *Arguments
+		);
+
+		if (Результат == 0)
+		{
+			Запись(L"Записать_Описание_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки, L". Id_Языка = ", Id_Языка, L". GetLastError() = ", Framework::GetLastError());
+
+			return;
+		}
+
+
+
+
+		// На всякий случай, ставим завершающий null в конце буфера
+
+		Буфер[Длина_Буфера_В_Символах - 1] = 0;
+
+
+
+
+		readonly
+		uint
+		Длина_Описания_В_Символах =
+		::Строка::Uni_16_Le::Длина_В_Символах(Буфер);
+
+
+
+
+		if (Длина_Описания_В_Символах > 2)
+		{
+			if (Буфер[Длина_Описания_В_Символах - 1] == '\n')
+			{
+				Буфер[Длина_Описания_В_Символах - 1] = 0;
+			}
+
+			if (Буфер[Длина_Описания_В_Символах - 2] == '\r')
+			{
+				Буфер[Длина_Описания_В_Символах - 2] = 0;
+			}
+		}
+
+
+
+
+		Запись_Шестнадцатеричное(L"Описание ошибки (", Id_Языка, L") = ", Буфер);
+	}
+
+
+
+
 	proc
 	Запись_Описание_Ошибки(readonly uint32 Код_Ошибки)
 	{
 		try
 		{
-			readonly
-			uint
-			Длина_Буфера_В_Символах = 2000;
-
-
-
-
-			uni_16_le Буфер[Длина_Буфера_В_Символах];
-
-
-
-
 			// MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US)
 
 			readonly
-			Framework::DWORD
-			Id_Языка =
-			(((Framework::WORD)(SUBLANG_ENGLISH_US)) << 10) | (Framework::WORD)(LANG_ENGLISH);
+			uint16
+			Русский_Россия =
+			(((uint16)(SUBLANG_RUSSIAN_RUSSIA)) << 10) | (uint16)(LANG_RUSSIAN);
 
 
 
 
 			readonly
-			Framework::DWORD
-			Результат =
-			Framework::FormatMessageW
+			uint16
+			Английский_США =
+			(((uint16)(SUBLANG_ENGLISH_US)) << 10) | (uint16)(LANG_ENGLISH);
+
+
+
+
+			Запись_Описание_Ошибки
 			(
-				FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,		// [in]           DWORD   dwFlags
-				null,															// [in, optional] LPCVOID lpSource
-				Код_Ошибки,														// [in]           DWORD   dwMessageId
-				Id_Языка,														// [in]           DWORD   dwLanguageId
-				(Framework::LPWSTR)Буфер,										// [out]          LPWSTR  lpBuffer
-				Длина_Буфера_В_Символах,										// [in]           DWORD   nSize
-				null															// [in, optional] va_list *Arguments
+				Код_Ошибки,			// readonly uint32 Код_Ошибки
+				Русский_Россия		// readonly uint16 Id_Языка
 			);
 
-			if (Результат == 0)
-			{
-				Запись(L"Запись_Описание_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки);
-
-				return;
-			}
 
 
 
-
-			Буфер[Длина_Буфера_В_Символах - 1] = 0;
-
-
-
-
-			readonly
-			uint
-			Длина_Сообщения_В_Символах =
-			::Строка::Uni_16_Le::Длина_В_Символах(Буфер);
-
-			if (Длина_Сообщения_В_Символах > 2)
-			{
-				if (Буфер[Длина_Сообщения_В_Символах - 1] == '\n')
-				{
-					Буфер[Длина_Сообщения_В_Символах - 1] = 0;
-				}
-
-				if (Буфер[Длина_Сообщения_В_Символах - 2] == '\r')
-				{
-					Буфер[Длина_Сообщения_В_Символах - 2] = 0;
-				}
-			}
-
-
-
-
-			Запись(L"Описание ошибки = ", Буфер);
+			Запись_Описание_Ошибки
+			(
+				Код_Ошибки,			// readonly uint32 Код_Ошибки
+				Английский_США		// readonly uint16 Id_Языка
+			);
 		}
 		catch (...)
 		{
