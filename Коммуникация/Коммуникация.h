@@ -56,15 +56,27 @@ namespace Коммуникация
 	/// <summary>
 	/// Коммуникация с EasyType
 	/// </summary>
-	/// 
-	/// <remarks>
-	/// Похоже, что порты с номерами 221...224 не используются
-	/// </remarks>
 	namespace EasyType
 	{
 		/// <summary>
+		/// Имя оконного класса системного окна EasyType
+		/// </summary>
+		readonly
+		uni_16_le *
+		readonly
+		Имя_Оконного_Класса =
+		L"EasyType.EAA37DFE85B344BC8E35834635235179";
+
+
+
+
+		/// <summary>
 		/// Порт коммуникации с EasyType
 		/// </summary>
+		/// 
+		/// <remarks>
+		/// Похоже, что порты с номерами 221...224 не используются
+		/// </remarks>
 		readonly
 		uint16
 		Порт =
@@ -247,6 +259,18 @@ namespace Коммуникация
 		namespace _32
 		{
 			/// <summary>
+			/// Имя оконного класса системного окна 32-битного хук-контроллера
+			/// </summary>
+			readonly
+			uni_16_le *
+			readonly
+			Имя_Оконного_Класса =
+			L"Hook.Controller.32.CB2CD06E8EBB483BA105CDDF172B5A32";
+
+
+
+
+			/// <summary>
 			/// Порт коммуникации с 32-битным хук-контроллером
 			/// </summary>
 			readonly
@@ -263,6 +287,18 @@ namespace Коммуникация
 		/// </summary>
 		namespace _64
 		{
+			/// <summary>
+			/// Имя оконного класса системного окна 64-битного хук-контроллера
+			/// </summary>
+			readonly
+			uni_16_le *
+			readonly
+			Имя_Оконного_Класса =
+			L"Hook.Controller.64.9C9A63F636E54685887172BEC782F064";
+
+
+
+
 			/// <summary>
 			/// Порт коммуникации с 64-битным хук-контроллером
 			/// </summary>

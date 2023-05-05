@@ -18,6 +18,9 @@
 #include "Units\Журнал.h"
 #include "Units\Строка.h"
 
+
+
+
 #include "..\Коммуникация\Коммуникация.h"
 
 #include "EasyType.h"
@@ -381,7 +384,7 @@ namespace Системное_Окно
 
 		Window_Class_Ex.hbrBackground = (Framework::HBRUSH)(COLOR_WINDOW + 1);
 
-		Window_Class_Ex.lpszClassName = EasyType_Имя_Оконного_Класса;
+		Window_Class_Ex.lpszClassName = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 
 
@@ -431,18 +434,18 @@ namespace Системное_Окно
 		Системное_Окно::Описатель =
 		CreateWindowExW
 		(
-			0,											// [in]           DWORD     dwExStyle
-			EasyType_Имя_Оконного_Класса,				// [in, optional] LPCWSTR   lpClassName
-			null,										// [in, optional] LPCWSTR   lpWindowName
-			WS_OVERLAPPEDWINDOW,						// [in]           DWORD     dwStyle
-			CW_USEDEFAULT,								// [in]           int       X
-			0,											// [in]           int       Y
-			CW_USEDEFAULT,								// [in]           int       nWidth
-			0,											// [in]           int       nHeight
-			nullptr,									// [in, optional] HWND      hWndParent
-			nullptr,									// [in, optional] HMENU     hMenu
-			EasyType::Описатель_Экземпляра,				// [in, optional] HINSTANCE hInstance
-			nullptr										// [in, optional] LPVOID    lpParam
+			0,													// [in]           DWORD     dwExStyle
+			Коммуникация::EasyType::Имя_Оконного_Класса,		// [in, optional] LPCWSTR   lpClassName
+			null,												// [in, optional] LPCWSTR   lpWindowName
+			WS_OVERLAPPEDWINDOW,								// [in]           DWORD     dwStyle
+			CW_USEDEFAULT,										// [in]           int       X
+			0,													// [in]           int       Y
+			CW_USEDEFAULT,										// [in]           int       nWidth
+			0,													// [in]           int       nHeight
+			nullptr,											// [in, optional] HWND      hWndParent
+			nullptr,											// [in, optional] HMENU     hMenu
+			EasyType::Описатель_Экземпляра,						// [in, optional] HINSTANCE hInstance
+			nullptr												// [in, optional] LPVOID    lpParam
 		);
 
 		if (Системное_Окно::Описатель == null)
@@ -453,7 +456,7 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
 
@@ -538,7 +541,7 @@ namespace Системное_Окно
 		Результат =
 		Framework::UnregisterClassW
 		(
-			EasyType_Имя_Оконного_Класса,
+			Коммуникация::EasyType::Имя_Оконного_Класса,
 			EasyType::Описатель_Экземпляра
 		);
 
@@ -550,7 +553,7 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = EasyType_Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
 
