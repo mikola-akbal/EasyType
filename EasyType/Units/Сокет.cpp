@@ -814,7 +814,7 @@ proc
 
 
 proc
-Сокет::Остановить_Приём_И_Передачу()
+Сокет::Завершить_Соединение()
 {
 	if (Описатель == Недействительный_Описатель)
 	{
@@ -852,52 +852,6 @@ proc
 	}
 	else if (Результат == SOCKET_ERROR)
 	{
-		readonly
-		int
-		Последняя_Ошибка_Wsa =
-		Framework::WSAGetLastError();
-
-
-
-
-		// WSAENOTCONN:
-		// 
-		// A request to send or receive data was disallowed because the socket is not connected
-		// and (when sending on a datagram socket using a sendto call) no address was supplied.
-		// 
-		// Эта ошибка возникает только в сокетах, ориентированных на соединения, и возникает не всегда.
-		// 
-		// Возникает при вызове shutdown() у TCP-сокета, прослушивающего входящие соединения.
-		// Не возникает у UDP-сокетов и у TCP-сокетов с установленным соединением.
-		// 
-		// Наверно, просто гасим эту ошибку. Сохраняя возможность вызова shutdown() для любого сокета.
-		// 
-		// Тем более, что возникает и ошибка ERROR_ALREADY_EXISTS.
-		// Непонятно - это умышленный глюк или особенность работы с сокетами, прослушивающими входящие соединения.
-		// Может, сокетам, прослушивающими входящие соединения, вызывать shutdown() не нужно?
-
-		if (Последняя_Ошибка_Wsa == WSAENOTCONN)
-		{
-			return;
-		}
-
-
-
-
-		// ERROR_ALREADY_EXISTS:
-		// 
-		// Cannot create a file when that file already exists.
-		// 
-		// Глюк. Гасим.
-
-		if (Последняя_Ошибка_Wsa == ERROR_ALREADY_EXISTS)
-		{
-			return;
-		}
-
-
-
-
 		Исключение_Сокета Исключение_Сокета;
 
 		Исключение_Сокета.Сообщение = L"Ошибка в shutdown()";
