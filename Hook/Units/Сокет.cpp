@@ -852,11 +852,36 @@ proc
 	}
 	else if (Результат == SOCKET_ERROR)
 	{
+		int
+		WSAGetLastError =
+		Framework::WSAGetLastError();
+
+
+
+
+		// С обновлением до Windows 10 22H2 (03.08.2023) стала возникать следующая ошибка:
+		// 
+		// WSAENOTCONN
+		// A request to send or receive data was disallowed because the socket is not connected
+		// and (when sending on a datagram socket using a sendto call) no address was supplied.
+		// 
+		// Странно, ведь отправки нет - это прекращение передачи.
+		// 
+		// Вероятно, Artemis. Игнорируем эту ошибку.
+
+		if (WSAGetLastError == WSAENOTCONN)
+		{
+			return;
+		}
+
+
+
+
 		Исключение_Сокета Исключение_Сокета;
 
 		Исключение_Сокета.Сообщение = L"Ошибка в shutdown()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = WSAGetLastError;
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
