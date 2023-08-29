@@ -85,10 +85,10 @@ namespace Сокет_EasyType
 
 			Сокет->Отправить
 			(
-				Адрес_Коммуникации,					// readonly uint32 Адрес
-				Коммуникация::EasyType::Порт,		// readonly uint16 Порт
-				Буфер,								// readonly byte * readonly Датаграмма
-				Длина								// readonly uint Длина
+				Адрес_Коммуникации,						// readonly uint32 Адрес
+				Коммуникация::EasyType_Exe::Порт,		// readonly uint16 Порт
+				Буфер,									// readonly byte * readonly Датаграмма
+				Длина									// readonly uint Длина
 			);
 
 
@@ -110,7 +110,7 @@ namespace Сокет_EasyType
 	proc
 	Отправить_Сообщение_Изменилась_Раскладка_Клавиатуры()
 	{
-		Коммуникация::EasyType::Изменилась_Раскладка_Клавиатуры
+		Коммуникация::EasyType_Exe::Изменилась_Раскладка_Клавиатуры
 		Изменилась_Раскладка_Клавиатуры;
 
 

@@ -116,7 +116,7 @@ namespace Close
 			readonly
 			Framework::HWND
 			Окно_EasyType =
-			Найти_Окно(Коммуникация::EasyType::Имя_Оконного_Класса);
+			Найти_Окно(Коммуникация::EasyType_Exe::Имя_Оконного_Класса);
 
 
 
