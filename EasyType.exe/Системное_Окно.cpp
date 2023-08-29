@@ -23,7 +23,7 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
-#include "EasyType.h"
+#include "EasyType.exe.h"
 #include "Системное_Окно.h"
 #include "Диалог_О_Программе.h"
 #include "Иконка_В_Трее.h"
@@ -75,7 +75,7 @@ namespace Системное_Окно
 			Меню_В_Трее::Описатель =
 			Framework::LoadMenuW
 			(
-				EasyType::Описатель_Экземпляра,
+				EasyType_Exe::Описатель_Экземпляра,
 				(readonly uni_16_le *)IDR_TRAYMENU
 			);
 
@@ -87,7 +87,7 @@ namespace Системное_Окно
 
 				Исключение.GetLastError = Framework::GetLastError();
 
-				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+				Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
 				Исключение.Параметры_Uint64[0] = IDR_TRAYMENU;
 
@@ -380,11 +380,11 @@ namespace Системное_Окно
 
 		Window_Class_Ex.lpfnWndProc = Оконная_Процедура;
 
-		Window_Class_Ex.hInstance = EasyType::Описатель_Экземпляра;
+		Window_Class_Ex.hInstance = EasyType_Exe::Описатель_Экземпляра;
 
 		Window_Class_Ex.hbrBackground = (Framework::HBRUSH)(COLOR_WINDOW + 1);
 
-		Window_Class_Ex.lpszClassName = Коммуникация::EasyType::Имя_Оконного_Класса;
+		Window_Class_Ex.lpszClassName = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
 
 
@@ -435,7 +435,7 @@ namespace Системное_Окно
 		CreateWindowExW
 		(
 			0,													// [in]           DWORD     dwExStyle
-			Коммуникация::EasyType::Имя_Оконного_Класса,		// [in, optional] LPCWSTR   lpClassName
+			Коммуникация::EasyType_Exe::Имя_Оконного_Класса,		// [in, optional] LPCWSTR   lpClassName
 			null,												// [in, optional] LPCWSTR   lpWindowName
 			WS_OVERLAPPEDWINDOW,								// [in]           DWORD     dwStyle
 			CW_USEDEFAULT,										// [in]           int       X
@@ -444,7 +444,7 @@ namespace Системное_Окно
 			0,													// [in]           int       nHeight
 			nullptr,											// [in, optional] HWND      hWndParent
 			nullptr,											// [in, optional] HMENU     hMenu
-			EasyType::Описатель_Экземпляра,						// [in, optional] HINSTANCE hInstance
+			EasyType_Exe::Описатель_Экземпляра,						// [in, optional] HINSTANCE hInstance
 			nullptr												// [in, optional] LPVOID    lpParam
 		);
 
@@ -456,9 +456,9 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
-			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
 			Исключение.Файл = __FILEW__;
 
@@ -541,8 +541,8 @@ namespace Системное_Окно
 		Результат =
 		Framework::UnregisterClassW
 		(
-			Коммуникация::EasyType::Имя_Оконного_Класса,
-			EasyType::Описатель_Экземпляра
+			Коммуникация::EasyType_Exe::Имя_Оконного_Класса,
+			EasyType_Exe::Описатель_Экземпляра
 		);
 
 		if (!Результат)
@@ -553,9 +553,9 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
-			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
 			Исключение.Файл = __FILEW__;
 

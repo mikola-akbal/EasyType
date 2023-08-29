@@ -45,7 +45,7 @@
 
 
 
-#include "EasyType.h"
+#include "EasyType.exe.h"
 #include "Системное_Окно.h"
 #include "Иконка_В_Трее.h"
 #include "Иконка_Раскладки.h"
@@ -53,12 +53,14 @@
 
 
 
-namespace Иконка_В_Трее
+namespace
+Иконка_В_Трее
 {
 	/// <summary>
 	/// Структура NOTIFYICONDATAW
 	/// </summary>
-	namespace Структура_NOTIFYICONDATAW
+	namespace
+	Структура_NOTIFYICONDATAW
 	{
 		/// <summary>
 		/// Длина буфера структуры Framework::NOTIFYICONDATAW

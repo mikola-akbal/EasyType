@@ -21,7 +21,7 @@
 
 
 
-#include "EasyType.h"
+#include "EasyType.exe.h"
 #include "Системное_Окно.h"
 #include "Сокет_Коммуникации.h"
 #include "Иконка_В_Трее.h"
@@ -33,7 +33,8 @@
 
 
 
-namespace EasyType
+namespace
+EasyType_Exe
 {
 	Framework::HINSTANCE
 	Описатель_Экземпляра = null;
@@ -51,13 +52,13 @@ namespace EasyType
 	proc
 	Инициализировать()
 	{
-		EasyType::Иконка_Приложения = Framework::LoadIconW
+		EasyType_Exe::Иконка_Приложения = Framework::LoadIconW
 		(
 			Описатель_Экземпляра,
-			(readonly uni_16_le *)IDI_EASYTYPE
+			(readonly uni_16_le *)IDI_EASYTYPE_EXE
 		);
 
-		if (EasyType::Иконка_Приложения == null)
+		if (EasyType_Exe::Иконка_Приложения == null)
 		{
 			Исключение Исключение;
 
@@ -65,9 +66,9 @@ namespace EasyType
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
-			Исключение.Параметры_Uint64[0] = IDI_EASYTYPE;
+			Исключение.Параметры_Uint64[0] = IDI_EASYTYPE_EXE;
 
 			Исключение.Файл = __FILEW__;
 
@@ -84,7 +85,7 @@ namespace EasyType
 	proc
 	Запустить()
 	{
-		EasyType::Инициализировать();
+		EasyType_Exe::Инициализировать();
 
 		Системное_Окно::Создать();
 
@@ -142,7 +143,7 @@ namespace EasyType
 
 
 
-			EasyType::Описатель_Экземпляра = hInstance;
+			EasyType_Exe::Описатель_Экземпляра = hInstance;
 
 
 
@@ -164,7 +165,7 @@ namespace EasyType
 
 
 
-			EasyType::Освободить();
+			EasyType_Exe::Освободить();
 		}
 		catch (readonly Исключение & Исключение)
 		{
@@ -205,7 +206,7 @@ wWinMain
 
 
 
-	EasyType::Главная_Функция(hInstance);
+	EasyType_Exe::Главная_Функция(hInstance);
 
 
 

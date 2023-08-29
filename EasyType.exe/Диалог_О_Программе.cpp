@@ -22,12 +22,13 @@
 
 
 
-#include "EasyType.h"
+#include "EasyType.exe.h"
 
 
 
 
-namespace Диалог_О_Программе
+namespace
+Диалог_О_Программе
 {
 	static
 	Framework::HWND
@@ -75,9 +76,9 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Framework::LPARAM)EasyType::Иконка_Приложения);
+				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Framework::LPARAM)EasyType_Exe::Иконка_Приложения);
 
-				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Framework::LPARAM)EasyType::Иконка_Приложения);
+				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Framework::LPARAM)EasyType_Exe::Иконка_Приложения);
 
 				Окно::Установить_Стандартный_Шрифт(Диалог_О_Программе::Описатель);
 
@@ -171,7 +172,7 @@ Mikola Akbal̆ © 2023\r\n\
 		{
 			Framework::HWND Описатель_Диалога = Framework::CreateDialogParamW
 			(
-				EasyType::Описатель_Экземпляра,
+				EasyType_Exe::Описатель_Экземпляра,
 				(readonly uni_16_le *)IDD_ABOUT,
 				null,
 				Оконная_Процедура_Диалога,
@@ -186,7 +187,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 				Исключение.GetLastError = Framework::GetLastError();
 
-				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+				Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
 				Исключение.Параметры_Указатели[1] = Оконная_Процедура_Диалога;
 

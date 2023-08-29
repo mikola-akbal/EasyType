@@ -4,7 +4,7 @@
 //
 #define IDC_MYICON                      2
 #define IDD_ABOUT                       103
-#define IDI_EASYTYPE                    107
+#define IDI_EASYTYPE_EXE                107
 #define IDR_MAINFRAME                   128
 #define IDR_TRAYMENU                    129
 #define IDI_USA                         131

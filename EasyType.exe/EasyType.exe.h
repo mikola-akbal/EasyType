@@ -28,12 +28,15 @@ namespace Framework
 /// <summary>
 /// EasyType
 /// </summary>
-namespace EasyType
+namespace
+EasyType_Exe
 {
 	/// <summary>
 	/// Описатель экземпляра EasyType
 	/// </summary>
-	extern Framework::HINSTANCE Описатель_Экземпляра;
+	extern
+	Framework::HINSTANCE
+	Описатель_Экземпляра;
 
 
 
@@ -41,7 +44,9 @@ namespace EasyType
 	/// <summary>
 	/// Иконка приложения EasyType
 	/// </summary>
-	extern Framework::HICON Иконка_Приложения;
+	extern
+	Framework::HICON
+	Иконка_Приложения;
 }
 
 

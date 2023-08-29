@@ -22,7 +22,7 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <ProjectGuid>{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>EasyType</RootNamespace>
+    <RootNamespace>EasyType_Exe</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>EasyType.exe</ProjectName>
   </PropertyGroup>
@@ -192,7 +192,7 @@
     <ClInclude Include="Сокет_Коммуникации.h" />
     <ClInclude Include="Состояние_EasyType.h" />
     <ClInclude Include="Диалог_О_Программе.h" />
-    <ClInclude Include="EasyType.h" />
+    <ClInclude Include="EasyType.exe.h" />
     <ClInclude Include="События_Windows.h" />
     <ClInclude Include="Хук_Контроллеры.h" />
     <ClInclude Include="Иконка_Раскладки.h" />
@@ -225,17 +225,17 @@
     <ClCompile Include="Сокет_Коммуникации.cpp" />
     <ClCompile Include="Состояние_EasyType.cpp" />
     <ClCompile Include="Диалог_О_Программе.cpp" />
-    <ClCompile Include="EasyType.cpp" />
+    <ClCompile Include="EasyType.exe.cpp" />
     <ClCompile Include="События_Windows.cpp" />
     <ClCompile Include="Хук_Контроллеры.cpp" />
     <ClCompile Include="Иконка_Раскладки.cpp" />
     <ClCompile Include="Системное_Окно.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="EasyType.rc" />
+    <ResourceCompile Include="EasyType.exe.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Ресурсы\EasyType.ico" />
+    <Image Include="Ресурсы\EasyType.exe.ico" />
     <Image Include="Ресурсы\Иконки_Раскладок\Беларусь.ico" />
     <Image Include="Ресурсы\Иконки_Раскладок\Венгрия.ico" />
     <Image Include="Ресурсы\Иконки_Раскладок\Германия.ico" />

@@ -20,12 +20,13 @@
 
 
 
-#include "EasyType.h"
+#include "EasyType.exe.h"
 
 
 
 
-namespace Иконка_Раскладки
+namespace
+Иконка_Раскладки
 {
 	static
 	struct
@@ -93,7 +94,7 @@ namespace Иконка_Раскладки
 
 		*Описатель_Иконки = Framework::LoadIconW
 		(
-			EasyType::Описатель_Экземпляра,
+			EasyType_Exe::Описатель_Экземпляра,
 			(readonly uni_16_le *)Id_Ресурса
 		);
 
@@ -105,7 +106,7 @@ namespace Иконка_Раскладки
 
 			Исключение.GetLastError = Framework::GetLastError();
 
-			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
+			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
 			Исключение.Параметры_Указатели[1] = Описатель_Иконки;
 
