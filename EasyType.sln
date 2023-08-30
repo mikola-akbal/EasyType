@@ -16,7 +16,12 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Close", "Close\Close.vcxpro
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType.exe", "EasyType.exe\EasyType.exe.vcxproj", "{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType", "EasyType.sys\EasyType.vcxproj", "{057A397B-2638-4AFE-8146-258F056D1B94}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EasyType.sys", "EasyType.sys\EasyType.vcxproj", "{057A397B-2638-4AFE-8146-258F056D1B94}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Подписывание кода", "Подписывание кода", "{3874A44C-8CE7-46F2-929F-10656673E2A4}"
+	ProjectSection(SolutionItems) = preProject
+		Подписывание кода\Sign Tool.txt = Подписывание кода\Sign Tool.txt
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
