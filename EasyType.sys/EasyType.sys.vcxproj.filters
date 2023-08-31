@@ -4,8 +4,8 @@
     <Filter Include="EasyType.sys">
       <UniqueIdentifier>{5FD74E66-855E-479F-BAEA-1E2EF1324249}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Журнал">
-      <UniqueIdentifier>{fc3246f0-07fc-4986-b9da-dfa19cece828}</UniqueIdentifier>
+    <Filter Include="Библиотеки">
+      <UniqueIdentifier>{a77319e1-562c-4d2f-a615-990e080d6cdb}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -15,13 +15,19 @@
     <ClCompile Include="EasyType.sys.c">
       <Filter>EasyType.sys</Filter>
     </ClCompile>
-    <ClCompile Include="Журнал.c">
-      <Filter>Журнал</Filter>
+    <ClCompile Include="Библиотеки\Журнал.c">
+      <Filter>Библиотеки</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Журнал.h">
-      <Filter>Журнал</Filter>
+    <ClInclude Include="EasyType.sys.h">
+      <Filter>EasyType.sys</Filter>
+    </ClInclude>
+    <ClInclude Include="Библиотеки\Журнал.h">
+      <Filter>Библиотеки</Filter>
+    </ClInclude>
+    <ClInclude Include="Библиотеки\Generic.h">
+      <Filter>Библиотеки</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
