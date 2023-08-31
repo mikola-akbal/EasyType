@@ -126,6 +126,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.c" />
+    <ClCompile Include="Журнал.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Журнал.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
