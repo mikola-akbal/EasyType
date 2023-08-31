@@ -6,7 +6,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <Inf Include="EasyType.inf" />
+    <Inf Include="EasyType.sys.inf" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.c">
