@@ -20,9 +20,15 @@
 
 
 
-PDRIVER_OBJECT
-DriverObject_ = 
-0;
+#include "Библиотеки\Generic.h"
+#include "Библиотеки\Журнал.h"
+
+
+
+
+extern "C"
+DRIVER_INITIALIZE
+DriverEntry;
 
 
 
@@ -31,88 +37,55 @@ extern "C"
 NTSTATUS
 DriverEntry
 (
-	_In_ PDRIVER_OBJECT DriverObject,
+	_In_ PDRIVER_OBJECT  DriverObject,
 	_In_ PUNICODE_STRING RegistryPath
 )
 {
-	DriverObject_ = DriverObject;
-
-
-
-
-	// Print "Hello World" for DriverEntry
-	KdPrintEx((DPFLTR_IHVDRIVER_ID, DPFLTR_INFO_LEVEL, "EasyType: DriverEntry\n"));
-
-
-
-
-	// Allocate the driver configuration object
 	WDF_DRIVER_CONFIG
-	config;
+	Конфигурация_Драйвера_WDF;
 
 
 
 
-	// Initialize the driver configuration object to register the
-	// entry point for the EvtDeviceAdd callback, EasyTypeEvtDeviceAdd
 	WDF_DRIVER_CONFIG_INIT
 	(
-		&config,
-		EasyTypeEvtDeviceAdd
+		&Конфигурация_Драйвера_WDF,		// [out]          PWDF_DRIVER_CONFIG        Config
+		null							// [in, optional] PFN_WDF_DRIVER_DEVICE_ADD EvtDriverDeviceAdd
 	);
 
 
 
 
-	// Finally, create the driver object
-	return
+	NTSTATUS
+	Результат =
 	WdfDriverCreate
 	(
-		DriverObject,
-		RegistryPath,
-		WDF_NO_OBJECT_ATTRIBUTES,
-		&config,
-		WDF_NO_HANDLE
+		DriverObject,					// [in]            PDRIVER_OBJECT         DriverObject
+		RegistryPath,					// [in]            PCUNICODE_STRING       RegistryPath
+		WDF_NO_OBJECT_ATTRIBUTES,		// [in, optional]  PWDF_OBJECT_ATTRIBUTES DriverAttributes
+		&Конфигурация_Драйвера_WDF,		// [in]            PWDF_DRIVER_CONFIG     DriverConfig
+		WDF_NO_HANDLE					// [out, optional] WDFDRIVER              *Driver
 	);
-}
 
 
 
 
-NTSTATUS
-EasyTypeEvtDeviceAdd
-(
-	_In_ WDFDRIVER Driver,
-	_Inout_ PWDFDEVICE_INIT DeviceInit
-)
-{
-	// We're not using the driver object,
-	// so we need to mark it as unreferenced
-	UNREFERENCED_PARAMETER(Driver);
-
-	NTSTATUS status;
-
-	// Allocate the device object
-	WDFDEVICE hDevice;
-
-	// Print "Hello World"
-	KdPrintEx((DPFLTR_IHVDRIVER_ID, DPFLTR_INFO_LEVEL, "EasyType: EasyTypeEvtDeviceAdd\n"));
+	if (Результат != STATUS_SUCCESS)
+	{
+		return
+		Результат;
+	}
 
 
 
 
-	// Create the device object
-	status =
-	WdfDeviceCreate
-	(
-		&DeviceInit,
-		WDF_NO_OBJECT_ATTRIBUTES,
-		&hDevice
-	);
+	// Инициализация
+
+	Журнал::Сообщение(L"Драйвер WDF успешно создан");
 
 
 
 
 	return
-	status;
+	STATUS_SUCCESS;
 }

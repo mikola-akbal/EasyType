@@ -126,13 +126,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.cpp" />
-    <ClCompile Include="Библиотеки\Драйвер.cpp" />
     <ClCompile Include="Библиотеки\Журнал.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.sys.h" />
     <ClInclude Include="Библиотеки\Generic.h" />
-    <ClInclude Include="Библиотеки\Драйвер.h" />
     <ClInclude Include="Библиотеки\Журнал.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
