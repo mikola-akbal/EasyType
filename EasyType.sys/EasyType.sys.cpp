@@ -20,15 +20,6 @@
 
 
 
-DRIVER_INITIALIZE
-DriverEntry;
-
-EVT_WDF_DRIVER_DEVICE_ADD
-EasyTypeEvtDeviceAdd;
-
-
-
-
 PDRIVER_OBJECT
 DriverObject_ = 
 0;
@@ -36,6 +27,7 @@ DriverObject_ =
 
 
 
+extern "C"
 NTSTATUS
 DriverEntry
 (
@@ -48,14 +40,15 @@ DriverEntry
 
 
 
-	// NTSTATUS variable to record success or failure
-	NTSTATUS status = STATUS_SUCCESS;
-
-	// Allocate the driver configuration object
-	WDF_DRIVER_CONFIG config;
-
 	// Print "Hello World" for DriverEntry
 	KdPrintEx((DPFLTR_IHVDRIVER_ID, DPFLTR_INFO_LEVEL, "EasyType: DriverEntry\n"));
+
+
+
+
+	// Allocate the driver configuration object
+	WDF_DRIVER_CONFIG
+	config;
 
 
 
@@ -72,7 +65,7 @@ DriverEntry
 
 
 	// Finally, create the driver object
-	status =
+	return
 	WdfDriverCreate
 	(
 		DriverObject,
@@ -81,12 +74,6 @@ DriverEntry
 		&config,
 		WDF_NO_HANDLE
 	);
-
-
-
-
-	return
-	status;
 }
 
 

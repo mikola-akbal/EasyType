@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Framework
 {
 	#ifndef Stdint_H
 

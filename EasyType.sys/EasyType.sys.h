@@ -1,4 +1,9 @@
-﻿#ifndef Ntddk_H
+﻿#pragma once
+
+
+
+
+#ifndef Ntddk_H
 
 	#define Ntddk_H
 

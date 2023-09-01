@@ -12,10 +12,13 @@
     <Inf Include="EasyType.sys.inf" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="EasyType.sys.c">
+    <ClCompile Include="EasyType.sys.cpp">
       <Filter>EasyType.sys</Filter>
     </ClCompile>
-    <ClCompile Include="Библиотеки\Журнал.c">
+    <ClCompile Include="Библиотеки\Журнал.cpp">
+      <Filter>Библиотеки</Filter>
+    </ClCompile>
+    <ClCompile Include="Библиотеки\Драйвер.cpp">
       <Filter>Библиотеки</Filter>
     </ClCompile>
   </ItemGroup>
@@ -27,6 +30,9 @@
       <Filter>Библиотеки</Filter>
     </ClInclude>
     <ClInclude Include="Библиотеки\Generic.h">
+      <Filter>Библиотеки</Filter>
+    </ClInclude>
+    <ClInclude Include="Библиотеки\Драйвер.h">
       <Filter>Библиотеки</Filter>
     </ClInclude>
   </ItemGroup>
