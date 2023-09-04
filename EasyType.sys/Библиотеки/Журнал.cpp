@@ -31,6 +31,6 @@ namespace
 	proc
 	Сообщение(readonly uni_16_le * readonly Сообщение)
 	{
-
+		UNREFERENCED_PARAMETER(Сообщение);
 	}
 }

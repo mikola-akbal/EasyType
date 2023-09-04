@@ -3,21 +3,6 @@
 
 
 
-namespace
-Framework
-{
-	#ifndef Stdint_H
-
-		#define Stdint_H
-
-		#include <stdint.h>
-
-	#endif
-}
-
-
-
-
 /// <summary>
 /// Нулевой указатель
 /// </summary>
@@ -172,7 +157,9 @@ Framework
 /// 
 /// Рассматривается как беззнаковое целое.
 /// </summary>
-typedef Framework::uint8_t byte;
+typedef
+unsigned char
+byte;
 
 
 
@@ -180,7 +167,9 @@ typedef Framework::uint8_t byte;
 /// <summary>
 /// Знаковое целое длиной 8 бит
 /// </summary>
-typedef Framework::int8_t int8;
+typedef
+signed char
+int8;
 
 
 
@@ -196,7 +185,9 @@ typedef Framework::int8_t int8;
 /// <summary>
 /// Беззнаковое целое длиной 8 бит
 /// </summary>
-typedef Framework::uint8_t uint8;
+typedef
+unsigned char
+uint8;
 
 
 
@@ -212,7 +203,9 @@ typedef Framework::uint8_t uint8;
 /// <summary>
 /// Знаковое целое длиной 16 бит
 /// </summary>
-typedef Framework::int16_t int16;
+typedef
+short
+int16;
 
 
 
@@ -228,7 +221,9 @@ typedef Framework::int16_t int16;
 /// <summary>
 /// Беззнаковое целое длиной 16 бит
 /// </summary>
-typedef Framework::uint16_t uint16;
+typedef
+unsigned short
+uint16;
 
 
 
@@ -244,7 +239,9 @@ typedef Framework::uint16_t uint16;
 /// <summary>
 /// Знаковое целое длиной 32 бита
 /// </summary>
-typedef Framework::int32_t int32;
+typedef
+int
+int32;
 
 
 
@@ -260,7 +257,9 @@ typedef Framework::int32_t int32;
 /// <summary>
 /// Беззнаковое целое длиной 32 бита
 /// </summary>
-typedef Framework::uint32_t uint32;
+typedef
+unsigned int
+uint32;
 
 
 
@@ -276,7 +275,9 @@ typedef Framework::uint32_t uint32;
 /// <summary>
 /// Знаковое целое длиной 64 бита
 /// </summary>
-typedef Framework::int64_t int64;
+typedef
+long long
+int64;
 
 
 
@@ -292,7 +293,9 @@ typedef Framework::int64_t int64;
 /// <summary>
 /// Беззнаковое целое длиной 64 бита
 /// </summary>
-typedef Framework::uint64_t uint64;
+typedef
+unsigned long long
+uint64;
 
 
 
@@ -312,7 +315,9 @@ typedef Framework::uint64_t uint64;
 /// <remarks>
 /// В C5 не используется - для процедуры возвращаемое значение просто не указывается
 /// </remarks>
-typedef void proc;
+typedef
+void
+proc;
 
 
 
@@ -324,7 +329,9 @@ typedef void proc;
 /// <remarks>
 /// Используется в форме generic *
 /// </remarks>
-typedef void generic;
+typedef
+void
+generic;
 
 
 
@@ -336,7 +343,9 @@ typedef void generic;
 /// <remarks>
 /// Определяется стандартом IEEE 754
 /// </remarks>
-typedef float real32;
+typedef
+float
+real32;
 
 
 
@@ -348,7 +357,9 @@ typedef float real32;
 /// <remarks>
 /// Определяется стандартом IEEE 754
 /// </remarks>
-typedef double real64;
+typedef
+double
+real64;
 
 
 
@@ -366,7 +377,9 @@ typedef double real64;
 	/// 
 	/// C/C++ не позволяет определить тип с именем int.
 	/// </remarks>
-	typedef int64 sint;
+	typedef
+	int64
+	sint;
 
 
 
@@ -376,7 +389,9 @@ typedef double real64;
 	/// 
 	/// Для данного процессора - 64 бита.
 	/// </summary>
-	typedef uint64 uint;
+	typedef
+	uint64
+	uint;
 
 
 
@@ -399,7 +414,9 @@ typedef double real64;
 	/// 
 	/// C/C++ не позволяет определить тип с именем int.
 	/// </remarks>
-	typedef int32 sint;
+	typedef
+	int32
+	sint;
 
 
 
@@ -409,7 +426,9 @@ typedef double real64;
 	/// 
 	/// Для данного процессора - 32 бита.
 	/// </summary>
-	typedef uint32 uint;
+	typedef
+	uint32
+	uint;
 
 
 
