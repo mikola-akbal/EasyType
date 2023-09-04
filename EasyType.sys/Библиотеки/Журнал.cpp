@@ -29,7 +29,7 @@ namespace
 Журнал
 {
 	proc
-	Сообщение(char * Сообщение)
+	Сообщение(readonly uni_16_le * readonly Сообщение)
 	{
 
 	}

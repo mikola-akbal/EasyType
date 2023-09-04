@@ -7,6 +7,9 @@
     <Filter Include="Библиотеки">
       <UniqueIdentifier>{a77319e1-562c-4d2f-a615-990e080d6cdb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Библиотеки\Байтовый_Замок.amd64">
+      <UniqueIdentifier>{b3e8704d-06a8-49ae-bbdf-e679080857b2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <Inf Include="EasyType.sys.inf" />
@@ -18,7 +21,7 @@
     <ClCompile Include="Библиотеки\Журнал.cpp">
       <Filter>Библиотеки</Filter>
     </ClCompile>
-    <ClCompile Include="Библиотеки\Драйвер.cpp">
+    <ClCompile Include="Библиотеки\Байтовый_Замок.cpp">
       <Filter>Библиотеки</Filter>
     </ClCompile>
   </ItemGroup>
@@ -32,8 +35,13 @@
     <ClInclude Include="Библиотеки\Generic.h">
       <Filter>Библиотеки</Filter>
     </ClInclude>
-    <ClInclude Include="Библиотеки\Драйвер.h">
+    <ClInclude Include="Библиотеки\Байтовый_Замок.h">
       <Filter>Библиотеки</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Библиотеки\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+      <Filter>Библиотеки\Байтовый_Замок.amd64</Filter>
+    </MASM>
   </ItemGroup>
 </Project>

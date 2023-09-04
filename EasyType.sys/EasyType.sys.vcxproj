@@ -65,8 +65,7 @@
     <DriverTargetPlatform>Universal</DriverTargetPlatform>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <ImportGroup Label="ExtensionSettings">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionSettings" />
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
@@ -126,14 +125,18 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.cpp" />
+    <ClCompile Include="Библиотеки\Байтовый_Замок.cpp" />
     <ClCompile Include="Библиотеки\Журнал.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.sys.h" />
     <ClInclude Include="Библиотеки\Generic.h" />
+    <ClInclude Include="Библиотеки\Байтовый_Замок.h" />
     <ClInclude Include="Библиотеки\Журнал.h" />
   </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Библиотеки\Байтовый_Замок.amd64\Byte_Locker_Lock.asm" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets" />
 </Project>
