@@ -97,6 +97,7 @@
     </DriverSign>
     <Link>
       <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -105,6 +106,7 @@
     </DriverSign>
     <Link>
       <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
@@ -125,17 +127,19 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.cpp" />
-    <ClCompile Include="Библиотеки\Байтовый_Замок.cpp" />
-    <ClCompile Include="Библиотеки\Журнал.cpp" />
+    <ClCompile Include="Libraries\Байтовый_Замок.cpp" />
+    <ClCompile Include="Libraries\Журнал.cpp" />
+    <ClCompile Include="Libraries\Семафор.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.sys.h" />
-    <ClInclude Include="Библиотеки\Generic.h" />
-    <ClInclude Include="Библиотеки\Байтовый_Замок.h" />
-    <ClInclude Include="Библиотеки\Журнал.h" />
+    <ClInclude Include="Libraries\Generic.h" />
+    <ClInclude Include="Libraries\Байтовый_Замок.h" />
+    <ClInclude Include="Libraries\Журнал.h" />
+    <ClInclude Include="Libraries\Семафор.h" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Библиотеки\Байтовый_Замок.amd64\Byte_Locker_Lock.asm" />
+    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

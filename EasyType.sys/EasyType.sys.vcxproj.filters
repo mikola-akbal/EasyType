@@ -4,11 +4,11 @@
     <Filter Include="EasyType.sys">
       <UniqueIdentifier>{5FD74E66-855E-479F-BAEA-1E2EF1324249}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Библиотеки">
+    <Filter Include="Libraries">
       <UniqueIdentifier>{a77319e1-562c-4d2f-a615-990e080d6cdb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Библиотеки\Байтовый_Замок.amd64">
-      <UniqueIdentifier>{b3e8704d-06a8-49ae-bbdf-e679080857b2}</UniqueIdentifier>
+    <Filter Include="Libraries\Байтовый_Замок.amd64">
+      <UniqueIdentifier>{2e78169f-d868-4b1f-978a-6ec4faf5c668}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -18,30 +18,36 @@
     <ClCompile Include="EasyType.sys.cpp">
       <Filter>EasyType.sys</Filter>
     </ClCompile>
-    <ClCompile Include="Библиотеки\Журнал.cpp">
-      <Filter>Библиотеки</Filter>
+    <ClCompile Include="Libraries\Байтовый_Замок.cpp">
+      <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Библиотеки\Байтовый_Замок.cpp">
-      <Filter>Библиотеки</Filter>
+    <ClCompile Include="Libraries\Журнал.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Семафор.cpp">
+      <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.sys.h">
       <Filter>EasyType.sys</Filter>
     </ClInclude>
-    <ClInclude Include="Библиотеки\Журнал.h">
-      <Filter>Библиотеки</Filter>
+    <ClInclude Include="Libraries\Generic.h">
+      <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Библиотеки\Generic.h">
-      <Filter>Библиотеки</Filter>
+    <ClInclude Include="Libraries\Байтовый_Замок.h">
+      <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Библиотеки\Байтовый_Замок.h">
-      <Filter>Библиотеки</Filter>
+    <ClInclude Include="Libraries\Журнал.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Семафор.h">
+      <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Библиотеки\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
-      <Filter>Библиотеки\Байтовый_Замок.amd64</Filter>
+    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+      <Filter>Libraries\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
 </Project>

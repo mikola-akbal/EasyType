@@ -1,4 +1,9 @@
-﻿#include "Generic.h"
+﻿#include <errhandlingapi.h>
+
+
+
+
+#include "Generic.h"
 #include "Байтовый_Замок.h"
 
 
@@ -76,6 +81,21 @@ namespace
 	proc
 	Занять(byte * readonly Байтовый_Замок)
 	{
+		if (KeGetCurrentIrql() != PASSIVE_LEVEL)
+		if (Байтовый_Замок == null)
+		{
+			RaiseException
+			(
+				0,			// [in] DWORD           dwExceptionCode
+				0,			// [in] DWORD           dwExceptionFlags
+				0,			// [in] DWORD           nNumberOfArguments
+				null		// [in] const ULONG_PTR * lpArguments
+			);
+		}
+
+
+
+
 		Byte_Locker_Lock(Байтовый_Замок);
 	}
 
