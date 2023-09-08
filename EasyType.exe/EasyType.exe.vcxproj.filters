@@ -50,6 +50,9 @@
     <Filter Include="Units\Байтовый_Замок.amd64">
       <UniqueIdentifier>{ba11680a-a3ef-49c2-8547-2e35931df6ae}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Libraries">
+      <UniqueIdentifier>{7cecb61a-aa50-4030-927f-d34c49406147}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Системное_Окно.h">
@@ -144,6 +147,9 @@
     </ClInclude>
     <ClInclude Include="Units\Канал_Сообщений.h">
       <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Generic.h">
+      <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

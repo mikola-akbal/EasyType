@@ -15,8 +15,8 @@
 
 
 
-#include "Units\Журнал.h"
-#include "Units\Поток.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Поток.h"
 
 
 

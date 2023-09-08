@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -71,11 +72,11 @@ namespace Файл_Процесса
 
 
 
-				Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+				Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 				(
 					null,											// [in, optional] HMODULE hModule
 					Буфер_MAX_PATH,									// [out]          LPWSTR  lpFilename
-					(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+					(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 				);
 
 				if (Длина_Пути_В_Символах == 0)
@@ -84,7 +85,7 @@ namespace Файл_Процесса
 
 					Исключение_Файла_Процесса.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-					Исключение_Файла_Процесса.GetLastError = Framework::GetLastError();
+					Исключение_Файла_Процесса.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Файла_Процесса.Параметры_Указатели[0] = Буфер_MAX_PATH;
 
@@ -121,11 +122,11 @@ namespace Файл_Процесса
 
 
 
-				Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+				Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 				(
 					null,											// [in, optional] HMODULE hModule
 					Буфер_32767,									// [out]          LPWSTR  lpFilename
-					(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+					(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 				);
 
 				if (Длина_Пути_В_Символах == 0)
@@ -134,7 +135,7 @@ namespace Файл_Процесса
 
 					Исключение_Файла_Процесса.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-					Исключение_Файла_Процесса.GetLastError = Framework::GetLastError();
+					Исключение_Файла_Процесса.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Файла_Процесса.Параметры_Указатели[0] = Буфер_32767;
 
@@ -234,11 +235,11 @@ namespace Файл_Процесса
 
 
 
-			Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+			Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 			(
 				null,											// [in, optional] HMODULE hModule
 				Путь,											// [out]          LPWSTR  lpFilename
-				(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+				(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 			);
 
 			if (Длина_Пути_В_Символах == 0)
@@ -247,7 +248,7 @@ namespace Файл_Процесса
 
 				Исключение_Файла_Процесса.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-				Исключение_Файла_Процесса.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Процесса.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Процесса.Параметры_Указатели[0] = Путь;
 
@@ -381,7 +382,7 @@ namespace Файл_Процесса
 
 				Исключение_Файла_Процесса.Сообщение = L"Странно: в пути не удаётся найти обратный слэш";
 
-				Исключение_Файла_Процесса.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Процесса.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Процесса.Параметры_Uni_16_Le[0] = Путь;
 
@@ -518,7 +519,7 @@ namespace Файл_Процесса
 
 				Исключение_Файла_Процесса.Сообщение = L"Странно: в пути не удаётся найти обратный слэш";
 
-				Исключение_Файла_Процесса.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Процесса.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Процесса.Параметры_Uni_16_Le[0] = Путь;
 

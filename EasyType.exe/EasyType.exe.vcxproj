@@ -171,6 +171,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Libraries\Generic.h" />
     <ClInclude Include="Units\Generic.h" />
     <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\Байтовый_Замок.h" />

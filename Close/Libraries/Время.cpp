@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -40,7 +41,7 @@ namespace Время
 	proc
 	System_Time_В_Поля_Времени
 	(
-		readonly Framework::SYSTEMTIME * readonly System_Time,
+		readonly Фреймворк::SYSTEMTIME * readonly System_Time,
 		Поля_Времени * readonly Поля_Времени
 	)
 	{
@@ -267,7 +268,7 @@ namespace Время
 	uint64
 	File_Time_В_Количество_100_Наносекундных_Интервалов
 	(
-		readonly Framework::FILETIME * readonly File_Time
+		readonly Фреймворк::FILETIME * readonly File_Time
 	)
 	{
 		if (File_Time == null)
@@ -286,7 +287,7 @@ namespace Время
 
 
 
-		Framework::ULARGE_INTEGER
+		Фреймворк::ULARGE_INTEGER
 		Large_Integer;
 
 
@@ -326,13 +327,13 @@ namespace Время
 
 
 
-			Framework::SYSTEMTIME
+			Фреймворк::SYSTEMTIME
 			System_Time;
 
 
 
 
-			Framework::GetSystemTime
+			Фреймворк::GetSystemTime
 			(
 				&System_Time		// [out] LPSYSTEMTIME lpSystemTime
 			);
@@ -342,7 +343,7 @@ namespace Время
 
 			System_Time_В_Поля_Времени
 			(
-				&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+				&System_Time,		// readonly Фреймворк::SYSTEMTIME * readonly System_Time
 				Поля_Времени		// Поля_Времени * readonly Поля_Времени
 			);
 		}
@@ -369,13 +370,13 @@ namespace Время
 
 
 
-			Framework::SYSTEMTIME
+			Фреймворк::SYSTEMTIME
 			System_Time;
 
 
 
 
-			Framework::GetLocalTime
+			Фреймворк::GetLocalTime
 			(
 				&System_Time		// [out] LPSYSTEMTIME lpSystemTime
 			);
@@ -385,7 +386,7 @@ namespace Время
 
 			System_Time_В_Поля_Времени
 			(
-				&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+				&System_Time,		// readonly Фреймворк::SYSTEMTIME * readonly System_Time
 				Поля_Времени		// Поля_Времени * readonly Поля_Времени
 			);
 		}
@@ -396,13 +397,13 @@ namespace Время
 		uint64
 		UTC_В_Виде_Количества_100_Наносекундных_Интервалов_С_1_Января_1601()
 		{
-			Framework::FILETIME
+			Фреймворк::FILETIME
 			File_Time;
 
 
 
 
-			Framework::GetSystemTimeAsFileTime
+			Фреймворк::GetSystemTimeAsFileTime
 			(
 				&File_Time		// [out] LPFILETIME lpSystemTimeAsFileTime
 			);
@@ -415,7 +416,7 @@ namespace Время
 			Количество_100_Наносекундных_Интервалов =
 			File_Time_В_Количество_100_Наносекундных_Интервалов
 			(
-				&File_Time		// readonly Framework::FILETIME * readonly File_Time
+				&File_Time		// readonly Фреймворк::FILETIME * readonly File_Time
 			);
 
 
