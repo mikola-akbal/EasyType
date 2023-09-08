@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -34,8 +35,8 @@ namespace Буфер_Обмена
 	proc
 	Открыть()
 	{
-		Framework::BOOL Результат =
-		Framework::OpenClipboard
+		Фреймворк::BOOL Результат =
+		Фреймворк::OpenClipboard
 		(
 			null	// [in, optional] HWND hWndNewOwner
 		);
@@ -46,7 +47,7 @@ namespace Буфер_Обмена
 
 			Исключение_Буфера_Обмена.Сообщение = L"Ошибка в OpenClipboard()";
 
-			Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+			Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Буфера_Обмена.Файл = __FILEW__;
 
@@ -68,7 +69,7 @@ namespace Буфер_Обмена
 	proc
 	Закрыть()
 	{
-		Framework::BOOL Результат = Framework::CloseClipboard();
+		Фреймворк::BOOL Результат = Фреймворк::CloseClipboard();
 
 		if (!Результат)
 		{
@@ -76,7 +77,7 @@ namespace Буфер_Обмена
 
 			Исключение_Буфера_Обмена.Сообщение = L"Ошибка в CloseClipboard()";
 
-			Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+			Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Буфера_Обмена.Файл = __FILEW__;
 
@@ -92,8 +93,8 @@ namespace Буфер_Обмена
 	proc
 	Очистить()
 	{
-		Framework::BOOL Результат =
-		Framework::EmptyClipboard();
+		Фреймворк::BOOL Результат =
+		Фреймворк::EmptyClipboard();
 
 		if (!Результат)
 		{
@@ -101,7 +102,7 @@ namespace Буфер_Обмена
 
 			Исключение_Буфера_Обмена.Сообщение = L"Ошибка в EmptyClipboard()";
 
-			Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+			Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Буфера_Обмена.Файл = __FILEW__;
 
@@ -122,9 +123,9 @@ namespace Буфер_Обмена
 
 
 
-		Framework::HANDLE Описатель_Данных = null;
+		Фреймворк::HANDLE Описатель_Данных = null;
 
-		Framework::LPVOID Указатель_На_Глобальный_Блок_Памяти = null;
+		Фреймворк::LPVOID Указатель_На_Глобальный_Блок_Памяти = null;
 
 
 
@@ -132,15 +133,15 @@ namespace Буфер_Обмена
 		#define Разблокировать_Описатель_Данных()												\
 			if (Указатель_На_Глобальный_Блок_Памяти != null)									\
 			{																					\
-				Framework::BOOL Результат =														\
-				Framework::GlobalUnlock															\
+				Фреймворк::BOOL Результат =														\
+				Фреймворк::GlobalUnlock															\
 				(																				\
 					Описатель_Данных															\
 				);																				\
 																								\
 				if (!Результат)																	\
 				{																				\
-					Framework::DWORD Последняя_Ошибка = Framework::GetLastError();				\
+					Фреймворк::DWORD Последняя_Ошибка = Фреймворк::GetLastError();				\
 																								\
 					if (Последняя_Ошибка != NO_ERROR)											\
 					{																			\
@@ -148,7 +149,7 @@ namespace Буфер_Обмена
 																								\
 						Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalUnlock()";		\
 																								\
-						Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();		\
+						Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();		\
 																								\
 						Исключение_Буфера_Обмена.Файл = __FILEW__;								\
 																								\
@@ -178,9 +179,9 @@ namespace Буфер_Обмена
 
 		try
 		{
-			Framework::BOOL
+			Фреймворк::BOOL
 			Текст_Unicode_Доступен =
-			Framework::IsClipboardFormatAvailable
+			Фреймворк::IsClipboardFormatAvailable
 			(
 				CF_UNICODETEXT		// [in] UINT format
 			);
@@ -191,7 +192,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Текст Unicode недоступен";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Файл = __FILEW__;
 
@@ -204,7 +205,7 @@ namespace Буфер_Обмена
 
 
 			Описатель_Данных =
-			Framework::GetClipboardData
+			Фреймворк::GetClipboardData
 			(
 				CF_UNICODETEXT		// [in] UINT uFormat
 			);
@@ -215,7 +216,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GetClipboardData()";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Параметры_Uint64[0] = CF_UNICODETEXT;
 
@@ -230,7 +231,7 @@ namespace Буфер_Обмена
 
 
 			Указатель_На_Глобальный_Блок_Памяти =
-			Framework::GlobalLock
+			Фреймворк::GlobalLock
 			(
 				Описатель_Данных	// [in] HGLOBAL hMem
 			);
@@ -241,7 +242,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalLock()";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Параметры_Указатели[0] = Описатель_Данных;
 
@@ -255,7 +256,7 @@ namespace Буфер_Обмена
 
 
 
-			readonly uni_16_le * readonly Глобальная_Строка = (Framework::LPWSTR)Указатель_На_Глобальный_Блок_Памяти;
+			readonly uni_16_le * readonly Глобальная_Строка = (Фреймворк::LPWSTR)Указатель_На_Глобальный_Блок_Памяти;
 
 			readonly uint Длина_Глобальной_Строки_В_Символах = Строка::Uni_16_Le::Длина_В_Символах(Глобальная_Строка);
 
@@ -329,7 +330,7 @@ namespace Буфер_Обмена
 
 
 
-		Framework::HGLOBAL Описатель_Буфера = null;
+		Фреймворк::HGLOBAL Описатель_Буфера = null;
 
 
 
@@ -344,8 +345,8 @@ namespace Буфер_Обмена
 		#define Освободить_Описатель_Буфера()													\
 			if (Описатель_Буфера != null)														\
 			{																					\
-				Framework::HGLOBAL Результат =													\
-				Framework::GlobalFree(Описатель_Буфера);										\
+				Фреймворк::HGLOBAL Результат =													\
+				Фреймворк::GlobalFree(Описатель_Буфера);										\
 																								\
 				if (Результат != null)															\
 				{																				\
@@ -353,7 +354,7 @@ namespace Буфер_Обмена
 																								\
 					Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalFree()";				\
 																								\
-					Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();			\
+					Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();			\
 																								\
 					Исключение_Буфера_Обмена.Параметры_Указатели[0] = Описатель_Буфера;			\
 																								\
@@ -368,7 +369,7 @@ namespace Буфер_Обмена
 
 
 
-		Framework::LPVOID Указатель_На_Буфер = null;
+		Фреймворк::LPVOID Указатель_На_Буфер = null;
 
 
 
@@ -376,15 +377,15 @@ namespace Буфер_Обмена
 		#define Разблокировать_Указатель_На_Буфер()												\
 			if (Указатель_На_Буфер != null)														\
 			{																					\
-				Framework::BOOL Результат =														\
-				Framework::GlobalUnlock															\
+				Фреймворк::BOOL Результат =														\
+				Фреймворк::GlobalUnlock															\
 				(																				\
 					Описатель_Буфера															\
 				);																				\
 																								\
 				if (!Результат)																	\
 				{																				\
-					Framework::DWORD Последняя_Ошибка = Framework::GetLastError();				\
+					Фреймворк::DWORD Последняя_Ошибка = Фреймворк::GetLastError();				\
 																								\
 					if (Последняя_Ошибка != NO_ERROR)											\
 					{																			\
@@ -392,7 +393,7 @@ namespace Буфер_Обмена
 																								\
 						Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalUnlock()";		\
 																								\
-						Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();		\
+						Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();		\
 																								\
 						Исключение_Буфера_Обмена.Файл = __FILEW__;								\
 																								\
@@ -433,7 +434,7 @@ namespace Буфер_Обмена
 
 
 			Описатель_Буфера =
-			Framework::GlobalAlloc
+			Фреймворк::GlobalAlloc
 			(
 				GMEM_MOVEABLE,				// [in] UINT   uFlags
 				Длина_Буфера_В_Байтах		// [in] SIZE_T dwBytes
@@ -445,7 +446,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalAlloc()";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Параметры_Uint[0] = Длина_Буфера_В_Байтах;
 
@@ -460,7 +461,7 @@ namespace Буфер_Обмена
 
 
 			Указатель_На_Буфер =
-			Framework::GlobalLock
+			Фреймворк::GlobalLock
 			(
 				Описатель_Буфера	// [in] HGLOBAL hMem
 			);
@@ -471,7 +472,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Ошибка в GlobalLock()";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Параметры_Указатели[0] = Описатель_Буфера;
 
@@ -507,8 +508,8 @@ namespace Буфер_Обмена
 
 
 
-			Framework::HANDLE Результат =
-			Framework::SetClipboardData
+			Фреймворк::HANDLE Результат =
+			Фреймворк::SetClipboardData
 			(
 				CF_UNICODETEXT,		// [in]           UINT   uFormat
 				Описатель_Буфера	// [in, optional] HANDLE hMem
@@ -520,7 +521,7 @@ namespace Буфер_Обмена
 
 				Исключение_Буфера_Обмена.Сообщение = L"Ошибка в SetClipboardData()";
 
-				Исключение_Буфера_Обмена.GetLastError = Framework::GetLastError();
+				Исключение_Буфера_Обмена.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Буфера_Обмена.Параметры_Указатели[0] = Описатель_Буфера;
 

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -46,9 +47,9 @@ namespace Критическая_Секция
 
 
 
-		Framework::InitializeCriticalSection(Критическая_Секция);
+		Фреймворк::InitializeCriticalSection(Критическая_Секция);
 
-		Framework::SetCriticalSectionSpinCount(Критическая_Секция, Количество_Спинов);
+		Фреймворк::SetCriticalSectionSpinCount(Критическая_Секция, Количество_Спинов);
 	}
 
 
@@ -73,7 +74,7 @@ namespace Критическая_Секция
 
 
 
-		Framework::DeleteCriticalSection(Критическая_Секция);
+		Фреймворк::DeleteCriticalSection(Критическая_Секция);
 	}
 
 
@@ -98,7 +99,7 @@ namespace Критическая_Секция
 
 
 
-		Framework::EnterCriticalSection(Критическая_Секция);
+		Фреймворк::EnterCriticalSection(Критическая_Секция);
 	}
 
 
@@ -123,6 +124,6 @@ namespace Критическая_Секция
 
 
 
-		Framework::LeaveCriticalSection(Критическая_Секция);
+		Фреймворк::LeaveCriticalSection(Критическая_Секция);
 	}
 }

@@ -15,10 +15,10 @@
 
 
 
-#include "Units\Буфер_Обмена.h"
-#include "Units\Строка.h"
-#include "Units\Память.h"
-#include "Units\Клавиша.h"
+#include "Libraries\Буфер_Обмена.h"
+#include "Libraries\Строка.h"
+#include "Libraries\Память.h"
+#include "Libraries\Клавиша.h"
 
 
 

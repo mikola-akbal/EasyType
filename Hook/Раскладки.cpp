@@ -15,11 +15,11 @@
 
 
 
-#include "Units\Файл_Модуля.h"
-#include "Units\Память.h"
-#include "Units\Журнал.h"
-#include "Units\Строка.h"
-#include "Units\Файл.h"
+#include "Libraries\Файл_Модуля.h"
+#include "Libraries\Память.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Строка.h"
+#include "Libraries\Файл.h"
 
 
 

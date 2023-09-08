@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -53,7 +54,7 @@ namespace Критическая_Секция
 	/// Тело критической секции
 	/// </summary>
 	typedef
-	Framework::CRITICAL_SECTION
+	Фреймворк::CRITICAL_SECTION
 	Тело;
 
 

@@ -15,10 +15,10 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Сокет.h"
-#include "Units\Поток.h"
-#include "Units\Журнал.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Сокет.h"
+#include "Libraries\Поток.h"
+#include "Libraries\Журнал.h"
 
 
 
