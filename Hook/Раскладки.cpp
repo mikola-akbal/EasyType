@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -568,9 +569,9 @@ namespace Раскладки
 
 
 			readonly
-			Framework::HKL
+			Фреймворк::HKL
 			Описатель_Раскладки =
-			Framework::LoadKeyboardLayoutW(Шестнадцатеричный_Код_Раскладки_Клавиатуры, 0);
+			Фреймворк::LoadKeyboardLayoutW(Шестнадцатеричный_Код_Раскладки_Клавиатуры, 0);
 
 			if (Описатель_Раскладки == null)
 			{
@@ -578,7 +579,7 @@ namespace Раскладки
 
 				Исключение_Раскладок.Сообщение = L"Ошибка в LoadKeyboardLayoutW()";
 
-				Исключение_Раскладок.GetLastError = Framework::GetLastError();
+				Исключение_Раскладок.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Раскладок.Параметры_Uni_16_Le[0] = Шестнадцатеричный_Код_Раскладки_Клавиатуры;
 

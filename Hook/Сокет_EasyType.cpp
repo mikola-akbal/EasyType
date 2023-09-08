@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -130,9 +131,9 @@ namespace Сокет_EasyType
 
 
 		readonly
-		Framework::HKL
+		Фреймворк::HKL
 		Раскладка_Клавиатуры =
-		Framework::GetKeyboardLayout
+		Фреймворк::GetKeyboardLayout
 		(
 			0		// [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
 		);
@@ -147,7 +148,7 @@ namespace Сокет_EasyType
 
 			Исключение.Сообщение = L"Ошибка в GetKeyboardLayout()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uint64[0] = Id_Текущего_Потока;
 

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -41,11 +42,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_WM_COPY(readonly Framework::HWND Описатель_Окна)
+	Отправить_WM_COPY(readonly Фреймворк::HWND Описатель_Окна)
 	{
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Описатель_Окна,		// [in] HWND   hWnd
 			WM_COPY,			// [in] UINT   Msg
@@ -63,7 +64,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка обработки сообщения WM_COPY";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Указатели[0] = Описатель_Окна;
 
@@ -80,11 +81,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_WM_PASTE(readonly Framework::HWND Описатель_Окна)
+	Отправить_WM_PASTE(readonly Фреймворк::HWND Описатель_Окна)
 	{
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Описатель_Окна,		// [in] HWND   hWnd
 			WM_PASTE,			// [in] UINT   Msg
@@ -106,11 +107,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_C_SendInput(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_C_SendInput(readonly Фреймворк::HWND Описатель_Окна)
 	{
 		readonly uint Количество_Событий_Ввода = 4;
 
-		Framework::INPUT Ввод[Количество_Событий_Ввода];
+		Фреймворк::INPUT Ввод[Количество_Событий_Ввода];
 
 
 
@@ -128,57 +129,57 @@ namespace Транслитерация
 
 
 
-		Framework::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
+		Фреймворк::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
 
 		Нажатие_Ctrl->wVk = VK_CONTROL;
 
-		Нажатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+		Нажатие_Ctrl->wScan = Фреймворк::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
 
 		Нажатие_Ctrl->dwFlags = 0; // If not specified, the key is being pressed
 
 
 
 
-		Framework::KEYBDINPUT * Нажатие_C = &Ввод[1].ki;
+		Фреймворк::KEYBDINPUT * Нажатие_C = &Ввод[1].ki;
 
 		Нажатие_C->wVk = VK_C;
 
-		Нажатие_C->wScan = Framework::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
+		Нажатие_C->wScan = Фреймворк::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
 
 		Нажатие_C->dwFlags = 0; // If not specified, the key is being pressed
 
 
 
 
-		Framework::KEYBDINPUT * Отжатие_C = &Ввод[2].ki;
+		Фреймворк::KEYBDINPUT * Отжатие_C = &Ввод[2].ki;
 
 		Отжатие_C->wVk = VK_C;
 
-		Отжатие_C->wScan = Framework::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
+		Отжатие_C->wScan = Фреймворк::MapVirtualKeyW(VK_C, MAPVK_VK_TO_VSC);
 
 		Отжатие_C->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
 
 
 
 
-		Framework::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
+		Фреймворк::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
 
 		Отжатие_Ctrl->wVk = VK_CONTROL;
 
-		Отжатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+		Отжатие_Ctrl->wScan = Фреймворк::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
 
 		Отжатие_Ctrl->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
 
 
 
 
-		Framework::UINT
+		Фреймворк::UINT
 		Количество_Событий_Вставленных_В_Поток_Ввода =
-		Framework::SendInput
+		Фреймворк::SendInput
 		(
 			Количество_Событий_Ввода,
 			Ввод,
-			length(Framework::INPUT)
+			length(Фреймворк::INPUT)
 		);
 
 		if (Количество_Событий_Вставленных_В_Поток_Ввода == 0)
@@ -187,7 +188,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода == 0 - ввод заблокирован другим потоком";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -202,7 +203,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint[0] = Количество_Событий_Вставленных_В_Поток_Ввода;
 
@@ -221,11 +222,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_V_SendInput(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_V_SendInput(readonly Фреймворк::HWND Описатель_Окна)
 	{
 		readonly uint Количество_Событий_Ввода = 4;
 
-		Framework::INPUT Ввод[Количество_Событий_Ввода];
+		Фреймворк::INPUT Ввод[Количество_Событий_Ввода];
 
 
 
@@ -243,57 +244,57 @@ namespace Транслитерация
 
 
 
-		Framework::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
+		Фреймворк::KEYBDINPUT * Нажатие_Ctrl = &Ввод[0].ki;
 
 		Нажатие_Ctrl->wVk = VK_CONTROL;
 
-		Нажатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+		Нажатие_Ctrl->wScan = Фреймворк::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
 
 		Нажатие_Ctrl->dwFlags = 0; // If not specified, the key is being pressed
 
 
 
 
-		Framework::KEYBDINPUT * Нажатие_V = &Ввод[1].ki;
+		Фреймворк::KEYBDINPUT * Нажатие_V = &Ввод[1].ki;
 
 		Нажатие_V->wVk = VK_V;
 
-		Нажатие_V->wScan = Framework::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
+		Нажатие_V->wScan = Фреймворк::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
 
 		Нажатие_V->dwFlags = 0; // If not specified, the key is being pressed
 
 
 
 
-		Framework::KEYBDINPUT * Отжатие_V = &Ввод[2].ki;
+		Фреймворк::KEYBDINPUT * Отжатие_V = &Ввод[2].ki;
 
 		Отжатие_V->wVk = VK_V;
 
-		Отжатие_V->wScan = Framework::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
+		Отжатие_V->wScan = Фреймворк::MapVirtualKeyW(VK_V, MAPVK_VK_TO_VSC);
 
 		Отжатие_V->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
 
 
 
 
-		Framework::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
+		Фреймворк::KEYBDINPUT * Отжатие_Ctrl = &Ввод[3].ki;
 
 		Отжатие_Ctrl->wVk = VK_CONTROL;
 
-		Отжатие_Ctrl->wScan = Framework::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
+		Отжатие_Ctrl->wScan = Фреймворк::MapVirtualKeyW(VK_CONTROL, MAPVK_VK_TO_VSC);
 
 		Отжатие_Ctrl->dwFlags = KEYEVENTF_KEYUP; // If specified, the key is being released
 
 
 
 
-		Framework::UINT
+		Фреймворк::UINT
 		Количество_Событий_Вставленных_В_Поток_Ввода =
-		Framework::SendInput
+		Фреймворк::SendInput
 		(
 			Количество_Событий_Ввода,
 			Ввод,
-			length(Framework::INPUT)
+			length(Фреймворк::INPUT)
 		);
 
 		if (Количество_Событий_Вставленных_В_Поток_Ввода == 0)
@@ -302,7 +303,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода == 0 - ввод заблокирован другим потоком";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -317,7 +318,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Количество_Событий_Вставленных_В_Поток_Ввода != Количество_Событий_Ввода";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint[0] = Количество_Событий_Вставленных_В_Поток_Ввода;
 
@@ -338,9 +339,9 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_WM_KEYDOWN(readonly Framework::HWND Описатель_Окна, readonly uint8 Клавиша)
+	Отправить_WM_KEYDOWN(readonly Фреймворк::HWND Описатель_Окна, readonly uint8 Клавиша)
 	{
-		readonly Framework::WPARAM wParam = Клавиша;
+		readonly Фреймворк::WPARAM wParam = Клавиша;
 
 
 
@@ -358,7 +359,7 @@ namespace Транслитерация
 
 		// The scan code. The value depends on the OEM.
 
-		readonly Framework::UINT Скан_Код = Framework::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
+		readonly Фреймворк::UINT Скан_Код = Фреймворк::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
 
 		if (Скан_Код == 0)
 		{
@@ -366,7 +367,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка в MapVirtualKeyW()";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint64[0] = Клавиша;
 
@@ -383,7 +384,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Скан_Код > 0xFF";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint64[0] = Скан_Код;
 
@@ -437,7 +438,7 @@ namespace Транслитерация
 
 
 
-		Framework::LPARAM lParam = 0;
+		Фреймворк::LPARAM lParam = 0;
 
 		lParam |= (uint32)(Количество_Повторений & 0xFFFF);
 
@@ -454,9 +455,9 @@ namespace Транслитерация
 
 
 
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Описатель_Окна,		// [in] HWND   hWnd
 			WM_KEYDOWN,			// [in] UINT   Msg
@@ -472,7 +473,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка обработки сообщения WM_KEYDOWN";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Указатели[0] = Описатель_Окна;
 
@@ -493,9 +494,9 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_WM_KEYUP(readonly Framework::HWND Описатель_Окна, readonly uint8 Клавиша)
+	Отправить_WM_KEYUP(readonly Фреймворк::HWND Описатель_Окна, readonly uint8 Клавиша)
 	{
-		readonly Framework::WPARAM wParam = Клавиша;
+		readonly Фреймворк::WPARAM wParam = Клавиша;
 
 
 
@@ -513,7 +514,7 @@ namespace Транслитерация
 
 		// The scan code. The value depends on the OEM.
 
-		readonly Framework::UINT Скан_Код = Framework::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
+		readonly Фреймворк::UINT Скан_Код = Фреймворк::MapVirtualKeyW(Клавиша, MAPVK_VK_TO_VSC);
 
 		if (Скан_Код == 0)
 		{
@@ -521,7 +522,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка в MapVirtualKeyW()";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint64[0] = Клавиша;
 
@@ -538,7 +539,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Скан_Код > 0xFF";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Uint64[0] = Скан_Код;
 
@@ -592,7 +593,7 @@ namespace Транслитерация
 
 
 
-		Framework::LPARAM lParam = 0;
+		Фреймворк::LPARAM lParam = 0;
 
 		lParam |= (uint32)(Количество_Повторений & 0xFFFF);
 
@@ -609,9 +610,9 @@ namespace Транслитерация
 
 
 
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Описатель_Окна,		// [in] HWND   hWnd
 			WM_KEYUP,			// [in] UINT   Msg
@@ -627,7 +628,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка обработки сообщения WM_KEYUP";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Параметры_Указатели[0] = Описатель_Окна;
 
@@ -648,11 +649,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_C(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_C(readonly Фреймворк::HWND Описатель_Окна)
 	{
 		Отправить_WM_KEYDOWN
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_CONTROL			// readonly uint8 Клавиша
 		);
 
@@ -661,7 +662,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYDOWN
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_C				// readonly uint8 Клавиша
 		);
 
@@ -670,7 +671,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYUP
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_C				// readonly uint8 Клавиша
 		);
 
@@ -679,7 +680,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYUP
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_CONTROL			// readonly uint8 Клавиша
 		);
 	}
@@ -689,11 +690,11 @@ namespace Транслитерация
 
 	static
 	proc
-	Отправить_Ctrl_V(readonly Framework::HWND Описатель_Окна)
+	Отправить_Ctrl_V(readonly Фреймворк::HWND Описатель_Окна)
 	{
 		Отправить_WM_KEYDOWN
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_CONTROL			// readonly uint8 Клавиша
 		);
 
@@ -702,7 +703,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYDOWN
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_V				// readonly uint8 Клавиша
 		);
 
@@ -711,7 +712,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYUP
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_V				// readonly uint8 Клавиша
 		);
 
@@ -720,7 +721,7 @@ namespace Транслитерация
 
 		Отправить_WM_KEYUP
 		(
-			Описатель_Окна,		// readonly Framework::HWND Описатель_Окна
+			Описатель_Окна,		// readonly Фреймворк::HWND Описатель_Окна
 			VK_CONTROL			// readonly uint8 Клавиша
 		);
 	}
@@ -735,7 +736,7 @@ namespace Транслитерация
 	proc
 	Скопировать_Выделенный_Текст_В_Буфер_Обмена()
 	{
-		Framework::HWND Окно_С_Фокусом_Ввода_Клавиатуры = Framework::GetFocus();
+		Фреймворк::HWND Окно_С_Фокусом_Ввода_Клавиатуры = Фреймворк::GetFocus();
 
 		if (Окно_С_Фокусом_Ввода_Клавиатуры == null)
 		{
@@ -743,7 +744,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Не найдено окно с фокусом ввода клавиатуры";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -789,7 +790,7 @@ namespace Транслитерация
 	proc
 	Вставить_Текст_Из_Буфера_Обмена()
 	{
-		Framework::HWND Окно_С_Фокусом_Ввода_Клавиатуры = Framework::GetFocus();
+		Фреймворк::HWND Окно_С_Фокусом_Ввода_Клавиатуры = Фреймворк::GetFocus();
 
 		if (Окно_С_Фокусом_Ввода_Клавиатуры == null)
 		{
@@ -797,7 +798,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Не найдено окно с фокусом ввода клавиатуры";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -839,9 +840,9 @@ namespace Транслитерация
 	Получить_Id_Текущей_Раскладки(uni_16_le * readonly Буфер)
 	{
 		readonly
-		Framework::HKL
+		Фреймворк::HKL
 		Текущая_Раскладка =
-		Framework::GetKeyboardLayout
+		Фреймворк::GetKeyboardLayout
 		(
 			0		// [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
 		);
@@ -856,7 +857,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка в GetKeyboardLayout()";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -869,9 +870,9 @@ namespace Транслитерация
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::GetKeyboardLayoutNameW
+		Фреймворк::GetKeyboardLayoutNameW
 		(
 			Буфер	// [out] LPWSTR pwszKLID
 		);
@@ -882,7 +883,7 @@ namespace Транслитерация
 
 			Исключение_Транслитерации.Сообщение = L"Ошибка в GetKeyboardLayoutNameW()";
 
-			Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+			Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Транслитерации.Файл = __FILEW__;
 
@@ -1135,7 +1136,7 @@ namespace Транслитерация
 		{
 			readonly Транслитерация::Раскладки::Раскладка * readonly Текущая_Раскладка = &Транслитерация::Раскладки::Раскладки[Индекс_Раскладки];
 
-			if (Framework::wcscmp(Текущая_Раскладка->Id, Id_Раскладки) == 0)
+			if (Фреймворк::wcscmp(Текущая_Раскладка->Id, Id_Раскладки) == 0)
 			{
 				Раскладка = Текущая_Раскладка;
 
@@ -1867,9 +1868,9 @@ namespace Транслитерация
 
 
 
-				Framework::HKL
+				Фреймворк::HKL
 				Предыдущая_Раскладка =
-				Framework::ActivateKeyboardLayout
+				Фреймворк::ActivateKeyboardLayout
 				(
 					Целевая_Раскладка->Описатель,
 					0
@@ -1886,7 +1887,7 @@ namespace Транслитерация
 
 					Исключение_Транслитерации.Сообщение = L"Ошибка в ActivateKeyboardLayout()";
 
-					Исключение_Транслитерации.GetLastError = Framework::GetLastError();
+					Исключение_Транслитерации.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Транслитерации.Параметры_Указатели[0] = Целевая_Раскладка->Описатель;
 

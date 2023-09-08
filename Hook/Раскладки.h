@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -63,7 +64,7 @@ namespace Раскладки
 		/// <remarks>
 		/// Код виртуальной клавиши
 		/// </remarks>
-		public: Framework::WPARAM Клавиша = 0;
+		public: Фреймворк::WPARAM Клавиша = 0;
 
 
 
@@ -81,7 +82,7 @@ namespace Раскладки
 		/// <summary>
 		/// Описатель загруженной раскладки
 		/// </summary>
-		public: Framework::HKL Описатель = null;
+		public: Фреймворк::HKL Описатель = null;
 	};
 
 
