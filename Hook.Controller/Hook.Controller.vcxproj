@@ -177,22 +177,22 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Libraries\Generic.h" />
+    <ClInclude Include="Libraries\Sha256.h" />
+    <ClInclude Include="Libraries\Время.h" />
+    <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Libraries\Журнал.h" />
+    <ClInclude Include="Libraries\Замок.h" />
+    <ClInclude Include="Libraries\Исключение.h" />
+    <ClInclude Include="Libraries\Канал_Сообщений.h" />
+    <ClInclude Include="Libraries\Критическая_Секция.h" />
+    <ClInclude Include="Libraries\Память.h" />
+    <ClInclude Include="Libraries\Поток.h" />
+    <ClInclude Include="Libraries\Сокет.h" />
+    <ClInclude Include="Libraries\Строка.h" />
+    <ClInclude Include="Libraries\Файл.h" />
+    <ClInclude Include="Libraries\Файл_Процесса.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\Sha256.h" />
-    <ClInclude Include="Units\Байтовый_Замок.h" />
-    <ClInclude Include="Units\Время.h" />
-    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
-    <ClInclude Include="Units\Журнал.h" />
-    <ClInclude Include="Units\Исключение.h" />
-    <ClInclude Include="Units\Канал_Сообщений.h" />
-    <ClInclude Include="Units\Критическая_Секция.h" />
-    <ClInclude Include="Units\Память.h" />
-    <ClInclude Include="Units\Поток.h" />
-    <ClInclude Include="Units\Сокет.h" />
-    <ClInclude Include="Units\Строка.h" />
-    <ClInclude Include="Units\Файл.h" />
-    <ClInclude Include="Units\Файл_Процесса.h" />
     <ClInclude Include="Системное_Окно.h" />
     <ClInclude Include="Сокет_Коммуникации.h" />
     <ClInclude Include="Хуки.h" />
@@ -201,20 +201,20 @@
     <ClInclude Include="Resource.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\Sha256.cpp" />
-    <ClCompile Include="Units\Байтовый_Замок.cpp" />
-    <ClCompile Include="Units\Время.cpp" />
-    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
-    <ClCompile Include="Units\Журнал.cpp" />
-    <ClCompile Include="Units\Исключение.cpp" />
-    <ClCompile Include="Units\Канал_Сообщений.cpp" />
-    <ClCompile Include="Units\Критическая_Секция.cpp" />
-    <ClCompile Include="Units\Память.cpp" />
-    <ClCompile Include="Units\Поток.cpp" />
-    <ClCompile Include="Units\Сокет.cpp" />
-    <ClCompile Include="Units\Строка.cpp" />
-    <ClCompile Include="Units\Файл.cpp" />
-    <ClCompile Include="Units\Файл_Процесса.cpp" />
+    <ClCompile Include="Libraries\Sha256.cpp" />
+    <ClCompile Include="Libraries\Время.cpp" />
+    <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Libraries\Журнал.cpp" />
+    <ClCompile Include="Libraries\Замок.cpp" />
+    <ClCompile Include="Libraries\Исключение.cpp" />
+    <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
+    <ClCompile Include="Libraries\Критическая_Секция.cpp" />
+    <ClCompile Include="Libraries\Память.cpp" />
+    <ClCompile Include="Libraries\Поток.cpp" />
+    <ClCompile Include="Libraries\Сокет.cpp" />
+    <ClCompile Include="Libraries\Строка.cpp" />
+    <ClCompile Include="Libraries\Файл.cpp" />
+    <ClCompile Include="Libraries\Файл_Процесса.cpp" />
     <ClCompile Include="Системное_Окно.cpp" />
     <ClCompile Include="Сокет_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
@@ -229,11 +229,11 @@
     <Image Include="Hook.Controller.64.ico" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
-    <MASM Include="Units\Строка.amd64\Memory_Search.asm">
+    <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Байтовый_Замок.h"
-#include "Units\Критическая_Секция.h"
+#include "Libraries\Замок.h"
+#include "Libraries\Критическая_Секция.h"
 
 
 
@@ -47,7 +48,7 @@ namespace Хук_Клавиатуры
 
 
 	static
-	Framework::HHOOK
+	Фреймворк::HHOOK
 	Описатель = null;
 
 
@@ -66,7 +67,7 @@ namespace Хук_Клавиатуры
 
 
 		Описатель =
-		Framework::SetWindowsHookExW
+		Фреймворк::SetWindowsHookExW
 		(
 			WH_KEYBOARD,
 			Dll_С_Хуками::Keyboard_Procedure,
@@ -83,7 +84,7 @@ namespace Хук_Клавиатуры
 
 			Исключение_Хука_Клавиатуры.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			Исключение_Хука_Клавиатуры.GetLastError = Framework::GetLastError();
+			Исключение_Хука_Клавиатуры.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Хука_Клавиатуры.Параметры_Uint64[0] = WH_KEYBOARD;
 
@@ -115,9 +116,9 @@ namespace Хук_Клавиатуры
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::UnhookWindowsHookEx(Описатель);
+		Фреймворк::UnhookWindowsHookEx(Описатель);
 
 
 
@@ -125,9 +126,9 @@ namespace Хук_Клавиатуры
 		if (!Результат)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -197,7 +198,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 	static
-	Framework::HHOOK
+	Фреймворк::HHOOK
 	Описатель = null;
 
 
@@ -216,7 +217,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 		Описатель =
-		Framework::SetWindowsHookExW
+		Фреймворк::SetWindowsHookExW
 		(
 			WH_CALLWNDPROCRET,
 			Dll_С_Хуками::Window_Procedure_Return,
@@ -233,7 +234,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 			Исключение_Хука_Возврата_Из_Оконной_Процедуры.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			Исключение_Хука_Возврата_Из_Оконной_Процедуры.GetLastError = Framework::GetLastError();
+			Исключение_Хука_Возврата_Из_Оконной_Процедуры.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Хука_Возврата_Из_Оконной_Процедуры.Параметры_Uint64[0] = WH_CALLWNDPROCRET;
 
@@ -265,9 +266,9 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::UnhookWindowsHookEx(Описатель);
+		Фреймворк::UnhookWindowsHookEx(Описатель);
 
 
 
@@ -275,9 +276,9 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 		if (!Результат)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -352,15 +353,16 @@ namespace Хуки
 	/// <summary>
 	/// Инициализация
 	/// </summary>
-	namespace Инициализация
+	namespace
+	Инициализация
 	{
 		/// <summary>
-		/// Байтовый замок инициализации
+		/// Замок инициализации
 		/// </summary>
 		static
 		byte
-		Байтовый_Замок =
-		::Байтовый_Замок::Свободен;
+		Замок =
+		::Замок::Свободен;
 
 
 
@@ -389,13 +391,13 @@ namespace Хуки
 
 
 		/// <summary>
-		/// Выполняет инициализацию, занимая байтовый замок
+		/// Выполняет инициализацию, занимая Замок
 		/// </summary>
 		static
 		proc
 		Выполнить()
 		{
-			Байтовый_Замок::Занять(&Байтовый_Замок);
+			Замок::Занять(&Замок);
 
 			try
 			{
@@ -409,11 +411,11 @@ namespace Хуки
 
 
 
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 			}
 			catch (...)
 			{
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 
 				throw;
 			}

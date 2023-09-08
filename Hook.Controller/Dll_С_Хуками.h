@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -20,7 +21,7 @@ namespace Framework
 
 
 
-#include "Units\Generic.h"
+#include "Libraries\Generic.h"
 
 
 
@@ -49,7 +50,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Описатель Dll с хуками
 	/// </summary>
-	extern Framework::HMODULE Описатель;
+	extern Фреймворк::HMODULE Описатель;
 
 
 
@@ -57,7 +58,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Указатель на Keyboard_Procedure()
 	/// </summary>
-	extern Framework::HOOKPROC Keyboard_Procedure;
+	extern Фреймворк::HOOKPROC Keyboard_Procedure;
 
 
 
@@ -65,5 +66,5 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Указатель на Window_Procedure_Return()
 	/// </summary>
-	extern Framework::HOOKPROC Window_Procedure_Return;
+	extern Фреймворк::HOOKPROC Window_Procedure_Return;
 }

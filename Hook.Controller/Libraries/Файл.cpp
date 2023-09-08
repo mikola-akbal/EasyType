@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -146,7 +147,7 @@ proc
 
 
 		Файл->Описатель =
-		Framework::CreateFileW
+		Фреймворк::CreateFileW
 		(
 			Путь,						// [in]           LPCWSTR               lpFileName
 			Доступ,						// [in]           DWORD                 dwDesiredAccess
@@ -168,9 +169,9 @@ proc
 		if (Файл->Описатель == Недействительный_Описатель)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -286,9 +287,9 @@ proc
 	if (Файл->Описатель != Недействительный_Описатель)
 	{
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::CloseHandle(Файл->Описатель);
+		Фреймворк::CloseHandle(Файл->Описатель);
 
 
 
@@ -299,7 +300,7 @@ proc
 
 			Исключение_Файла.Сообщение = L"Ошибка в CloseHandle()";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Файла.Параметры_Указатели[0] = Файл->Описатель;
 
@@ -339,16 +340,16 @@ uint64
 
 
 
-	Framework::LARGE_INTEGER
+	Фреймворк::LARGE_INTEGER
 	Длина_LARGE_INTEGER;
 
 
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::GetFileSizeEx
+	Фреймворк::GetFileSizeEx
 	(
 		Описатель,
 		&Длина_LARGE_INTEGER
@@ -363,7 +364,7 @@ uint64
 
 		Исключение_Файла.Сообщение = L"Ошибка в GetFileSizeEx()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -493,7 +494,7 @@ proc
 
 
 
-	Framework::LARGE_INTEGER
+	Фреймворк::LARGE_INTEGER
 	Смещение_LARGE_INTEGER;
 
 	Смещение_LARGE_INTEGER.QuadPart = Смещение;
@@ -502,9 +503,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetFilePointerEx
+	Фреймворк::SetFilePointerEx
 	(
 		Описатель,					// [in]            HANDLE         hFile
 		Смещение_LARGE_INTEGER,		// [in]            LARGE_INTEGER  liDistanceToMove
@@ -521,7 +522,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetFilePointerEx()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -569,9 +570,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetEndOfFile(Описатель);
+	Фреймворк::SetEndOfFile(Описатель);
 
 
 
@@ -582,7 +583,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetEndOfFile()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -646,16 +647,16 @@ uint32
 
 
 
-	Framework::DWORD
+	Фреймворк::DWORD
 	Количество_Прочитанных_Байт;
 
 
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::ReadFile
+	Фреймворк::ReadFile
 	(
 		Описатель,							// [in]                HANDLE       hFile
 		Буфер,								// [out]               LPVOID       lpBuffer
@@ -673,7 +674,7 @@ uint32
 
 		Исключение_Файла.Сообщение = L"Ошибка в ReadFile()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -812,7 +813,7 @@ uint
 
 			Исключение_Файла.Сообщение = L"Прочитано_Байт > Длина_Сегмента";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -935,16 +936,16 @@ proc
 
 
 
-	Framework::DWORD
+	Фреймворк::DWORD
 	Количество_Записанных_Байт;
 
 
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::WriteFile
+	Фреймворк::WriteFile
 	(
 		Описатель,							// [in]                HANDLE       hFile
 		Буфер,								// [in]                LPCVOID      lpBuffer
@@ -962,7 +963,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в WriteFile()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -990,7 +991,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Количество_Записанных_Байт != Длина";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Указатели[0] = Описатель;
 
@@ -1201,16 +1202,16 @@ bool
 
 
 
-		Framework::BY_HANDLE_FILE_INFORMATION
+		Фреймворк::BY_HANDLE_FILE_INFORMATION
 		Информация_О_Файле;
 
 
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::GetFileInformationByHandle
+		Фреймворк::GetFileInformationByHandle
 		(
 			Файл->Описатель,		// [in]  HANDLE                       hFile
 			&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
@@ -1225,7 +1226,7 @@ bool
 
 			Исключение_Файла.Сообщение = L"Ошибка в GetFileInformationByHandle()";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Файла.Параметры_Указатели[0] = Файл->Описатель;
 
@@ -1331,16 +1332,16 @@ bool
 
 
 
-		Framework::BY_HANDLE_FILE_INFORMATION
+		Фреймворк::BY_HANDLE_FILE_INFORMATION
 		Информация_О_Файле;
 
 
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::GetFileInformationByHandle
+		Фреймворк::GetFileInformationByHandle
 		(
 			Файл->Описатель,		// [in]  HANDLE                       hFile
 			&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
@@ -1355,7 +1356,7 @@ bool
 
 			Исключение_Файла.Сообщение = L"Ошибка в GetFileInformationByHandle()";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Файла.Параметры_Указатели[0] = Файл->Описатель;
 
@@ -1420,9 +1421,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::DeleteFileW(Путь);
+	Фреймворк::DeleteFileW(Путь);
 
 	if (Результат)
 	{
@@ -1433,9 +1434,9 @@ proc
 
 
 	readonly
-	Framework::DWORD
+	Фреймворк::DWORD
 	Последняя_Ошибка =
-	Framework::GetLastError();
+	Фреймворк::GetLastError();
 
 	if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 		Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
@@ -1450,7 +1451,7 @@ proc
 
 	Исключение_Файла.Сообщение = L"Ошибка в DeleteFileW()";
 
-	Исключение_Файла.GetLastError = Framework::GetLastError();
+	Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 	Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
 
@@ -1501,9 +1502,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::MoveFileW
+	Фреймворк::MoveFileW
 	(
 		Существующий_Путь,
 		Новый_Путь
@@ -1521,7 +1522,7 @@ proc
 
 	Исключение_Файла.Сообщение = L"Ошибка в MoveFileW()";
 
-	Исключение_Файла.GetLastError = Framework::GetLastError();
+	Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 	Исключение_Файла.Параметры_Uni_16_Le[0] = Существующий_Путь;
 
@@ -1557,9 +1558,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::CreateDirectoryW
+	Фреймворк::CreateDirectoryW
 	(
 		Путь,		// [in]           LPCWSTR               lpPathName
 		null		// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
@@ -1571,9 +1572,9 @@ proc
 	if (!Результат)
 	{
 		readonly
-		Framework::DWORD
+		Фреймворк::DWORD
 		Последняя_Ошибка =
-		Framework::GetLastError();
+		Фреймворк::GetLastError();
 
 
 
@@ -1664,9 +1665,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetCurrentDirectoryW(Путь);
+	Фреймворк::SetCurrentDirectoryW(Путь);
 
 
 
@@ -1677,7 +1678,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetCurrentDirectoryW()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
 
@@ -1728,7 +1729,7 @@ proc
 
 
 
-	Framework::HANDLE
+	Фреймворк::HANDLE
 	Описатель_Поиска =
 	Недействительный_Описатель;
 
@@ -1739,9 +1740,9 @@ proc
 		if (Описатель_Поиска != Недействительный_Описатель)						\
 		{																		\
 			readonly															\
-			Framework::BOOL														\
+			Фреймворк::BOOL														\
 			Результат =															\
-			Framework::FindClose(Описатель_Поиска);								\
+			Фреймворк::FindClose(Описатель_Поиска);								\
 																				\
 			if (!Результат)														\
 			{																	\
@@ -1749,7 +1750,7 @@ proc
 																				\
 				Исключение_Файла.Сообщение = L"Ошибка в FindClose()";			\
 																				\
-				Исключение_Файла.GetLastError = Framework::GetLastError();		\
+				Исключение_Файла.GetLastError = Фреймворк::GetLastError();		\
 																				\
 				Исключение_Файла.Параметры_Указатели[0] = Описатель_Поиска;		\
 																				\
@@ -1766,7 +1767,7 @@ proc
 
 	try
 	{
-		Framework::WIN32_FIND_DATAW
+		Фреймворк::WIN32_FIND_DATAW
 		Find_Data;
 
 
@@ -1785,9 +1786,9 @@ proc
 		if (Описатель_Поиска == Недействительный_Описатель)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -1804,7 +1805,7 @@ proc
 
 			Исключение_Файла.Сообщение = L"Ошибка в FindFirstFileW()";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Файла.Параметры_Uni_16_Le[0] = Фильтр;
 
@@ -1861,9 +1862,9 @@ proc
 
 
 			readonly
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::FindNextFileW
+			Фреймворк::FindNextFileW
 			(
 				Описатель_Поиска,
 				&Find_Data
@@ -1875,9 +1876,9 @@ proc
 			if (!Результат)
 			{
 				readonly
-				Framework::DWORD
+				Фреймворк::DWORD
 				Последняя_Ошибка =
-				Framework::GetLastError();
+				Фреймворк::GetLastError();
 
 
 
@@ -1896,7 +1897,7 @@ proc
 
 				Исключение_Файла.Сообщение = L"Ошибка в FindNextFileW()";
 
-				Исключение_Файла.GetLastError = Framework::GetLastError();
+				Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла.Параметры_Указатели[0] = Описатель_Поиска;
 
@@ -1953,7 +1954,7 @@ proc
 
 
 
-	Framework::DCB
+	Фреймворк::DCB
 	Framework_Control_Block;
 
 	Память::Обнулить(&Framework_Control_Block, length(Framework_Control_Block));
@@ -2002,9 +2003,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetCommState
+	Фреймворк::SetCommState
 	(
 		Описатель,
 		&Framework_Control_Block
@@ -2019,7 +2020,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetCommState()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Файл = __FILEW__;
 
@@ -2058,7 +2059,7 @@ proc
 
 
 
-	Framework::COMMTIMEOUTS timeouts;
+	Фреймворк::COMMTIMEOUTS timeouts;
 	timeouts.ReadIntervalTimeout = read_interval;
 	timeouts.ReadTotalTimeoutMultiplier = read_total_multiplier;
 	timeouts.ReadTotalTimeoutConstant = read_total_readonlyant;
@@ -2069,9 +2070,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetCommTimeouts
+	Фреймворк::SetCommTimeouts
 	(
 		Описатель,
 		&timeouts
@@ -2086,7 +2087,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetCommTimeouts()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Файл = __FILEW__;
 
@@ -2123,9 +2124,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::SetupComm
+	Фреймворк::SetupComm
 	(
 		Описатель,
 		input,
@@ -2141,7 +2142,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в SetupComm()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Файл = __FILEW__;
 
@@ -2174,9 +2175,9 @@ proc
 
 
 	readonly
-	Framework::BOOL
+	Фреймворк::BOOL
 	Результат =
-	Framework::PurgeComm(Описатель, flags);
+	Фреймворк::PurgeComm(Описатель, flags);
 
 
 
@@ -2187,7 +2188,7 @@ proc
 
 		Исключение_Файла.Сообщение = L"Ошибка в PurgeComm()";
 
-		Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Файла.Файл = __FILEW__;
 

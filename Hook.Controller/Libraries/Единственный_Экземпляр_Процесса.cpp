@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -53,7 +54,7 @@ namespace Единственный_Экземпляр_Процесса
 
 
 	static
-	Framework::HANDLE
+	Фреймворк::HANDLE
 	Описатель_Мьютекса = null;
 
 
@@ -224,7 +225,7 @@ namespace Единственный_Экземпляр_Процесса
 
 
 		Описатель_Мьютекса =
-		Framework::CreateMutexExW
+		Фреймворк::CreateMutexExW
 		(
 			null,				// [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes
 			Буфер,				// [in, optional] LPCWSTR               lpName
@@ -241,7 +242,7 @@ namespace Единственный_Экземпляр_Процесса
 
 			Исключение_Единственного_Экземпляра_Процесса.Сообщение = L"Ошибка в CreateMutexExW()";
 
-			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Framework::GetLastError();
+			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Единственного_Экземпляра_Процесса.Файл = __FILEW__;
 
@@ -254,9 +255,9 @@ namespace Единственный_Экземпляр_Процесса
 
 
 		readonly
-		Framework::DWORD
+		Фреймворк::DWORD
 		Результат =
-		Framework::WaitForSingleObject
+		Фреймворк::WaitForSingleObject
 		(
 			Описатель_Мьютекса,		// [in] HANDLE hHandle
 			0						// [in] DWORD dwMilliseconds - без ожидания
@@ -270,7 +271,7 @@ namespace Единственный_Экземпляр_Процесса
 		// Мьютекс не занят по той причине, что занят другим процессом
 		else if (Результат == WAIT_TIMEOUT)
 		{
-			Framework::CloseHandle(Описатель_Мьютекса);
+			Фреймворк::CloseHandle(Описатель_Мьютекса);
 
 
 
@@ -285,7 +286,7 @@ namespace Единственный_Экземпляр_Процесса
 
 			Исключение_Единственного_Экземпляра_Процесса.Сообщение = L"Ошибка в WaitForSingleObject()";
 
-			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Framework::GetLastError();
+			Исключение_Единственного_Экземпляра_Процесса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Единственного_Экземпляра_Процесса.Параметры_Uint64[0] = Результат;
 

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Исключение.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Исключение.h"
 
 
 
@@ -50,19 +51,19 @@ namespace Dll_С_Хуками
 
 
 
-	Framework::HMODULE
+	Фреймворк::HMODULE
 	Описатель = null;
 
 
 
 
-	Framework::HOOKPROC
+	Фреймворк::HOOKPROC
 	Keyboard_Procedure = null;
 
 
 
 
-	Framework::HOOKPROC
+	Фреймворк::HOOKPROC
 	Window_Procedure_Return = null;
 
 
@@ -79,7 +80,7 @@ namespace Dll_С_Хуками
 
 
 
-		Описатель = Framework::LoadLibraryW(Имя_Файла);
+		Описатель = Фреймворк::LoadLibraryW(Имя_Файла);
 
 		if (Описатель == null)
 		{
@@ -87,7 +88,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Сообщение = L"Ошибка в LoadLibraryW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uni_16_Le[0] = Имя_Файла;
 
@@ -101,7 +102,7 @@ namespace Dll_С_Хуками
 
 
 
-		Keyboard_Procedure = (Framework::HOOKPROC)Framework::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+		Keyboard_Procedure = (Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
 
 		if (Keyboard_Procedure == null)
 		{
@@ -109,7 +110,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
@@ -125,7 +126,7 @@ namespace Dll_С_Хуками
 
 
 
-		Window_Procedure_Return = (Framework::HOOKPROC)Framework::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
+		Window_Procedure_Return = (Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
 
 		if (Window_Procedure_Return == null)
 		{
@@ -133,7 +134,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
@@ -166,7 +167,7 @@ namespace Dll_С_Хуками
 
 
 
-		Framework::BOOL Результат = Framework::FreeLibrary(Описатель);
+		Фреймворк::BOOL Результат = Фреймворк::FreeLibrary(Описатель);
 
 		if (!Результат)
 		{
@@ -174,7 +175,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Сообщение = L"Ошибка в FreeLibrary()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
