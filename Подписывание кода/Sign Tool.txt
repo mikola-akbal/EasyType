@@ -19,7 +19,7 @@ signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced
 
 signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.64.exe"
 
-signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.64.exe"
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.64.dll"
 
 
 
@@ -31,7 +31,7 @@ cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.Win32\"
 
 signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.32.exe"
 
-signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.32.exe"
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.32.dll"
 
 
 
