@@ -127,22 +127,22 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EasyType.sys.cpp" />
-    <ClCompile Include="Libraries\Байтовый_Замок.cpp" />
     <ClCompile Include="Libraries\Журнал.cpp" />
+    <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Семафор.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EasyType.sys.h" />
     <ClInclude Include="Libraries\Generic.h" />
-    <ClInclude Include="Libraries\Байтовый_Замок.h" />
     <ClInclude Include="Libraries\Журнал.h" />
+    <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Семафор.h" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm" />
+    <None Include="EasyType.sys.reg" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="EasyType.sys.reg" />
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

@@ -1,4 +1,19 @@
-﻿#include "Семафор.h"
+﻿namespace
+Фреймворк
+{
+	#ifndef Ntddk_H
+
+		#define Ntddk_H
+
+		#include <ntddk.h>
+
+	#endif
+}
+
+
+
+
+#include "Семафор.h"
 
 
 
