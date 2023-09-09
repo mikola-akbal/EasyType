@@ -15,8 +15,8 @@
 
 
 
-#include "Units\Журнал.h"
-#include "Units\Поток.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Поток.h"
 
 
 
@@ -116,7 +116,7 @@ namespace Close
 			readonly
 			Framework::HWND
 			Окно_EasyType =
-			Найти_Окно(Коммуникация::EasyType::Имя_Оконного_Класса);
+			Найти_Окно(Коммуникация::EasyType_Exe::Имя_Оконного_Класса);
 
 
 

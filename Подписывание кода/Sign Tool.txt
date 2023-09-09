@@ -1,0 +1,38 @@
+﻿# В Visual Studio открыть пункт меню "Вид->Терминал". Откроется PowerShell для разработчиков.
+
+cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.x64\"
+
+
+
+
+# По умолчанию ищет сертификат в Cert:\CurrentUser\My.
+# /sha1 - это отпечаток сертификата, которым нужно подписать.
+# 64d13774017119755f227b61b2d6aa657a51da99 - это отпечаток сертификата "Ami Code 2022".
+# Этот сертификат должен находиться в Cert:\CurrentUser\My (с закрытым ключом).
+
+
+
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "EasyType.exe"
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Close.exe"
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.64.exe"
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.64.dll"
+
+
+
+
+cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.Win32\"
+
+
+
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.32.exe"
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.32.dll"
+
+
+
+

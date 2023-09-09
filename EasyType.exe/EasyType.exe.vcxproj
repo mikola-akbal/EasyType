@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>EasyType_Exe</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>EasyType.exe</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)\</IntDir>
+    <TargetName>EasyType</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)\</IntDir>
+    <TargetName>EasyType</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)\</IntDir>
+    <TargetName>EasyType</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration).$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Configuration).$(Platform)\Intermediate\$(ProjectName)\</IntDir>
+    <TargetName>EasyType</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Libraries\Generic.h" />
+    <ClInclude Include="Libraries\Sha256.h" />
+    <ClInclude Include="Libraries\Время.h" />
+    <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Libraries\Журнал.h" />
+    <ClInclude Include="Libraries\Замок.h" />
+    <ClInclude Include="Libraries\Исключение.h" />
+    <ClInclude Include="Libraries\Канал_Сообщений.h" />
+    <ClInclude Include="Libraries\Окно.h" />
+    <ClInclude Include="Libraries\Память.h" />
+    <ClInclude Include="Libraries\Поток.h" />
+    <ClInclude Include="Libraries\Процесс.h" />
+    <ClInclude Include="Libraries\Семафор.h" />
+    <ClInclude Include="Libraries\Событие.h" />
+    <ClInclude Include="Libraries\Сокет.h" />
+    <ClInclude Include="Libraries\Строка.h" />
+    <ClInclude Include="Libraries\Файл.h" />
+    <ClInclude Include="Libraries\Файл_Процесса.h" />
+    <ClInclude Include="Окно_Переднего_Плана.h" />
+    <ClInclude Include="Периодический_Опрос.h" />
+    <ClInclude Include="Сокет_Коммуникации.h" />
+    <ClInclude Include="Состояние_EasyType.h" />
+    <ClInclude Include="Диалог_О_Программе.h" />
+    <ClInclude Include="EasyType.exe.h" />
+    <ClInclude Include="События_Windows.h" />
+    <ClInclude Include="Хук_Контроллеры.h" />
+    <ClInclude Include="Иконка_Раскладки.h" />
+    <ClInclude Include="Системное_Окно.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Иконка_В_Трее.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Libraries\Sha256.cpp" />
+    <ClCompile Include="Libraries\Время.cpp" />
+    <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Libraries\Журнал.cpp" />
+    <ClCompile Include="Libraries\Замок.cpp" />
+    <ClCompile Include="Libraries\Исключение.cpp" />
+    <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
+    <ClCompile Include="Libraries\Окно.cpp" />
+    <ClCompile Include="Libraries\Память.cpp" />
+    <ClCompile Include="Libraries\Поток.cpp" />
+    <ClCompile Include="Libraries\Процесс.cpp" />
+    <ClCompile Include="Libraries\Семафор.cpp" />
+    <ClCompile Include="Libraries\Событие.cpp" />
+    <ClCompile Include="Libraries\Сокет.cpp" />
+    <ClCompile Include="Libraries\Строка.cpp" />
+    <ClCompile Include="Libraries\Файл.cpp" />
+    <ClCompile Include="Libraries\Файл_Процесса.cpp" />
+    <ClCompile Include="Окно_Переднего_Плана.cpp" />
+    <ClCompile Include="Периодический_Опрос.cpp" />
+    <ClCompile Include="Иконка_В_Трее.cpp" />
+    <ClCompile Include="Сокет_Коммуникации.cpp" />
+    <ClCompile Include="Состояние_EasyType.cpp" />
+    <ClCompile Include="Диалог_О_Программе.cpp" />
+    <ClCompile Include="EasyType.exe.cpp" />
+    <ClCompile Include="События_Windows.cpp" />
+    <ClCompile Include="Хук_Контроллеры.cpp" />
+    <ClCompile Include="Иконка_Раскладки.cpp" />
+    <ClCompile Include="Системное_Окно.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="EasyType.exe.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Ресурсы\EasyType.exe.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Беларусь.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Венгрия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Германия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Испания.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Италия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Латвия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Литва.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Неизвестная.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Польша.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Португалия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Россия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Румыния.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Словакия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\США.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Украина.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Финляндия.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Франция.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Швеция.ico" />
+    <Image Include="Ресурсы\Иконки_Раскладок\Эстония.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Описание.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Layouts">
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

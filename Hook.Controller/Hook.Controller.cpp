@@ -16,8 +16,8 @@
 
 
 
-#include "Units\Единственный_Экземпляр_Процесса.h"
-#include "Units\Журнал.h"
+#include "Libraries\Единственный_Экземпляр_Процесса.h"
+#include "Libraries\Журнал.h"
 
 
 

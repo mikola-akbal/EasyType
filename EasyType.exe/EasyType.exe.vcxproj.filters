@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="EasyType.exe">
+      <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Иконка_В_Трее">
+      <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="События_Windows">
+      <UniqueIdentifier>{f428eebc-9a1d-4baa-b93f-983b0dc485e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Диалог_О_Программе">
+      <UniqueIdentifier>{897f7c62-cbfc-4fdf-83b3-2ae2ae794699}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Иконка_Раскладки">
+      <UniqueIdentifier>{d31971a5-2b8a-4fab-b07c-1a147498fec6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Периодический_Опрос">
+      <UniqueIdentifier>{1efd4b66-39dd-4593-afbf-e6ecfe8d5b21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Окно_Переднего_Плана">
+      <UniqueIdentifier>{ca9247f3-8be8-46d8-b909-71a11928c0aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Ресурсы">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Хук_Контроллеры">
+      <UniqueIdentifier>{ef3dcabc-f4b3-43e9-884a-583885313b8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Ресурсы\Иконки_Раскладок">
+      <UniqueIdentifier>{4fd31cac-bfc6-410c-b8f9-bb33faed62d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Состояние_EasyType">
+      <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Сокет_Коммуникации">
+      <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Системное_Окно">
+      <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries">
+      <UniqueIdentifier>{7cecb61a-aa50-4030-927f-d34c49406147}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\Замок.amd64">
+      <UniqueIdentifier>{337f6805-12b3-4207-93cf-5985aca68ec4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\Строка.amd64">
+      <UniqueIdentifier>{e4354675-8a0f-4efc-8b2c-5b38155038cd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Системное_Окно.h">
+      <Filter>Системное_Окно</Filter>
+    </ClInclude>
+    <ClInclude Include="Иконка_В_Трее.h">
+      <Filter>Иконка_В_Трее</Filter>
+    </ClInclude>
+    <ClInclude Include="EasyType.exe.h">
+      <Filter>EasyType.exe</Filter>
+    </ClInclude>
+    <ClInclude Include="Диалог_О_Программе.h">
+      <Filter>Диалог_О_Программе</Filter>
+    </ClInclude>
+    <ClInclude Include="События_Windows.h">
+      <Filter>События_Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="Хук_Контроллеры.h">
+      <Filter>Хук_Контроллеры</Filter>
+    </ClInclude>
+    <ClInclude Include="Иконка_Раскладки.h">
+      <Filter>Иконка_Раскладки</Filter>
+    </ClInclude>
+    <ClInclude Include="Состояние_EasyType.h">
+      <Filter>Состояние_EasyType</Filter>
+    </ClInclude>
+    <ClInclude Include="Периодический_Опрос.h">
+      <Filter>Периодический_Опрос</Filter>
+    </ClInclude>
+    <ClInclude Include="Окно_Переднего_Плана.h">
+      <Filter>Окно_Переднего_Плана</Filter>
+    </ClInclude>
+    <ClInclude Include="Сокет_Коммуникации.h">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Ресурсы</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Ресурсы</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Generic.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Sha256.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Время.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Замок.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Исключение.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Канал_Сообщений.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Окно.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Память.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Поток.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Процесс.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Событие.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Сокет.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Строка.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Файл.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Файл_Процесса.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Семафор.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Системное_Окно.cpp">
+      <Filter>Системное_Окно</Filter>
+    </ClCompile>
+    <ClCompile Include="EasyType.exe.cpp">
+      <Filter>EasyType.exe</Filter>
+    </ClCompile>
+    <ClCompile Include="Диалог_О_Программе.cpp">
+      <Filter>Диалог_О_Программе</Filter>
+    </ClCompile>
+    <ClCompile Include="События_Windows.cpp">
+      <Filter>События_Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="Хук_Контроллеры.cpp">
+      <Filter>Хук_Контроллеры</Filter>
+    </ClCompile>
+    <ClCompile Include="Иконка_Раскладки.cpp">
+      <Filter>Иконка_Раскладки</Filter>
+    </ClCompile>
+    <ClCompile Include="Состояние_EasyType.cpp">
+      <Filter>Состояние_EasyType</Filter>
+    </ClCompile>
+    <ClCompile Include="Иконка_В_Трее.cpp">
+      <Filter>Иконка_В_Трее</Filter>
+    </ClCompile>
+    <ClCompile Include="Периодический_Опрос.cpp">
+      <Filter>Периодический_Опрос</Filter>
+    </ClCompile>
+    <ClCompile Include="Окно_Переднего_Плана.cpp">
+      <Filter>Окно_Переднего_Плана</Filter>
+    </ClCompile>
+    <ClCompile Include="Сокет_Коммуникации.cpp">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Sha256.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Время.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Замок.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Исключение.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Канал_Сообщений.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Окно.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Память.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Поток.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Процесс.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Событие.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Сокет.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Файл.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Файл_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Семафор.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="EasyType.exe.rc">
+      <Filter>Ресурсы</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Ресурсы\EasyType.exe.ico">
+      <Filter>Ресурсы</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Беларусь.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Венгрия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Германия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Испания.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Италия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Латвия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Литва.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Неизвестная.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Польша.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Португалия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Россия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Румыния.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Словакия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\США.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Украина.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Финляндия.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Франция.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Швеция.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+    <Image Include="Ресурсы\Иконки_Раскладок\Эстония.ico">
+      <Filter>Ресурсы\Иконки_Раскладок</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Описание.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Layouts" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
+      <Filter>Libraries\Строка.amd64</Filter>
+    </MASM>
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
+      <Filter>Libraries\Замок.amd64</Filter>
+    </MASM>
+  </ItemGroup>
+</Project>

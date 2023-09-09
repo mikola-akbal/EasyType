@@ -16,11 +16,11 @@
 
 
 
-#include "Units\Поток.h"
-#include "Units\Журнал.h"
-#include "Units\Строка.h"
-#include "Units\Сокет.h"
-#include "Units\Канал_Сообщений.h"
+#include "Libraries\Поток.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Строка.h"
+#include "Libraries\Сокет.h"
+#include "Libraries\Канал_Сообщений.h"
 
 
 
