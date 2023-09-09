@@ -50,4 +50,7 @@
       <Filter>Libraries\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="EasyType.sys.reg" />
+  </ItemGroup>
 </Project>
