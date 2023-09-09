@@ -4,13 +4,13 @@
 
 
 #include "Generic.h"
-#include "Байтовый_Замок.h"
+#include "Замок.h"
 
 
 
 
 namespace
-Байтовый_Замок
+Замок
 {
 	/// <summary>
 	/// Значение свободного Байтового Замка
@@ -40,14 +40,14 @@ namespace
 
 		extern "C"
 		proc
-		Byte_Locker_Lock(byte * readonly Байтовый_Замок);
+		Byte_Locker_Lock(byte * readonly Замок);
 
 	#elif defined(_M_IX86)
 
 		extern "C"
 		__declspec(naked)
 		proc
-		Byte_Locker_Lock(byte * readonly Байтовый_Замок)
+		Byte_Locker_Lock(byte * readonly Замок)
 		{
 			__asm
 			{
@@ -79,10 +79,10 @@ namespace
 
 
 	proc
-	Занять(byte * readonly Байтовый_Замок)
+	Занять(byte * readonly Замок)
 	{
 		if (KeGetCurrentIrql() != PASSIVE_LEVEL)
-		if (Байтовый_Замок == null)
+		if (Замок == null)
 		{
 			RaiseException
 			(
@@ -96,15 +96,15 @@ namespace
 
 
 
-		Byte_Locker_Lock(Байтовый_Замок);
+		Byte_Locker_Lock(Замок);
 	}
 
 
 
 
 	proc
-	Освободить(byte * readonly Байтовый_Замок)
+	Освободить(byte * readonly Замок)
 	{
-		*Байтовый_Замок = Байтовый_Замок::Свободен;
+		*Замок = Замок::Свободен;
 	}
 }

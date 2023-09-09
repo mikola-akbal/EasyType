@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -20,7 +21,7 @@ namespace Framework
 
 
 
-#include "Units\Generic.h"
+#include "Libraries\Generic.h"
 
 
 
@@ -34,7 +35,7 @@ namespace
 	/// <summary>
 	/// Получает и возвращает иконку раскладки для указанного основного языка и подъязыка
 	/// </summary>
-	Framework::HICON
+	Фреймворк::HICON
 	Получить
 	(
 		readonly uint8 Id_Основного_Языка,
@@ -47,6 +48,6 @@ namespace
 	/// <summary>
 	/// Возвращает иконку неизвестной раскладки
 	/// </summary>
-	Framework::HICON
+	Фреймворк::HICON
 	Неизвестная();
 }

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,9 +16,9 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Журнал.h"
-#include "Units\Окно.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Окно.h"
 
 
 
@@ -31,7 +32,7 @@ namespace
 Диалог_О_Программе
 {
 	static
-	Framework::HWND
+	Фреймворк::HWND
 	Описатель = null;
 
 
@@ -58,9 +59,9 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 	static
-	Framework::INT_PTR
+	Фреймворк::INT_PTR
 	__stdcall
-	Оконная_Процедура_Диалога(Framework::HWND hDlg, Framework::UINT Message, Framework::WPARAM wParam, Framework::LPARAM lParam)
+	Оконная_Процедура_Диалога(Фреймворк::HWND hDlg, Фреймворк::UINT Message, Фреймворк::WPARAM wParam, Фреймворк::LPARAM lParam)
 	{
 		UNREFERENCED_PARAMETER(lParam);
 
@@ -76,9 +77,9 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Framework::LPARAM)EasyType_Exe::Иконка_Приложения);
+				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Фреймворк::LPARAM)EasyType_Exe::Иконка_Приложения);
 
-				Framework::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Framework::LPARAM)EasyType_Exe::Иконка_Приложения);
+				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Фреймворк::LPARAM)EasyType_Exe::Иконка_Приложения);
 
 				Окно::Установить_Стандартный_Шрифт(Диалог_О_Программе::Описатель);
 
@@ -86,7 +87,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 				Окно::Установить_Текст_Элемента_Диалога(Диалог_О_Программе::Описатель, IDC_ABOUT_TEXT, Текст_О_Программе);
 
-				return (Framework::INT_PTR)TRUE;
+				return (Фреймворк::INT_PTR)TRUE;
 			}
 
 
@@ -94,12 +95,12 @@ Mikola Akbal̆ © 2023\r\n\
 
 			equal WM_COMMAND:
 			{
-				Framework::WORD Команда = (uint16)wParam;
+				Фреймворк::WORD Команда = (uint16)wParam;
 
 				if (Команда == IDOK ||
 					Команда == IDCANCEL)
 				{
-					Framework::BOOL Результат = Framework::EndDialog(Диалог_О_Программе::Описатель, Команда);
+					Фреймворк::BOOL Результат = Фреймворк::EndDialog(Диалог_О_Программе::Описатель, Команда);
 
 					if (!Результат)
 					{
@@ -107,7 +108,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 						Исключение.Сообщение = L"Ошибка в EndDialog()";
 
-						Исключение.GetLastError = Framework::GetLastError();
+						Исключение.GetLastError = Фреймворк::GetLastError();
 
 						Исключение.Параметры_Указатели[0] = Диалог_О_Программе::Описатель;
 
@@ -128,7 +129,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-					return (Framework::INT_PTR)TRUE;
+					return (Фреймворк::INT_PTR)TRUE;
 				}
 
 				break;
@@ -138,7 +139,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-		return (Framework::INT_PTR)FALSE;
+		return (Фреймворк::INT_PTR)FALSE;
 	}
 
 
@@ -149,7 +150,7 @@ Mikola Akbal̆ © 2023\r\n\
 	{
 		if (Диалог_О_Программе::Описатель != null)
 		{
-			Framework::BOOL Результат = Framework::SetForegroundWindow(Диалог_О_Программе::Описатель);
+			Фреймворк::BOOL Результат = Фреймворк::SetForegroundWindow(Диалог_О_Программе::Описатель);
 
 			if (!Результат)
 			{
@@ -157,7 +158,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 				Исключение.Сообщение = L"Ошибка в SetForegroundWindow()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Диалог_О_Программе::Описатель;
 
@@ -170,7 +171,7 @@ Mikola Akbal̆ © 2023\r\n\
 		}
 		else
 		{
-			Framework::HWND Описатель_Диалога = Framework::CreateDialogParamW
+			Фреймворк::HWND Описатель_Диалога = Фреймворк::CreateDialogParamW
 			(
 				EasyType_Exe::Описатель_Экземпляра,
 				(readonly uni_16_le *)IDD_ABOUT,
@@ -185,7 +186,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 				Исключение.Сообщение = L"Ошибка в CreateDialogParamW()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
@@ -210,7 +211,7 @@ Mikola Akbal̆ © 2023\r\n\
 			// 
 			// Возвращаемое значение не сообщает об ошибке.
 
-			Framework::ShowWindow(Описатель_Диалога, SW_SHOWNORMAL);
+			Фреймворк::ShowWindow(Описатель_Диалога, SW_SHOWNORMAL);
 		}
 	}
 }

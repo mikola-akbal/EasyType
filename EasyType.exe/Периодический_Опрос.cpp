@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,9 +16,9 @@
 
 
 
-#include "Units\Поток.h"
-#include "Units\Журнал.h"
-#include "Units\Событие.h"
+#include "Libraries\Поток.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Событие.h"
 
 #include "Окно_Переднего_Плана.h"
 

@@ -35,23 +35,20 @@
     <Filter Include="Состояние_EasyType">
       <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units">
-      <UniqueIdentifier>{88b084f3-110b-4553-97dd-40c68d2bf8d0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Units\Строка.amd64">
-      <UniqueIdentifier>{e723b054-0b11-4be6-9aba-2b52a9cdab9c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Сокет_Коммуникации">
       <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
     </Filter>
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\Байтовый_Замок.amd64">
-      <UniqueIdentifier>{ba11680a-a3ef-49c2-8547-2e35931df6ae}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Libraries">
       <UniqueIdentifier>{7cecb61a-aa50-4030-927f-d34c49406147}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\Замок.amd64">
+      <UniqueIdentifier>{337f6805-12b3-4207-93cf-5985aca68ec4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Libraries\Строка.amd64">
+      <UniqueIdentifier>{e4354675-8a0f-4efc-8b2c-5b38155038cd}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -85,59 +82,8 @@
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Generic.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Sha256.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Исключение.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Окно.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Время.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Журнал.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Память.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Поток.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Строка.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Файл.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Файл_Процесса.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Процесс.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Событие.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Сокет.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Сокет_Коммуникации.h">
       <Filter>Сокет_Коммуникации</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Байтовый_Замок.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Критическая_Секция.h">
-      <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Ресурсы</Filter>
@@ -145,10 +91,58 @@
     <ClInclude Include="Resource.h">
       <Filter>Ресурсы</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Канал_Сообщений.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Libraries\Generic.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Sha256.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Время.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Замок.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Исключение.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Канал_Сообщений.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Критическая_Секция.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Окно.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Память.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Поток.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Процесс.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Событие.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Сокет.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Строка.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Файл.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Файл_Процесса.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
@@ -183,59 +177,59 @@
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Sha256.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Исключение.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Окно.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Время.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Журнал.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Память.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Поток.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Строка.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Файл.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Файл_Процесса.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Процесс.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Событие.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Сокет.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Сокет_Коммуникации.cpp">
       <Filter>Сокет_Коммуникации</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Байтовый_Замок.cpp">
-      <Filter>Units</Filter>
+    <ClCompile Include="Libraries\Sha256.cpp">
+      <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Критическая_Секция.cpp">
-      <Filter>Units</Filter>
+    <ClCompile Include="Libraries\Время.cpp">
+      <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Канал_Сообщений.cpp">
-      <Filter>Units</Filter>
+    <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Замок.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Исключение.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Канал_Сообщений.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Критическая_Секция.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Окно.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Память.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Поток.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Процесс.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Событие.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Сокет.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Файл.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Файл_Процесса.cpp">
+      <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -312,11 +306,11 @@
     <CopyFileToFolders Include="Layouts" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\Строка.amd64\Memory_Search.asm">
-      <Filter>Units\Строка.amd64</Filter>
+    <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
+      <Filter>Libraries\Строка.amd64</Filter>
     </MASM>
-    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
-      <Filter>Units\Байтовый_Замок.amd64</Filter>
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
+      <Filter>Libraries\Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
 </Project>

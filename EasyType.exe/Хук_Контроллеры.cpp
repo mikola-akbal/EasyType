@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,17 +16,17 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Процесс.h"
-#include "Units\Журнал.h"
-#include "Units\Поток.h"
-#include "Units\Память.h"
-#include "Units\Время.h"
-#include "Units\Байтовый_Замок.h"
-#include "Units\Критическая_Секция.h"
-#include "Units\Сокет.h"
-#include "Units\Строка.h"
-#include "Units\Канал_Сообщений.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Процесс.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Поток.h"
+#include "Libraries\Память.h"
+#include "Libraries\Время.h"
+#include "Libraries\Замок.h"
+#include "Libraries\Критическая_Секция.h"
+#include "Libraries\Сокет.h"
+#include "Libraries\Строка.h"
+#include "Libraries\Канал_Сообщений.h"
 
 
 
@@ -625,12 +626,12 @@ namespace Хук_Контроллеры
 	namespace Инициализация
 	{
 		/// <summary>
-		/// Байтовый замок инициализации
+		/// Замок инициализации
 		/// </summary>
 		static
 		byte
-		Байтовый_Замок =
-		::Байтовый_Замок::Свободен;
+		Замок =
+		::Замок::Свободен;
 
 
 
@@ -659,13 +660,13 @@ namespace Хук_Контроллеры
 
 
 		/// <summary>
-		/// Выполняет инициализацию, занимая байтовый замок
+		/// Выполняет инициализацию, занимая Замок
 		/// </summary>
 		static
 		proc
 		Выполнить()
 		{
-			Байтовый_Замок::Занять(&Байтовый_Замок);
+			Замок::Занять(&Замок);
 
 			try
 			{
@@ -679,11 +680,11 @@ namespace Хук_Контроллеры
 
 
 
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 			}
 			catch (...)
 			{
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 
 				throw;
 			}

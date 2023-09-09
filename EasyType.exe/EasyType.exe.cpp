@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Журнал.h"
-#include "Units\Единственный_Экземпляр_Процесса.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Единственный_Экземпляр_Процесса.h"
 
 
 
@@ -36,13 +37,13 @@
 namespace
 EasyType_Exe
 {
-	Framework::HINSTANCE
+	Фреймворк::HINSTANCE
 	Описатель_Экземпляра = null;
 
 
 
 
-	Framework::HICON
+	Фреймворк::HICON
 	Иконка_Приложения = null;
 
 
@@ -52,7 +53,7 @@ EasyType_Exe
 	proc
 	Инициализировать()
 	{
-		EasyType_Exe::Иконка_Приложения = Framework::LoadIconW
+		EasyType_Exe::Иконка_Приложения = Фреймворк::LoadIconW
 		(
 			Описатель_Экземпляра,
 			(readonly uni_16_le *)IDI_EASYTYPE_EXE
@@ -64,7 +65,7 @@ EasyType_Exe
 
 			Исключение.Сообщение = L"Ошибка в LoadIconW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
@@ -127,7 +128,7 @@ EasyType_Exe
 
 	static
 	proc
-	Главная_Функция(readonly Framework::HINSTANCE hInstance)
+	Главная_Функция(readonly Фреймворк::HINSTANCE hInstance)
 	{
 		try
 		{
@@ -153,13 +154,13 @@ EasyType_Exe
 
 
 
-			Framework::MSG Сообщение;
+			Фреймворк::MSG Сообщение;
 
-			while (Framework::GetMessageW(&Сообщение, nullptr, 0, 0))
+			while (Фреймворк::GetMessageW(&Сообщение, nullptr, 0, 0))
 			{
-				Framework::TranslateMessage(&Сообщение);
+				Фреймворк::TranslateMessage(&Сообщение);
 
-				Framework::DispatchMessageW(&Сообщение);
+				Фреймворк::DispatchMessageW(&Сообщение);
 			}
 
 
@@ -193,9 +194,9 @@ int
 APIENTRY
 wWinMain
 (
-	_In_ Framework::HINSTANCE hInstance,
-	_In_opt_ Framework::HINSTANCE hPrevInstance,
-	_In_ Framework::LPWSTR lpCmdLine,
+	_In_ Фреймворк::HINSTANCE hInstance,
+	_In_opt_ Фреймворк::HINSTANCE hPrevInstance,
+	_In_ Фреймворк::LPWSTR lpCmdLine,
 	_In_ int nCmdShow
 )
 {

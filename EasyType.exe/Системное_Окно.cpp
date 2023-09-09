@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Журнал.h"
-#include "Units\Строка.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Строка.h"
 
 
 
@@ -47,7 +48,7 @@ namespace Системное_Окно
 	/// <summary>
 	/// Описатель системного окна
 	/// </summary>
-	Framework::HWND
+	Фреймворк::HWND
 	Описатель = null;
 
 
@@ -62,7 +63,7 @@ namespace Системное_Окно
 		/// Описатель меню в трее
 		/// </summary>
 		static
-		Framework::HMENU
+		Фреймворк::HMENU
 		Описатель = null;
 
 
@@ -73,7 +74,7 @@ namespace Системное_Окно
 		Инициализировать()
 		{
 			Меню_В_Трее::Описатель =
-			Framework::LoadMenuW
+			Фреймворк::LoadMenuW
 			(
 				EasyType_Exe::Описатель_Экземпляра,
 				(readonly uni_16_le *)IDR_TRAYMENU
@@ -85,7 +86,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в LoadMenuW()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
@@ -109,7 +110,7 @@ namespace Системное_Окно
 			if (Меню_В_Трее::Описатель != null)
 			{
 				readonly
-				Framework::BOOL
+				Фреймворк::BOOL
 				Результат =
 				DestroyMenu(Меню_В_Трее::Описатель);
 
@@ -119,7 +120,7 @@ namespace Системное_Окно
 
 					Исключение.Сообщение = L"Ошибка в DestroyMenu()";
 
-					Исключение.GetLastError = Framework::GetLastError();
+					Исключение.GetLastError = Фреймворк::GetLastError();
 
 					Исключение.Параметры_Указатели[0] = Меню_В_Трее::Описатель;
 
@@ -145,7 +146,7 @@ namespace Системное_Окно
 		Отобразить()
 		{
 			readonly
-			Framework::HMENU
+			Фреймворк::HMENU
 			Подменю =
 			GetSubMenu(Меню_В_Трее::Описатель, 0);
 
@@ -155,7 +156,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в GetSubMenu()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Меню_В_Трее::Описатель;
 
@@ -169,15 +170,15 @@ namespace Системное_Окно
 
 
 
-			Framework::POINT
+			Фреймворк::POINT
 			Точка;
 
 
 
 
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::GetCursorPos(&Точка);
+			Фреймворк::GetCursorPos(&Точка);
 
 			if (!Результат)
 			{
@@ -185,7 +186,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в GetCursorPos()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = &Точка;
 
@@ -211,7 +212,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в SetForegroundWindow()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Системное_Окно::Описатель;
 
@@ -243,7 +244,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в TrackPopupMenu()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Подменю;
 
@@ -266,14 +267,14 @@ namespace Системное_Окно
 
 
 	static
-	Framework::LRESULT
+	Фреймворк::LRESULT
 	CALLBACK
 	Оконная_Процедура
 	(
-		Framework::HWND hWnd,
-		Framework::UINT Message,
-		Framework::WPARAM wParam,
-		Framework::LPARAM lParam
+		Фреймворк::HWND hWnd,
+		Фреймворк::UINT Message,
+		Фреймворк::WPARAM wParam,
+		Фреймворк::LPARAM lParam
 	)
 	{
 		branch (Message)
@@ -294,7 +295,7 @@ namespace Системное_Окно
 			equal WM_COMMAND:
 			{
 				readonly
-				Framework::WORD
+				Фреймворк::WORD
 				Команда =
 				(uint16)wParam;
 
@@ -340,7 +341,7 @@ namespace Системное_Окно
 
 			equal WM_DESTROY:
 			{
-				Framework::PostQuitMessage(0);
+				Фреймворк::PostQuitMessage(0);
 
 				break;
 			}
@@ -367,14 +368,14 @@ namespace Системное_Окно
 	proc
 	Зарегистрировать_Оконный_Класс()
 	{
-		Framework::WNDCLASSEXW Window_Class_Ex;
+		Фреймворк::WNDCLASSEXW Window_Class_Ex;
 
-		Память::Обнулить(&Window_Class_Ex, length(Framework::WNDCLASSEX));
-
-
+		Память::Обнулить(&Window_Class_Ex, length(Фреймворк::WNDCLASSEX));
 
 
-		Window_Class_Ex.cbSize = length(Framework::WNDCLASSEX);
+
+
+		Window_Class_Ex.cbSize = length(Фреймворк::WNDCLASSEX);
 
 		Window_Class_Ex.style = CS_HREDRAW | CS_VREDRAW;
 
@@ -382,7 +383,7 @@ namespace Системное_Окно
 
 		Window_Class_Ex.hInstance = EasyType_Exe::Описатель_Экземпляра;
 
-		Window_Class_Ex.hbrBackground = (Framework::HBRUSH)(COLOR_WINDOW + 1);
+		Window_Class_Ex.hbrBackground = (Фреймворк::HBRUSH)(COLOR_WINDOW + 1);
 
 		Window_Class_Ex.lpszClassName = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
@@ -390,9 +391,9 @@ namespace Системное_Окно
 
 
 		readonly
-		Framework::ATOM
+		Фреймворк::ATOM
 		Window_Class_Atom =
-		Framework::RegisterClassExW(&Window_Class_Ex);
+		Фреймворк::RegisterClassExW(&Window_Class_Ex);
 
 		if (Window_Class_Atom == null)
 		{
@@ -400,7 +401,7 @@ namespace Системное_Окно
 
 			Исключение.Сообщение = L"Ошибка в RegisterClassExW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = &Window_Class_Ex;
 
@@ -454,7 +455,7 @@ namespace Системное_Окно
 
 			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
@@ -497,16 +498,16 @@ namespace Системное_Окно
 
 
 
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::DestroyWindow(Системное_Окно::Описатель);
+		Фреймворк::DestroyWindow(Системное_Окно::Описатель);
 
 		if (!Результат)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
@@ -518,7 +519,7 @@ namespace Системное_Окно
 
 				Исключение.Сообщение = L"Ошибка в DestroyWindow()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Системное_Окно::Описатель;
 
@@ -539,7 +540,7 @@ namespace Системное_Окно
 
 
 		Результат =
-		Framework::UnregisterClassW
+		Фреймворк::UnregisterClassW
 		(
 			Коммуникация::EasyType_Exe::Имя_Оконного_Класса,
 			EasyType_Exe::Описатель_Экземпляра
@@ -551,7 +552,7 @@ namespace Системное_Окно
 
 			Исключение.Сообщение = L"Ошибка в UnregisterClassW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
 
@@ -577,7 +578,7 @@ namespace Системное_Окно
 	Отправить_Сообщение_WM_CLOSE()
 	{
 		readonly
-		Framework::HWND
+		Фреймворк::HWND
 		Локальный_Описатель = Системное_Окно::Описатель;
 
 
@@ -592,9 +593,9 @@ namespace Системное_Окно
 
 
 		readonly
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Локальный_Описатель,		// [in] HWND   hWnd
 			WM_CLOSE,					// [in] UINT   Msg
@@ -613,7 +614,7 @@ namespace Системное_Окно
 
 			Исключение.Сообщение = L"Ошибка в SendMessageW(WM_CLOSE)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Локальный_Описатель;
 

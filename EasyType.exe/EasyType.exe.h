@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -35,7 +36,7 @@ EasyType_Exe
 	/// Описатель экземпляра EasyType
 	/// </summary>
 	extern
-	Framework::HINSTANCE
+	Фреймворк::HINSTANCE
 	Описатель_Экземпляра;
 
 
@@ -45,7 +46,7 @@ EasyType_Exe
 	/// Иконка приложения EasyType
 	/// </summary>
 	extern
-	Framework::HICON
+	Фреймворк::HICON
 	Иконка_Приложения;
 }
 

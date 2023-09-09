@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,7 +16,7 @@
 
 
 
-#include "Units\Журнал.h"
+#include "Libraries\Журнал.h"
 
 
 
@@ -31,56 +32,56 @@ namespace
 	static
 	struct
 	{
-		Framework::HICON США = null;
+		Фреймворк::HICON США = null;
 
-		Framework::HICON Россия = null;
+		Фреймворк::HICON Россия = null;
 
-		Framework::HICON Украина = null;
+		Фреймворк::HICON Украина = null;
 
-		Framework::HICON Португалия = null;
+		Фреймворк::HICON Португалия = null;
 
-		Framework::HICON Испания = null;
+		Фреймворк::HICON Испания = null;
 
-		Framework::HICON Франция = null;
+		Фреймворк::HICON Франция = null;
 
-		Framework::HICON Италия = null;
+		Фреймворк::HICON Италия = null;
 
-		Framework::HICON Германия = null;
+		Фреймворк::HICON Германия = null;
 
-		Framework::HICON Беларусь = null;
+		Фреймворк::HICON Беларусь = null;
 
-		Framework::HICON Эстония = null;
+		Фреймворк::HICON Эстония = null;
 
-		Framework::HICON Финляндия = null;
+		Фреймворк::HICON Финляндия = null;
 
-		Framework::HICON Венгрия = null;
+		Фреймворк::HICON Венгрия = null;
 
-		Framework::HICON Латвия = null;
+		Фреймворк::HICON Латвия = null;
 
-		Framework::HICON Литва = null;
+		Фреймворк::HICON Литва = null;
 
-		Framework::HICON Польша = null;
+		Фреймворк::HICON Польша = null;
 
-		Framework::HICON Румыния = null;
+		Фреймворк::HICON Румыния = null;
 
-		Framework::HICON Словакия = null;
+		Фреймворк::HICON Словакия = null;
 
-		Framework::HICON Швеция = null;
-
-
+		Фреймворк::HICON Швеция = null;
 
 
-		Framework::HICON Неизвестная = null;
+
+
+		Фреймворк::HICON Неизвестная = null;
 	} Иконки;
 
 
 
 
 	static
-	Framework::HICON
+	Фреймворк::HICON
 	Взять
 	(
-		Framework::HICON * readonly Описатель_Иконки,
+		Фреймворк::HICON * readonly Описатель_Иконки,
 		readonly uint16 Id_Ресурса
 	)
 	{
@@ -92,7 +93,7 @@ namespace
 
 
 
-		*Описатель_Иконки = Framework::LoadIconW
+		*Описатель_Иконки = Фреймворк::LoadIconW
 		(
 			EasyType_Exe::Описатель_Экземпляра,
 			(readonly uni_16_le *)Id_Ресурса
@@ -104,7 +105,7 @@ namespace
 
 			Исключение.Сообщение = L"Ошибка в LoadIconW()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
@@ -128,7 +129,7 @@ namespace
 
 
 
-	Framework::HICON
+	Фреймворк::HICON
 	Получить
 	(
 		readonly uint8 Id_Основного_Языка,
@@ -237,7 +238,7 @@ namespace
 
 
 
-	Framework::HICON
+	Фреймворк::HICON
 	Неизвестная()
 	{
 		return Взять(&Иконки.Неизвестная, IDI_UNKNOWN);

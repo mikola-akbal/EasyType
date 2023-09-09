@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Журнал.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Журнал.h"
 
 #include "Состояние_EasyType.h"
 
@@ -34,7 +35,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_SYSTEM_FOREGROUND
 		/// </summary>
 		static
-		Framework::HWINEVENTHOOK
+		Фреймворк::HWINEVENTHOOK
 		System_Foreground = null;
 
 
@@ -44,7 +45,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_OBJECT_FOCUS
 		/// </summary>
 		static
-		Framework::HWINEVENTHOOK
+		Фреймворк::HWINEVENTHOOK
 		Object_Focus = null;
 
 
@@ -54,7 +55,7 @@ namespace События_Windows
 		/// Описатель обработчика EVENT_SYSTEM_MINIMIZEEND
 		/// </summary>
 		static
-		Framework::HWINEVENTHOOK
+		Фреймворк::HWINEVENTHOOK
 		System_Minimize_End = null;
 	}
 
@@ -69,21 +70,21 @@ namespace События_Windows
 	__stdcall
 	Обработчик
 	(
-		Framework::HWINEVENTHOOK HWINEVENTHOOK,
-		Framework::DWORD event,
-		Framework::HWND hWnd,
-		Framework::LONG idObject,
-		Framework::LONG idChild,
-		Framework::DWORD idEventThread,
-		Framework::DWORD dwmsEventTime
+		Фреймворк::HWINEVENTHOOK HWINEVENTHOOK,
+		Фреймворк::DWORD event,
+		Фреймворк::HWND hWnd,
+		Фреймворк::LONG idObject,
+		Фреймворк::LONG idChild,
+		Фреймворк::DWORD idEventThread,
+		Фреймворк::DWORD dwmsEventTime
 	)
 	{
 		try
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Id_Потока =
-			Framework::GetWindowThreadProcessId
+			Фреймворк::GetWindowThreadProcessId
 			(
 				hWnd,	// [in]            HWND    hWnd
 				null	// [out, optional] LPDWORD lpdwProcessId
@@ -92,9 +93,9 @@ namespace События_Windows
 			if (Id_Потока == 0)
 			{
 				readonly
-				Framework::DWORD
+				Фреймворк::DWORD
 				Последняя_Ошибка =
-				Framework::GetLastError();
+				Фреймворк::GetLastError();
 
 				// Время от времени возникает следующая ошибка:
 				// 
@@ -114,7 +115,7 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = hWnd;
 
@@ -170,7 +171,7 @@ namespace События_Windows
 	Прослушивать()
 	{
 		Описатели::System_Foreground =
-		Framework::SetWinEventHook
+		Фреймворк::SetWinEventHook
 		(
 			EVENT_SYSTEM_FOREGROUND,	// eventMin
 			EVENT_SYSTEM_FOREGROUND,	// eventMax
@@ -187,7 +188,7 @@ namespace События_Windows
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_FOREGROUND)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
@@ -202,7 +203,7 @@ namespace События_Windows
 
 
 		Описатели::Object_Focus =
-		Framework::SetWinEventHook
+		Фреймворк::SetWinEventHook
 		(
 			EVENT_OBJECT_FOCUS,		// eventMin
 			EVENT_OBJECT_FOCUS,		// eventMax
@@ -219,7 +220,7 @@ namespace События_Windows
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_OBJECT_FOCUS)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
@@ -234,7 +235,7 @@ namespace События_Windows
 
 
 		Описатели::System_Minimize_End =
-		Framework::SetWinEventHook
+		Фреймворк::SetWinEventHook
 		(
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMin
 			EVENT_SYSTEM_MINIMIZEEND,	// eventMax
@@ -251,7 +252,7 @@ namespace События_Windows
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Обработчик;
 
@@ -272,9 +273,9 @@ namespace События_Windows
 		if (Описатели::System_Foreground != null)
 		{
 			readonly
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::UnhookWinEvent(Описатели::System_Foreground);
+			Фреймворк::UnhookWinEvent(Описатели::System_Foreground);
 
 			if (!Результат)
 			{
@@ -282,7 +283,7 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Foreground)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -303,9 +304,9 @@ namespace События_Windows
 		if (Описатели::Object_Focus != null)
 		{
 			readonly
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::UnhookWinEvent(Описатели::Object_Focus);
+			Фреймворк::UnhookWinEvent(Описатели::Object_Focus);
 
 			if (!Результат)
 			{
@@ -313,7 +314,7 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(Object_Focus)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -334,9 +335,9 @@ namespace События_Windows
 		if (Описатели::System_Minimize_End != null)
 		{
 			readonly
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::UnhookWinEvent(Описатели::System_Minimize_End);
+			Фреймворк::UnhookWinEvent(Описатели::System_Minimize_End);
 
 			if (!Результат)
 			{
@@ -344,7 +345,7 @@ namespace События_Windows
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Minimize_End)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 

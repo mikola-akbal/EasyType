@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -37,10 +38,10 @@
 
 
 
-#include "Units\Журнал.h"
-#include "Units\Строка.h"
-#include "Units\Байтовый_Замок.h"
-#include "Units\Критическая_Секция.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Строка.h"
+#include "Libraries\Замок.h"
+#include "Libraries\Критическая_Секция.h"
 
 
 
@@ -63,16 +64,16 @@ namespace
 	Структура_NOTIFYICONDATAW
 	{
 		/// <summary>
-		/// Длина буфера структуры Framework::NOTIFYICONDATAW
+		/// Длина буфера структуры Фреймворк::NOTIFYICONDATAW
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Длина структуры Framework::NOTIFYICONDATAW в разных версиях shell32.dll:
+		/// Длина структуры Фреймворк::NOTIFYICONDATAW в разных версиях shell32.dll:
 		/// 
-		/// length(Framework::NOTIFYICONDATAW        ) = 976
-		/// length(Framework::NOTIFYICONDATAW_V3_SIZE) = 968
-		/// length(Framework::NOTIFYICONDATAW_V2_SIZE) = 952
-		/// length(Framework::NOTIFYICONDATAW_V1_SIZE) = 168
+		/// length(Фреймворк::NOTIFYICONDATAW        ) = 976
+		/// length(Фреймворк::NOTIFYICONDATAW_V3_SIZE) = 968
+		/// length(Фреймворк::NOTIFYICONDATAW_V2_SIZE) = 952
+		/// length(Фреймворк::NOTIFYICONDATAW_V1_SIZE) = 168
 		/// </remarks>
 		readonly
 		uint32
@@ -82,7 +83,7 @@ namespace
 
 
 		/* MSDN говорит, что с разными версиями shell32.dll нужно
-		 * указывать соответствующую длину структуры Framework::NOTIFYICONDATAW,
+		 * указывать соответствующую длину структуры Фреймворк::NOTIFYICONDATAW,
 		 * чтобы не иметь ошибок
 		*/
 		static
@@ -93,7 +94,7 @@ namespace
 
 
 		/// <summary>
-		/// Возвращает длину структуры Framework::NOTIFYICONDATAW в данной операционной системе
+		/// Возвращает длину структуры Фреймворк::NOTIFYICONDATAW в данной операционной системе
 		/// </summary>
 		static
 		uint32
@@ -107,7 +108,7 @@ namespace
 
 
 
-			Framework::HMODULE Описатель_Модуля = Framework::GetModuleHandleW(L"shell32.dll");
+			Фреймворк::HMODULE Описатель_Модуля = Фреймворк::GetModuleHandleW(L"shell32.dll");
 
 			if (Описатель_Модуля == null)
 			{
@@ -115,7 +116,7 @@ namespace
 
 				Исключение.Сообщение = L"Ошибка в GetModuleHandleW(shell32.dll)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -127,7 +128,7 @@ namespace
 
 
 
-			Framework::DLLGETVERSIONPROC DllGetVersion = (Framework::DLLGETVERSIONPROC)Framework::GetProcAddress(Описатель_Модуля, "DllGetVersion");
+			Фреймворк::DLLGETVERSIONPROC DllGetVersion = (Фреймворк::DLLGETVERSIONPROC)Фреймворк::GetProcAddress(Описатель_Модуля, "DllGetVersion");
 
 			if (DllGetVersion == null)
 			{
@@ -135,7 +136,7 @@ namespace
 
 				Исключение.Сообщение = L"Ошибка в GetProcAddress(DllGetVersion)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Файл = __FILEW__;
 
@@ -147,16 +148,16 @@ namespace
 
 
 
-			Framework::DLLVERSIONINFO DllVersionInfo;
+			Фреймворк::DLLVERSIONINFO DllVersionInfo;
 
-			Память::Обнулить(&DllVersionInfo, length(Framework::DLLVERSIONINFO));
+			Память::Обнулить(&DllVersionInfo, length(Фреймворк::DLLVERSIONINFO));
 
-			DllVersionInfo.cbSize = length(Framework::DLLVERSIONINFO);
-
-
+			DllVersionInfo.cbSize = length(Фреймворк::DLLVERSIONINFO);
 
 
-			Framework::HRESULT Результат = DllGetVersion(&DllVersionInfo);
+
+
+			Фреймворк::HRESULT Результат = DllGetVersion(&DllVersionInfo);
 
 
 
@@ -181,7 +182,7 @@ namespace
 
 				Исключение.Сообщение = L"Ошибка в DllGetVersion()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Uint[0] = Результат;
 
@@ -197,28 +198,28 @@ namespace
 
 			/*  |             Shell32.dll Version           |         cbSize          |
 				-----------------------------------------------------------------------
-				| 6.0.6 or higher (Windows Vista and later)	| length(Framework::NOTIFYICONDATAW) |
-				| 6.0 (Windows XP)	                        | Framework::NOTIFYICONDATAW_V3_SIZE |
-				| 5.0 (Windows 2000)                        | Framework::NOTIFYICONDATAW_V2_SIZE |
-				| Versions lower than 5.0                   | Framework::NOTIFYICONDATAW_V1_SIZE |
+				| 6.0.6 or higher (Windows Vista and later)	| length(Фреймворк::NOTIFYICONDATAW) |
+				| 6.0 (Windows XP)	                        | Фреймворк::NOTIFYICONDATAW_V3_SIZE |
+				| 5.0 (Windows 2000)                        | Фреймворк::NOTIFYICONDATAW_V2_SIZE |
+				| Versions lower than 5.0                   | Фреймворк::NOTIFYICONDATAW_V1_SIZE |
 			*/
 
 			if (DllVersionInfo.dwMajorVersion > 6)
 			{
-				длина = length(Framework::NOTIFYICONDATAW);
+				длина = length(Фреймворк::NOTIFYICONDATAW);
 			}
 			else if (DllVersionInfo.dwMajorVersion == 6)
 			{
 				if (DllVersionInfo.dwMinorVersion > 0)
 				{
-					длина = length(Framework::NOTIFYICONDATAW);
+					длина = length(Фреймворк::NOTIFYICONDATAW);
 				}
 				// dwMinorVersion == 0
 				else
 				{
 					if (DllVersionInfo.dwBuildNumber >= 6)
 					{
-						длина = length(Framework::NOTIFYICONDATAW);
+						длина = length(Фреймворк::NOTIFYICONDATAW);
 					}
 					// Windows XP
 					else
@@ -232,7 +233,7 @@ namespace
 						/// 
 						/// #define NOTIFYICONDATAW_V3_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, hBalloonIcon)
 						/// </remarks>
-						#define NOTIFYICONDATAW_V3_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->hBalloonIcon)))
+						#define NOTIFYICONDATAW_V3_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->hBalloonIcon)))
 
 						длина = NOTIFYICONDATAW_V3_SIZE_;
 					}
@@ -250,7 +251,7 @@ namespace
 				/// 
 				/// #define NOTIFYICONDATAW_V2_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, guidItem)
 				/// </remarks>
-				#define NOTIFYICONDATAW_V2_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->guidItem)))
+				#define NOTIFYICONDATAW_V2_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->guidItem)))
 
 				длина = NOTIFYICONDATAW_V2_SIZE_;
 			}
@@ -266,7 +267,7 @@ namespace
 				/// 
 				/// #define NOTIFYICONDATAW_V1_SIZE     FIELD_OFFSET(NOTIFYICONDATAW, szTip[64])
 				/// </remarks>
-				#define NOTIFYICONDATAW_V1_SIZE_ ((uint32)(uint)(&(((Framework::NOTIFYICONDATAW *)0)->szTip[64])))
+				#define NOTIFYICONDATAW_V1_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->szTip[64])))
 
 				длина = NOTIFYICONDATAW_V1_SIZE_;
 			}
@@ -309,10 +310,10 @@ namespace
 
 
 
-		Framework::NOTIFYICONDATAW *
+		Фреймворк::NOTIFYICONDATAW *
 		readonly
 		Tray_Icon_Data =
-		(Framework::NOTIFYICONDATAW *)
+		(Фреймворк::NOTIFYICONDATAW *)
 		Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
@@ -346,9 +347,9 @@ namespace
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data);
+		Фреймворк::Shell_NotifyIconW(NIM_ADD, Tray_Icon_Data);
 
 		if (!Результат)
 		{
@@ -356,7 +357,7 @@ namespace
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_ADD)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Файл = __FILEW__;
 
@@ -392,7 +393,7 @@ namespace
 
 
 
-		Framework::NOTIFYICONDATAW * Tray_Icon_Data = (Framework::NOTIFYICONDATAW *)Буфер_Структуры;
+		Фреймворк::NOTIFYICONDATAW * Tray_Icon_Data = (Фреймворк::NOTIFYICONDATAW *)Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -403,7 +404,7 @@ namespace
 
 
 
-		Framework::BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
+		Фреймворк::BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
 
 		if (!Результат)
 		{
@@ -412,7 +413,7 @@ namespace
 
 				Возникает такая ошибка:
 
-				Framework::GetLastError() = 2147500037
+				Фреймворк::GetLastError() = 2147500037
 				error_message = Unspecified error
 
 				Это, видимо, из-за того, что клик по пункту меню "Закрыть" отправляет WM_CLOSE,
@@ -421,7 +422,7 @@ namespace
 
 			*/
 
-			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+			Фреймворк::DWORD Последняя_Ошибка = Фреймворк::GetLastError();
 
 			if (Последняя_Ошибка == 2147500037)
 			{
@@ -433,7 +434,7 @@ namespace
 
 				Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_DELETE)";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
 
@@ -458,7 +459,7 @@ namespace
 	/// Текущая иконка
 	/// </summary>
 	static
-	Framework::HICON
+	Фреймворк::HICON
 	Текущая_Иконка = null;
 
 
@@ -466,7 +467,7 @@ namespace
 
 	static
 	proc
-	Установить_При_Занятой_Критической_Секции(readonly Framework::HICON Иконка)
+	Установить_При_Занятой_Критической_Секции(readonly Фреймворк::HICON Иконка)
 	{
 		// Иконка та же самая - устанавливать не нужно
 
@@ -485,10 +486,10 @@ namespace
 
 
 
-		Framework::NOTIFYICONDATAW *
+		Фреймворк::NOTIFYICONDATAW *
 		readonly
 		Tray_Icon_Data =
-		(Framework::NOTIFYICONDATAW *)
+		(Фреймворк::NOTIFYICONDATAW *)
 		Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
@@ -505,7 +506,7 @@ namespace
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
 		Shell_NotifyIconW(NIM_MODIFY, Tray_Icon_Data);
 
@@ -513,7 +514,7 @@ namespace
 		{
 			/* Постоянно возникает следующая ошибка:
 			*
-			*  Framework::GetLastError() = 2147500037
+			*  Фреймворк::GetLastError() = 2147500037
 			*  error_message = Unspecified error
 			*
 			*  Выяснение природы этой ошибки - слишком сложная задача :)
@@ -526,7 +527,7 @@ namespace
 			readonly
 			uint32
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 			if (Последняя_Ошибка == 2147500037)
 			{
@@ -540,7 +541,7 @@ namespace
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_MODIFY)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uint64[0] = Последняя_Ошибка;
 
@@ -586,12 +587,12 @@ namespace
 	namespace Инициализация
 	{
 		/// <summary>
-		/// Байтовый замок инициализации
+		/// Замок инициализации
 		/// </summary>
 		static
 		byte
-		Байтовый_Замок =
-		::Байтовый_Замок::Свободен;
+		Замок =
+		::Замок::Свободен;
 
 
 
@@ -620,13 +621,13 @@ namespace
 
 
 		/// <summary>
-		/// Выполняет инициализацию, занимая байтовый замок
+		/// Выполняет инициализацию, занимая Замок
 		/// </summary>
 		static
 		proc
 		Выполнить()
 		{
-			Байтовый_Замок::Занять(&Байтовый_Замок);
+			Замок::Занять(&Замок);
 
 			try
 			{
@@ -640,11 +641,11 @@ namespace
 
 
 
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 			}
 			catch (...)
 			{
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 
 				throw;
 			}
@@ -677,7 +678,7 @@ namespace
 
 	static
 	proc
-	Установить(readonly Framework::HICON Иконка)
+	Установить(readonly Фреймворк::HICON Иконка)
 	{
 		Инициализация::Выполнить_Если_Не_Сделана();
 
@@ -745,7 +746,7 @@ namespace
 
 
 		readonly
-		Framework::HICON
+		Фреймворк::HICON
 		Иконка =
 		Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
 
@@ -762,7 +763,7 @@ namespace
 	Установить_Неизвестную()
 	{
 		readonly
-		Framework::HICON
+		Фреймворк::HICON
 		Иконка =
 		Иконка_Раскладки::Неизвестная();
 

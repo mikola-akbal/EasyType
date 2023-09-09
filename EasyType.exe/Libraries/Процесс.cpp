@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -99,18 +100,18 @@ namespace Процесс
 
 
 
-		Framework::STARTUPINFOW Startup_Info_W;
+		Фреймворк::STARTUPINFOW Startup_Info_W;
 
-		Память::Обнулить(&Startup_Info_W, length(Framework::STARTUPINFOW));
+		Память::Обнулить(&Startup_Info_W, length(Фреймворк::STARTUPINFOW));
 
-		Startup_Info_W.cb = length(Framework::STARTUPINFOW);
+		Startup_Info_W.cb = length(Фреймворк::STARTUPINFOW);
 
-		Framework::PROCESS_INFORMATION Process_Information;
-
-
+		Фреймворк::PROCESS_INFORMATION Process_Information;
 
 
-		Framework::BOOL Результат = CreateProcessW
+
+
+		Фреймворк::BOOL Результат = CreateProcessW
 		(
 			Путь,						// [in, optional]      LPCWSTR               lpApplicationName
 			Буфер,						// [in, out, optional] LPWSTR                lpCommandLine
@@ -130,7 +131,7 @@ namespace Процесс
 
 			Исключение_Процесса.Сообщение = L"Ошибка в CreateProcessW()";
 
-			Исключение_Процесса.GetLastError = Framework::GetLastError();
+			Исключение_Процесса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Процесса.Параметры_Uni_16_Le[0] = Путь;
 

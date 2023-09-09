@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,10 +16,10 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Журнал.h"
-#include "Units\Байтовый_Замок.h"
-#include "Units\Критическая_Секция.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Журнал.h"
+#include "Libraries\Замок.h"
+#include "Libraries\Критическая_Секция.h"
 
 
 
@@ -55,9 +56,9 @@ namespace Состояние_EasyType
 	Получить_Раскладку_Клавиатуры_Указанного_Потока(readonly uint32 Id_Потока)
 	{
 		readonly
-		Framework::HKL
+		Фреймворк::HKL
 		Раскладка_Клавиатуры =
-		Framework::GetKeyboardLayout(Id_Потока);
+		Фреймворк::GetKeyboardLayout(Id_Потока);
 
 
 
@@ -83,7 +84,7 @@ namespace Состояние_EasyType
 
 			Исключение_Получения_Раскладки_Клавиатуры.Сообщение = L"Ошибка в GetKeyboardLayout()";
 
-			Исключение_Получения_Раскладки_Клавиатуры.GetLastError = Framework::GetLastError();
+			Исключение_Получения_Раскладки_Клавиатуры.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Получения_Раскладки_Клавиатуры.Параметры_Uint64[0] = Id_Потока;
 
@@ -168,7 +169,7 @@ namespace Состояние_EasyType
 	uint8
 	Получить_Битность_Процесса_Указанного_Потока(readonly uint32 Id_Потока)
 	{
-		Framework::HANDLE
+		Фреймворк::HANDLE
 		Описатель_Потока = null;
 
 
@@ -178,9 +179,9 @@ namespace Состояние_EasyType
 			if (Описатель_Потока != null)													\
 			{																				\
 				readonly																	\
-				Framework::BOOL																\
+				Фреймворк::BOOL																\
 				Результат =																	\
-				Framework::CloseHandle(Описатель_Потока);									\
+				Фреймворк::CloseHandle(Описатель_Потока);									\
 																							\
 				if (!Результат)																\
 				{																			\
@@ -188,7 +189,7 @@ namespace Состояние_EasyType
 																							\
 					Исключение.Сообщение = L"Ошибка в CloseHandle(Описатель_Потока)";		\
 																							\
-					Исключение.GetLastError = Framework::GetLastError();					\
+					Исключение.GetLastError = Фреймворк::GetLastError();					\
 																							\
 					Исключение.Параметры_Указатели[0] = Описатель_Потока;					\
 																							\
@@ -208,7 +209,7 @@ namespace Состояние_EasyType
 
 
 
-		Framework::HANDLE
+		Фреймворк::HANDLE
 		Описатель_Процесса = null;
 
 
@@ -218,9 +219,9 @@ namespace Состояние_EasyType
 			if (Описатель_Процесса != null)													\
 			{																				\
 				readonly																	\
-				Framework::BOOL																\
+				Фреймворк::BOOL																\
 				Результат =																	\
-				Framework::CloseHandle(Описатель_Процесса);									\
+				Фреймворк::CloseHandle(Описатель_Процесса);									\
 																							\
 				if (!Результат)																\
 				{																			\
@@ -228,7 +229,7 @@ namespace Состояние_EasyType
 																							\
 					Исключение.Сообщение = L"Ошибка в CloseHandle(Описатель_Процесса)";		\
 																							\
-					Исключение.GetLastError = Framework::GetLastError();					\
+					Исключение.GetLastError = Фреймворк::GetLastError();					\
 																							\
 					Исключение.Параметры_Указатели[0] = Описатель_Процесса;					\
 																							\
@@ -251,7 +252,7 @@ namespace Состояние_EasyType
 		try
 		{
 			Описатель_Потока =
-			Framework::OpenThread
+			Фреймворк::OpenThread
 			(
 				THREAD_QUERY_LIMITED_INFORMATION,		// [in] DWORD dwDesiredAccess
 				FALSE,									// [in] BOOL  bInheritHandle
@@ -264,7 +265,7 @@ namespace Состояние_EasyType
 
 					Периодически (примерно раз в три минуты) возникает следующая ошибка:
 
-					Framework::GetLastError() = 87
+					Фреймворк::GetLastError() = 87
 					error_message = The parameter is incorrect.
 
 					Это ошибка ERROR_INVALID_PARAMETER.
@@ -275,9 +276,9 @@ namespace Состояние_EasyType
 				*/
 
 				readonly
-				Framework::DWORD
+				Фреймворк::DWORD
 				Последняя_Ошибка =
-				Framework::GetLastError();
+				Фреймворк::GetLastError();
 
 				if (Последняя_Ошибка == ERROR_INVALID_PARAMETER)
 				{
@@ -293,7 +294,7 @@ namespace Состояние_EasyType
 
 					Возникает такая ошибка:
 
-					Framework::GetLastError() = 5
+					Фреймворк::GetLastError() = 5
 					error_message = Access is denied.
 
 					Возникает периодически. Может появлятся 30 раз за 5 секунд.
@@ -338,9 +339,9 @@ namespace Состояние_EasyType
 
 
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Id_Процесса =
-			Framework::GetProcessIdOfThread
+			Фреймворк::GetProcessIdOfThread
 			(
 				Описатель_Потока	// [in] HANDLE Thread
 			);
@@ -351,7 +352,7 @@ namespace Состояние_EasyType
 
 				Исключение.Сообщение = L"Ошибка в GetProcessIdOfThread()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Описатель_Потока;
 
@@ -366,7 +367,7 @@ namespace Состояние_EasyType
 
 
 			Описатель_Процесса =
-			Framework::OpenProcess
+			Фреймворк::OpenProcess
 			(
 				PROCESS_QUERY_LIMITED_INFORMATION,
 				FALSE,
@@ -381,9 +382,9 @@ namespace Состояние_EasyType
 				// Этой ошибки, вроде бы, больше не видно
 
 				//readonly
-				//Framework::DWORD
+				//Фреймворк::DWORD
 				//Последняя_Ошибка =
-				//Framework::GetLastError();
+				//Фреймворк::GetLastError();
 
 				//// Иногда возникает эта ошибка
 				//// Видимо, доступ к каким-то системным процессам
@@ -401,7 +402,7 @@ namespace Состояние_EasyType
 
 				Исключение.Сообщение = L"Ошибка в OpenProcess()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Uint64[0] = Id_Процесса;
 
@@ -417,16 +418,16 @@ namespace Состояние_EasyType
 
 			// Wow64 - Это 32-битный процесс, запущенный на 64-битной платформе
 
-			Framework::BOOL
+			Фреймворк::BOOL
 			Процесс_Wow_64;
 
 
 
 
 			readonly
-			Framework::BOOL
+			Фреймворк::BOOL
 			Результат =
-			Framework::IsWow64Process
+			Фреймворк::IsWow64Process
 			(
 				Описатель_Процесса,		// [in]  HANDLE hProcess
 				&Процесс_Wow_64			// [out] PBOOL  Wow64Process
@@ -438,7 +439,7 @@ namespace Состояние_EasyType
 
 				Исключение.Сообщение = L"Ошибка в IsWow64Process()";
 
-				Исключение.GetLastError = Framework::GetLastError();
+				Исключение.GetLastError = Фреймворк::GetLastError();
 
 				Исключение.Параметры_Указатели[0] = Описатель_Процесса;
 
@@ -569,12 +570,12 @@ namespace Состояние_EasyType
 	namespace Инициализация
 	{
 		/// <summary>
-		/// Байтовый замок инициализации
+		/// Замок инициализации
 		/// </summary>
 		static
 		byte
-		Байтовый_Замок =
-		::Байтовый_Замок::Свободен;
+		Замок =
+		::Замок::Свободен;
 
 
 
@@ -603,13 +604,13 @@ namespace Состояние_EasyType
 
 
 		/// <summary>
-		/// Выполняет инициализацию, занимая байтовый замок
+		/// Выполняет инициализацию, занимая Замок
 		/// </summary>
 		static
 		proc
 		Выполнить()
 		{
-			Байтовый_Замок::Занять(&Байтовый_Замок);
+			Замок::Занять(&Замок);
 
 			try
 			{
@@ -623,11 +624,11 @@ namespace Состояние_EasyType
 
 
 
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 			}
 			catch (...)
 			{
-				Байтовый_Замок::Освободить(&Байтовый_Замок);
+				Замок::Освободить(&Замок);
 
 				throw;
 			}

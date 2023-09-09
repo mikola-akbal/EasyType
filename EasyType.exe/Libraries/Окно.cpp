@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -60,7 +61,7 @@ namespace Окно
 
 
 	static
-	Framework::HFONT
+	Фреймворк::HFONT
 	Стандартный_Шрифт = null;
 
 
@@ -83,9 +84,9 @@ namespace Окно
 
 
 
-		Framework::INITCOMMONCONTROLSEX Init_Common_Controls_Ex;
+		Фреймворк::INITCOMMONCONTROLSEX Init_Common_Controls_Ex;
 
-		Init_Common_Controls_Ex.dwSize = length(Framework::INITCOMMONCONTROLSEX);
+		Init_Common_Controls_Ex.dwSize = length(Фреймворк::INITCOMMONCONTROLSEX);
 
 		Init_Common_Controls_Ex.dwICC = ICC_PROGRESS_CLASS;
 
@@ -93,9 +94,9 @@ namespace Окно
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::InitCommonControlsEx(&Init_Common_Controls_Ex);
+		Фреймворк::InitCommonControlsEx(&Init_Common_Controls_Ex);
 
 		if (!Результат)
 		{
@@ -103,7 +104,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в InitCommonControlsEx()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -115,7 +116,7 @@ namespace Окно
 
 
 
-		Стандартный_Шрифт = Framework::CreateFontW
+		Стандартный_Шрифт = Фреймворк::CreateFontW
 		(
 			0,
 			0,
@@ -139,7 +140,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateFontW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -158,15 +159,15 @@ namespace Окно
 
 
 	proc
-	Установить_Положение(Framework::HWND window, readonly uint32 x, readonly uint32 y)
+	Установить_Положение(Фреймворк::HWND window, readonly uint32 x, readonly uint32 y)
 	{
-		if (!Framework::SetWindowPos(window, Framework::HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE))
+		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE))
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -180,15 +181,15 @@ namespace Окно
 
 
 	proc
-	Установить_Размер(Framework::HWND window, readonly uint32 width, readonly uint32 height)
+	Установить_Размер(Фреймворк::HWND window, readonly uint32 width, readonly uint32 height)
 	{
-		if (!Framework::SetWindowPos(window, Framework::HWND(0), 0, 0, width, height, SWP_NOOWNERZORDER | SWP_NOMOVE))
+		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), 0, 0, width, height, SWP_NOOWNERZORDER | SWP_NOMOVE))
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -202,15 +203,15 @@ namespace Окно
 
 
 	proc
-	Установить_Положение_И_Размер(Framework::HWND window, readonly uint32 x, readonly uint32 y, readonly uint32 width, readonly uint32 height)
+	Установить_Положение_И_Размер(Фреймворк::HWND window, readonly uint32 x, readonly uint32 y, readonly uint32 width, readonly uint32 height)
 	{
-		if (!Framework::SetWindowPos(window, Framework::HWND(0), x, y, width, height, SWP_NOOWNERZORDER))
+		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), x, y, width, height, SWP_NOOWNERZORDER))
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -224,9 +225,9 @@ namespace Окно
 
 
 	proc
-	get_screen_rectangle(Framework::RECT * rectangle)
+	get_screen_rectangle(Фреймворк::RECT * rectangle)
 	{
-		Framework::HWND screen = Framework::GetDesktopWindow();
+		Фреймворк::HWND screen = Фреймворк::GetDesktopWindow();
 
 		if (screen == null)
 		{
@@ -234,7 +235,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetDesktopWindow()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -249,7 +250,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -263,7 +264,7 @@ namespace Окно
 
 
 	proc
-	get_client_rectangle(readonly Framework::HWND window, Framework::RECT * rectangle)
+	get_client_rectangle(readonly Фреймворк::HWND window, Фреймворк::RECT * rectangle)
 	{
 		if (!GetClientRect(window, rectangle))
 		{
@@ -271,7 +272,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetClientRect()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -285,7 +286,7 @@ namespace Окно
 
 
 	proc
-	get_window_rectangle(readonly Framework::HWND window, Framework::RECT * rectangle)
+	get_window_rectangle(readonly Фреймворк::HWND window, Фреймворк::RECT * rectangle)
 	{
 		if (!GetWindowRect(window, rectangle))
 		{
@@ -293,7 +294,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -307,16 +308,16 @@ namespace Окно
 
 
 	proc
-	Поместить_В_Центре_Экрана(Framework::HWND window)
+	Поместить_В_Центре_Экрана(Фреймворк::HWND window)
 	{
-		Framework::RECT screen_rectangle;
+		Фреймворк::RECT screen_rectangle;
 
 		get_screen_rectangle(&screen_rectangle);
 
 
 
 
-		Framework::RECT window_rectangle;
+		Фреймворк::RECT window_rectangle;
 
 		get_window_rectangle(window, &window_rectangle);
 
@@ -336,15 +337,15 @@ namespace Окно
 
 
 
-	Framework::HWND
-	Создать_Static(Framework::HINSTANCE Описатель_Экземпляра_Приложения, readonly Framework::HWND parent, readonly uni_16_le * text)
+	Фреймворк::HWND
+	Создать_Static(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
 
 
 
-		Framework::HWND result = CreateWindowExW(0, L"STATIC", text, WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
+		Фреймворк::HWND result = CreateWindowExW(0, L"STATIC", text, WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
 
 		if (!result)
 		{
@@ -352,7 +353,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -370,15 +371,15 @@ namespace Окно
 
 
 
-	Framework::HWND
-	Создать_Button(Framework::HINSTANCE Описатель_Экземпляра_Приложения, readonly Framework::HWND parent, readonly uni_16_le * text, readonly uint16 id)
+	Фреймворк::HWND
+	Создать_Button(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text, readonly uint16 id)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
 
 
 
-		Framework::HWND result = Framework::CreateWindowExW(0, L"BUTTON", text, WS_CHILD | BS_FLAT, 0, 0, 0, 0, parent, (Framework::HMENU)id, Описатель_Экземпляра_Приложения, nullptr);
+		Фреймворк::HWND result = Фреймворк::CreateWindowExW(0, L"BUTTON", text, WS_CHILD | BS_FLAT, 0, 0, 0, 0, parent, (Фреймворк::HMENU)id, Описатель_Экземпляра_Приложения, nullptr);
 
 		if (!result)
 		{
@@ -386,7 +387,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -404,15 +405,15 @@ namespace Окно
 
 
 
-	Framework::HWND
-	Создать_Progress(Framework::HINSTANCE Описатель_Экземпляра_Приложения, readonly Framework::HWND parent)
+	Фреймворк::HWND
+	Создать_Progress(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
 
 
 
-		Framework::HWND result = CreateWindowExW(0, PROGRESS_CLASS, L"", WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
+		Фреймворк::HWND result = CreateWindowExW(0, PROGRESS_CLASS, L"", WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
 
 		if (!result)
 		{
@@ -420,7 +421,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -438,15 +439,15 @@ namespace Окно
 
 
 
-	Framework::HWND
-	Создать_Окно(Framework::HINSTANCE Описатель_Экземпляра_Приложения, readonly uni_16_le * class_name, readonly uni_16_le * text, uint32 style)
+	Фреймворк::HWND
+	Создать_Окно(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly uni_16_le * class_name, readonly uni_16_le * text, uint32 style)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
 
 
 
-		Framework::HWND result = CreateWindowExW
+		Фреймворк::HWND result = CreateWindowExW
 		(
 			0,
 			class_name,
@@ -468,7 +469,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -487,13 +488,13 @@ namespace Окно
 
 
 	static
-	Framework::BOOL
+	Фреймворк::BOOL
 	CALLBACK
-	set_standard_font(Framework::HWND child, Framework::LPARAM lParam)
+	set_standard_font(Фреймворк::HWND child, Фреймворк::LPARAM lParam)
 	{
 		if (Стандартный_Шрифт != null)
 		{
-			Framework::SendMessageW(child, WM_SETFONT, (Framework::WPARAM)Стандартный_Шрифт, TRUE);
+			Фреймворк::SendMessageW(child, WM_SETFONT, (Фреймворк::WPARAM)Стандартный_Шрифт, TRUE);
 		}
 
 		return TRUE;
@@ -503,7 +504,7 @@ namespace Окно
 
 
 	proc
-	Установить_Стандартный_Шрифт(Framework::HWND window)
+	Установить_Стандартный_Шрифт(Фреймворк::HWND window)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
@@ -513,7 +514,7 @@ namespace Окно
 		if (!EnumChildWindows(window, set_standard_font, 0))
 		{
 			// There are no child windows
-			if (Framework::GetLastError() == 0)
+			if (Фреймворк::GetLastError() == 0)
 			{
 				return;
 			}
@@ -525,7 +526,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в EnumChildWindows()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -539,7 +540,7 @@ namespace Окно
 
 
 	proc
-	window_show(Framework::HWND window, int show)
+	window_show(Фреймворк::HWND window, int show)
 	{
 		ShowWindow(window, show);
 
@@ -549,7 +550,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в UpdateWindow()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -563,9 +564,9 @@ namespace Окно
 
 
 	bool
-	Закрыть(Framework::HWND window)
+	Закрыть(Фреймворк::HWND window)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(window, WM_CLOSE, 0, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(window, WM_CLOSE, 0, 0);
 		if(!result) return true;
 		return false;
 	}
@@ -574,9 +575,9 @@ namespace Окно
 
 
 	bool
-	combo_box_clear(Framework::HWND combo_box)
+	combo_box_clear(Фреймворк::HWND combo_box)
 	{
-		Framework::SendMessageW(combo_box, CB_RESETCONTENT, 0, 0);
+		Фреймворк::SendMessageW(combo_box, CB_RESETCONTENT, 0, 0);
 		return true;
 	}
 
@@ -584,9 +585,9 @@ namespace Окно
 
 
 	proc
-	combo_box_add(Framework::HWND combo_box, readonly uni_16_le * string, readonly uint32 value)
+	combo_box_add(Фреймворк::HWND combo_box, readonly uni_16_le * string, readonly uint32 value)
 	{
-		Framework::LRESULT index = Framework::SendMessageW(combo_box, CB_ADDSTRING, 0, (Framework::LPARAM)string);
+		Фреймворк::LRESULT index = Фреймворк::SendMessageW(combo_box, CB_ADDSTRING, 0, (Фреймворк::LPARAM)string);
 
 		if (index == CB_ERR)
 		{
@@ -594,7 +595,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_ADDSTRING)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -606,7 +607,7 @@ namespace Окно
 
 
 
-		Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_SETITEMDATA, (Framework::WPARAM)index, (Framework::LPARAM)value);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
 
 		if (result == CB_ERR)
 		{
@@ -614,7 +615,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -628,9 +629,9 @@ namespace Окно
 
 
 	uint32
-	combo_box_count(Framework::HWND combo_box)
+	combo_box_count(Фреймворк::HWND combo_box)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_GETCOUNT, 0, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETCOUNT, 0, 0);
 
 		if (result == CB_ERR)
 		{
@@ -638,7 +639,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETCOUNT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -658,9 +659,9 @@ namespace Окно
 
 	static
 	uint32
-	combo_box_get_value(Framework::HWND combo_box, readonly uint32 index)
+	combo_box_get_value(Фреймворк::HWND combo_box, readonly uint32 index)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_GETITEMDATA, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
 
 		if (result == CB_ERR)
 		{
@@ -668,7 +669,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -687,7 +688,7 @@ namespace Окно
 
 
 	bool
-	combo_box_get_current_value(Framework::HWND combo_box, uint32 * value)
+	combo_box_get_current_value(Фреймворк::HWND combo_box, uint32 * value)
 	{
 		int32 index = combo_box_get_current_index(combo_box);
 
@@ -705,7 +706,7 @@ namespace Окно
 
 
 	proc
-	combo_box_set_current_value(Framework::HWND combo_box, readonly uint32 value)
+	combo_box_set_current_value(Фреймворк::HWND combo_box, readonly uint32 value)
 	{
 		uint32 count = combo_box_count(combo_box);
 
@@ -726,7 +727,7 @@ namespace Окно
 
 
 	proc
-	combo_box_get_current_string(Framework::HWND combo_box, uni_16_le * string, readonly uint string_buffer_length)
+	combo_box_get_current_string(Фреймворк::HWND combo_box, uni_16_le * string, readonly uint string_buffer_length)
 	{
 		if (string_buffer_length == 0)
 		{
@@ -756,7 +757,7 @@ namespace Окно
 
 
 
-		Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_GETLBTEXTLEN, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETLBTEXTLEN, (Фреймворк::WPARAM)index, 0);
 
 		if (result == CB_ERR)
 		{
@@ -764,7 +765,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXTLEN)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -789,7 +790,7 @@ namespace Окно
 
 
 
-		result = Framework::SendMessageW(combo_box, CB_GETLBTEXT, (Framework::WPARAM)index, (Framework::LPARAM)string);
+		result = Фреймворк::SendMessageW(combo_box, CB_GETLBTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
 
 		if (result == CB_ERR)
 		{
@@ -797,7 +798,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -816,9 +817,9 @@ namespace Окно
 
 
 	proc
-	combo_box_set_current_string(Framework::HWND combo_box, readonly uni_16_le * string)
+	combo_box_set_current_string(Фреймворк::HWND combo_box, readonly uni_16_le * string)
 	{
-		Framework::LRESULT index = Framework::SendMessageW(combo_box, CB_FINDSTRINGEXACT, (Framework::WPARAM)(-1), (Framework::LPARAM)string);
+		Фреймворк::LRESULT index = Фреймворк::SendMessageW(combo_box, CB_FINDSTRINGEXACT, (Фреймворк::WPARAM)(-1), (Фреймворк::LPARAM)string);
 
 		if (index == CB_ERR)
 		{
@@ -826,7 +827,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_FINDSTRINGEXACT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -845,18 +846,18 @@ namespace Окно
 
 
 	int32
-	combo_box_get_current_index(Framework::HWND combo_box)
+	combo_box_get_current_index(Фреймворк::HWND combo_box)
 	{
-		return (int32)Framework::SendMessageW(combo_box, CB_GETCURSEL, 0, 0);
+		return (int32)Фреймворк::SendMessageW(combo_box, CB_GETCURSEL, 0, 0);
 	}
 
 
 
 
 	proc
-	combo_box_set_current_index(Framework::HWND combo_box, readonly int32 index)
+	combo_box_set_current_index(Фреймворк::HWND combo_box, readonly int32 index)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_SETCURSEL, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
 
 		if (result == CB_ERR)
 		{
@@ -864,7 +865,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETCURSEL)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -878,7 +879,7 @@ namespace Окно
 
 
 	proc
-	combo_box_remove_value(Framework::HWND combo_box, readonly uint32 value)
+	combo_box_remove_value(Фреймворк::HWND combo_box, readonly uint32 value)
 	{
 		uint32 count = combo_box_count(combo_box);
 
@@ -888,7 +889,7 @@ namespace Окно
 
 			if (current_value == value)
 			{
-				Framework::LRESULT result = Framework::SendMessageW(combo_box, CB_DELETESTRING, (Framework::WPARAM)index, 0);
+				Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
 
 				if (result == CB_ERR)
 				{
@@ -896,7 +897,7 @@ namespace Окно
 
 					Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_DELETESTRING)";
 
-					Исключение_Окна.GetLastError = Framework::GetLastError();
+					Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Окна.Файл = __FILEW__;
 
@@ -917,18 +918,18 @@ namespace Окно
 
 
 	proc
-	list_box_clear(Framework::HWND list_box)
+	list_box_clear(Фреймворк::HWND list_box)
 	{
-		Framework::SendMessageW(list_box, LB_RESETCONTENT, 0, 0);
+		Фреймворк::SendMessageW(list_box, LB_RESETCONTENT, 0, 0);
 	}
 
 
 
 
 	proc
-	list_box_add(Framework::HWND list_box, readonly uni_16_le * string, readonly uint32 value)
+	list_box_add(Фреймворк::HWND list_box, readonly uni_16_le * string, readonly uint32 value)
 	{
-		Framework::LRESULT index = Framework::SendMessageW(list_box, LB_ADDSTRING, 0, (Framework::LPARAM)string);
+		Фреймворк::LRESULT index = Фреймворк::SendMessageW(list_box, LB_ADDSTRING, 0, (Фреймворк::LPARAM)string);
 
 		if (index == LB_ERR || index == LB_ERRSPACE)
 		{
@@ -936,7 +937,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_ADDSTRING)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -948,7 +949,7 @@ namespace Окно
 
 
 
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_SETITEMDATA, (Framework::WPARAM)index, (Framework::LPARAM)value);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
 
 		if (result == LB_ERR)
 		{
@@ -956,7 +957,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -970,9 +971,9 @@ namespace Окно
 
 
 	proc
-	list_box_remove_index(Framework::HWND list_box, readonly uint32 index)
+	list_box_remove_index(Фреймворк::HWND list_box, readonly uint32 index)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_DELETESTRING, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
 
 		if (result == LB_ERR)
 		{
@@ -980,7 +981,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_DELETESTRING)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -994,18 +995,18 @@ namespace Окно
 
 
 	int32
-	list_box_get_current_index(Framework::HWND list_box)
+	list_box_get_current_index(Фреймворк::HWND list_box)
 	{
-		return (int32)Framework::SendMessageW(list_box, LB_GETCURSEL, 0, 0);
+		return (int32)Фреймворк::SendMessageW(list_box, LB_GETCURSEL, 0, 0);
 	}
 
 
 
 
 	proc
-	list_box_set_current_index(Framework::HWND list_box, readonly int32 index)
+	list_box_set_current_index(Фреймворк::HWND list_box, readonly int32 index)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_SETCURSEL, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
 
 		if (result == LB_ERR)
 		{
@@ -1013,7 +1014,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETCURSEL)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1028,9 +1029,9 @@ namespace Окно
 
 	static
 	uint32
-	list_box_get_value(Framework::HWND list_box, readonly uint32 index)
+	list_box_get_value(Фреймворк::HWND list_box, readonly uint32 index)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_GETITEMDATA, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
 
 		if (result == LB_ERR)
 		{
@@ -1038,7 +1039,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1057,7 +1058,7 @@ namespace Окно
 
 
 	bool
-	list_box_get_current_value(Framework::HWND list_box, uint32 * value)
+	list_box_get_current_value(Фреймворк::HWND list_box, uint32 * value)
 	{
 		int32 index = list_box_get_current_index(list_box);
 
@@ -1075,7 +1076,7 @@ namespace Окно
 
 
 	bool
-	list_box_get_current_string(Framework::HWND list_box, uni_16_le * string, readonly uint string_buffer_length)
+	list_box_get_current_string(Фреймворк::HWND list_box, uni_16_le * string, readonly uint string_buffer_length)
 	{
 		int32 index = list_box_get_current_index(list_box);
 
@@ -1084,7 +1085,7 @@ namespace Окно
 
 
 
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_GETTEXTLEN, (Framework::WPARAM)index, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETTEXTLEN, (Фреймворк::WPARAM)index, 0);
 
 		if (result == LB_ERR)
 		{
@@ -1092,7 +1093,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXTLEN)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1110,7 +1111,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"String buffer is not enough";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1122,7 +1123,7 @@ namespace Окно
 
 
 
-		result = Framework::SendMessageW(list_box, LB_GETTEXT, (Framework::WPARAM)index, (Framework::LPARAM)string);
+		result = Фреймворк::SendMessageW(list_box, LB_GETTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
 
 		if (result == LB_ERR)
 		{
@@ -1130,7 +1131,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1151,9 +1152,9 @@ namespace Окно
 
 
 	uint32
-	list_box_count(Framework::HWND list_box)
+	list_box_count(Фреймворк::HWND list_box)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(list_box, LB_GETCOUNT, 0, 0);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETCOUNT, 0, 0);
 
 		if (result == LB_ERR)
 		{
@@ -1161,7 +1162,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETCOUNT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1180,7 +1181,7 @@ namespace Окно
 
 
 	proc
-	Получить_Текст(readonly Framework::HWND window, uni_16_le * readonly buffer, readonly uint buffer_length)
+	Получить_Текст(readonly Фреймворк::HWND window, uni_16_le * readonly buffer, readonly uint buffer_length)
 	{
 		if (buffer_length == 0)
 		{
@@ -1198,9 +1199,9 @@ namespace Окно
 
 
 
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW(window, WM_GETTEXT, (Framework::WPARAM)buffer_length, (Framework::LPARAM)buffer);
+		Фреймворк::SendMessageW(window, WM_GETTEXT, (Фреймворк::WPARAM)buffer_length, (Фреймворк::LPARAM)buffer);
 
 		if (Результат < 0)
 		{
@@ -1208,7 +1209,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_GETTEXT)";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Параметры_Uint[0] = Результат;
 
@@ -1229,9 +1230,9 @@ namespace Окно
 
 
 	proc
-	Установить_Текст(readonly Framework::HWND window, readonly uni_16_le * readonly string)
+	Установить_Текст(readonly Фреймворк::HWND window, readonly uni_16_le * readonly string)
 	{
-		Framework::LRESULT result = Framework::SendMessageW(window, WM_SETTEXT, 0, (Framework::LPARAM)string);
+		Фреймворк::LRESULT result = Фреймворк::SendMessageW(window, WM_SETTEXT, 0, (Фреймворк::LPARAM)string);
 
 		if (result == TRUE)
 		{
@@ -1245,7 +1246,7 @@ namespace Окно
 
 		Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_SETTEXT)";
 
-		Исключение_Окна.GetLastError = Framework::GetLastError();
+		Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Окна.Файл = __FILEW__;
 
@@ -1258,7 +1259,7 @@ namespace Окно
 
 
 	proc
-	window_enable(Framework::HWND window, readonly bool Состояние)
+	window_enable(Фреймворк::HWND window, readonly bool Состояние)
 	{
 		EnableWindow(window, Состояние);
 	}
@@ -1267,18 +1268,18 @@ namespace Окно
 
 
 	proc
-	edit_set_text_limit(Framework::HWND edit, readonly uint32 limit)
+	edit_set_text_limit(Фреймворк::HWND edit, readonly uint32 limit)
 	{
-		Framework::SendMessageW(edit, EM_SETLIMITTEXT, (Framework::WPARAM)limit, 0);
+		Фреймворк::SendMessageW(edit, EM_SETLIMITTEXT, (Фреймворк::WPARAM)limit, 0);
 	}
 
 
 
 
 	proc
-	Установить_Текст_Элемента_Диалога(Framework::HWND Описатель_Диалога, int id, readonly uni_16_le * string)
+	Установить_Текст_Элемента_Диалога(Фреймворк::HWND Описатель_Диалога, int id, readonly uni_16_le * string)
 	{
-		Framework::BOOL Результат = Framework::SetDlgItemTextW
+		Фреймворк::BOOL Результат = Фреймворк::SetDlgItemTextW
 		(
 			Описатель_Диалога,		// [in] HWND   hDlg
 			id,						// [in] int    nIDDlgItem
@@ -1291,7 +1292,7 @@ namespace Окно
 
 			Исключение_Окна.Сообщение = L"Ошибка в SetDlgItemTextW()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 
@@ -1310,7 +1311,7 @@ namespace Журнал
 	static
 	readonly
 	uni_16_le *
-	Мнемоника_Оконного_Сообщения(readonly Framework::UINT Сообщение)
+	Мнемоника_Оконного_Сообщения(readonly Фреймворк::UINT Сообщение)
 	{
 		branch (Сообщение)
 		{
@@ -1880,11 +1881,11 @@ namespace Журнал
 
 			equal EM_SETSEL: return L"EM_SETSEL";
 
-			equal EM_GETRECT: return L"EM_GETFramework::RECT";
+			equal EM_GETRECT: return L"EM_GETФреймворк::RECT";
 
-			equal EM_SETRECT: return L"EM_SETFramework::RECT";
+			equal EM_SETRECT: return L"EM_SETФреймворк::RECT";
 
-			equal EM_SETRECTNP: return L"EM_SETFramework::RECTNP";
+			equal EM_SETRECTNP: return L"EM_SETФреймворк::RECTNP";
 
 			equal EM_SCROLL: return L"EM_SCROLL";
 
@@ -1963,8 +1964,8 @@ namespace Журнал
 	proc
 	Сформировать_Описание_wParam
 	(
-		readonly Framework::UINT Сообщение,
-		readonly Framework::WPARAM wParam,
+		readonly Фреймворк::UINT Сообщение,
+		readonly Фреймворк::WPARAM wParam,
 		uni_16_le * readonly Буфер,
 		readonly uint Длина_Буфера_В_Символах
 	)
@@ -2354,8 +2355,8 @@ namespace Журнал
 	proc
 	Сформировать_Описание_lParam
 	(
-		readonly Framework::UINT Сообщение,
-		readonly Framework::LPARAM lParam,
+		readonly Фреймворк::UINT Сообщение,
+		readonly Фреймворк::LPARAM lParam,
 		uni_16_le * readonly Буфер,
 		readonly uint Длина_Буфера_В_Символах
 	)
@@ -2610,10 +2611,10 @@ namespace Журнал
 	proc
 	Запись_Оконное_Сообщение
 	(
-		readonly Framework::HWND Описатель_Окна,
-		readonly Framework::UINT Сообщение,
-		readonly Framework::WPARAM wParam,
-		readonly Framework::LPARAM lParam
+		readonly Фреймворк::HWND Описатель_Окна,
+		readonly Фреймворк::UINT Сообщение,
+		readonly Фреймворк::WPARAM wParam,
+		readonly Фреймворк::LPARAM lParam
 	)
 	{
 		try
@@ -2654,7 +2655,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Шестнадцатеричный_Буфер,
 				Длина_Шестнадцатеричного_Буфера_В_Символах,
@@ -2691,7 +2692,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Шестнадцатеричный_Буфер,
 				Длина_Шестнадцатеричного_Буфера_В_Символах,
@@ -2728,7 +2729,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Шестнадцатеричный_Буфер,
 				Длина_Шестнадцатеричного_Буфера_В_Символах,
@@ -2765,7 +2766,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Шестнадцатеричный_Буфер,
 				Длина_Шестнадцатеричного_Буфера_В_Символах,
@@ -2843,8 +2844,8 @@ namespace Журнал
 
 			Сформировать_Описание_wParam
 			(
-				Сообщение,										// readonly Framework::UINT Сообщение
-				wParam,											// readonly Framework::WPARAM wParam
+				Сообщение,										// readonly Фреймворк::UINT Сообщение
+				wParam,											// readonly Фреймворк::WPARAM wParam
 				Вспомогательный_Буфер,							// uni_16_le * readonly Буфер
 				Длина_Вспомогательного_Буфера_В_Символах		// readonly uint Длина_Буфера_В_Символах
 			);
@@ -2881,8 +2882,8 @@ namespace Журнал
 
 			Сформировать_Описание_lParam
 			(
-				Сообщение,										// readonly Framework::UINT Сообщение
-				lParam,											// readonly Framework::LPARAM lParam
+				Сообщение,										// readonly Фреймворк::UINT Сообщение
+				lParam,											// readonly Фреймворк::LPARAM lParam
 				Вспомогательный_Буфер,							// uni_16_le * readonly Буфер
 				Длина_Вспомогательного_Буфера_В_Символах		// readonly uint Длина_Буфера_В_Символах
 			);
@@ -2946,9 +2947,9 @@ namespace Окно
 	/// возникает конфликт с именем поля length.
 	/// </remarks>
 	bool
-	get_window_normal_placement(readonly Framework::HWND window, Framework::RECT * rectangle)
+	get_window_normal_placement(readonly Фреймворк::HWND window, Фреймворк::RECT * rectangle)
 	{
-		Framework::WINDOWPLACEMENT Структура;
+		Фреймворк::WINDOWPLACEMENT Структура;
 
 
 
@@ -2957,18 +2958,18 @@ namespace Окно
 			#undef length
 		#endif
 
-		Структура.length = sizeof(Framework::WINDOWPLACEMENT);
+		Структура.length = sizeof(Фреймворк::WINDOWPLACEMENT);
 
 
 
 
-		if (!Framework::GetWindowPlacement(window, &Структура))
+		if (!Фреймворк::GetWindowPlacement(window, &Структура))
 		{
 			Исключение_Окна Исключение_Окна;
 
 			Исключение_Окна.Сообщение = L"Ошибка в GetWindowPlacement()";
 
-			Исключение_Окна.GetLastError = Framework::GetLastError();
+			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Окна.Файл = __FILEW__;
 

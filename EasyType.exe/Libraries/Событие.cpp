@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -26,7 +27,7 @@ namespace Событие
 	Описатель_События
 	Создать()
 	{
-		Framework::HANDLE Описатель = Framework::CreateEventW
+		Фреймворк::HANDLE Описатель = Фреймворк::CreateEventW
 		(
 			null,	/* Default security attributes */
 			TRUE,	/* Manual reset */
@@ -43,7 +44,7 @@ namespace Событие
 
 			Исключение_События.Сообщение = L"Ошибка в CreateEventW()";
 
-			Исключение_События.GetLastError = Framework::GetLastError();
+			Исключение_События.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_События.Файл = __FILEW__;
 
@@ -64,7 +65,7 @@ namespace Событие
 	proc
 	Закрыть(readonly Описатель_События Описатель_События)
 	{
-		Framework::BOOL Результат = Framework::CloseHandle(Описатель_События);
+		Фреймворк::BOOL Результат = Фреймворк::CloseHandle(Описатель_События);
 
 		if (!Результат)
 		{
@@ -72,7 +73,7 @@ namespace Событие
 
 			Исключение_События.Сообщение = L"Ошибка в CloseHandle(Описатель_События)";
 
-			Исключение_События.GetLastError = Framework::GetLastError();
+			Исключение_События.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_События.Файл = __FILEW__;
 
@@ -88,7 +89,7 @@ namespace Событие
 	proc
 	Установить(readonly Описатель_События Описатель_События)
 	{
-		Framework::BOOL Результат = Framework::SetEvent(Описатель_События);
+		Фреймворк::BOOL Результат = Фреймворк::SetEvent(Описатель_События);
 
 		if (!Результат)
 		{
@@ -96,7 +97,7 @@ namespace Событие
 
 			Исключение_События.Сообщение = L"Ошибка в SetEvent()";
 
-			Исключение_События.GetLastError = Framework::GetLastError();
+			Исключение_События.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_События.Файл = __FILEW__;
 
@@ -112,7 +113,7 @@ namespace Событие
 	proc
 	Сбросить(readonly Описатель_События Описатель_События)
 	{
-		Framework::BOOL Результат = Framework::ResetEvent(Описатель_События);
+		Фреймворк::BOOL Результат = Фреймворк::ResetEvent(Описатель_События);
 
 		if (!Результат)
 		{
@@ -120,7 +121,7 @@ namespace Событие
 
 			Исключение_События.Сообщение = L"Ошибка в ResetEvent()";
 
-			Исключение_События.GetLastError = Framework::GetLastError();
+			Исключение_События.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_События.Файл = __FILEW__;
 
@@ -156,7 +157,7 @@ namespace Событие
 	bool
 	Ожидание_Установки(readonly Описатель_События Описатель_События, readonly uint32 Миллисекунды)
 	{
-		Framework::DWORD Результат = Framework::WaitForSingleObject
+		Фреймворк::DWORD Результат = Фреймворк::WaitForSingleObject
 		(
 			Описатель_События,
 			Миллисекунды
@@ -185,7 +186,7 @@ namespace Событие
 
 		Исключение_События.Сообщение = L"Ошибка в WaitForSingleObject(Описатель_События)";
 
-		Исключение_События.GetLastError = Framework::GetLastError();
+		Исключение_События.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_События.Параметры_Uint64[0] = Результат;
 

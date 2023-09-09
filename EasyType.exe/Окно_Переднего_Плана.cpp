@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Исключение.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Исключение.h"
 
 
 
@@ -33,9 +34,9 @@ namespace Окно_Переднего_Плана
 	Обновить_Состояние_EasyType()
 	{
 		readonly
-		Framework::HWND
+		Фреймворк::HWND
 		Окно_Переднего_Плана =
-		Framework::GetForegroundWindow();
+		Фреймворк::GetForegroundWindow();
 
 		/* The foreground window can be NULL in certain circumstances,
 		 * such as when a window is losing activation
@@ -53,7 +54,7 @@ namespace Окно_Переднего_Плана
 
 
 		readonly
-		Framework::DWORD
+		Фреймворк::DWORD
 		Id_Потока =
 		GetWindowThreadProcessId
 		(
@@ -64,9 +65,9 @@ namespace Окно_Переднего_Плана
 		if (Id_Потока == 0)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
@@ -82,7 +83,7 @@ namespace Окно_Переднего_Плана
 
 			Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Окно_Переднего_Плана;
 

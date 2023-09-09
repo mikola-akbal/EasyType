@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -20,7 +21,7 @@ namespace Framework
 
 
 
-#include "Units\Generic.h"
+#include "Libraries\Generic.h"
 
 
 
@@ -52,7 +53,7 @@ namespace Системное_Окно
 	/// Описатель системного окна
 	/// </summary>
 	extern
-	Framework::HWND
+	Фреймворк::HWND
 	Описатель;
 
 
