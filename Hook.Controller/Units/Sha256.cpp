@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -59,7 +60,7 @@ namespace Sha256
 		byte * readonly Хэш
 	)
 	{
-		Framework::BCRYPT_ALG_HANDLE
+		Фреймворк::BCRYPT_ALG_HANDLE
 		Описатель_Криптографического_Алгоритма = null;
 
 
@@ -69,9 +70,9 @@ namespace Sha256
 			if (Описатель_Криптографического_Алгоритма != null)												\
 			{																								\
 				readonly																					\
-				Framework::NTSTATUS																			\
+				Фреймворк::NTSTATUS																			\
 				Результат =																					\
-				Framework::BCryptCloseAlgorithmProvider														\
+				Фреймворк::BCryptCloseAlgorithmProvider														\
 				(																							\
 					Описатель_Криптографического_Алгоритма,													\
 					0																						\
@@ -98,9 +99,9 @@ namespace Sha256
 
 		try
 		{
-			Framework::NTSTATUS
+			Фреймворк::NTSTATUS
 			Результат =
-			Framework::BCryptOpenAlgorithmProvider
+			Фреймворк::BCryptOpenAlgorithmProvider
 			(
 				&Описатель_Криптографического_Алгоритма,	// [out] BCRYPT_ALG_HANDLE * phAlgorithm
 				L"SHA256",									// [in]  LPCWSTR             pszAlgId
@@ -127,7 +128,7 @@ namespace Sha256
 
 
 			Результат =
-			Framework::BCryptHash
+			Фреймворк::BCryptHash
 			(
 				Описатель_Криптографического_Алгоритма,		// BCRYPT_ALG_HANDLE hAlgorithm
 				null,										// PUCHAR            pbSecret

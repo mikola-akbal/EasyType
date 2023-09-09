@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -32,7 +33,7 @@
 
 namespace Хук_Контроллер
 {
-	Framework::HINSTANCE
+	Фреймворк::HINSTANCE
 	Описатель_Экземпляра = null;
 
 
@@ -70,7 +71,7 @@ namespace Хук_Контроллер
 
 	static
 	proc
-	Главная_Функция(readonly Framework::HINSTANCE hInstance)
+	Главная_Функция(readonly Фреймворк::HINSTANCE hInstance)
 	{
 		try
 		{
@@ -96,13 +97,13 @@ namespace Хук_Контроллер
 
 
 
-			Framework::MSG Сообщение;
+			Фреймворк::MSG Сообщение;
 
-			while (Framework::GetMessageW(&Сообщение, nullptr, 0, 0))
+			while (Фреймворк::GetMessageW(&Сообщение, nullptr, 0, 0))
 			{
-				Framework::TranslateMessage(&Сообщение);
+				Фреймворк::TranslateMessage(&Сообщение);
 
-				Framework::DispatchMessageW(&Сообщение);
+				Фреймворк::DispatchMessageW(&Сообщение);
 			}
 
 
@@ -136,9 +137,9 @@ int
 APIENTRY
 wWinMain
 (
-	_In_ Framework::HINSTANCE hInstance,
-	_In_opt_ Framework::HINSTANCE hPrevInstance,
-	_In_ Framework::LPWSTR lpCmdLine,
+	_In_ Фреймворк::HINSTANCE hInstance,
+	_In_opt_ Фреймворк::HINSTANCE hPrevInstance,
+	_In_ Фреймворк::LPWSTR lpCmdLine,
 	_In_ int nCmdShow)
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);

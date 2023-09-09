@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -30,7 +31,8 @@
 /// <summary>
 /// Хук клавиатуры
 /// </summary>
-namespace Хук_Клавиатуры
+namespace
+Хук_Клавиатуры
 {
 	/// <summary>
 	/// Исключение хука клавиатуры
@@ -47,7 +49,7 @@ namespace Хук_Клавиатуры
 
 
 	static
-	Framework::HHOOK
+	Фреймворк::HHOOK
 	Описатель = null;
 
 
@@ -66,7 +68,7 @@ namespace Хук_Клавиатуры
 
 
 		Описатель =
-		Framework::SetWindowsHookExW
+		Фреймворк::SetWindowsHookExW
 		(
 			WH_KEYBOARD,
 			Dll_С_Хуками::Keyboard_Procedure,
@@ -83,7 +85,7 @@ namespace Хук_Клавиатуры
 
 			Исключение_Хука_Клавиатуры.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			Исключение_Хука_Клавиатуры.GetLastError = Framework::GetLastError();
+			Исключение_Хука_Клавиатуры.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Хука_Клавиатуры.Параметры_Uint64[0] = WH_KEYBOARD;
 
@@ -115,9 +117,9 @@ namespace Хук_Клавиатуры
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::UnhookWindowsHookEx(Описатель);
+		Фреймворк::UnhookWindowsHookEx(Описатель);
 
 
 
@@ -125,9 +127,9 @@ namespace Хук_Клавиатуры
 		if (!Результат)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -197,7 +199,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 	static
-	Framework::HHOOK
+	Фреймворк::HHOOK
 	Описатель = null;
 
 
@@ -216,7 +218,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 		Описатель =
-		Framework::SetWindowsHookExW
+		Фреймворк::SetWindowsHookExW
 		(
 			WH_CALLWNDPROCRET,
 			Dll_С_Хуками::Window_Procedure_Return,
@@ -233,7 +235,7 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 			Исключение_Хука_Возврата_Из_Оконной_Процедуры.Сообщение = L"Ошибка в SetWindowsHookExW()";
 
-			Исключение_Хука_Возврата_Из_Оконной_Процедуры.GetLastError = Framework::GetLastError();
+			Исключение_Хука_Возврата_Из_Оконной_Процедуры.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Хука_Возврата_Из_Оконной_Процедуры.Параметры_Uint64[0] = WH_CALLWNDPROCRET;
 
@@ -265,9 +267,9 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 
 
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::UnhookWindowsHookEx(Описатель);
+		Фреймворк::UnhookWindowsHookEx(Описатель);
 
 
 
@@ -275,9 +277,9 @@ namespace Хук_Возврата_Из_Оконной_Процедуры
 		if (!Результат)
 		{
 			readonly
-			Framework::DWORD
+			Фреймворк::DWORD
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 

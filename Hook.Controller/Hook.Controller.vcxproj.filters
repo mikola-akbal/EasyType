@@ -21,17 +21,20 @@
     <Filter Include="Units">
       <UniqueIdentifier>{9ff4229c-fa39-4c2b-9f00-588e2e0cee1e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\Строка.amd64">
-      <UniqueIdentifier>{6ec606f7-10bc-46d7-8ed1-b75e9c01a8aa}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Сокет_Коммуникации">
       <UniqueIdentifier>{d479b3b3-fc75-41ef-aceb-2e61e1d43e84}</UniqueIdentifier>
     </Filter>
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Замок.amd64">
+      <UniqueIdentifier>{0794973c-93d6-48b2-8127-d0dfb72b7387}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\Строка.amd64">
+      <UniqueIdentifier>{ed882bf0-32b8-4181-bdd9-6a9a125ef241}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Units\Байтовый_Замок.amd64">
-      <UniqueIdentifier>{605055a3-a38a-4beb-87a1-caba54375906}</UniqueIdentifier>
+      <UniqueIdentifier>{8cc7baee-d3de-4da2-9b57-08cdb716250f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -50,6 +53,12 @@
     <ClInclude Include="Хуки.h">
       <Filter>Хуки</Filter>
     </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Заголовочные файлы</Filter>
+    </ClInclude>
+    <ClInclude Include="Сокет_Коммуникации.h">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClInclude>
     <ClInclude Include="Units\Generic.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -65,7 +74,13 @@
     <ClInclude Include="Units\Журнал.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Замок.h">
+      <Filter>Units</Filter>
+    </ClInclude>
     <ClInclude Include="Units\Исключение.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Канал_Сообщений.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Память.h">
@@ -74,31 +89,25 @@
     <ClInclude Include="Units\Поток.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Семафор.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Сокет.h">
+      <Filter>Units</Filter>
+    </ClInclude>
     <ClInclude Include="Units\Строка.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Файл.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>Заголовочные файлы</Filter>
-    </ClInclude>
     <ClInclude Include="Units\Файл_Процесса.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Сокет.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Сокет_Коммуникации.h">
-      <Filter>Сокет_Коммуникации</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Байтовый_Замок.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Критическая_Секция.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Канал_Сообщений.h">
+    <ClInclude Include="Units\Байтовый_Замок.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -115,6 +124,9 @@
     <ClCompile Include="Хуки.cpp">
       <Filter>Хуки</Filter>
     </ClCompile>
+    <ClCompile Include="Сокет_Коммуникации.cpp">
+      <Filter>Сокет_Коммуникации</Filter>
+    </ClCompile>
     <ClCompile Include="Units\Sha256.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -127,10 +139,25 @@
     <ClCompile Include="Units\Журнал.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Замок.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Исключение.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Канал_Сообщений.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
     <ClCompile Include="Units\Память.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Поток.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Семафор.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Сокет.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Строка.cpp">
@@ -139,25 +166,13 @@
     <ClCompile Include="Units\Файл.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Исключение.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\Файл_Процесса.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Сокет.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Сокет_Коммуникации.cpp">
-      <Filter>Сокет_Коммуникации</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\Байтовый_Замок.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Критическая_Секция.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Канал_Сообщений.cpp">
+    <ClCompile Include="Units\Байтовый_Замок.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -177,6 +192,9 @@
   <ItemGroup>
     <MASM Include="Units\Строка.amd64\Memory_Search.asm">
       <Filter>Units\Строка.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Замок.amd64\Locker_Lock.asm">
+      <Filter>Units\Замок.amd64</Filter>
     </MASM>
     <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
       <Filter>Units\Байтовый_Замок.amd64</Filter>

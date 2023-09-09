@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -28,5 +29,5 @@ namespace Хук_Контроллер
 	/// <summary>
 	/// Описатель экземпляра Хук-Контроллера
 	/// </summary>
-	extern Framework::HINSTANCE Описатель_Экземпляра;
+	extern Фреймворк::HINSTANCE Описатель_Экземпляра;
 }
