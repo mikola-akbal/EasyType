@@ -33,9 +33,6 @@
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{ed882bf0-32b8-4181-bdd9-6a9a125ef241}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\Байтовый_Замок.amd64">
-      <UniqueIdentifier>{8cc7baee-d3de-4da2-9b57-08cdb716250f}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -107,9 +104,6 @@
     <ClInclude Include="Units\Критическая_Секция.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Байтовый_Замок.h">
-      <Filter>Units</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -172,9 +166,6 @@
     <ClCompile Include="Units\Критическая_Секция.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Байтовый_Замок.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc">
@@ -195,9 +186,6 @@
     </MASM>
     <MASM Include="Units\Замок.amd64\Locker_Lock.asm">
       <Filter>Units\Замок.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
-      <Filter>Units\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
 </Project>
