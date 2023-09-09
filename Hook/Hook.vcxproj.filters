@@ -63,9 +63,6 @@
     <ClInclude Include="Libraries\Клавиша.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Критическая_Секция.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
     <ClInclude Include="Libraries\Память.h">
       <Filter>Libraries</Filter>
     </ClInclude>
@@ -85,6 +82,9 @@
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Файл_Процесса.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Семафор.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
@@ -128,9 +128,6 @@
     <ClCompile Include="Libraries\Клавиша.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Критическая_Секция.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
     <ClCompile Include="Libraries\Память.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
@@ -150,6 +147,9 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Семафор.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>

@@ -179,11 +179,11 @@
     <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Исключение.h" />
     <ClInclude Include="Libraries\Канал_Сообщений.h" />
-    <ClInclude Include="Libraries\Критическая_Секция.h" />
     <ClInclude Include="Libraries\Окно.h" />
     <ClInclude Include="Libraries\Память.h" />
     <ClInclude Include="Libraries\Поток.h" />
     <ClInclude Include="Libraries\Процесс.h" />
+    <ClInclude Include="Libraries\Семафор.h" />
     <ClInclude Include="Libraries\Событие.h" />
     <ClInclude Include="Libraries\Сокет.h" />
     <ClInclude Include="Libraries\Строка.h" />
@@ -211,11 +211,11 @@
     <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
     <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
-    <ClCompile Include="Libraries\Критическая_Секция.cpp" />
     <ClCompile Include="Libraries\Окно.cpp" />
     <ClCompile Include="Libraries\Память.cpp" />
     <ClCompile Include="Libraries\Поток.cpp" />
     <ClCompile Include="Libraries\Процесс.cpp" />
+    <ClCompile Include="Libraries\Семафор.cpp" />
     <ClCompile Include="Libraries\Событие.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.cpp" />

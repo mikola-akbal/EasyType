@@ -155,9 +155,9 @@
     <ClInclude Include="Libraries\Журнал.h" />
     <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Исключение.h" />
-    <ClInclude Include="Libraries\Критическая_Секция.h" />
     <ClInclude Include="Libraries\Память.h" />
     <ClInclude Include="Libraries\Поток.h" />
+    <ClInclude Include="Libraries\Семафор.h" />
     <ClInclude Include="Libraries\Строка.h" />
     <ClInclude Include="Libraries\Файл.h" />
     <ClInclude Include="Libraries\Файл_Процесса.h" />
@@ -170,9 +170,9 @@
     <ClCompile Include="Libraries\Журнал.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
-    <ClCompile Include="Libraries\Критическая_Секция.cpp" />
     <ClCompile Include="Libraries\Память.cpp" />
     <ClCompile Include="Libraries\Поток.cpp" />
+    <ClCompile Include="Libraries\Семафор.cpp" />
     <ClCompile Include="Libraries\Строка.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
