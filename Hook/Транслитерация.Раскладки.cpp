@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,7 +16,7 @@
 
 
 
-#include "Units\Клавиша.h"
+#include "Libraries\Клавиша.h"
 
 
 

@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Winsock2_H
 
@@ -60,7 +61,7 @@ namespace Framework
 #include "Сокет.h"
 #include "Строка.h"
 #include "Память.h"
-#include "Байтовый_Замок.h"
+#include "Замок.h"
 
 
 
@@ -68,7 +69,8 @@ namespace Framework
 generic *
 Сокет::operator new(readonly uint Длина_В_Байтах)
 {
-	return Память::Выделить(Длина_В_Байтах);
+	return
+	Память::Выделить(Длина_В_Байтах);
 }
 
 
@@ -90,7 +92,7 @@ static
 proc
 Инициализировать_WSA()
 {
-	Framework::WSADATA
+	Фреймворк::WSADATA
 	WSA_Data;
 
 
@@ -99,7 +101,7 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::WSAStartup(0x0202, &WSA_Data);
+	Фреймворк::WSAStartup(0x0202, &WSA_Data);
 
 
 
@@ -112,7 +114,7 @@ proc
 
 		Исключение_Сокета.Код_Ошибки = Результат;
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = &WSA_Data;
 
@@ -130,15 +132,16 @@ proc
 /// <summary>
 /// Инициализация
 /// </summary>
-namespace Инициализация
+namespace
+Инициализация
 {
 	/// <summary>
-	/// Байтовый замок инициализации
+	/// Замок инициализации
 	/// </summary>
 	static
 	byte
-	Байтовый_Замок =
-	::Байтовый_Замок::Свободен;
+	Замок =
+	::Замок::Свободен;
 
 
 
@@ -167,13 +170,13 @@ namespace Инициализация
 
 
 	/// <summary>
-	/// Выполняет инициализацию, занимая байтовый замок
+	/// Выполняет инициализацию, занимая Замок
 	/// </summary>
 	static
 	proc
 	Выполнить()
 	{
-		Байтовый_Замок::Занять(&Байтовый_Замок);
+		Замок::Занять(&Замок);
 
 		try
 		{
@@ -187,11 +190,11 @@ namespace Инициализация
 
 
 
-			Байтовый_Замок::Освободить(&Байтовый_Замок);
+			Замок::Освободить(&Замок);
 		}
 		catch (...)
 		{
-			Байтовый_Замок::Освободить(&Байтовый_Замок);
+			Замок::Освободить(&Замок);
 
 			throw;
 		}
@@ -284,7 +287,7 @@ namespace Инициализация
 
 
 		Сокет->Описатель =
-		Framework::socket
+		Фреймворк::socket
 		(
 			Семья,			// [in] int af
 			Тип,			// [in] int type
@@ -300,7 +303,7 @@ namespace Инициализация
 
 			Исключение_Сокета.Сообщение = L"Ошибка в socket()";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Uint64[0] = Семья;
 
@@ -357,7 +360,7 @@ proc
 		readonly
 		int
 		Результат =
-		Framework::closesocket(Сокет->Описатель);
+		Фреймворк::closesocket(Сокет->Описатель);
 
 
 
@@ -368,7 +371,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"Ошибка в closesocket()";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = Сокет;
 
@@ -387,7 +390,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"closesocket() возвратила неизвестный результат";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = Сокет;
 
@@ -443,7 +446,7 @@ proc
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 	Память::Обнулить(&Sockaddr_In, length(Sockaddr_In));
@@ -460,10 +463,10 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::bind
+	Фреймворк::bind
 	(
 		Описатель,													// [in]       SOCKET     s
-		(readonly struct Framework::sockaddr *)&Sockaddr_In,		//      const sockaddr * addr
+		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		//      const sockaddr * addr
 		length(Sockaddr_In)											// [in]       int        namelen
 	);
 
@@ -480,7 +483,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в bind()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -504,7 +507,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"bind() возвратила неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -571,7 +574,7 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::listen
+	Фреймворк::listen
 	(
 		Описатель,												// [in] SOCKET s
 		Максимальная_Длина_Очереди_Входящих_Соединений			// [in] int    backlog
@@ -590,7 +593,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в listen()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -610,7 +613,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"listen() возвратила неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -651,9 +654,9 @@ proc
 
 
 	readonly
-	Framework::SOCKET
+	Фреймворк::SOCKET
 	Описатель_Соединившегося_Сокета =
-	Framework::accept
+	Фреймворк::accept
 	(
 		Описатель,		// [in]      SOCKET   s
 		null,			// [out]     sockaddr *addr
@@ -669,7 +672,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в accept()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -727,7 +730,7 @@ proc
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 	Память::Обнулить(&Sockaddr_In, length(Sockaddr_In));
@@ -744,10 +747,10 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::connect
+	Фреймворк::connect
 	(
 		Описатель,													// [in] SOCKET         s
-		(readonly struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *name
+		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *name
 		length(Sockaddr_In)											// [in] int            namelen
 	);
 
@@ -764,7 +767,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в connect()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -788,7 +791,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"connect() возвратила неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -835,7 +838,7 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::shutdown
+	Фреймворк::shutdown
 	(
 		Описатель,		// [in] SOCKET s
 		SD_BOTH			// [in] int    how
@@ -854,7 +857,7 @@ proc
 	{
 		int
 		WSAGetLastError =
-		Framework::WSAGetLastError();
+		Фреймворк::WSAGetLastError();
 
 
 
@@ -899,7 +902,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"shutdown() возвратила неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -998,7 +1001,7 @@ proc
 		readonly
 		int
 		Результат =
-		Framework::send
+		Фреймворк::send
 		(
 			Описатель,									// [in] SOCKET     s
 			(readonly char *)(Буфер + Смещение),		// [in] const char *buf
@@ -1015,7 +1018,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"Ошибка в send()";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1044,7 +1047,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"send() возвратила отрицательное количество отправленных байт";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1080,7 +1083,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"send() отправила 0 байт - это может быть бесконечный цикл";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1114,7 +1117,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"send() отправила больше, чем просили?";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1172,7 +1175,7 @@ proc
 
 			Исключение_Сокета.Сообщение = L"Смещение > Длина";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1285,7 +1288,7 @@ uint
 		readonly
 		int
 		Результат =
-		Framework::recv
+		Фреймворк::recv
 		(
 			Описатель,						// [in]  SOCKET s
 			(char *)(Буфер + Смещение),		// [out] char   *buf
@@ -1302,7 +1305,7 @@ uint
 		{
 			Соединение_Закрыто Соединение_Закрыто;
 
-			Соединение_Закрыто.WSAGetLastError = Framework::WSAGetLastError();
+			Соединение_Закрыто.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Соединение_Закрыто.Параметры_Указатели[0] = this;
 
@@ -1330,7 +1333,7 @@ uint
 			readonly
 			int
 			Последняя_Ошибка_WSA =
-			Framework::WSAGetLastError();
+			Фреймворк::WSAGetLastError();
 
 
 
@@ -1400,7 +1403,7 @@ uint
 
 			Исключение_Сокета.Сообщение = L"recv() возвратила отрицательное количество полученных байт";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1436,7 +1439,7 @@ uint
 
 			Исключение_Сокета.Сообщение = L"recv() получила больше, чем запрошено?";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1504,7 +1507,7 @@ uint
 
 			Исключение_Сокета.Сообщение = L"Смещение > Длина";
 
-			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+			Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 			Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1595,7 +1598,7 @@ proc
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 	Память::Обнулить(&Sockaddr_In, length(Sockaddr_In));
@@ -1612,13 +1615,13 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::sendto
+	Фреймворк::sendto
 	(
 		Описатель,													// [in] SOCKET         s
 		(readonly char *)Датаграмма,								// [in] const char     *buf
 		(int32)Длина,												// [in] int            len
 		0,															// [in] int            flags
-		(readonly struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
+		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
 		length(Sockaddr_In)											// [in] int            tolen
 	);
 
@@ -1631,7 +1634,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в sendto()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1656,7 +1659,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"sendto() возвратила отрицательное количество отправленных байт";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1689,7 +1692,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"sendto() отправила количество байт, отличающееся от указанного";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1775,7 +1778,7 @@ uint
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 
@@ -1791,13 +1794,13 @@ uint
 	readonly
 	int
 	Результат =
-	Framework::recvfrom
+	Фреймворк::recvfrom
 	(
 		Описатель,										// [in]                SOCKET   s
 		(char *)Датаграмма,								// [out]               char     *buf
 		(int32)Длина,									// [in]                int      len
 		0,												// [in]                int      flags
-		(struct Framework::sockaddr *)&Sockaddr_In,		// [out]               sockaddr *from
+		(struct Фреймворк::sockaddr *)&Sockaddr_In,		// [out]               sockaddr *from
 		&Длина_Sockaddr_In								// [in, out, optional] int      *fromlen
 	);
 
@@ -1809,7 +1812,7 @@ uint
 		readonly
 		int
 		Последняя_Ошибка_WSA =
-		Framework::WSAGetLastError();
+		Фреймворк::WSAGetLastError();
 
 
 
@@ -1875,7 +1878,7 @@ uint
 
 		Исключение_Сокета.Сообщение = L"recvfrom() возвратила отрицательное количество полученных байт";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1909,7 +1912,7 @@ uint
 
 		Исключение_Сокета.Сообщение = L"recvfrom() получила больше, чем длина буфера?";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1943,7 +1946,7 @@ uint
 
 		Исключение_Сокета.Сообщение = L"Получена датаграмма не от адреса IPv4";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -1974,7 +1977,7 @@ uint
 
 		Исключение_Сокета.Сообщение = L"Получена датаграмма не от адреса IPv4";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2047,7 +2050,7 @@ proc
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 
@@ -2063,10 +2066,10 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::getsockname
+	Фреймворк::getsockname
 	(
 		Описатель,											// [in]      SOCKET   s
-		(struct Framework::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
+		(struct Фреймворк::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
 		&Длина_Sockaddr_In									// [in, out] int      *namelen
 	);
 
@@ -2082,7 +2085,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в getsockname()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2105,7 +2108,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"getsockname() вернула неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2138,7 +2141,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Этот метод работает только с IPv4";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2203,7 +2206,7 @@ proc
 
 
 	struct
-	Framework::sockaddr_in
+	Фреймворк::sockaddr_in
 	Sockaddr_In;
 
 
@@ -2219,10 +2222,10 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::getpeername
+	Фреймворк::getpeername
 	(
 		Описатель,											// [in]      SOCKET   s
-		(struct Framework::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
+		(struct Фреймворк::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
 		&Длина_Sockaddr_In									// [in, out] int      *namelen
 	);
 
@@ -2238,7 +2241,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в getpeername()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2261,7 +2264,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"getpeername() вернула неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2294,7 +2297,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Этот метод работает только с IPv4";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2367,7 +2370,7 @@ proc
 
 
 
-	Framework::DWORD
+	Фреймворк::DWORD
 	Значение;
 
 
@@ -2393,7 +2396,7 @@ proc
 	readonly
 	int
 	Результат =
-	Framework::setsockopt
+	Фреймворк::setsockopt
 	(
 		Описатель,							// [in] SOCKET       s
 		SOL_SOCKET,							// [in] int          level
@@ -2414,7 +2417,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"Ошибка в setsockopt()";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2435,7 +2438,7 @@ proc
 
 		Исключение_Сокета.Сообщение = L"setsockopt() вернула неизвестный результат";
 
-		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+		Исключение_Сокета.WSAGetLastError = Фреймворк::WSAGetLastError();
 
 		Исключение_Сокета.Параметры_Указатели[0] = this;
 
@@ -2484,19 +2487,19 @@ namespace Строка
 
 
 
-			Framework::PCSTR
+			Фреймворк::PCSTR
 			Указатель_На_Символ_Завершивший_Преобразование = null;
 
-			Framework::in_addr
+			Фреймворк::in_addr
 			In_Addr;
 
 
 
 
 			readonly
-			Framework::NTSTATUS
+			Фреймворк::NTSTATUS
 			Результат =
-			Framework::RtlIpv4StringToAddressA
+			Фреймворк::RtlIpv4StringToAddressA
 			(
 				Строка,													// [in]  PCSTR   S
 				TRUE,													// [in]  BOOLEAN Strict
@@ -2565,19 +2568,19 @@ namespace Строка
 
 
 
-			Framework::LPCWSTR
+			Фреймворк::LPCWSTR
 			Указатель_На_Символ_Завершивший_Преобразование = null;
 
-			Framework::in_addr
+			Фреймворк::in_addr
 			In_Addr;
 
 
 
 
 			readonly
-			Framework::NTSTATUS
+			Фреймворк::NTSTATUS
 			Результат =
-			Framework::RtlIpv4StringToAddressW
+			Фреймворк::RtlIpv4StringToAddressW
 			(
 				Строка,													// [in]  PCWSTR  S
 				TRUE,													// [in]  BOOLEAN Strict
@@ -2666,7 +2669,7 @@ namespace Строка
 
 
 
-			Framework::in_addr
+			Фреймворк::in_addr
 			In_Addr;
 
 			In_Addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
@@ -2678,7 +2681,7 @@ namespace Строка
 			// 
 			// A pointer to the NULL character inserted at the end of the string representation of the IPv4 address
 
-			Framework::RtlIpv4AddressToStringA
+			Фреймворк::RtlIpv4AddressToStringA
 			(
 				&In_Addr,		// [in]  const in_addr *Addr
 				Буфер			// [out] PSTR          S
@@ -2734,7 +2737,7 @@ namespace Строка
 
 
 
-			Framework::in_addr
+			Фреймворк::in_addr
 			In_Addr;
 
 			In_Addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
@@ -2746,7 +2749,7 @@ namespace Строка
 			// 
 			// A pointer to the NULL character inserted at the end of the string representation of the IPv4 address
 
-			Framework::RtlIpv4AddressToStringW
+			Фреймворк::RtlIpv4AddressToStringW
 			(
 				&In_Addr,		// [in]  const in_addr *Addr
 				Буфер			// [out] PWSTR         S

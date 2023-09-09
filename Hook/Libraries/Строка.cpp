@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef String_H
 
@@ -1250,9 +1251,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly long Результат = Framework::wcstol
+			readonly long Результат = Фреймворк::wcstol
 			(
 				Строка,			// const wchar_t *  string
 				null,			//       wchar_t ** end_ptr
@@ -1262,7 +1263,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1330,9 +1331,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly long Результат = Framework::strtol
+			readonly long Результат = Фреймворк::strtol
 			(
 				Строка,			// const char *  string
 				null,			//       char ** end_ptr
@@ -1342,7 +1343,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1410,9 +1411,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly unsigned long Результат = Framework::wcstoul
+			readonly unsigned long Результат = Фреймворк::wcstoul
 			(
 				Строка,			// const wchar_t *  strSource
 				null,			//       wchar_t ** endptr
@@ -1422,7 +1423,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1490,9 +1491,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly unsigned long Результат = Framework::strtoul
+			readonly unsigned long Результат = Фреймворк::strtoul
 			(
 				Строка,			// const char *  strSource
 				null,			//       char ** endptr
@@ -1502,7 +1503,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1570,9 +1571,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly long long Результат = Framework::wcstoll
+			readonly long long Результат = Фреймворк::wcstoll
 			(
 				Строка,			// const wchar_t *  strSource
 				null,			//       wchar_t ** endptr
@@ -1582,7 +1583,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1650,9 +1651,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly long long Результат = Framework::strtoll
+			readonly long long Результат = Фреймворк::strtoll
 			(
 				Строка,			// const char *  strSource
 				null,			//       char ** endptr
@@ -1662,7 +1663,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1730,9 +1731,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly unsigned long long Результат = Framework::wcstoull
+			readonly unsigned long long Результат = Фреймворк::wcstoull
 			(
 				Строка,			// const wchar_t *  strSource
 				null,			//       wchar_t ** endptr
@@ -1742,7 +1743,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1810,9 +1811,9 @@ namespace Строка
 
 
 
-			Framework::_set_errno(0);
+			Фреймворк::_set_errno(0);
 
-			readonly unsigned long long Результат = Framework::strtoull
+			readonly unsigned long long Результат = Фреймворк::strtoull
 			(
 				Строка,			// const char *  strSource
 				null,			//       char ** endptr
@@ -1822,7 +1823,7 @@ namespace Строка
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -1939,7 +1940,7 @@ namespace Строка
 		uint
 		Длина_В_Байтах(readonly byte * readonly Строка_Uni_8)
 		{
-			return Framework::strlen((ascii8 *)Строка_Uni_8);
+			return Фреймворк::strlen((ascii8 *)Строка_Uni_8);
 		}
 	}
 
@@ -1951,7 +1952,7 @@ namespace Строка
 		uint
 		Длина_В_Символах(readonly uni_16_le * readonly Строка_Uni_16_Le)
 		{
-			return Framework::wcslen(Строка_Uni_16_Le);
+			return Фреймворк::wcslen(Строка_Uni_16_Le);
 		}
 
 
@@ -2098,7 +2099,7 @@ namespace Строка
 
 
 
-			int Результат = Framework::wcscmp
+			int Результат = Фреймворк::wcscmp
 			(
 				Строка_0,	// const wchar_t * string1
 				Строка_1	// const wchar_t * string2
@@ -2173,7 +2174,7 @@ namespace Строка
 			readonly
 			uni_16_le *
 			Первое_Вхождение =
-			Framework::wcsstr
+			Фреймворк::wcsstr
 			(
 				Строка,			// const wchar_t * str
 				Подстрока		// const wchar_t * strSearch
@@ -2227,7 +2228,7 @@ namespace Строка
 			uni_16_le *
 			readonly
 			Первое_Вхождение =
-			Framework::wcsstr
+			Фреймворк::wcsstr
 			(
 				Строка,			//       wchar_t * str
 				Подстрока		// const wchar_t * strSearch
@@ -2751,7 +2752,7 @@ namespace Строка
 		uint
 		Длина_В_Байтах(readonly ascii8 * readonly Строка_Ascii_8)
 		{
-			return Framework::strlen(Строка_Ascii_8);
+			return Фреймворк::strlen(Строка_Ascii_8);
 		}
 
 
@@ -2901,7 +2902,7 @@ namespace Строка
 
 
 
-			int Результат = Framework::strcmp
+			int Результат = Фреймворк::strcmp
 			(
 				Строка_0,	// const char * string1
 				Строка_1	// const char * string2
@@ -2973,7 +2974,7 @@ namespace Строка
 
 
 
-			readonly ascii8 * Первое_Вхождение = Framework::strstr
+			readonly ascii8 * Первое_Вхождение = Фреймворк::strstr
 			(
 				Строка,			// const char * str
 				Подстрока		// const char * strSearch
@@ -3024,7 +3025,7 @@ namespace Строка
 
 
 
-			ascii8 * Первое_Вхождение = Framework::strstr
+			ascii8 * Первое_Вхождение = Фреймворк::strstr
 			(
 				Строка,			//       char * str
 				Подстрока		// const char * strSearch
@@ -3208,7 +3209,7 @@ namespace Память
 
 
 
-		Framework::memset
+		Фреймворк::memset
 		(
 			Назначение,		// void * dest
 			0,				// int c
@@ -3266,7 +3267,7 @@ namespace Память
 
 
 
-		Framework::memcpy
+		Фреймворк::memcpy
 		(
 			Назначение,		// void * dest
 			Источник,		// const void * src
@@ -3328,7 +3329,7 @@ namespace Память
 		readonly
 		int
 		Результат =
-		Framework::memcmp
+		Фреймворк::memcmp
 		(
 			Память_0,		// const void *buffer1
 			Память_1,		// const void *buffer2

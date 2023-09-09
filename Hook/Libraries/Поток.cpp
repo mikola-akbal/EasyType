@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -25,7 +26,7 @@ namespace Поток
 	proc
 	Сон(readonly uint32 Миллисекунды)
 	{
-		Framework::Sleep(Миллисекунды);
+		Фреймворк::Sleep(Миллисекунды);
 	}
 
 
@@ -34,7 +35,7 @@ namespace Поток
 	proc
 	Уступить_Исполнение()
 	{
-		Framework::SwitchToThread();
+		Фреймворк::SwitchToThread();
 	}
 
 
@@ -46,11 +47,11 @@ namespace Поток
 		readonly
 		Описатель_Потока
 		Описатель =
-		Framework::CreateThread
+		Фреймворк::CreateThread
 		(
 			null,
 			0,
-			(Framework::LPTHREAD_START_ROUTINE)Функция_Потока,
+			(Фреймворк::LPTHREAD_START_ROUTINE)Функция_Потока,
 			Аргумент,
 			0,
 			null
@@ -62,7 +63,7 @@ namespace Поток
 
 			Исключение_Потока.Сообщение = L"Ошибка в CreateThread()";
 
-			Исключение_Потока.GetLastError = Framework::GetLastError();
+			Исключение_Потока.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Потока.Файл = __FILEW__;
 
@@ -83,7 +84,7 @@ namespace Поток
 	proc
 	Освободить(readonly Описатель_Потока Описатель_Потока)
 	{
-		Framework::BOOL Результат = Framework::CloseHandle(Описатель_Потока);
+		Фреймворк::BOOL Результат = Фреймворк::CloseHandle(Описатель_Потока);
 
 		if (!Результат)
 		{
@@ -91,7 +92,7 @@ namespace Поток
 
 			Исключение_Потока.Сообщение = L"Ошибка в CloseHandle()";
 
-			Исключение_Потока.GetLastError = Framework::GetLastError();
+			Исключение_Потока.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Потока.Файл = __FILEW__;
 
@@ -116,7 +117,7 @@ namespace Поток
 	bool
 	Ожидать_Завершение(readonly Описатель_Потока Описатель_Потока, readonly uint32 Миллисекунды)
 	{
-		Framework::DWORD result = Framework::WaitForSingleObject
+		Фреймворк::DWORD result = Фреймворк::WaitForSingleObject
 		(
 			Описатель_Потока,
 			Миллисекунды
@@ -145,7 +146,7 @@ namespace Поток
 
 		Исключение_Потока.Сообщение = L"Ошибка в WaitForSingleObject(Поток)";
 
-		Исключение_Потока.GetLastError = Framework::GetLastError();
+		Исключение_Потока.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Потока.Параметры_Указатели[0] = Описатель_Потока;
 
@@ -164,9 +165,9 @@ namespace Поток
 	proc
 	Установить_Приоритет(readonly int32 Приоритет)
 	{
-		Framework::BOOL Результат = Framework::SetThreadPriority
+		Фреймворк::BOOL Результат = Фреймворк::SetThreadPriority
 		(
-			Framework::GetCurrentThread(),
+			Фреймворк::GetCurrentThread(),
 			Приоритет
 		);
 
@@ -176,7 +177,7 @@ namespace Поток
 
 			Исключение_Потока.Сообщение = L"Ошибка в SetThreadPriority()";
 
-			Исключение_Потока.GetLastError = Framework::GetLastError();
+			Исключение_Потока.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Потока.Параметры_Uint64[0] = (uint32)Приоритет;
 
@@ -194,6 +195,6 @@ namespace Поток
 	uint32
 	Id_Текущего()
 	{
-		return Framework::GetCurrentThreadId();
+		return Фреймворк::GetCurrentThreadId();
 	}
 }

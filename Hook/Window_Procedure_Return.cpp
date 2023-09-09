@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,7 +16,7 @@
 
 
 
-#include "Units\Журнал.h"
+#include "Libraries\Журнал.h"
 
 
 
@@ -59,13 +60,13 @@ proc
 /// </remarks>
 extern "C"
 __declspec(dllexport)
-Framework::LRESULT
+Фреймворк::LRESULT
 CALLBACK
-Window_Procedure_Return(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework::LPARAM lParam)
+Window_Procedure_Return(_In_ int code, _In_ Фреймворк::WPARAM wParam, _In_ Фреймворк::LPARAM lParam)
 {
 	if (code < 0)
 	{
-		return Framework::CallNextHookEx(NULL, code, wParam, lParam);
+		return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
@@ -75,7 +76,7 @@ Window_Procedure_Return(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Frame
 	{
 		if (lParam)
 		{
-			Framework::CWPRETSTRUCT * Структура = (Framework::CWPRETSTRUCT *)lParam;
+			Фреймворк::CWPRETSTRUCT * Структура = (Фреймворк::CWPRETSTRUCT *)lParam;
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
@@ -87,5 +88,5 @@ Window_Procedure_Return(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Frame
 
 
 
-	return Framework::CallNextHookEx(NULL, code, wParam, lParam);
+	return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 }

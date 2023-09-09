@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,10 +16,10 @@
 
 
 
-#include "Units\Generic.h"
-#include "Units\Сокет.h"
-#include "Units\Поток.h"
-#include "Units\Журнал.h"
+#include "Libraries\Generic.h"
+#include "Libraries\Сокет.h"
+#include "Libraries\Поток.h"
+#include "Libraries\Журнал.h"
 
 
 
@@ -85,10 +86,10 @@ namespace Сокет_EasyType
 
 			Сокет->Отправить
 			(
-				Адрес_Коммуникации,					// readonly uint32 Адрес
-				Коммуникация::EasyType::Порт,		// readonly uint16 Порт
-				Буфер,								// readonly byte * readonly Датаграмма
-				Длина								// readonly uint Длина
+				Адрес_Коммуникации,						// readonly uint32 Адрес
+				Коммуникация::EasyType_Exe::Порт,		// readonly uint16 Порт
+				Буфер,									// readonly byte * readonly Датаграмма
+				Длина									// readonly uint Длина
 			);
 
 
@@ -110,7 +111,7 @@ namespace Сокет_EasyType
 	proc
 	Отправить_Сообщение_Изменилась_Раскладка_Клавиатуры()
 	{
-		Коммуникация::EasyType::Изменилась_Раскладка_Клавиатуры
+		Коммуникация::EasyType_Exe::Изменилась_Раскладка_Клавиатуры
 		Изменилась_Раскладка_Клавиатуры;
 
 
@@ -130,9 +131,9 @@ namespace Сокет_EasyType
 
 
 		readonly
-		Framework::HKL
+		Фреймворк::HKL
 		Раскладка_Клавиатуры =
-		Framework::GetKeyboardLayout
+		Фреймворк::GetKeyboardLayout
 		(
 			0		// [in] DWORD idThread - The identifier of the thread to query, or 0 for the current thread
 		);
@@ -147,7 +148,7 @@ namespace Сокет_EasyType
 
 			Исключение.Сообщение = L"Ошибка в GetKeyboardLayout()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Uint64[0] = Id_Текущего_Потока;
 

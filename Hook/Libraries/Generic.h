@@ -3,7 +3,8 @@
 
 
 
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Stdint_H
 
@@ -171,7 +172,7 @@ namespace Framework
 /// 
 /// Рассматривается как беззнаковое целое.
 /// </summary>
-typedef Framework::uint8_t byte;
+typedef Фреймворк::uint8_t byte;
 
 
 
@@ -179,7 +180,7 @@ typedef Framework::uint8_t byte;
 /// <summary>
 /// Знаковое целое длиной 8 бит
 /// </summary>
-typedef Framework::int8_t int8;
+typedef Фреймворк::int8_t int8;
 
 
 
@@ -195,7 +196,7 @@ typedef Framework::int8_t int8;
 /// <summary>
 /// Беззнаковое целое длиной 8 бит
 /// </summary>
-typedef Framework::uint8_t uint8;
+typedef Фреймворк::uint8_t uint8;
 
 
 
@@ -211,7 +212,7 @@ typedef Framework::uint8_t uint8;
 /// <summary>
 /// Знаковое целое длиной 16 бит
 /// </summary>
-typedef Framework::int16_t int16;
+typedef Фреймворк::int16_t int16;
 
 
 
@@ -227,7 +228,7 @@ typedef Framework::int16_t int16;
 /// <summary>
 /// Беззнаковое целое длиной 16 бит
 /// </summary>
-typedef Framework::uint16_t uint16;
+typedef Фреймворк::uint16_t uint16;
 
 
 
@@ -243,7 +244,7 @@ typedef Framework::uint16_t uint16;
 /// <summary>
 /// Знаковое целое длиной 32 бита
 /// </summary>
-typedef Framework::int32_t int32;
+typedef Фреймворк::int32_t int32;
 
 
 
@@ -259,7 +260,7 @@ typedef Framework::int32_t int32;
 /// <summary>
 /// Беззнаковое целое длиной 32 бита
 /// </summary>
-typedef Framework::uint32_t uint32;
+typedef Фреймворк::uint32_t uint32;
 
 
 
@@ -275,7 +276,7 @@ typedef Framework::uint32_t uint32;
 /// <summary>
 /// Знаковое целое длиной 64 бита
 /// </summary>
-typedef Framework::int64_t int64;
+typedef Фреймворк::int64_t int64;
 
 
 
@@ -291,7 +292,7 @@ typedef Framework::int64_t int64;
 /// <summary>
 /// Беззнаковое целое длиной 64 бита
 /// </summary>
-typedef Framework::uint64_t uint64;
+typedef Фреймворк::uint64_t uint64;
 
 
 
@@ -371,7 +372,7 @@ typedef double real64;
 
 
 	/// <summary>
-	/// Беззнаковое целое, имеющее длину общего/адресного регистра целевого процессора.
+	/// Беззнаковое целое, имеющее длину общего / адресного регистра целевого процессора.
 	/// 
 	/// Для данного процессора - 64 бита.
 	/// </summary>
@@ -388,7 +389,7 @@ typedef double real64;
 #else
 
 	/// <summary>
-	/// Знаковое целое, имеющее длину общего/адресного регистра целевого процессора.
+	/// Знаковое целое, имеющее длину общего / адресного регистра целевого процессора.
 	/// 
 	/// Для данного процессора - 32 бита.
 	/// </summary>

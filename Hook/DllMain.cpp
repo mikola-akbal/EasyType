@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,8 +16,8 @@
 
 
 
-#include "Units\Исключение.h"
-#include "Units\Журнал.h"
+#include "Libraries\Исключение.h"
+#include "Libraries\Журнал.h"
 
 
 
@@ -26,13 +27,13 @@
 
 
 
-Framework::BOOL
+Фреймворк::BOOL
 APIENTRY
 DllMain
 (
-	Framework::HMODULE hModule,
-	Framework::DWORD ul_reason_for_call,
-	Framework::LPVOID lpReserved
+	Фреймворк::HMODULE hModule,
+	Фреймворк::DWORD ul_reason_for_call,
+	Фреймворк::LPVOID lpReserved
 )
 {
 	switch (ul_reason_for_call)

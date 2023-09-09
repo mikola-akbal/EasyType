@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -15,7 +16,7 @@
 
 
 
-#include "Units\Журнал.h"
+#include "Libraries\Журнал.h"
 
 
 
@@ -62,9 +63,9 @@ proc
 {
 	try
 	{
-		Framework::HKL
+		Фреймворк::HKL
 		Предыдущая_Раскладка =
-		Framework::ActivateKeyboardLayout(Раскладка->Описатель, 0);
+		Фреймворк::ActivateKeyboardLayout(Раскладка->Описатель, 0);
 
 		/* The return value is of type HKL.
 		   If the function succeeds, the return value is the previous input locale identifier.
@@ -77,7 +78,7 @@ proc
 
 			Исключение.Сообщение = L"Ошибка в ActivateKeyboardLayout()";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Раскладка->Описатель;
 
@@ -121,15 +122,15 @@ proc
 /// </remarks>
 extern "C"
 __declspec(dllexport)
-Framework::LRESULT
+Фреймворк::LRESULT
 CALLBACK
-Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework::LPARAM lParam)
+Keyboard_Procedure(_In_ int code, _In_ Фреймворк::WPARAM wParam, _In_ Фреймворк::LPARAM lParam)
 {
 	// If code is less than zero, the hook procedure must return the value returned by CallNextHookEx
 
 	if (code < 0)
 	{
-		return Framework::CallNextHookEx(NULL, code, wParam, lParam);
+		return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
@@ -225,5 +226,5 @@ Keyboard_Procedure(_In_ int code, _In_ Framework::WPARAM wParam, _In_ Framework:
 
 
 
-	return Framework::CallNextHookEx(NULL, code, wParam, lParam);
+	return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 }
