@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -26,11 +27,12 @@
 
 
 
-namespace Close
+namespace
+Close
 {
 	static
 	proc
-	Отправить_Сообщение_WM_CLOSE(readonly Framework::HWND Описатель)
+	Отправить_Сообщение_WM_CLOSE(readonly Фреймворк::HWND Описатель)
 	{
 		if (Описатель == null)
 		{
@@ -49,9 +51,9 @@ namespace Close
 
 
 		readonly
-		Framework::LRESULT
+		Фреймворк::LRESULT
 		Результат =
-		Framework::SendMessageW
+		Фреймворк::SendMessageW
 		(
 			Описатель,		// [in] HWND   hWnd
 			WM_CLOSE,		// [in] UINT   Msg
@@ -70,7 +72,7 @@ namespace Close
 
 			Исключение.Сообщение = L"Ошибка в SendMessageW(WM_CLOSE)";
 
-			Исключение.GetLastError = Framework::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
@@ -86,13 +88,13 @@ namespace Close
 
 
 	static
-	Framework::HWND
+	Фреймворк::HWND
 	Найти_Окно(readonly uni_16_le * readonly Имя_Оконного_Класса)
 	{
 		readonly
-		Framework::HWND
+		Фреймворк::HWND
 		Описатель =
-		Framework::FindWindowW
+		Фреймворк::FindWindowW
 		(
 			Имя_Оконного_Класса,		// [in, optional] LPCWSTR lpClassName
 			null						// [in, optional] LPCWSTR lpWindowName
@@ -114,7 +116,7 @@ namespace Close
 		try
 		{
 			readonly
-			Framework::HWND
+			Фреймворк::HWND
 			Окно_EasyType =
 			Найти_Окно(Коммуникация::EasyType_Exe::Имя_Оконного_Класса);
 
@@ -137,7 +139,7 @@ namespace Close
 
 
 			readonly
-			Framework::HWND
+			Фреймворк::HWND
 			Окно_Хук_Контроллера_64 =
 			Найти_Окно(Коммуникация::Хук_Контроллер::_64::Имя_Оконного_Класса);
 
@@ -153,7 +155,7 @@ namespace Close
 
 
 			readonly
-			Framework::HWND
+			Фреймворк::HWND
 			Окно_Хук_Контроллера_32 =
 			Найти_Окно(Коммуникация::Хук_Контроллер::_32::Имя_Оконного_Класса);
 
@@ -191,9 +193,9 @@ int
 APIENTRY
 wWinMain
 (
-	_In_ Framework::HINSTANCE hInstance,
-	_In_opt_ Framework::HINSTANCE hPrevInstance,
-	_In_ Framework::LPWSTR lpCmdLine,
+	_In_ Фреймворк::HINSTANCE hInstance,
+	_In_opt_ Фреймворк::HINSTANCE hPrevInstance,
+	_In_ Фреймворк::LPWSTR lpCmdLine,
 	_In_ int nCmdShow
 )
 {
