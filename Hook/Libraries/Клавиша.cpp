@@ -22,7 +22,8 @@
 
 
 
-namespace Клавиша
+namespace
+Клавиша
 {
 	readonly
 	uni_16_le *

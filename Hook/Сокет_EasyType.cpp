@@ -20,6 +20,7 @@
 #include "Libraries\Сокет.h"
 #include "Libraries\Поток.h"
 #include "Libraries\Журнал.h"
+#include "Libraries\Строка.h"
 
 
 
@@ -29,13 +30,14 @@
 
 
 
-namespace Сокет_EasyType
+namespace
+Сокет_EasyType
 {
 	static
 	readonly
 	uint32
 	Адрес_Коммуникации =
-	Строка::Преобразование::Строка_В_Адрес(Коммуникация::Адрес);
+	Строка::Преобразование::Строка_В_Адрес_IPv4(Коммуникация::Адрес);
 
 
 
