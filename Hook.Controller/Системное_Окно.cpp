@@ -18,6 +18,7 @@
 
 #include "Libraries\Исключение.h"
 #include "Libraries\Строка.h"
+#include "Libraries\Память.h"
 
 
 
@@ -30,14 +31,16 @@
 
 
 
-namespace Системное_Окно
+namespace
+Системное_Окно
 {
 	/// <summary>
-	/// Флаг, показывающий, что системное окно создано
+	/// Знак, показывающий, что системное окно создано
 	/// </summary>
 	static
 	bool
-	Создано = false;
+	Создано =
+	false;
 
 
 
@@ -47,7 +50,8 @@ namespace Системное_Окно
 	/// </summary>
 	static
 	Фреймворк::HWND
-	Описатель = null;
+	Описатель =
+	null;
 
 
 

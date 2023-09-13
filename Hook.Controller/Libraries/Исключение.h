@@ -11,7 +11,8 @@
 /// <summary>
 /// Исключение
 /// </summary>
-class Исключение
+class
+Исключение
 {
 	/// <summary>
 	/// Имя типа
@@ -20,7 +21,11 @@ class Исключение
 	/// <remarks>
 	/// Задействовать оператор typeid не удалось из-за конфликта заголовочных файлов
 	/// </remarks>
-	public: readonly uni_16_le * Имя_Типа = null;
+	public:
+	readonly
+	uni_16_le *
+	Имя_Типа =
+	null;
 
 
 
@@ -28,7 +33,11 @@ class Исключение
 	/// <summary>
 	/// Сообщение
 	/// </summary>
-	public: readonly uni_16_le * Сообщение = null;
+	public:
+	readonly
+	uni_16_le *
+	Сообщение =
+	null;
 
 
 
@@ -36,7 +45,11 @@ class Исключение
 	/// <summary>
 	/// Параметры-указатели
 	/// </summary>
-	public: readonly generic * Параметры_Указатели[8] { null, null, null, null, null, null, null, null };
+	public:
+	readonly
+	generic *
+	Параметры_Указатели[8]
+	{ null, null, null, null, null, null, null, null };
 
 
 
@@ -44,7 +57,10 @@ class Исключение
 	/// <summary>
 	/// Параметры uint
 	/// </summary>
-	public: uint Параметры_Uint[8] { 0, 0, 0, 0, 0, 0, 0, 0 };
+	public:
+	uint
+	Параметры_Uint[8]
+	{ 0, 0, 0, 0, 0, 0, 0, 0 };
 
 
 
@@ -52,7 +68,10 @@ class Исключение
 	/// <summary>
 	/// Параметры uint64
 	/// </summary>
-	public: uint64 Параметры_Uint64[8] { 0, 0, 0, 0, 0, 0, 0, 0 };
+	public:
+	uint64
+	Параметры_Uint64[8]
+	{ 0, 0, 0, 0, 0, 0, 0, 0 };
 
 
 
@@ -60,7 +79,11 @@ class Исключение
 	/// <summary>
 	/// Параметры uni_16_le
 	/// </summary>
-	public: readonly uni_16_le * Параметры_Uni_16_Le[8] { null, null, null, null, null, null, null, null };
+	public:
+	readonly
+	uni_16_le *
+	Параметры_Uni_16_Le[8]
+	{ null, null, null, null, null, null, null, null };
 
 
 
@@ -68,7 +91,10 @@ class Исключение
 	/// <summary>
 	/// Параметры ascii8
 	/// </summary>
-	public: readonly ascii8 * Параметры_Ascii_8[8] { null, null, null, null, null, null, null, null };
+	public:
+	readonly
+	ascii8 * Параметры_Ascii_8[8]
+	{ null, null, null, null, null, null, null, null };
 
 
 
@@ -76,7 +102,10 @@ class Исключение
 	/// <summary>
 	/// Значение, возвращённое функцией GetLastError()
 	/// </summary>
-	public: uint32 GetLastError = 0;
+	public:
+	uint32
+	GetLastError =
+	0;
 
 
 
@@ -84,7 +113,10 @@ class Исключение
 	/// <summary>
 	/// Значение errno
 	/// </summary>
-	public: int32 Errno = 0;
+	public:
+	int32
+	Errno =
+	0;
 
 
 
@@ -92,7 +124,10 @@ class Исключение
 	/// <summary>
 	/// Значение, возвращённое функцией WSAGetLastError()
 	/// </summary>
-	public: int32 WSAGetLastError = 0;
+	public:
+	int32
+	WSAGetLastError =
+	0;
 
 
 
@@ -100,7 +135,10 @@ class Исключение
 	/// <summary>
 	/// Значение кода ошибки
 	/// </summary>
-	public: uint32 Код_Ошибки = 0;
+	public:
+	uint32
+	Код_Ошибки =
+	0;
 
 
 
@@ -108,7 +146,11 @@ class Исключение
 	/// <summary>
 	/// Файл
 	/// </summary>
-	public: readonly uni_16_le * Файл = null;
+	public:
+	readonly
+	uni_16_le *
+	Файл =
+	null;
 
 
 
@@ -116,10 +158,14 @@ class Исключение
 	/// <summary>
 	/// Номер строки
 	/// </summary>
-	public: uint32 Номер_Строки = 0;
+	public:
+	uint32
+	Номер_Строки =
+	0;
 
 
 
 
-	public: Исключение();
+	public:
+	Исключение();
 };
