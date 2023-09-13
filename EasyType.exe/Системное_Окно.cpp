@@ -18,6 +18,7 @@
 
 #include "Libraries\Журнал.h"
 #include "Libraries\Строка.h"
+#include "Libraries\Память.h"
 
 
 

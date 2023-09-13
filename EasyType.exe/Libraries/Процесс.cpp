@@ -17,28 +17,34 @@
 
 
 #include "Generic.h"
+#include "Память.h"
 #include "Строка.h"
 #include "Процесс.h"
 
 
 
 
-namespace Процесс
+namespace
+Процесс
 {
 	proc
-	Создать(readonly uni_16_le * readonly Путь, readonly uni_16_le * readonly Аргументы)
+	Создать
+	(
+		readonly uni_16_le * readonly Путь,
+		readonly uni_16_le * readonly Аргументы
+	)
 	{
 		if (Путь == null)
 		{
-			Исключение_Процесса Исключение_Процесса;
+			Процесс::Исключение Исключение;
 
-			Исключение_Процесса.Сообщение = L"Путь == null";
+			Исключение.Сообщение = L"Путь == null";
 
-			Исключение_Процесса.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Процесса.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Процесса;
+			throw Исключение;
 		}
 
 
@@ -111,37 +117,53 @@ namespace Процесс
 
 
 
-		Фреймворк::BOOL Результат = CreateProcessW
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		CreateProcessW
 		(
 			Путь,						// [in, optional]      LPCWSTR               lpApplicationName
 			Буфер,						// [in, out, optional] LPWSTR                lpCommandLine
-			null,						// [in, optional]      LPSECURITY_ATTRIBUTES lpProcessAttributes
-			null,						// [in, optional]      LPSECURITY_ATTRIBUTES lpThreadAttributes
+			NULL,						// [in, optional]      LPSECURITY_ATTRIBUTES lpProcessAttributes
+			NULL,						// [in, optional]      LPSECURITY_ATTRIBUTES lpThreadAttributes
 			FALSE,						// [in]                BOOL                  bInheritHandles
 			NORMAL_PRIORITY_CLASS,		// [in]                DWORD                 dwCreationFlags
-			null,						// [in, optional]      LPVOID                lpEnvironment
-			null,						// [in, optional]      LPCWSTR               lpCurrentDirectory
+			NULL,						// [in, optional]      LPVOID                lpEnvironment
+			NULL,						// [in, optional]      LPCWSTR               lpCurrentDirectory
 			&Startup_Info_W,			// [in]                LPSTARTUPINFOW        lpStartupInfo
 			&Process_Information		// [out]               LPPROCESS_INFORMATION lpProcessInformation
 		);
 
+
+
+
 		if (!Результат)
 		{
-			Исключение_Процесса Исключение_Процесса;
+			Процесс::Исключение Исключение;
 
-			Исключение_Процесса.Сообщение = L"Ошибка в CreateProcessW()";
+			Исключение.Сообщение = L"Ошибка в CreateProcessW()";
 
-			Исключение_Процесса.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Процесса.Параметры_Uni_16_Le[0] = Путь;
+			Исключение.Параметры_Uni_16_Le[0] = Путь;
 
-			Исключение_Процесса.Параметры_Uni_16_Le[1] = Аргументы;
+			Исключение.Параметры_Uni_16_Le[1] = Аргументы;
 
-			Исключение_Процесса.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Процесса.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Процесса;
+			throw Исключение;
 		}
+	}
+
+
+
+
+	uint32
+	Id_Текущего()
+	{
+		return
+		Фреймворк::GetCurrentProcessId();
 	}
 }

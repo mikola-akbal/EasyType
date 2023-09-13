@@ -40,6 +40,7 @@
 
 #include "Libraries\Журнал.h"
 #include "Libraries\Строка.h"
+#include "Libraries\Память.h"
 #include "Libraries\Замок.h"
 #include "Libraries\Семафор.h"
 
@@ -565,7 +566,7 @@ namespace
 	/// Семафор для установки иконки только одним потоком
 	/// </summary>
 	static
-	::Семафор::Описатель_Семафора
+	::Семафор::Описатель
 	Описатель_Семафора;
 
 
