@@ -77,7 +77,23 @@ namespace Хук_Контроллер
 		{
 			try
 			{
-				Единственный_Экземпляр_Процесса::Занять_В_Сеансе_По_Guid(L"{2517622D-EAFC-434E-A17C-4427AAB10235}");
+				readonly
+				uni_16_le *
+				readonly
+				Guid =
+
+					#if defined(_M_AMD64)
+						L"Hook.Controller.64.exe.{2517622D-EAFC-434E-A17C-4427AAB10235}"
+					#elif defined(_M_IX86)
+						L"Hook.Controller.32.exe.{E1EEB4F5-72D5-457E-80B4-7431BF268E8A}"
+					#endif
+
+				;
+
+
+
+
+				Единственный_Экземпляр_Процесса::Занять_В_Сеансе_По_Guid(Guid);
 			}
 			catch (readonly Единственный_Экземпляр_Процесса::Уже_Запущен &)
 			{
