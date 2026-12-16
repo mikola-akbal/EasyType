@@ -29,7 +29,8 @@ namespace
 /// <summary>
 /// Системное окно
 /// </summary>
-namespace Системное_Окно
+namespace
+Системное_Окно
 {
 	/// <summary>
 	/// Создаёт системное окно

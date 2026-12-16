@@ -30,7 +30,7 @@ namespace
 /// EasyType
 /// </summary>
 namespace
-EasyType_Exe
+EasyType
 {
 	/// <summary>
 	/// Описатель экземпляра EasyType

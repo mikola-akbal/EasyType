@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="EasyType.exe">
-      <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Иконка_В_Трее">
       <UniqueIdentifier>{574f4a03-e3f8-4a29-b3da-b1051b6eed09}</UniqueIdentifier>
     </Filter>
@@ -47,6 +44,9 @@
     <Filter Include="Изменилась_Раскладка_Клавиатуры">
       <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
     </Filter>
+    <Filter Include="EasyType">
+      <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Системное_Окно.h">
@@ -55,8 +55,8 @@
     <ClInclude Include="Иконка_В_Трее.h">
       <Filter>Иконка_В_Трее</Filter>
     </ClInclude>
-    <ClInclude Include="EasyType.exe.h">
-      <Filter>EasyType.exe</Filter>
+    <ClInclude Include="EasyType.h">
+      <Filter>EasyType</Filter>
     </ClInclude>
     <ClInclude Include="Диалог_О_Программе.h">
       <Filter>Диалог_О_Программе</Filter>
@@ -180,8 +180,8 @@
     <ClCompile Include="Системное_Окно.cpp">
       <Filter>Системное_Окно</Filter>
     </ClCompile>
-    <ClCompile Include="EasyType.exe.cpp">
-      <Filter>EasyType.exe</Filter>
+    <ClCompile Include="EasyType.cpp">
+      <Filter>EasyType</Filter>
     </ClCompile>
     <ClCompile Include="Диалог_О_Программе.cpp">
       <Filter>Диалог_О_Программе</Filter>

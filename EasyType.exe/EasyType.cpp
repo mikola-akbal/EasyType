@@ -22,7 +22,7 @@
 
 
 
-#include "EasyType.exe.h"
+#include "EasyType.h"
 #include "Системное_Окно.h"
 #include "Изменилась_Раскладка_Клавиатуры.h"
 #include "Иконка_В_Трее.h"
@@ -36,7 +36,7 @@
 
 
 namespace
-EasyType_Exe
+EasyType
 {
 	Фреймворк::HINSTANCE
 	Описатель_Экземпляра =
@@ -56,14 +56,14 @@ EasyType_Exe
 	proc
 	Инициализировать()
 	{
-		EasyType_Exe::Иконка_Приложения =
+		EasyType::Иконка_Приложения =
 		Фреймворк::LoadIconW
 		(
 			Описатель_Экземпляра,
 			(readonly uni_16_le *)IDI_EASYTYPE_EXE
 		);
 
-		if (EasyType_Exe::Иконка_Приложения == null)
+		if (EasyType::Иконка_Приложения == null)
 		{
 			Исключение Исключение;
 
@@ -71,7 +71,7 @@ EasyType_Exe
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
+			Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
 
 			Исключение.Параметры_Uint64[0] = IDI_EASYTYPE_EXE;
 
@@ -90,7 +90,7 @@ EasyType_Exe
 	proc
 	Запустить()
 	{
-		EasyType_Exe::Инициализировать();
+		EasyType::Инициализировать();
 
 		Системное_Окно::Создать();
 
@@ -146,7 +146,7 @@ EasyType_Exe
 				uni_16_le *
 				readonly
 				Guid =
-				L"EasyType.exe.{EA3E261D-6F6B-472F-A797-06BFDF28598A}";
+				L"EasyType.EA3E261D6F6B472FA79706BFDF28598A";
 
 
 
@@ -161,7 +161,7 @@ EasyType_Exe
 
 
 
-			EasyType_Exe::Описатель_Экземпляра = hInstance;
+			EasyType::Описатель_Экземпляра = hInstance;
 
 
 
@@ -171,7 +171,8 @@ EasyType_Exe
 
 
 
-			Фреймворк::MSG Сообщение;
+			Фреймворк::MSG
+			Сообщение;
 
 			while (Фреймворк::GetMessageW(&Сообщение, nullptr, 0, 0))
 			{
@@ -183,7 +184,7 @@ EasyType_Exe
 
 
 
-			EasyType_Exe::Освободить();
+			EasyType::Освободить();
 		}
 		catch (readonly Исключение & Исключение)
 		{
@@ -224,7 +225,7 @@ wWinMain
 
 
 
-	EasyType_Exe::Главная_Функция(hInstance);
+	EasyType::Главная_Функция(hInstance);
 
 
 

@@ -47,7 +47,7 @@
 
 
 
-#include "EasyType.exe.h"
+#include "EasyType.h"
 #include "Системное_Окно.h"
 #include "Иконка_В_Трее.h"
 #include "Иконка_Раскладки.h"

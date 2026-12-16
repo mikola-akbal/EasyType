@@ -23,7 +23,7 @@
 
 
 
-#include "EasyType.exe.h"
+#include "EasyType.h"
 
 
 
@@ -33,7 +33,8 @@ namespace
 {
 	static
 	Фреймворк::HWND
-	Описатель = null;
+	Описатель =
+	null;
 
 
 
@@ -41,7 +42,8 @@ namespace
 	static
 	readonly
 	uni_16_le *
-	Заголовок = L"О программе EasyType";
+	Заголовок =
+	L"О программе EasyType";
 
 
 
@@ -51,8 +53,8 @@ namespace
 	uni_16_le *
 	Текст_О_Программе =
 L"\
-EasyType, Версия 4.0\r\n\
-Mikola Akbal̆ © 2023\r\n\
+EasyType, Версия 5.0\r\n\
+Mikola Akbal̆ © 2026\r\n\
 ";
 
 
@@ -77,9 +79,9 @@ Mikola Akbal̆ © 2023\r\n\
 
 
 
-				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Фреймворк::LPARAM)EasyType_Exe::Иконка_Приложения);
+				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_BIG, (Фреймворк::LPARAM)EasyType::Иконка_Приложения);
 
-				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Фреймворк::LPARAM)EasyType_Exe::Иконка_Приложения);
+				Фреймворк::SendMessageW(Диалог_О_Программе::Описатель, WM_SETICON, ICON_SMALL, (Фреймворк::LPARAM)EasyType::Иконка_Приложения);
 
 				Окно::Установить_Стандартный_Шрифт(Диалог_О_Программе::Описатель);
 
@@ -171,9 +173,11 @@ Mikola Akbal̆ © 2023\r\n\
 		}
 		else
 		{
-			Фреймворк::HWND Описатель_Диалога = Фреймворк::CreateDialogParamW
+			Фреймворк::HWND
+			Описатель_Диалога =
+			Фреймворк::CreateDialogParamW
 			(
-				EasyType_Exe::Описатель_Экземпляра,
+				EasyType::Описатель_Экземпляра,
 				(readonly uni_16_le *)IDD_ABOUT,
 				null,
 				Оконная_Процедура_Диалога,
@@ -188,7 +192,7 @@ Mikola Akbal̆ © 2023\r\n\
 
 				Исключение.GetLastError = Фреймворк::GetLastError();
 
-				Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
+				Исключение.Параметры_Указатели[0] = EasyType::Описатель_Экземпляра;
 
 				Исключение.Параметры_Указатели[1] = Оконная_Процедура_Диалога;
 
