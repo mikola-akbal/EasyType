@@ -77,7 +77,8 @@ namespace
 	/// <summary>
 	/// Поток, принимающий сообщения
 	/// </summary>
-	namespace Поток
+	namespace
+	Поток
 	{
 		/// <summary>
 		/// Описатель потока
