@@ -93,13 +93,13 @@
     <ClInclude Include="Libraries\Файл_Процесса.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Флаг.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
     <ClInclude Include="Libraries\Журнал.h">
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Сокет.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
@@ -296,9 +296,6 @@
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Флаг.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
     <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
@@ -351,6 +348,9 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Сокет.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>

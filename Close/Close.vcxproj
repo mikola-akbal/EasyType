@@ -176,12 +176,12 @@
     <ClInclude Include="Libraries\Псевдослучайный_Буфер.h" />
     <ClInclude Include="Libraries\Реестр.h" />
     <ClInclude Include="Libraries\Семафор.h" />
+    <ClInclude Include="Libraries\Событие.h" />
     <ClInclude Include="Libraries\Сокет.h" />
     <ClInclude Include="Libraries\Строка.h" />
     <ClInclude Include="Libraries\Файл.h" />
     <ClInclude Include="Libraries\Файл_Модуля.h" />
     <ClInclude Include="Libraries\Файл_Процесса.h" />
-    <ClInclude Include="Libraries\Флаг.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
@@ -231,6 +231,7 @@
     <ClCompile Include="Libraries\Псевдослучайный_Буфер.cpp" />
     <ClCompile Include="Libraries\Реестр.cpp" />
     <ClCompile Include="Libraries\Семафор.cpp" />
+    <ClCompile Include="Libraries\Событие.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Длина_В_Байтах.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Добавить_В_Конец.cpp" />
@@ -268,7 +269,6 @@
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
-    <ClCompile Include="Libraries\Флаг.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Close.rc" />
