@@ -21,7 +21,7 @@
 
 
 
-#include "Сокет_EasyType.h"
+#include "Коммуникация_.h"
 
 
 
@@ -32,7 +32,7 @@ proc
 {
 	try
 	{
-		Сокет_EasyType::Отправить_Сообщение_Изменилась_Раскладка_Клавиатуры();
+		Коммуникация_::Отправить_Сообщение_Изменилась_Раскладка_Клавиатуры();
 	}
 	catch (readonly Исключение & Исключение)
 	{
@@ -66,7 +66,8 @@ Window_Procedure_Return(_In_ int code, _In_ Фреймворк::WPARAM wParam, _
 {
 	if (code < 0)
 	{
-		return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
+		return
+		Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 	}
 
 
@@ -76,7 +77,9 @@ Window_Procedure_Return(_In_ int code, _In_ Фреймворк::WPARAM wParam, _
 	{
 		if (lParam)
 		{
-			Фреймворк::CWPRETSTRUCT * Структура = (Фреймворк::CWPRETSTRUCT *)lParam;
+			Фреймворк::CWPRETSTRUCT *
+			Структура =
+			(Фреймворк::CWPRETSTRUCT *)lParam;
 
 			if (Структура->message == WM_INPUTLANGCHANGE)
 			{
@@ -88,5 +91,6 @@ Window_Procedure_Return(_In_ int code, _In_ Фреймворк::WPARAM wParam, _
 
 
 
-	return Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
+	return
+	Фреймворк::CallNextHookEx(NULL, code, wParam, lParam);
 }
