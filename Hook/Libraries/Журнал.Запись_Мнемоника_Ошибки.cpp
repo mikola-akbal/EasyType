@@ -27,7 +27,7 @@
 /// </summary>
 static
 readonly
-ascii8 *
+ascii7 *
 Мнемоника_Ошибки(readonly uint32 Код_Ошибки)
 {
 	branch(Код_Ошибки)
@@ -5773,7 +5773,7 @@ proc
 	try
 	{
 		readonly
-		ascii8 *
+		ascii7 *
 		readonly
 		Мнемоника =
 		Мнемоника_Ошибки(Код_Ошибки);

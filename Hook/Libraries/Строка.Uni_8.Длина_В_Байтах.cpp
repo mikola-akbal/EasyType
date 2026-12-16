@@ -28,7 +28,7 @@ namespace
 		Длина_В_Байтах(readonly byte * readonly Строка_Uni_8)
 		{
 			return
-			Фреймворк::strlen((ascii8 *)Строка_Uni_8);
+			Фреймворк::strlen((readonly char *)Строка_Uni_8);
 		}
 	}
 }
