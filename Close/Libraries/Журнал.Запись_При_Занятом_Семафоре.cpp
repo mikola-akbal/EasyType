@@ -144,7 +144,7 @@ proc
 
 
 		readonly
-		ascii8 *
+		ascii7 *
 		readonly
 		Новая_Строка =
 		"\r\n";
@@ -152,10 +152,10 @@ proc
 
 
 
-		Записать_Строку_Ascii_8
+		Записать_Строку_Ascii_7
 		(
 			Файл,				// Файл * readonly Файл
-			Новая_Строка		// readonly ascii8 * readonly Строка_Ascii_8
+			Новая_Строка		// readonly ascii7 * readonly Строка_Ascii_7
 		);
 
 

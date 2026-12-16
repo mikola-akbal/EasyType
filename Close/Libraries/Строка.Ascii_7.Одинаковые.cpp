@@ -22,13 +22,13 @@ namespace
 Строка
 {
 	namespace
-	Ascii_8
+	Ascii_7
 	{
 		bool
 		Одинаковые
 		(
-			readonly ascii8 * readonly Строка_0,
-			readonly ascii8 * readonly Строка_1
+			readonly ascii7 * readonly Строка_0,
+			readonly ascii7 * readonly Строка_1
 		)
 		{
 			if (Строка_0 == null)
@@ -60,6 +60,7 @@ namespace
 
 
 
+			readonly
 			int
 			Результат =
 			Фреймворк::strcmp
