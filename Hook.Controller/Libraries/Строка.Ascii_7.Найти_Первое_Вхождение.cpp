@@ -22,14 +22,14 @@ namespace
 Строка
 {
 	namespace
-	Ascii_8
+	Ascii_7
 	{
 		readonly
-		ascii8 *
+		ascii7 *
 		Найти_Первое_Вхождение
 		(
-			readonly ascii8 * readonly Строка,
-			readonly ascii8 * readonly Подстрока
+			readonly ascii7 * readonly Строка,
+			readonly ascii7 * readonly Подстрока
 		)
 		{
 			if (Строка == null)
@@ -62,7 +62,7 @@ namespace
 
 
 			readonly
-			ascii8 *
+			ascii7 *
 			Первое_Вхождение =
 			Фреймворк::strstr
 			(
@@ -80,11 +80,11 @@ namespace
 
 
 
-		ascii8 *
+		ascii7 *
 		Найти_Первое_Вхождение
 		(
-			ascii8 * readonly Строка,
-			readonly ascii8 * readonly Подстрока
+			ascii7 * readonly Строка,
+			readonly ascii7 * readonly Подстрока
 		)
 		{
 			if (Строка == null)
@@ -116,7 +116,7 @@ namespace
 
 
 
-			ascii8 *
+			ascii7 *
 			Первое_Вхождение =
 			Фреймворк::strstr
 			(

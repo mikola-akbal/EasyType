@@ -40,7 +40,7 @@
 
 
 proc
-Журнал::Запись(readonly ascii8 * readonly Строка)
+Журнал::Запись(readonly ascii7 * readonly Строка)
 {
 	try
 	{
@@ -66,7 +66,7 @@ proc
 		{
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка
 			}
@@ -101,8 +101,8 @@ proc
 proc
 Журнал::Запись
 (
-	readonly ascii8 * readonly Строка_0,
-	readonly ascii8 * readonly Строка_1
+	readonly ascii7 * readonly Строка_0,
+	readonly ascii7 * readonly Строка_1
 )
 {
 	try
@@ -142,14 +142,14 @@ proc
 		{
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_0
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_1
 			}
@@ -184,9 +184,9 @@ proc
 proc
 Журнал::Запись
 (
-	readonly ascii8 * readonly Строка_0,
-	readonly ascii8 * readonly Строка_1,
-	readonly ascii8 * readonly Строка_2
+	readonly ascii7 * readonly Строка_0,
+	readonly ascii7 * readonly Строка_1,
+	readonly ascii7 * readonly Строка_2
 )
 {
 	try
@@ -239,21 +239,21 @@ proc
 		{
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_0
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_1
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_2
 			}
@@ -288,10 +288,10 @@ proc
 proc
 Журнал::Запись
 (
-	readonly ascii8 * readonly Строка_0,
-	readonly ascii8 * readonly Строка_1,
-	readonly ascii8 * readonly Строка_2,
-	readonly ascii8 * readonly Строка_3
+	readonly ascii7 * readonly Строка_0,
+	readonly ascii7 * readonly Строка_1,
+	readonly ascii7 * readonly Строка_2,
+	readonly ascii7 * readonly Строка_3
 )
 {
 	try
@@ -357,28 +357,28 @@ proc
 		{
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_0
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_1
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_2
 			},
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
 				Строка_3
 			}
@@ -1098,7 +1098,7 @@ proc
 Журнал::Запись
 (
 	readonly uni_16_le * readonly Строка_Uni_16_Le,
-	readonly ascii8 * readonly Строка_Ascii_8
+	readonly ascii7 * readonly Строка_Ascii_7
 )
 {
 	try
@@ -1116,11 +1116,11 @@ proc
 			throw Исключение;
 		}
 
-		if (Строка_Ascii_8 == null)
+		if (Строка_Ascii_7 == null)
 		{
 			Журнал::Исключение Исключение;
 
-			Исключение.Сообщение = L"Строка_Ascii_8 == null";
+			Исключение.Сообщение = L"Строка_Ascii_7 == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -1145,9 +1145,9 @@ proc
 
 			Журнал::Строка
 			{
-				::Строка::Кодировка::Ascii_8,
+				::Строка::Кодировка::Ascii_7,
 
-				Строка_Ascii_8
+				Строка_Ascii_7
 			}
 		};
 
@@ -1180,7 +1180,7 @@ proc
 proc
 Журнал::Запись
 (
-	readonly ascii8 * readonly Строка,
+	readonly ascii7 * readonly Строка,
 	readonly uint64 Число
 )
 {
@@ -1204,7 +1204,7 @@ proc
 
 		readonly uint Длина_Буфера_В_Байтах = 50;
 
-		ascii8 Буфер[Длина_Буфера_В_Байтах];
+		ascii7 Буфер[Длина_Буфера_В_Байтах];
 
 
 
@@ -1446,10 +1446,10 @@ proc
 proc
 Журнал::Запись
 (
-	readonly ascii8 * readonly Строка_0,
+	readonly ascii7 * readonly Строка_0,
 	readonly uint64 Число,
-	readonly ascii8 * readonly Строка_1,
-	readonly ascii8 * readonly Строка_2
+	readonly ascii7 * readonly Строка_1,
+	readonly ascii7 * readonly Строка_2
 )
 {
 	try
@@ -1498,7 +1498,7 @@ proc
 
 		readonly uint Длина_Буфера_В_Байтах = 50;
 
-		ascii8 Буфер[Длина_Буфера_В_Байтах];
+		ascii7 Буфер[Длина_Буфера_В_Байтах];
 
 
 

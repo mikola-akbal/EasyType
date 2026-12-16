@@ -89,11 +89,12 @@ class
 
 
 	/// <summary>
-	/// Параметры ascii8
+	/// Параметры ascii7
 	/// </summary>
 	public:
 	readonly
-	ascii8 * Параметры_Ascii_8[8]
+	ascii7 *
+	Параметры_Ascii_7[8]
 	{ null, null, null, null, null, null, null, null };
 
 

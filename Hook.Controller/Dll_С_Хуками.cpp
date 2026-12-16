@@ -102,7 +102,8 @@ namespace Dll_С_Хуками
 
 
 
-		Keyboard_Procedure = (Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+		Keyboard_Procedure =
+		(Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
 
 		if (Keyboard_Procedure == null)
 		{
@@ -114,7 +115,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
-			Исключение.Параметры_Ascii_8[0] = Keyboard_Procedure_Имя;
+			Исключение.Параметры_Ascii_7[0] = Keyboard_Procedure_Имя;
 
 			Исключение.Файл = __FILEW__;
 
@@ -126,7 +127,8 @@ namespace Dll_С_Хуками
 
 
 
-		Window_Procedure_Return = (Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
+		Window_Procedure_Return =
+		(Фреймворк::HOOKPROC)Фреймворк::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
 
 		if (Window_Procedure_Return == null)
 		{
@@ -138,7 +140,7 @@ namespace Dll_С_Хуками
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
-			Исключение.Параметры_Ascii_8[0] = Window_Procedure_Return_Имя;
+			Исключение.Параметры_Ascii_7[0] = Window_Procedure_Return_Имя;
 
 			Исключение.Файл = __FILEW__;
 
@@ -167,7 +169,9 @@ namespace Dll_С_Хуками
 
 
 
-		Фреймворк::BOOL Результат = Фреймворк::FreeLibrary(Описатель);
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::FreeLibrary(Описатель);
 
 		if (!Результат)
 		{

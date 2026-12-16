@@ -67,7 +67,7 @@ namespace
 		Адрес_IPv4_В_Строку
 		(
 			readonly uint32 Адрес,
-			ascii8 * readonly Буфер,
+			ascii7 * readonly Буфер,
 			readonly uint Длина_Буфера_В_Байтах
 		)
 		{

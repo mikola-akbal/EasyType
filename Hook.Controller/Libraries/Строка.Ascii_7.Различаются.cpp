@@ -7,13 +7,13 @@ namespace
 Строка
 {
 	namespace
-	Ascii_8
+	Ascii_7
 	{
 		bool
 		Различаются
 		(
-			readonly ascii8 * readonly Строка_0,
-			readonly ascii8 * readonly Строка_1
+			readonly ascii7 * readonly Строка_0,
+			readonly ascii7 * readonly Строка_1
 		)
 		{
 			return

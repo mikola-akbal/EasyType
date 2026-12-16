@@ -177,22 +177,34 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Libraries\Cpuid.h" />
     <ClInclude Include="Libraries\Generic.h" />
+    <ClInclude Include="Libraries\Interlocked.h" />
     <ClInclude Include="Libraries\Sha256.h" />
+    <ClInclude Include="Libraries\time.stamp.counter.h" />
+    <ClInclude Include="Libraries\Буфер_Обмена.h" />
     <ClInclude Include="Libraries\Время.h" />
+    <ClInclude Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
+    <ClInclude Include="Libraries\Генератор_Псевдослучайных_Чисел.h" />
     <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Libraries\Журнал.h" />
     <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Исключение.h" />
     <ClInclude Include="Libraries\Канал_Сообщений.h" />
+    <ClInclude Include="Libraries\Клавиша.h" />
+    <ClInclude Include="Libraries\Окно.h" />
     <ClInclude Include="Libraries\Память.h" />
     <ClInclude Include="Libraries\Поток.h" />
     <ClInclude Include="Libraries\Процесс.h" />
+    <ClInclude Include="Libraries\Псевдослучайный_Буфер.h" />
+    <ClInclude Include="Libraries\Реестр.h" />
     <ClInclude Include="Libraries\Семафор.h" />
     <ClInclude Include="Libraries\Сокет.h" />
     <ClInclude Include="Libraries\Строка.h" />
     <ClInclude Include="Libraries\Файл.h" />
+    <ClInclude Include="Libraries\Файл_Модуля.h" />
     <ClInclude Include="Libraries\Файл_Процесса.h" />
+    <ClInclude Include="Libraries\Флаг.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Системное_Окно.h" />
     <ClInclude Include="Сокет_Коммуникации.h" />
@@ -202,8 +214,14 @@
     <ClInclude Include="Resource.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Libraries\Cpuid.cpp" />
+    <ClCompile Include="Libraries\Interlocked.cpp" />
     <ClCompile Include="Libraries\Sha256.cpp" />
+    <ClCompile Include="Libraries\time.stamp.counter.cpp" />
+    <ClCompile Include="Libraries\Буфер_Обмена.cpp" />
     <ClCompile Include="Libraries\Время.cpp" />
+    <ClCompile Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
+    <ClCompile Include="Libraries\Генератор_Псевдослучайных_Чисел.cpp" />
     <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp" />
     <ClCompile Include="Libraries\Журнал.Записать_Строку.cpp" />
@@ -217,14 +235,17 @@
     <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
-    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp" />
+    <ClCompile Include="Libraries\Журнал.Инициализация.cpp" />
     <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp" />
     <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp" />
+    <ClCompile Include="Libraries\Журнал.Семафор.cpp" />
     <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp" />
     <ClCompile Include="Libraries\Журнал.Сформировать_Путь_Файла.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
     <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
+    <ClCompile Include="Libraries\Клавиша.cpp" />
+    <ClCompile Include="Libraries\Окно.cpp" />
     <ClCompile Include="Libraries\Память.Выделить.cpp" />
     <ClCompile Include="Libraries\Память.Выделить_С_Выравниванием.cpp" />
     <ClCompile Include="Libraries\Память.Копировать.cpp" />
@@ -235,13 +256,16 @@
     <ClCompile Include="Libraries\Память.Различается.cpp" />
     <ClCompile Include="Libraries\Поток.cpp" />
     <ClCompile Include="Libraries\Процесс.cpp" />
+    <ClCompile Include="Libraries\Псевдослучайный_Буфер.cpp" />
+    <ClCompile Include="Libraries\Реестр.cpp" />
     <ClCompile Include="Libraries\Семафор.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
-    <ClCompile Include="Libraries\Строка.Ascii_8.Длина_В_Байтах.cpp" />
-    <ClCompile Include="Libraries\Строка.Ascii_8.Добавить_В_Конец.cpp" />
-    <ClCompile Include="Libraries\Строка.Ascii_8.Найти_Первое_Вхождение.cpp" />
-    <ClCompile Include="Libraries\Строка.Ascii_8.Одинаковые.cpp" />
-    <ClCompile Include="Libraries\Строка.Ascii_8.Различаются.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Длина_В_Байтах.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Добавить_В_Конец.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Найти_Первое_Вхождение.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Нормализовать.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Одинаковые.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Различаются.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Длина_В_Символах.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Добавить_В_Конец.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Найти_Первое_Вхождение.cpp" />
@@ -249,12 +273,20 @@
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Проверить_Корректность_Суррогатных_Пар.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Прочитать_Из_Файла.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Различаются.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Соединить.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_8.Длина_В_Байтах.cpp" />
-    <ClCompile Include="Libraries\Строка.Преобразование.Ascii_8_В_Uni_16_Le.cpp" />
-    <ClCompile Include="Libraries\Строка.Преобразование.Ascii_8_В_Uni_8.cpp" />
-    <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Ascii_8.cpp" />
+    <ClCompile Include="Libraries\Строка.Копия.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Ascii_7_В_Uni_16_Le.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Ascii_7.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Uni_8.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Адрес_IPv4_В_Строку.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Байтовый_Массив_В_Шестнадцатеричную_Строку.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Байтовый_Массив_В_Шестнадцатеричную_Строку_Ascii_7.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Байтовый_Массив_В_Шестнадцатеричную_Строку_Uni_16_Le.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.В_Верхний_Регистр.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.В_Нижний_Регистр.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Ascii_7.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Uni_16_Le.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Порядок_Байтов.Поменять_На_Обратный.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int32.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int64.cpp" />
@@ -262,7 +294,9 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Адрес_IPv4.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
+    <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
+    <ClCompile Include="Libraries\Флаг.cpp" />
     <ClCompile Include="Системное_Окно.cpp" />
     <ClCompile Include="Сокет_Коммуникации.cpp" />
     <ClCompile Include="Хуки.cpp" />
@@ -277,6 +311,14 @@
     <Image Include="Hook.Controller.64.ico" />
   </ItemGroup>
   <ItemGroup>
+    <MASM Include="Libraries\Cpuid.amd64.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="Libraries\time.stamp.counter.amd64.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
     <MASM Include="Libraries\Замок.amd64.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
@@ -285,6 +327,16 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Libraries\Cpuid.amd64.inc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </None>
+    <None Include="Libraries\time.stamp.counter.amd64.inc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </None>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

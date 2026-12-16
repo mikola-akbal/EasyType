@@ -117,7 +117,7 @@ namespace
 		uint32
 		Строка_В_Uint32
 		(
-			readonly ascii8 * readonly Строка,
+			readonly ascii7 * readonly Строка,
 			readonly uint8 Основание
 		)
 		{

@@ -40,7 +40,7 @@ namespace
 {
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имена_0001_000C[] =
 	{
 		"CDERR_STRUCTSIZE",			// 0x0001
@@ -62,7 +62,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщения_0001_000C[] =
 	{
 		// 0x0001
@@ -96,7 +96,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имена_1001_100C[] =
 	{
 		"PDERR_SETUPFAILURE",		// 0x1001
@@ -118,7 +118,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщения_1001_100C[] =
 	{
 		// 0x1001
@@ -152,7 +152,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имена_2001_2002[] =
 	{
 		"CFERR_NOFONTS",			// 0x2001
@@ -164,7 +164,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщения_2001_2002[] =
 	{
 		// 0x2001
@@ -178,7 +178,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имена_3001_3003[] =
 	{
 		"FNERR_SUBCLASSFAILURE",	// 0x3001
@@ -191,7 +191,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщения_3001_3003[] =
 	{
 		// 0x3001
@@ -207,7 +207,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имя_4001 = "FRERR_BUFFERLENGTHZERO";
 
 
@@ -215,7 +215,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщение_4001 = "A member of the FINDREPLACE structure points to an invalid buffer.";
 
 
@@ -223,7 +223,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Имя_FFFF = "CDERR_DIALOGFAILURE";
 
 
@@ -231,7 +231,7 @@ namespace
 
 	static
 	readonly
-	ascii8 *
+	ascii7 *
 	Сообщение_FFFF = "The dialog box could not be created. The common dialog box function's call to the DialogBox function failed. For example, this error occurs if the common dialog box call specifies an invalid window handle.";
 }
 
@@ -257,7 +257,7 @@ proc
 
 
 		readonly
-		ascii8 *
+		ascii7 *
 		Имя = null;
 
 		if (Код_Ошибки >= 0x0001 && Код_Ошибки <= 0x000C)
@@ -296,7 +296,7 @@ proc
 
 
 
-		readonly ascii8 * Сообщение = null;
+		readonly ascii7 * Сообщение = null;
 
 		if (Код_Ошибки >= 0x0001 && Код_Ошибки <= 0x000C)
 		{
