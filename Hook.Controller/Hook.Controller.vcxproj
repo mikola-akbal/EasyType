@@ -217,10 +217,9 @@
     <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
-    <ClCompile Include="Libraries\Журнал.Инициализация.cpp" />
+    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp" />
     <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp" />
     <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp" />
-    <ClCompile Include="Libraries\Журнал.Семафор.cpp" />
     <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp" />
     <ClCompile Include="Libraries\Журнал.Сформировать_Путь_Файла.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />

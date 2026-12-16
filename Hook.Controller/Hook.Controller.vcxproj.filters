@@ -160,16 +160,10 @@
     <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Инициализация.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
     <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Семафор.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp">
@@ -299,6 +293,9 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>
