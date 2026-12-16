@@ -18,14 +18,14 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
-    <Filter Include="Сокет_Коммуникации">
-      <UniqueIdentifier>{d479b3b3-fc75-41ef-aceb-2e61e1d43e84}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{fa7e9255-92af-4eee-84ab-287f31b6f82b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Libraries">
       <UniqueIdentifier>{13b3d309-b3e4-4406-b2f2-a6aceda586af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Коммуникация_">
+      <UniqueIdentifier>{a2d54a7f-fa9a-42c9-9a9f-04c1cc653072}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -46,9 +46,6 @@
     </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Заголовочные файлы</Filter>
-    </ClInclude>
-    <ClInclude Include="Сокет_Коммуникации.h">
-      <Filter>Сокет_Коммуникации</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Cpuid.h">
       <Filter>Libraries</Filter>
@@ -134,6 +131,9 @@
     <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Коммуникация_.h">
+      <Filter>Коммуникация_</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hook.Controller.cpp">
@@ -147,9 +147,6 @@
     </ClCompile>
     <ClCompile Include="Хуки.cpp">
       <Filter>Хуки</Filter>
-    </ClCompile>
-    <ClCompile Include="Сокет_Коммуникации.cpp">
-      <Filter>Сокет_Коммуникации</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
       <Filter>Libraries</Filter>
@@ -396,6 +393,9 @@
     </ClCompile>
     <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Коммуникация_.cpp">
+      <Filter>Коммуникация_</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
