@@ -296,7 +296,10 @@ proc
 
 
 
-		readonly ascii7 * Сообщение = null;
+		readonly
+		ascii7 *
+		Сообщение =
+		null;
 
 		if (Код_Ошибки >= 0x0001 && Код_Ошибки <= 0x000C)
 		{
