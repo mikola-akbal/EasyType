@@ -99,7 +99,10 @@ namespace
 
 
 
-		return (uint32)(uint)Раскладка_Клавиатуры;
+		return
+		(uint32)
+		(uint)
+		Раскладка_Клавиатуры;
 	}
 
 

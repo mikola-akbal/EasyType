@@ -35,14 +35,17 @@
     <Filter Include="Состояние_EasyType">
       <UniqueIdentifier>{d61ed06e-e1f8-4ff8-8a94-ee716fe93592}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Сокет_Коммуникации">
-      <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Системное_Окно">
       <UniqueIdentifier>{6bc697bf-9c9b-4d0f-a1f0-1d668590303f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Libraries">
       <UniqueIdentifier>{7cecb61a-aa50-4030-927f-d34c49406147}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Коммуникация_">
+      <UniqueIdentifier>{2a2e374b-8960-43af-a95a-8501be3e5672}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Изменилась_Раскладка_Клавиатуры">
+      <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -76,8 +79,8 @@
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClInclude>
-    <ClInclude Include="Сокет_Коммуникации.h">
-      <Filter>Сокет_Коммуникации</Filter>
+    <ClInclude Include="Изменилась_Раскладка_Клавиатуры.h">
+      <Filter>Изменилась_Раскладка_Клавиатуры</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Ресурсы</Filter>
@@ -169,6 +172,9 @@
     <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Коммуникация_.h">
+      <Filter>Коммуникация_</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -201,8 +207,8 @@
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
     </ClCompile>
-    <ClCompile Include="Сокет_Коммуникации.cpp">
-      <Filter>Сокет_Коммуникации</Filter>
+    <ClCompile Include="Изменилась_Раскладка_Клавиатуры.cpp">
+      <Filter>Изменилась_Раскладка_Клавиатуры</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
       <Filter>Libraries</Filter>
@@ -449,6 +455,9 @@
     </ClCompile>
     <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Коммуникация_.cpp">
+      <Filter>Коммуникация_</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

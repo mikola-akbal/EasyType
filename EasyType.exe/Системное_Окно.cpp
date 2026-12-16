@@ -386,7 +386,7 @@ namespace Системное_Окно
 
 		Window_Class_Ex.hbrBackground = (Фреймворк::HBRUSH)(COLOR_WINDOW + 1);
 
-		Window_Class_Ex.lpszClassName = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
+		Window_Class_Ex.lpszClassName = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 
 
@@ -437,7 +437,7 @@ namespace Системное_Окно
 		CreateWindowExW
 		(
 			0,													// [in]           DWORD     dwExStyle
-			Коммуникация::EasyType_Exe::Имя_Оконного_Класса,		// [in, optional] LPCWSTR   lpClassName
+			Коммуникация::EasyType::Имя_Оконного_Класса,		// [in, optional] LPCWSTR   lpClassName
 			null,												// [in, optional] LPCWSTR   lpWindowName
 			WS_OVERLAPPEDWINDOW,								// [in]           DWORD     dwStyle
 			CW_USEDEFAULT,										// [in]           int       X
@@ -458,7 +458,7 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
@@ -543,7 +543,7 @@ namespace Системное_Окно
 		Результат =
 		Фреймворк::UnregisterClassW
 		(
-			Коммуникация::EasyType_Exe::Имя_Оконного_Класса,
+			Коммуникация::EasyType::Имя_Оконного_Класса,
 			EasyType_Exe::Описатель_Экземпляра
 		);
 
@@ -555,7 +555,7 @@ namespace Системное_Окно
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType_Exe::Имя_Оконного_Класса;
+			Исключение.Параметры_Uni_16_Le[0] = Коммуникация::EasyType::Имя_Оконного_Класса;
 
 			Исключение.Параметры_Указатели[0] = EasyType_Exe::Описатель_Экземпляра;
 
