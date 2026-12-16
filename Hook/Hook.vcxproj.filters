@@ -13,9 +13,6 @@
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Транслитерация">
-      <UniqueIdentifier>{aaf470c2-62c2-4eb4-a98f-efd3c4858887}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Сокет_EasyType">
       <UniqueIdentifier>{6703565a-c18e-40bb-9ee5-294f55aa1409}</UniqueIdentifier>
     </Filter>
@@ -26,12 +23,6 @@
   <ItemGroup>
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
-    </ClInclude>
-    <ClInclude Include="Транслитерация.h">
-      <Filter>Транслитерация</Filter>
-    </ClInclude>
-    <ClInclude Include="Транслитерация.Раскладки.h">
-      <Filter>Транслитерация</Filter>
     </ClInclude>
     <ClInclude Include="Сокет_EasyType.h">
       <Filter>Сокет_EasyType</Filter>
@@ -100,12 +91,6 @@
     </ClCompile>
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
-    </ClCompile>
-    <ClCompile Include="Транслитерация.cpp">
-      <Filter>Транслитерация</Filter>
-    </ClCompile>
-    <ClCompile Include="Транслитерация.Раскладки.cpp">
-      <Filter>Транслитерация</Filter>
     </ClCompile>
     <ClCompile Include="Сокет_EasyType.cpp">
       <Filter>Сокет_EasyType</Filter>

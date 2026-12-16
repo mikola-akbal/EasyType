@@ -193,8 +193,6 @@
     <ClInclude Include="Libraries\Файл_Процесса.h" />
     <ClInclude Include="Раскладки.h" />
     <ClInclude Include="Сокет_EasyType.h" />
-    <ClInclude Include="Транслитерация.h" />
-    <ClInclude Include="Транслитерация.Раскладки.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
@@ -265,8 +263,6 @@
     <ClCompile Include="Window_Procedure_Return.cpp" />
     <ClCompile Include="Раскладки.cpp" />
     <ClCompile Include="Сокет_EasyType.cpp" />
-    <ClCompile Include="Транслитерация.cpp" />
-    <ClCompile Include="Транслитерация.Раскладки.cpp" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Libraries\Замок.amd64.asm">
