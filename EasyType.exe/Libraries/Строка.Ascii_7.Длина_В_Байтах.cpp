@@ -22,13 +22,13 @@ namespace
 Строка
 {
 	namespace
-	Ascii_8
+	Ascii_7
 	{
 		uint
-		Длина_В_Байтах(readonly ascii8 * readonly Строка_Ascii_8)
+		Длина_В_Байтах(readonly ascii7 * readonly Строка_Ascii_7)
 		{
 			return
-			Фреймворк::strlen(Строка_Ascii_8);
+			Фреймворк::strlen(Строка_Ascii_7);
 		}
 	}
 }

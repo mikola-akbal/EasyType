@@ -60,6 +60,7 @@ namespace
 
 
 
+			readonly
 			int
 			Результат =
 			Фреймворк::wcscmp

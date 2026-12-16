@@ -64,7 +64,7 @@ class
 	public:
 	static
 	proc
-	Запись(readonly ascii8 * readonly Строка);
+	Запись(readonly ascii7 * readonly Строка);
 
 
 
@@ -77,8 +77,8 @@ class
 	proc
 	Запись
 	(
-		readonly ascii8 * readonly Строка_0,
-		readonly ascii8 * readonly Строка_1
+		readonly ascii7 * readonly Строка_0,
+		readonly ascii7 * readonly Строка_1
 	);
 
 
@@ -92,9 +92,9 @@ class
 	proc
 	Запись
 	(
-		readonly ascii8 * readonly Строка_0,
-		readonly ascii8 * readonly Строка_1,
-		readonly ascii8 * readonly Строка_2
+		readonly ascii7 * readonly Строка_0,
+		readonly ascii7 * readonly Строка_1,
+		readonly ascii7 * readonly Строка_2
 	);
 
 
@@ -108,10 +108,10 @@ class
 	proc
 	Запись
 	(
-		readonly ascii8 * readonly Строка_0,
-		readonly ascii8 * readonly Строка_1,
-		readonly ascii8 * readonly Строка_2,
-		readonly ascii8 * readonly Строка_3
+		readonly ascii7 * readonly Строка_0,
+		readonly ascii7 * readonly Строка_1,
+		readonly ascii7 * readonly Строка_2,
+		readonly ascii7 * readonly Строка_3
 	);
 
 
@@ -221,7 +221,7 @@ class
 	Запись
 	(
 		readonly uni_16_le * readonly Строка_Uni_16_Le,
-		readonly ascii8 * readonly Строка_Ascii_8
+		readonly ascii7 * readonly Строка_Ascii_7
 	);
 
 
@@ -235,7 +235,7 @@ class
 	proc
 	Запись
 	(
-		readonly ascii8 * readonly Строка,
+		readonly ascii7 * readonly Строка,
 		readonly uint64 Число
 	);
 
@@ -298,10 +298,10 @@ class
 	proc
 	Запись
 	(
-		readonly ascii8 * readonly Строка_0,
+		readonly ascii7 * readonly Строка_0,
 		readonly uint64 Число,
-		readonly ascii8 * readonly Строка_1,
-		readonly ascii8 * readonly Строка_2
+		readonly ascii7 * readonly Строка_1,
+		readonly ascii7 * readonly Строка_2
 	);
 
 
@@ -383,7 +383,7 @@ class
 	proc
 	Запись_Шестнадцатеричное
 	(
-		readonly ascii8 * readonly Строка,
+		readonly ascii7 * readonly Строка,
 		readonly uint64 Число
 	);
 
@@ -446,7 +446,7 @@ class
 	proc
 	Запись_Вещественное
 	(
-		readonly ascii8 * readonly Строка,
+		readonly ascii7 * readonly Строка,
 		readonly real64 Число
 	);
 
@@ -806,10 +806,10 @@ class
 	private:
 	static
 	proc
-	Записать_Строку_Ascii_8
+	Записать_Строку_Ascii_7
 	(
 		::Файл * readonly Файл,
-		readonly ascii8 * readonly Строка_Ascii_8
+		readonly ascii7 * readonly Строка_Ascii_7
 	);
 
 
@@ -849,72 +849,83 @@ class
 
 	private:
 	class
-	Исполнение_Только_Одним_Потоком
+	Семафор
 	{
 		/// <summary>
-		/// Замок создания Семафора
+		/// Семафор, обеспечивающий запись в файл только одним потоком
+		/// </summary>
+		public:
+		static
+		::Семафор::Описатель
+		Описатель;
+
+
+
+
+		public:
+		static
+		proc
+		Инициализировать();
+	};
+
+
+
+
+	private:
+	class
+	Инициализация
+	{
+		/// <summary>
+		/// Замок инициализации
 		/// </summary>
 		private:
 		static
 		byte
-		Замок_Создания_Семафора;
+		Замок;
 
 
 
 
 		/// <summary>
-		/// Семафор, обеспечивающий исполнение только одним потоком
-		/// </summary>
-		public:
-		static
-		::Семафор::Описатель
-		Описатель_Семафора;
-
-
-
-
-		/// <summary>
-		/// Возвращает символ ASCII, соответствующий значению шестнадцатеричной цифры.
-		/// Значение должно быть в пределах 0 ... 15.
+		/// Флаг, показывающий, что инициализация выполнена
 		/// </summary>
 		private:
 		static
-		ascii8
-		Значение_Шестнадцатеричной_Цифры_В_Символ_ASCII(readonly byte Значение);
+		bool
+		Выполнена;
 
 
 
 
 		/// <summary>
-		/// Формирует и возвращает имя Семафора.
-		/// Этот буфер нужно освободить.
+		/// Инициализация, которая требуется модулю
 		/// </summary>
 		private:
 		static
-		uni_16_le *
-		Сформировать_Имя_Семафора();
+		proc
+		Инициализировать();
 
 
 
 
 		/// <summary>
-		/// Создаёт Семафор с именем, соответствующим пути файла процесса
+		/// Выполняет инициализацию, занимая Замок
 		/// </summary>
 		private:
 		static
-		::Семафор::Описатель
-		Создать_Семафор();
+		proc
+		Выполнить();
 
 
 
 
 		/// <summary>
-		/// Создаёт Семафор, если он ещё не создан
+		/// Выполняет инициализацию, если она ещё не сделана
 		/// </summary>
 		public:
 		static
 		proc
-		Создать_Семафор_Если_Он_Ещё_Не_Создан();
+		Выполнить_Если_Не_Сделана();
 	};
 
 

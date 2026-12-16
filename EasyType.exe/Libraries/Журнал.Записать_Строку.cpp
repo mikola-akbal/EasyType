@@ -23,10 +23,10 @@
 
 
 proc
-Журнал::Записать_Строку_Ascii_8
+Журнал::Записать_Строку_Ascii_7
 (
 	::Файл * readonly Файл,
-	readonly ascii8 * readonly Строка_Ascii_8
+	readonly ascii7 * readonly Строка_Ascii_7
 )
 {
 	if (Файл == null)
@@ -42,11 +42,11 @@ proc
 		throw Исключение;
 	}
 
-	if (Строка_Ascii_8 == null)
+	if (Строка_Ascii_7 == null)
 	{
 		Журнал::Исключение Исключение;
 
-		Исключение.Сообщение = L"Строка_Ascii_8 == null";
+		Исключение.Сообщение = L"Строка_Ascii_7 == null";
 
 		Исключение.Файл = __FILEW__;
 
@@ -58,7 +58,9 @@ proc
 
 
 
-	byte * Буфер = null;
+	ascii7 *
+	Буфер =
+	null;
 
 
 
@@ -76,18 +78,8 @@ proc
 	{
 		readonly
 		uint
-		Длина_Строки_Ascii_8_В_Байтах =
-		::Строка::Ascii_8::Длина_В_Байтах(Строка_Ascii_8);
-
-
-
-
-		// Символ ASCII8 требует максимум 2 байт UTF-8
-
-		readonly
-		uint
-		Максимальная_Длина_Строки_Uni_8_В_Байтах =
-		Длина_Строки_Ascii_8_В_Байтах * 2;
+		Длина_Строки_Ascii_7_В_Байтах =
+		::Строка::Ascii_7::Длина_В_Байтах(Строка_Ascii_7);
 
 
 
@@ -95,32 +87,44 @@ proc
 		readonly
 		uint
 		Длина_Буфера_В_Байтах =
-		Максимальная_Длина_Строки_Uni_8_В_Байтах + 1;
+		Длина_Строки_Ascii_7_В_Байтах + 1;
 
 
 
 
 		Буфер =
-		(byte *)
+		(ascii7 *)
 		Память::Выделить(Длина_Буфера_В_Байтах);
 
 
 
 
-		::Строка::Преобразование::Ascii_8_В_Uni_8
+		Память::Копировать
 		(
-			Строка_Ascii_8,				// readonly ascii8 * readonly Входная_Строка_Ascii_8
-			Буфер,						// byte * readonly Выходной_Буфер_Uni_8
-			Длина_Буфера_В_Байтах		// readonly uint Длина_Выходного_Буфера_В_Байтах
+			Буфер,								// generic * readonly Назначение
+			Строка_Ascii_7,						// readonly generic * readonly Источник
+			Длина_Строки_Ascii_7_В_Байтах		// readonly uint Длина
 		);
+
+
+
+
+		Буфер[Длина_Строки_Ascii_7_В_Байтах] = 0;
+
+
+
+
+		// ascii7 совпадает с uni8
+
+		::Строка::Ascii_7::Нормализовать(Буфер);
 
 
 
 
 		Файл->Записать
 		(
-			Буфер,											// readonly byte * readonly Буфер
-			::Строка::Uni_8::Длина_В_Байтах(Буфер)			// readonly uint Длина
+			(readonly byte *)Буфер,				// readonly byte * readonly Буфер
+			Длина_Строки_Ascii_7_В_Байтах		// readonly uint Длина
 		);
 
 
@@ -295,22 +299,22 @@ proc
 
 
 
-	if (Строка->Кодировка == ::Строка::Кодировка::Ascii_8)
+	if (Строка->Кодировка == ::Строка::Кодировка::Ascii_7)
 	{
 		readonly
-		ascii8 *
+		ascii7 *
 		readonly
-		Строка_Ascii_8 =
-		(readonly ascii8 *)
+		Строка_Ascii_7 =
+		(readonly ascii7 *)
 		Строка->Указатель;
 
 
 
 
-		Записать_Строку_Ascii_8
+		Записать_Строку_Ascii_7
 		(
 			Файл,				// ::Файл * readonly Файл
-			Строка_Ascii_8		// readonly ascii8 * readonly Строка_Ascii_8
+			Строка_Ascii_7		// readonly ascii7 * readonly Строка_Ascii_7
 		);
 	}
 	else if (Строка->Кодировка == ::Строка::Кодировка::Uni_16_Le)

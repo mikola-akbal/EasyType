@@ -45,7 +45,7 @@
 /// </summary>
 static
 readonly
-ascii8 *
+ascii7 *
 Мнемоника_Errno(readonly int Errno)
 {
 	branch(Errno)
@@ -223,7 +223,7 @@ ascii8 *
 /// </summary>
 static
 readonly
-ascii8 *
+ascii7 *
 Сообщение_Errno(readonly int Errno)
 {
 	branch(Errno)
@@ -418,7 +418,7 @@ proc
 
 
 		readonly
-		ascii8 *
+		ascii7 *
 		readonly
 		Мнемоника =
 		Мнемоника_Errno(Errno);
@@ -514,7 +514,7 @@ proc
 		else
 		{
 			readonly
-			ascii8 *
+			ascii7 *
 			readonly
 			Сообщение =
 			Сообщение_Errno(Errno);
