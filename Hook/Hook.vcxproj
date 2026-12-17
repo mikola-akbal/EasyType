@@ -203,7 +203,7 @@
     <ClInclude Include="Libraries\Файл_Модуля.h" />
     <ClInclude Include="Libraries\Файл_Процесса.h" />
     <ClInclude Include="Раскладки.h" />
-    <ClInclude Include="Коммуникация_.h" />
+    <ClInclude Include="Сообщение_Изменилась_Раскладка_Клавиатуры.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
@@ -292,7 +292,7 @@
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
     <ClCompile Include="Window_Procedure_Return.cpp" />
     <ClCompile Include="Раскладки.cpp" />
-    <ClCompile Include="Коммуникация_.cpp" />
+    <ClCompile Include="Сообщение_Изменилась_Раскладка_Клавиатуры.cpp" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Libraries\Cpuid.amd64.asm">

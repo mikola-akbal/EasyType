@@ -16,7 +16,7 @@
     <Filter Include="Libraries">
       <UniqueIdentifier>{92856096-6642-4507-97ca-934181b37c2e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Коммуникация_">
+    <Filter Include="Сообщение_Изменилась_Раскладка_Клавиатуры">
       <UniqueIdentifier>{6703565a-c18e-40bb-9ee5-294f55aa1409}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -24,8 +24,8 @@
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
     </ClInclude>
-    <ClInclude Include="Коммуникация_.h">
-      <Filter>Коммуникация_</Filter>
+    <ClInclude Include="Сообщение_Изменилась_Раскладка_Клавиатуры.h">
+      <Filter>Сообщение_Изменилась_Раскладка_Клавиатуры</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Cpuid.h">
       <Filter>Libraries</Filter>
@@ -125,8 +125,8 @@
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
     </ClCompile>
-    <ClCompile Include="Коммуникация_.cpp">
-      <Filter>Коммуникация_</Filter>
+    <ClCompile Include="Сообщение_Изменилась_Раскладка_Клавиатуры.cpp">
+      <Filter>Сообщение_Изменилась_Раскладка_Клавиатуры</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
       <Filter>Libraries</Filter>
