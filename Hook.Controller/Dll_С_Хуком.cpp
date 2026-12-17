@@ -22,27 +22,24 @@
 
 
 
-namespace Dll_С_Хуками
+namespace
+Dll_С_Хуком
 {
 	#if defined(_WIN64)
 		#define Имя_Файла (L"Hook.64.dll")
 
 		#define Keyboard_Procedure_Имя ("Keyboard_Procedure")
-
-		#define Window_Procedure_Return_Имя ("Window_Procedure_Return")
 	#else
 		#define Имя_Файла (L"Hook.32.dll")
 
 		#define Keyboard_Procedure_Имя ("_Keyboard_Procedure@12")
-
-		#define Window_Procedure_Return_Имя ("_Window_Procedure_Return@12")
 	#endif
 
 
 
 
 	/// <summary>
-	/// Флаг, показывающий, что Dll с хуками загружена
+	/// Флаг, показывающий, что Dll с хуком загружена
 	/// </summary>
 	static
 	bool
@@ -61,13 +58,6 @@ namespace Dll_С_Хуками
 
 	Фреймворк::HOOKPROC
 	Keyboard_Procedure =
-	null;
-
-
-
-
-	Фреймворк::HOOKPROC
-	Window_Procedure_Return =
 	null;
 
 
@@ -133,33 +123,8 @@ namespace Dll_С_Хуками
 
 
 
-		Window_Procedure_Return =
-		(Фреймворк::HOOKPROC)
-		Фреймворк::GetProcAddress(Описатель, Window_Procedure_Return_Имя);
-
-		if (Window_Procedure_Return == null)
-		{
-			Исключение Исключение;
-
-			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
-
-			Исключение.GetLastError = Фреймворк::GetLastError();
-
-			Исключение.Параметры_Указатели[0] = Описатель;
-
-			Исключение.Параметры_Ascii_7[0] = Window_Procedure_Return_Имя;
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		Загружена = true;
+		Загружена =
+		true;
 	}
 
 
@@ -200,6 +165,7 @@ namespace Dll_С_Хуками
 
 
 
-		Загружена = false;
+		Загружена =
+		false;
 	}
 }

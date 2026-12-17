@@ -207,9 +207,9 @@
     <ClInclude Include="Libraries\Файл_Процесса.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Системное_Окно.h" />
-    <ClInclude Include="Хуки.h" />
+    <ClInclude Include="Хук.h" />
     <ClInclude Include="Hook.Controller.h" />
-    <ClInclude Include="Dll_С_Хуками.h" />
+    <ClInclude Include="Dll_С_Хуком.h" />
     <ClInclude Include="Resource.h" />
   </ItemGroup>
   <ItemGroup>
@@ -296,9 +296,9 @@
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
     <ClCompile Include="Системное_Окно.cpp" />
-    <ClCompile Include="Хуки.cpp" />
+    <ClCompile Include="Хук.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />
-    <ClCompile Include="Dll_С_Хуками.cpp" />
+    <ClCompile Include="Dll_С_Хуком.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Hook.Controller.rc" />

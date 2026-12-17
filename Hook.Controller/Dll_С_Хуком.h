@@ -27,30 +27,35 @@ namespace
 
 
 /// <summary>
-/// Dll с хуками
+/// Dll с хуком
 /// </summary>
-namespace Dll_С_Хуками
+namespace
+Dll_С_Хуком
 {
 	/// <summary>
-	/// Загружает Dll с хуками
+	/// Загружает Dll с хуком
 	/// </summary>
-	proc Загрузить();
+	proc
+	Загрузить();
 
 
 
 
 	/// <summary>
-	/// Освобождает Dll с хуками
+	/// Освобождает Dll с хуком
 	/// </summary>
-	proc Освободить();
+	proc
+	Освободить();
 
 
 
 
 	/// <summary>
-	/// Описатель Dll с хуками
+	/// Описатель Dll с хуком
 	/// </summary>
-	extern Фреймворк::HMODULE Описатель;
+	extern
+	Фреймворк::HMODULE
+	Описатель;
 
 
 
@@ -58,13 +63,7 @@ namespace Dll_С_Хуками
 	/// <summary>
 	/// Указатель на Keyboard_Procedure()
 	/// </summary>
-	extern Фреймворк::HOOKPROC Keyboard_Procedure;
-
-
-
-
-	/// <summary>
-	/// Указатель на Window_Procedure_Return()
-	/// </summary>
-	extern Фреймворк::HOOKPROC Window_Procedure_Return;
+	extern
+	Фреймворк::HOOKPROC
+	Keyboard_Procedure;
 }

@@ -7,25 +7,16 @@
     <Filter Include="Keyboard_Procedure">
       <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Window_Procedure_Return">
-      <UniqueIdentifier>{59b4bfc1-28b1-4731-a97b-3a3b51f9b74f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
     <Filter Include="Libraries">
       <UniqueIdentifier>{92856096-6642-4507-97ca-934181b37c2e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Сообщение_Изменилась_Раскладка_Клавиатуры">
-      <UniqueIdentifier>{6703565a-c18e-40bb-9ee5-294f55aa1409}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Раскладки.h">
       <Filter>Раскладки</Filter>
-    </ClInclude>
-    <ClInclude Include="Сообщение_Изменилась_Раскладка_Клавиатуры.h">
-      <Filter>Сообщение_Изменилась_Раскладка_Клавиатуры</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Cpuid.h">
       <Filter>Libraries</Filter>
@@ -116,17 +107,11 @@
     <ClCompile Include="DllMain.cpp">
       <Filter>DllMain</Filter>
     </ClCompile>
-    <ClCompile Include="Window_Procedure_Return.cpp">
-      <Filter>Window_Procedure_Return</Filter>
-    </ClCompile>
     <ClCompile Include="Keyboard_Procedure.cpp">
       <Filter>Keyboard_Procedure</Filter>
     </ClCompile>
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
-    </ClCompile>
-    <ClCompile Include="Сообщение_Изменилась_Раскладка_Клавиатуры.cpp">
-      <Filter>Сообщение_Изменилась_Раскладка_Клавиатуры</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
       <Filter>Libraries</Filter>
