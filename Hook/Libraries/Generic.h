@@ -171,7 +171,9 @@ namespace
 /// 
 /// Рассматривается как беззнаковое целое.
 /// </summary>
-typedef Фреймворк::uint8_t byte;
+typedef
+Фреймворк::uint8_t
+byte;
 
 
 
@@ -179,7 +181,9 @@ typedef Фреймворк::uint8_t byte;
 /// <summary>
 /// Знаковое целое длиной 8 бит
 /// </summary>
-typedef Фреймворк::int8_t int8;
+typedef
+Фреймворк::int8_t
+int8;
 
 
 
@@ -195,7 +199,9 @@ typedef Фреймворк::int8_t int8;
 /// <summary>
 /// Беззнаковое целое длиной 8 бит
 /// </summary>
-typedef Фреймворк::uint8_t uint8;
+typedef
+Фреймворк::uint8_t
+uint8;
 
 
 
@@ -211,7 +217,9 @@ typedef Фреймворк::uint8_t uint8;
 /// <summary>
 /// Знаковое целое длиной 16 бит
 /// </summary>
-typedef Фреймворк::int16_t int16;
+typedef
+Фреймворк::int16_t
+int16;
 
 
 
@@ -227,7 +235,9 @@ typedef Фреймворк::int16_t int16;
 /// <summary>
 /// Беззнаковое целое длиной 16 бит
 /// </summary>
-typedef Фреймворк::uint16_t uint16;
+typedef
+Фреймворк::uint16_t
+uint16;
 
 
 
@@ -243,7 +253,9 @@ typedef Фреймворк::uint16_t uint16;
 /// <summary>
 /// Знаковое целое длиной 32 бита
 /// </summary>
-typedef Фреймворк::int32_t int32;
+typedef
+Фреймворк::int32_t
+int32;
 
 
 
@@ -259,7 +271,9 @@ typedef Фреймворк::int32_t int32;
 /// <summary>
 /// Беззнаковое целое длиной 32 бита
 /// </summary>
-typedef Фреймворк::uint32_t uint32;
+typedef
+Фреймворк::uint32_t
+uint32;
 
 
 
@@ -275,7 +289,9 @@ typedef Фреймворк::uint32_t uint32;
 /// <summary>
 /// Знаковое целое длиной 64 бита
 /// </summary>
-typedef Фреймворк::int64_t int64;
+typedef
+Фреймворк::int64_t
+int64;
 
 
 
@@ -291,7 +307,9 @@ typedef Фреймворк::int64_t int64;
 /// <summary>
 /// Беззнаковое целое длиной 64 бита
 /// </summary>
-typedef Фреймворк::uint64_t uint64;
+typedef
+Фреймворк::uint64_t
+uint64;
 
 
 
@@ -311,7 +329,9 @@ typedef Фреймворк::uint64_t uint64;
 /// <remarks>
 /// В C5 не используется - для процедуры возвращаемое значение просто не указывается
 /// </remarks>
-typedef void proc;
+typedef
+void
+proc;
 
 
 
@@ -323,7 +343,9 @@ typedef void proc;
 /// <remarks>
 /// Используется в форме generic *
 /// </remarks>
-typedef void generic;
+typedef
+void
+generic;
 
 
 
@@ -335,7 +357,9 @@ typedef void generic;
 /// <remarks>
 /// Определяется стандартом IEEE 754
 /// </remarks>
-typedef float real32;
+typedef
+float
+real32;
 
 
 
@@ -347,7 +371,9 @@ typedef float real32;
 /// <remarks>
 /// Определяется стандартом IEEE 754
 /// </remarks>
-typedef double real64;
+typedef
+double
+real64;
 
 
 
@@ -366,7 +392,8 @@ typedef double real64;
 	/// C/C++ не позволяет определить тип с именем int.
 	/// </remarks>
 	typedef
-	int64 sint;
+	int64
+	sint;
 
 
 

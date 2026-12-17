@@ -1,11 +1,11 @@
-namespace
-Фреймворк
+п»їnamespace
+Р¤СЂРµР№РјРІРѕСЂРє
 {
 	#ifndef Windows_H
 
 		#define Windows_H
 
-		// Исключение редко используемых компонентов из заголовков Windows
+		// РСЃРєР»СЋС‡РµРЅРёРµ СЂРµРґРєРѕ РёСЃРїРѕР»СЊР·СѓРµРјС‹С… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ РёР· Р·Р°РіРѕР»РѕРІРєРѕРІ Windows
 		#define WIN32_LEAN_AND_MEAN
 
 		#include <windows.h>
@@ -44,527 +44,527 @@ Interlocked
 
 
 
-	// Двоичная арифметика выполняется одинаково:
+	// Р”РІРѕРёС‡РЅР°СЏ Р°СЂРёС„РјРµС‚РёРєР° РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ РѕРґРёРЅР°РєРѕРІРѕ:
 	// 
-	// 1) и для знаковых значений со старшим битом, обозначающим знак;
-	// 2) и для беззнаковых значений со старшим битом в обычной роли значащего бита.
+	// 1) Рё РґР»СЏ Р·РЅР°РєРѕРІС‹С… Р·РЅР°С‡РµРЅРёР№ СЃРѕ СЃС‚Р°СЂС€РёРј Р±РёС‚РѕРј, РѕР±РѕР·РЅР°С‡Р°СЋС‰РёРј Р·РЅР°Рє;
+	// 2) Рё РґР»СЏ Р±РµР·Р·РЅР°РєРѕРІС‹С… Р·РЅР°С‡РµРЅРёР№ СЃРѕ СЃС‚Р°СЂС€РёРј Р±РёС‚РѕРј РІ РѕР±С‹С‡РЅРѕР№ СЂРѕР»Рё Р·РЅР°С‡Р°С‰РµРіРѕ Р±РёС‚Р°.
 	// 
-	// В ассемблере есть только одна инструкция - и для сложения и для вычитания.
+	// Р’ Р°СЃСЃРµРјР±Р»РµСЂРµ РµСЃС‚СЊ С‚РѕР»СЊРєРѕ РѕРґРЅР° РёРЅСЃС‚СЂСѓРєС†РёСЏ - Рё РґР»СЏ СЃР»РѕР¶РµРЅРёСЏ Рё РґР»СЏ РІС‹С‡РёС‚Р°РЅРёСЏ.
 
 
 
 
 	int16
-	Инкремент(int16 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(int16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedIncrement16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedIncrement16
 		(
-			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] SHORT volatile * Addend
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint16
-	Инкремент(uint16 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(uint16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedIncrement16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedIncrement16
 		(
-			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] SHORT volatile * Addend
 		);
 
 
 
 
 		return
-		(uint16)Результат;
+		(uint16)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int32
-	Инкремент(int32 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(int32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedIncrement
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedIncrement
 		(
-			(Фреймворк::LONG volatile *)Переменная		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] LONG volatile * Addend
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint32
-	Инкремент(uint32 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(uint32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedIncrement
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedIncrement
 		(
-			(Фреймворк::LONG volatile *)Переменная		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] LONG volatile * Addend
 		);
 
 
 
 
 		return
-		(uint32)Результат;
+		(uint32)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int64
-	Инкремент(int64 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(int64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)1							// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)1							// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint64
-	Инкремент(uint64 volatile * readonly Переменная)
+	РРЅРєСЂРµРјРµРЅС‚(uint64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)1							// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)1							// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		(uint64)Результат;
+		(uint64)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int16
-	Декремент(int16 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(int16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedDecrement16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedDecrement16
 		(
-			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] SHORT volatile * Addend
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint16
-	Декремент(uint16 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(uint16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedDecrement16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedDecrement16
 		(
-			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] SHORT volatile * Addend
 		);
 
 
 
 
 		return
-		(uint16)Результат;
+		(uint16)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int32
-	Декремент(int32 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(int32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedDecrement
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedDecrement
 		(
-			(Фреймворк::LONG volatile *)Переменная		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] LONG volatile * Addend
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint32
-	Декремент(uint32 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(uint32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedDecrement
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedDecrement
 		(
-			(Фреймворк::LONG volatile *)Переменная		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ		// [in, out] LONG volatile * Addend
 		);
 
 
 
 
 		return
-		(uint32)Результат;
+		(uint32)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int64
-	Декремент(int64 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(int64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)(-1)							// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint64
-	Декремент(uint64 volatile * readonly Переменная)
+	Р”РµРєСЂРµРјРµРЅС‚(uint64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)(-1)							// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		(uint64)Результат;
+		(uint64)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int32
-	Добавить
+	Р”РѕР±Р°РІРёС‚СЊ
 	(
-		int32 volatile * readonly Переменная,
-		readonly int32 Добавить
+		int32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly int32 Р”РѕР±Р°РІРёС‚СЊ
 	)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InlineInterlockedAdd
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
-			(Фреймворк::LONG)Добавить					// [in]      LONG            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG)Р”РѕР±Р°РІРёС‚СЊ					// [in]      LONG            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint32
-	Добавить
+	Р”РѕР±Р°РІРёС‚СЊ
 	(
-		uint32 volatile * readonly Переменная,
-		readonly uint32 Добавить
+		uint32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly uint32 Р”РѕР±Р°РІРёС‚СЊ
 	)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InlineInterlockedAdd
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
-			(Фреймворк::LONG)Добавить					// [in]      LONG            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG)Р”РѕР±Р°РІРёС‚СЊ					// [in]      LONG            Value
 		);
 
 
 
 
 		return
-		(uint32)Результат;
+		(uint32)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int64
-	Добавить
+	Р”РѕР±Р°РІРёС‚СЊ
 	(
-		int64 volatile * readonly Переменная,
-		readonly int64 Добавить
+		int64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly int64 Р”РѕР±Р°РІРёС‚СЊ
 	)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)Добавить						// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)Р”РѕР±Р°РІРёС‚СЊ						// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint64
-	Добавить
+	Р”РѕР±Р°РІРёС‚СЊ
 	(
-		uint64 volatile * readonly Переменная,
-		readonly uint64 Добавить
+		uint64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly uint64 Р”РѕР±Р°РІРёС‚СЊ
 	)
 	{
 		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InlineInterlockedAdd64
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
-			(Фреймворк::LONG64)Добавить						// [in]      LONG64            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Addend
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)Р”РѕР±Р°РІРёС‚СЊ						// [in]      LONG64            Value
 		);
 
 
 
 
 		return
-		(uint64)Результат;
+		(uint64)Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int8
-	Обмен
+	РћР±РјРµРЅ
 	(
-		int8 volatile * readonly Переменная,
-		readonly int8 Обмен
+		int8 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly int8 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::CHAR
-		Результат =
-		Фреймворк::_InterlockedExchange8
+		Р¤СЂРµР№РјРІРѕСЂРє::CHAR
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange8
 		(
-			(Фреймворк::CHAR volatile *)Переменная,		// [in, out] CHAR volatile * Target
-			(Фреймворк::CHAR)Обмен						// [in]      CHAR            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::CHAR volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] CHAR volatile * Target
+			(Р¤СЂРµР№РјРІРѕСЂРє::CHAR)РћР±РјРµРЅ						// [in]      CHAR            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint8
-	Обмен
+	РћР±РјРµРЅ
 	(
-		uint8 volatile * readonly Переменная,
-		readonly uint8 Обмен
+		uint8 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly uint8 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::CHAR
-		Результат =
-		Фреймворк::_InterlockedExchange8
+		Р¤СЂРµР№РјРІРѕСЂРє::CHAR
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange8
 		(
-			(Фреймворк::CHAR volatile *)Переменная,		// [in, out] CHAR volatile * Target
-			(Фреймворк::CHAR)Обмен						// [in]      CHAR            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::CHAR volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] CHAR volatile * Target
+			(Р¤СЂРµР№РјРІРѕСЂРє::CHAR)РћР±РјРµРЅ						// [in]      CHAR            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int16
-	Обмен
+	РћР±РјРµРЅ
 	(
-		int16 volatile * readonly Переменная,
-		readonly int16 Обмен
+		int16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly int16 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedExchange16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange16
 		(
-			(Фреймворк::SHORT volatile *)Переменная,	// [in, out] SHORT volatile * Destination
-			(Фреймворк::SHORT)Обмен						// [in]      SHORT            ExChange
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,	// [in, out] SHORT volatile * Destination
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT)РћР±РјРµРЅ						// [in]      SHORT            ExChange
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint16
-	Обмен
+	РћР±РјРµРЅ
 	(
-		uint16 volatile * readonly Переменная,
-		readonly uint16 Обмен
+		uint16 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly uint16 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::SHORT
-		Результат =
-		Фреймворк::_InterlockedExchange16
+		Р¤СЂРµР№РјРІРѕСЂРє::SHORT
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange16
 		(
-			(Фреймворк::SHORT volatile *)Переменная,	// [in, out] SHORT volatile * Destination
-			(Фреймворк::SHORT)Обмен						// [in]      SHORT            ExChange
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,	// [in, out] SHORT volatile * Destination
+			(Р¤СЂРµР№РјРІРѕСЂРє::SHORT)РћР±РјРµРЅ						// [in]      SHORT            ExChange
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	int32
-	Обмен
+	РћР±РјРµРЅ
 	(
-		int32 volatile * readonly Переменная,
-		readonly int32 Обмен
+		int32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly int32 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedExchange
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange
 		(
-			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Target
-			(Фреймворк::LONG)Обмен						// [in]      LONG            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG volatile * Target
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG)РћР±РјРµРЅ						// [in]      LONG            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
 
 
 	uint32
-	Обмен
+	РћР±РјРµРЅ
 	(
-		uint32 volatile * readonly Переменная,
-		readonly uint32 Обмен
+		uint32 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+		readonly uint32 РћР±РјРµРЅ
 	)
 	{
 		readonly
-		Фреймворк::LONG
-		Результат =
-		Фреймворк::_InterlockedExchange
+		Р¤СЂРµР№РјРІРѕСЂРє::LONG
+		Р РµР·СѓР»СЊС‚Р°С‚ =
+		Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange
 		(
-			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Target
-			(Фреймворк::LONG)Обмен						// [in]      LONG            Value
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG volatile * Target
+			(Р¤СЂРµР№РјРІРѕСЂРє::LONG)РћР±РјРµРЅ						// [in]      LONG            Value
 		);
 
 
 
 
 		return
-		Результат;
+		Р РµР·СѓР»СЊС‚Р°С‚;
 	}
 
 
@@ -573,52 +573,52 @@ Interlocked
 	#if defined(_WIN64)
 
 		int64
-		Обмен
+		РћР±РјРµРЅ
 		(
-			int64 volatile * readonly Переменная,
-			readonly int64 Обмен
+			int64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+			readonly int64 РћР±РјРµРЅ
 		)
 		{
 			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedExchange64
+			Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+			Р РµР·СѓР»СЊС‚Р°С‚ =
+			Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange64
 			(
-				(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
-				(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+				(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Target
+				(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)РћР±РјРµРЅ						// [in]      LONG64            Value
 			);
 
 
 
 
 			return
-			Результат;
+			Р РµР·СѓР»СЊС‚Р°С‚;
 		}
 
 
 
 
 		uint64
-		Обмен
+		РћР±РјРµРЅ
 		(
-			uint64 volatile * readonly Переменная,
-			readonly uint64 Обмен
+			uint64 volatile * readonly РџРµСЂРµРјРµРЅРЅР°СЏ,
+			readonly uint64 РћР±РјРµРЅ
 		)
 		{
 			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedExchange64
+			Р¤СЂРµР№РјРІРѕСЂРє::LONG64
+			Р РµР·СѓР»СЊС‚Р°С‚ =
+			Р¤СЂРµР№РјРІРѕСЂРє::_InterlockedExchange64
 			(
-				(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
-				(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+				(Р¤СЂРµР№РјРІРѕСЂРє::LONG64 volatile *)РџРµСЂРµРјРµРЅРЅР°СЏ,		// [in, out] LONG64 volatile * Target
+				(Р¤СЂРµР№РјРІРѕСЂРє::LONG64)РћР±РјРµРЅ						// [in]      LONG64            Value
 			);
 
 
 
 
 			return
-			Результат;
+			Р РµР·СѓР»СЊС‚Р°С‚;
 		}
 
 	#endif
