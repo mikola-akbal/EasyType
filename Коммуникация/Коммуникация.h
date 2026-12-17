@@ -3,7 +3,7 @@
 
 
 
-#include "..\EasyType.exe\Libraries\Generic.h"
+#include "..\EasyType\Libraries\Generic.h"
 
 
 
