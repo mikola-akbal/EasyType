@@ -639,7 +639,7 @@ class
 		public:
 		static
 		proc
-		Записать(::Файл * readonly Файл);
+		Записать(readonly Файл::Описатель Описатель);
 
 
 
@@ -798,7 +798,7 @@ class
 	private:
 	static
 	proc
-	Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока(::Файл * readonly Файл);
+	Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока(readonly Файл::Описатель Описатель);
 
 
 
@@ -808,7 +808,7 @@ class
 	proc
 	Записать_Строку_Ascii_7
 	(
-		::Файл * readonly Файл,
+		readonly Файл::Описатель Описатель,
 		readonly ascii7 * readonly Строка_Ascii_7
 	);
 
@@ -820,7 +820,7 @@ class
 	proc
 	Записать_Строку_Uni_16_Le
 	(
-		::Файл * readonly Файл,
+		readonly Файл::Описатель Описатель,
 		readonly uni_16_le * readonly Строка_Uni_16_Le
 	);
 
@@ -832,7 +832,7 @@ class
 	proc
 	Записать_Строку
 	(
-		::Файл * readonly Файл,
+		readonly Файл::Описатель Описатель,
 		readonly Журнал::Строка * readonly Строка
 	);
 

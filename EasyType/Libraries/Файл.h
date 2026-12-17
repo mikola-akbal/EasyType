@@ -12,13 +12,12 @@
 /// <summary>
 /// Файл
 /// </summary>
-class
+namespace
 Файл
 {
 	/// <summary>
 	/// Исключение Файла
 	/// </summary>
-	public:
 	class
 	Исключение : public ::Исключение
 	{
@@ -35,7 +34,6 @@ class
 	/// <summary>
 	/// Исключение, выбрасываемое в случае если файл не существует
 	/// </summary>
-	public:
 	class
 	Не_Существует : public Файл::Исключение
 	{
@@ -52,10 +50,25 @@ class
 
 
 	/// <summary>
+	/// Описатель Файла
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinNT.h:
+	/// 
+	/// typedef PVOID HANDLE;
+	/// </remarks>
+	typedef
+	generic *
+	Описатель;
+
+
+
+
+	/// <summary>
 	/// Доступ к файлу
 	/// </summary>
-	public:
-	class
+	namespace
 	Доступ
 	{
 		/// <summary>
@@ -67,8 +80,6 @@ class
 		/// 
 		/// #define GENERIC_READ  (0x80000000L)
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Чтение =
@@ -86,8 +97,6 @@ class
 		/// 
 		/// #define GENERIC_WRITE (0x40000000L)
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Запись =
@@ -99,8 +108,6 @@ class
 		/// <summary>
 		/// Доступ на чтение и запись в файл
 		/// </summary>
-		public:
-		static
 		readonly
 		uint32
 		Чтение_И_Запись =
@@ -116,8 +123,6 @@ class
 		/// <remarks>
 		/// FILE_READ_ATTRIBUTES - 128 (0x80)
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Чтение_Атрибутов =
@@ -130,15 +135,12 @@ class
 	/// <summary>
 	/// Совместный доступ к файлу
 	/// </summary>
-	public:
-	class
+	namespace
 	Совместный_Доступ
 	{
 		/// <summary>
 		/// Совместный доступ к файлу отсутствует
 		/// </summary>
-		public:
-		static
 		readonly
 		uint32
 		Отсутствует =
@@ -156,8 +158,6 @@ class
 		/// 
 		/// #define FILE_SHARE_READ   0x00000001
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Чтение =
@@ -175,8 +175,6 @@ class
 		/// 
 		/// #define FILE_SHARE_WRITE  0x00000002
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Запись =
@@ -194,8 +192,6 @@ class
 		/// 
 		/// #define FILE_SHARE_DELETE 0x00000004
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Удаление =
@@ -208,8 +204,7 @@ class
 	/// <summary>
 	/// Способ открытия файла
 	/// </summary>
-	public:
-	class
+	namespace
 	Способ_Открытия
 	{
 		/// <summary>
@@ -227,8 +222,6 @@ class
 		/// If the specified file does not exist and is a valid path, a new file is created,
 		/// the function succeeds, and the last - error code is set to zero.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Создать_Новый_Файл_И_Открыть_Его_Перезаписав_Его_Если_Он_Существует =
@@ -254,8 +247,6 @@ class
 		/// If the specified file does not exist and is a valid path to a writable location,
 		/// a new file is created.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Создать_Новый_Файл_И_Открыть_Его_Только_Если_Он_Не_Существует =
@@ -279,8 +270,6 @@ class
 		/// If the specified file does not exist and is a valid path to a writable location,
 		/// the function creates a file and the last-error code is set to zero.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Открыть_Файл_Если_Он_Существует_Или_Создать_И_Открыть_Если_Он_Не_Существует =
@@ -303,8 +292,6 @@ class
 		/// If the specified file or device does not exist,
 		/// the function fails and the last-error code is set to ERROR_FILE_NOT_FOUND (2).
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Открыть_Файл_Только_Если_Он_Существует =
@@ -330,8 +317,6 @@ class
 		/// The calling process must open the file with the GENERIC_WRITE bit set
 		/// as part of the dwDesiredAccess parameter.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Открыть_Файл_И_Установить_Его_Длину_В_Ноль_Только_Если_Он_Существует =
@@ -344,8 +329,7 @@ class
 	/// <summary>
 	/// Атрибуты файла
 	/// </summary>
-	public:
-	class
+	namespace
 	Атрибуты
 	{
 		/// <summary>
@@ -360,8 +344,6 @@ class
 		/// The file should be archived.
 		/// Applications use this attribute to mark files for backup or removal.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Архивный =
@@ -389,8 +371,6 @@ class
 		/// 
 		/// This flag is not supported on Home, Home Premium, Starter, or ARM editions of Windows.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Зашифрованный =
@@ -411,8 +391,6 @@ class
 		/// The file is hidden.
 		/// Do not include it in an ordinary directory listing.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Скрытый =
@@ -435,8 +413,6 @@ class
 		/// The file does not have other attributes set.
 		/// This attribute is valid only if used alone.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Нормальный =
@@ -457,8 +433,6 @@ class
 		/// The file is read only.
 		/// Applications can read the file, but cannot write to or delete it.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Только_Чтение =
@@ -478,8 +452,6 @@ class
 		/// 
 		/// The file is part of or used exclusively by an operating system.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Системный =
@@ -500,8 +472,6 @@ class
 		/// The file is being used for temporary storage.
 		/// For more information, see the Caching Behavior section of this topic.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Временный =
@@ -514,8 +484,7 @@ class
 	/// <summary>
 	/// Флаги файла
 	/// </summary>
-	public:
-	class
+	namespace
 	Флаги
 	{
 		/// <summary>
@@ -538,8 +507,6 @@ class
 		/// A directory handle can be passed to some functions instead of a file handle.
 		/// For more information, see the Remarks section.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Семантика_Бэкапа =
@@ -567,8 +534,6 @@ class
 		/// 
 		/// Subsequent open requests for the file fail, unless the FILE_SHARE_DELETE share mode is specified.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Удалить_При_Закрытии =
@@ -592,8 +557,6 @@ class
 		/// There are strict requirements for successfully working with files
 		/// opened with CreateFile using the FILE_FLAG_NO_BUFFERING flag, for details see File Buffering.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Без_Кэширования =
@@ -618,8 +581,6 @@ class
 		/// 
 		/// For more information, see the Caching Behavior section of this topic.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Случайный_Доступ =
@@ -648,8 +609,6 @@ class
 		/// 
 		/// For more information, see the Caching Behavior section of this topic.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Последовательное_Сканирование =
@@ -671,8 +630,6 @@ class
 		/// 
 		/// For additional information, see the Caching Behavior section of this topic.
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Запись_Прямо_На_Диск =
@@ -683,74 +640,65 @@ class
 
 
 	/// <summary>
-	/// Недействительный описатель файла
+	/// Отсчёт смещения в файле
 	/// </summary>
 	/// 
 	/// <remarks>
-	/// То же, что INVALID_HANDLE_VALUE
-	/// </remarks>
-	private:
-	static
-	generic *
-	readonly
-	Недействительный_Описатель;
-
-
-
-
-	/// <summary>
-	/// Описатель файла
-	/// </summary>
+	/// Тип uint32:
 	/// 
+	/// DWORD dwMoveMethod - значения передаются в функции Windows API.
 	/// <remarks>
-	/// WinNT.h:
-	/// 
-	/// typedef PVOID HANDLE;
-	/// </remarks>
-	private:
-	generic *
-	Описатель =
-	Недействительный_Описатель;
+	namespace
+	Отсчёт_Смещения
+	{
+		/// <summary>
+		/// Отсчёт смещения от начала файла
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define FILE_BEGIN   0
+		/// </remarks>
+		readonly
+		uint32
+		От_Начала =
+		0;
 
 
 
 
-	private:
-	static
-	generic *
-	operator new(readonly uint Длина_В_Байтах);
+		/// <summary>
+		/// Отсчёт смещения от текущей позиции в файле
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define FILE_CURRENT 1
+		/// </remarks>
+		readonly
+		uint32
+		От_Текущей_Позиции =
+		1;
 
 
 
 
-	private:
-	static
-	proc
-	operator delete(generic * readonly Указатель);
-
-
-
-
-	/// <summary>
-	/// Пустой конструктор
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// Не делает ничего, предназначен для внутреннего использования
-	/// <remarks>
-	private:
-	Файл();
-
-
-
-
-	/// <summary>
-	/// Недействительный конструктор.
-	/// 
-	/// Выбрасывает Исключение Файла.
-	/// </summary>
-	private:
-	Файл(readonly Файл &);
+		/// <summary>
+		/// Отсчёт смещения от конца файла
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define FILE_END     2
+		/// </remarks>
+		readonly
+		uint32
+		От_Конца =
+		2;
+	};
 
 
 
@@ -768,11 +716,9 @@ class
 	/// <param name="Флаги_И_Атрибуты">Флаги и атрибуты файла</param>
 	/// 
 	/// <returns>
-	/// Указатель на файл, который гарантированно не равен null
+	/// Описатель файла, который гарантированно не равен null или INVALID_HANDLE_VALUE
 	/// </returns>
-	public:
-	static
-	Файл *
+	Файл::Описатель
 	Открыть
 	(
 		readonly uni_16_le * readonly Путь,
@@ -797,11 +743,9 @@ class
 	/// <param name="Способ_Открытия">Способ открытия файла</param>
 	/// 
 	/// <returns>
-	/// Указатель на файл, который гарантированно не равен null
+	/// Описатель файла, который гарантированно не равен null или INVALID_HANDLE_VALUE
 	/// </returns>
-	public:
-	static
-	Файл *
+	Файл::Описатель
 	Открыть
 	(
 		readonly uni_16_le * readonly Путь,
@@ -816,14 +760,8 @@ class
 	/// <summary>
 	/// Закрывает файл
 	/// </summary>
-	/// 
-	/// <remarks>
-	/// Закрывает описатель файла и освобождает экземпляр класса Файл
-	/// </remarks>
-	public:
-	static
 	proc
-	Закрыть(::Файл * readonly Файл);
+	Закрыть(readonly Файл::Описатель Описатель);
 
 
 
@@ -831,9 +769,8 @@ class
 	/// <summary>
 	/// Возвращает длину файла
 	/// </summary>
-	public:
 	uint64
-	Получить_Длину();
+	Получить_Длину(readonly Файл::Описатель Описатель);
 
 
 
@@ -841,8 +778,6 @@ class
 	/// <summary>
 	/// Возвращает длину файла
 	/// </summary>
-	public:
-	static
 	uint64
 	Получить_Длину(readonly uni_16_le * readonly Путь);
 
@@ -850,83 +785,12 @@ class
 
 
 	/// <summary>
-	/// Отсчёт смещения в файле
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// Тип uint32:
-	/// 
-	/// DWORD dwMoveMethod - значения передаются в функции Windows API.
-	/// <remarks>
-	public:
-	class
-	Отсчёт_Смещения
-	{
-		/// <summary>
-		/// Отсчёт смещения от начала файла
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// WinBase.h:
-		/// 
-		/// #define FILE_BEGIN   0
-		/// </remarks>
-		public:
-		static
-		readonly
-		uint32
-		От_Начала =
-		0;
-
-
-
-
-		/// <summary>
-		/// Отсчёт смещения от текущей позиции в файле
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// WinBase.h:
-		/// 
-		/// #define FILE_CURRENT 1
-		/// </remarks>
-		public:
-		static
-		readonly
-		uint32
-		От_Текущей_Позиции =
-		1;
-
-
-
-
-		/// <summary>
-		/// Отсчёт смещения от конца файла
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// WinBase.h:
-		/// 
-		/// #define FILE_END     2
-		/// </remarks>
-		public:
-		static
-		readonly
-		uint32
-		От_Конца =
-		2;
-	};
-
-
-
-
-	/// <summary>
 	/// Устанавливает позицию в файле
 	/// </summary>
-	public:
 	proc
 	Установить_Позицию
 	(
+		readonly Файл::Описатель Описатель,
 		readonly uint32 Отсчёт_Смещения,
 		readonly int64 Смещение
 	);
@@ -937,17 +801,20 @@ class
 	/// <summary>
 	/// Устанавливает длину файла
 	/// </summary>
-	public:
 	proc
-	Установить_Длину(readonly uint64 Длина);
+	Установить_Длину
+	(
+		readonly Файл::Описатель Описатель,
+		readonly uint64 Длина
+	);
 
 
 
 
-	private:
 	uint32
 	Прочитать_Длина_Uint32
 	(
+		readonly Файл::Описатель Описатель,
 		byte * readonly Буфер,
 		readonly uint32 Длина
 	);
@@ -968,10 +835,10 @@ class
 	/// Фактическое количество прочитанных байт,
 	/// которое может быть меньше запрошенного
 	/// </returns>
-	public:
 	uint
 	Прочитать
 	(
+		readonly Файл::Описатель Описатель,
 		byte * readonly Буфер,
 		readonly uint Длина
 	);
@@ -979,10 +846,10 @@ class
 
 
 
-	private:
 	proc
 	Записать_Длина_Uint32
 	(
+		readonly Файл::Описатель Описатель,
 		readonly byte * readonly Буфер,
 		readonly uint32 Длина
 	);
@@ -993,10 +860,10 @@ class
 	/// <summary>
 	/// Записывает в файл
 	/// </summary>
-	public:
 	proc
 	Записать
 	(
+		readonly Файл::Описатель Описатель,
 		readonly byte * readonly Буфер,
 		readonly uint Длина
 	);
@@ -1007,8 +874,6 @@ class
 	/// <summary>
 	/// Возвращает bool - существует ли файл
 	/// </summary>
-	public:
-	static
 	bool
 	Существует_Ли_Файл(readonly uni_16_le * readonly Путь);
 
@@ -1018,8 +883,6 @@ class
 	/// <summary>
 	/// Возвращает bool - существует ли папка
 	/// </summary>
-	public:
-	static
 	bool
 	Существует_Ли_Папка(readonly uni_16_le * readonly Путь);
 
@@ -1027,10 +890,9 @@ class
 
 
 	/// <summary>
-	/// Удаляет файл
+	/// Удаляет файл, если он существует.
+	/// Если не существует - не делает ничего.
 	/// </summary>
-	public:
-	static
 	proc
 	Удалить_Файл(readonly uni_16_le * readonly Путь);
 
@@ -1040,8 +902,6 @@ class
 	/// <summary>
 	/// Перемещает файл или папку вместе с содержимым
 	/// </summary>
-	public:
-	static
 	proc
 	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
 	(
@@ -1055,8 +915,6 @@ class
 	/// <summary>
 	/// Создаёт папку, если она не существует
 	/// </summary>
-	public:
-	static
 	proc
 	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь);
 
@@ -1066,8 +924,6 @@ class
 	/// <summary>
 	/// Устанавливает текущую папку
 	/// </summary>
-	public:
-	static
 	proc
 	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь);
 
@@ -1077,7 +933,6 @@ class
 	/// <summary>
 	/// Информация о найденном файле
 	/// </summary>
-	public:
 	class
 	Информация_О_Найденном_Файле
 	{
@@ -1111,7 +966,6 @@ class
 	/// true - если нужно продолжить поиск.
 	/// false - если поиск нужно остановить.
 	/// </returns>
-	public:
 	typedef
 	bool
 	(*Обработчик_Найденного_Файла)(readonly Файл::Информация_О_Найденном_Файле * readonly Информация_О_Найденном_Файле);
@@ -1130,8 +984,6 @@ class
 	/// </param>
 	/// 
 	/// <param name="Обработчик_Найденного_Файла">Обработчик найденного файла</param>
-	public:
-	static
 	proc
 	Найти
 	(
@@ -1160,8 +1012,7 @@ class
 	/// #define DTR_CONTROL_ENABLE    0x01
 	/// #define DTR_CONTROL_HANDSHAKE 0x02
 	/// </remarks>
-	public:
-	class
+	namespace
 	Dtr_Control
 	{
 		/// <summary>
@@ -1171,8 +1022,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Disable =
@@ -1188,8 +1037,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Enable =
@@ -1207,8 +1054,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Handshake =
@@ -1230,8 +1075,7 @@ class
 	/// #define RTS_CONTROL_HANDSHAKE  0x02
 	/// #define RTS_CONTROL_TOGGLE     0x03
 	/// </remarks>
-	public:
-	class
+	namespace
 	Rts_Control
 	{
 		/// <summary>
@@ -1241,8 +1085,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Disable =
@@ -1258,8 +1100,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Enable =
@@ -1278,8 +1118,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Handshake =
@@ -1296,8 +1134,6 @@ class
 		/// <remarks>
 		/// 
 		/// </remarks>
-		public:
-		static
 		readonly
 		uint32
 		Toggle =
@@ -1320,19 +1156,9 @@ class
 	/// #define MARKPARITY  3
 	/// #define SPACEPARITY 4
 	/// </remarks>
-	public:
-	class
+	namespace
 	Parity
 	{
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		No =
@@ -1341,15 +1167,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		Odd =
@@ -1358,15 +1175,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		Even =
@@ -1375,15 +1183,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		Mark =
@@ -1392,15 +1191,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		Space =
@@ -1421,19 +1211,9 @@ class
 	/// #define ONE5STOPBITS 1
 	/// #define TWOSTOPBITS  2
 	/// </remarks>
-	public:
-	class
+	namespace
 	Stop_Bits
 	{
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		One =
@@ -1442,15 +1222,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		One_And_Half =
@@ -1459,15 +1230,6 @@ class
 
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		public:
-		static
 		readonly
 		uint8
 		Two =
@@ -1477,13 +1239,13 @@ class
 
 
 
-	public:
 	class
 	Comm_Control_Block
 	{
-		/* The baud rate at which the communications device operates.
-		   This member can be an actual baud rate value, or one of the standard values: 110, 300, 600, 1200 etc.
-		*/
+		/// <summary>
+		/// The baud rate at which the communications device operates.
+		/// This member can be an actual baud rate value, or one of the standard values : 110, 300, 600, 1200 etc.
+		/// </summary>
 		public:
 		uint32
 		baud_rate;
@@ -1491,9 +1253,10 @@ class
 
 
 
-		/* If this member is "true", binary mode is enabled. Windows does not support non-binary mode transfers,
-		   so this member must be "true".
-		*/
+		/// <summary>
+		/// If this member is "true", binary mode is enabled. Windows does not support non-binary mode transfers,
+		/// so this member must be "true".
+		/// </summary>
 		public:
 		bool
 		binary;
@@ -1501,7 +1264,9 @@ class
 
 
 
-		/* If this member is "true", parity checking is performed and errors are reported */
+		/// <summary>
+		/// If this member is "true", parity checking is performed and errors are reported
+		/// </summary>
 		public:
 		bool
 		check_parity;
@@ -1509,9 +1274,10 @@ class
 
 
 
-		/* If this member is "true", the CTS (clear-to-send) signal is monitored for output flow control.
-		   If this member is "true" and CTS is turned off, output is suspended until CTS is sent again.
-		*/
+		/// <summary>
+		/// If this member is "true", the CTS (clear-to-send) signal is monitored for output flow control.
+		/// If this member is "true" and CTS is turned off, output is suspended until CTS is sent again.
+		/// </summary>
 		public:
 		bool
 		outx_cts_flow;
@@ -1519,9 +1285,10 @@ class
 
 
 
-		/* If this member is "true", the DSR (data-set-ready) signal is monitored for output flow control.
-		   If this member is "true" and DSR is turned off, output is suspended until DSR is sent again.
-		*/
+		/// <summary>
+		/// If this member is "true", the DSR (data-set-ready) signal is monitored for output flow control.
+		/// If this member is "true" and DSR is turned off, output is suspended until DSR is sent again.
+		/// </summary>
 		public:
 		bool
 		outx_dsr_flow;
@@ -1529,7 +1296,9 @@ class
 
 
 
-		/* The DTR (data-terminal-ready) flow control */
+		/// <summary>
+		/// The DTR (data-terminal-ready) flow control
+		/// </summary>
 		public:
 		uint32
 		Dtr_Control;
@@ -1537,9 +1306,10 @@ class
 
 
 
-		/* If this member is "true", the communications driver is sensitive to the state of the DSR signal.
-		   The driver ignores any bytes received, unless the DSR modem input line is high.
-		*/
+		/// <summary>
+		/// If this member is "true", the communications driver is sensitive to the state of the DSR signal.
+		/// The driver ignores any bytes received, unless the DSR modem input line is high.
+		/// </summary>
 		public:
 		bool
 		dsr_sensitivity;
@@ -1547,11 +1317,12 @@ class
 
 
 
-		/* If this member is "true", transmission continues after the input buffer has come within "x_off_limit"
-		   bytes of being full and the driver has transmitted the "x_off_char" character to stop receiving bytes.
-		   If this member is "false", transmission does not continue until the input buffer is within "x_on_limit"
-		   bytes of being empty and the driver has transmitted the "x_on_char" character to resume reception.
-		*/
+		/// <summary>
+		/// If this member is "true", transmission continues after the input buffer has come within "x_off_limit"
+		/// bytes of being full and the driver has transmitted the "x_off_char" character to stop receiving bytes.
+		/// If this member is "false", transmission does not continue until the input buffer is within "x_on_limit"
+		/// bytes of being empty and the driver has transmitted the "x_on_char" character to resume reception.
+		/// </summary>
 		public:
 		bool
 		tx_continue_on_x_off;
@@ -1559,10 +1330,11 @@ class
 
 
 
-		/* Indicates whether XON/XOFF flow control is used during transmission.
-		   If this member is "true", transmission stops when the "x_off_char" character is received and starts
-		   again when the "x_on_char" character is received.
-		*/
+		/// <summary>
+		/// Indicates whether XON/XOFF flow control is used during transmission.
+		/// If this member is "true", transmission stops when the "x_off_char" character is received and starts
+		/// again when the "x_on_char" character is received.
+		/// </summary>
 		public:
 		bool
 		out_x;
@@ -1570,11 +1342,12 @@ class
 
 
 
-		/* Indicates whether XON/XOFF flow control is used during reception.
-		   If this member is "true", the "x_off_char" character is sent when the input buffer comes within
-		   "x_off_limit" bytes of being full, and the "x_on_char" character is sent when the input buffer comes
-		   within "x_on_limit" bytes of being empty.
-		*/
+		/// <summary>
+		/// Indicates whether XON/XOFF flow control is used during reception.
+		/// If this member is "true", the "x_off_char" character is sent when the input buffer comes within
+		/// "x_off_limit" bytes of being full, and the "x_on_char" character is sent when the input buffer comes
+		/// within "x_on_limit" bytes of being empty.
+		/// </summary>
 		public:
 		bool
 		in_x;
@@ -1582,9 +1355,10 @@ class
 
 
 
-		/* Indicates whether bytes received with parity errors are replaced with the character specified
-		   by the "error_char" member. If this member is "true" and the fParity member is "true", replacement occurs.
-		*/
+		/// <summary>
+		/// Indicates whether bytes received with parity errors are replaced with the character specified
+		/// by the "error_char" member.If this member is "true" and the fParity member is "true", replacement occurs.
+		/// </summary>
 		public:
 		bool
 		use_error_char;
@@ -1592,7 +1366,9 @@ class
 
 
 
-		/* If this member is "true", null bytes are discarded when received */
+		/// <summary>
+		/// If this member is "true", null bytes are discarded when received
+		/// </summary>
 		public:
 		bool
 		discard_null_bytes;
@@ -1600,7 +1376,9 @@ class
 
 
 
-		/* The RTS (request-to-send) flow control */
+		/// <summary>
+		/// The RTS (request-to-send) flow control
+		/// </summary>
 		public:
 		uint32
 		Rts_Control;
@@ -1608,10 +1386,11 @@ class
 
 
 
-		/* If this member is "true", the driver terminates all read and write operations with an error status
-		   if an error occurs. The driver will not accept any further communications operations until the
-		   application has acknowledged the error by calling the ClearCommError function.
-		*/
+		/// <summary>
+		/// If this member is "true", the driver terminates all read and write operations with an error status
+		/// if an error occurs.The driver will not accept any further communications operations until the
+		/// application has acknowledged the error by calling the ClearCommError function.
+		/// </summary>
 		public:
 		bool
 		abort_on_error;
@@ -1619,11 +1398,12 @@ class
 
 
 
-		/* The minimum number of bytes allowed in the input buffer before flow control is activated to
-		   inhibit the sender. Note that the sender may transmit characters after the flow control signal
-		   has been activated, so this value should never be zero. This assumes that either XON/XOFF, RTS,
-		   or DTR input flow control is specified in "in_x", "rts_control", or "dtr_control".
-		*/
+		/// <summary>
+		/// The minimum number of bytes allowed in the input buffer before flow control is activated to
+		/// inhibit the sender.Note that the sender may transmit characters after the flow control signal
+		/// has been activated, so this value should never be zero.This assumes that either XON / XOFF, RTS,
+		/// or DTR input flow control is specified in "in_x", "rts_control", or "dtr_control".
+		/// </summary>
 		public:
 		uint16
 		x_on_limit;
@@ -1631,11 +1411,12 @@ class
 
 
 
-		/* The maximum number of bytes allowed in the input buffer before flow control is activated to allow
-		   transmission by the sender. This assumes that either XON/XOFF, RTS, or DTR input flow control is
-		   specified in "in_x", "rts_control", or "dtr_control". The maximum number of bytes allowed is calculated
-		   by subtracting this value from the size, in bytes, of the input buffer.
-		*/
+		/// <summary>
+		/// The maximum number of bytes allowed in the input buffer before flow control is activated to allow
+		/// transmission by the sender.This assumes that either XON / XOFF, RTS, or DTR input flow control is
+		/// specified in "in_x", "rts_control", or "dtr_control".The maximum number of bytes allowed is calculated
+		/// by subtracting this value from the size, in bytes, of the input buffer.
+		/// </summary>
 		public:
 		uint16
 		x_off_limit;
@@ -1643,7 +1424,9 @@ class
 
 
 
-		/* The number of bits in the bytes transmitted and received: 4-8 bits */
+		/// <summary>
+		/// The number of bits in the bytes transmitted and received: 4-8 bits
+		/// </summary>
 		public:
 		uint8
 		byte_length;
@@ -1651,7 +1434,9 @@ class
 
 
 
-		/* The parity scheme to be used */
+		/// <summary>
+		/// The parity scheme to be used
+		/// </summary>
 		public:
 		uint8
 		Parity;
@@ -1659,7 +1444,9 @@ class
 
 
 
-		/* The number of stop bits to be used */
+		/// <summary>
+		/// The number of stop bits to be used
+		/// </summary>
 		public:
 		uint8
 		Stop_Bits;
@@ -1667,7 +1454,9 @@ class
 
 
 
-		/* The value of the XON character for both transmission and reception */
+		/// <summary>
+		/// The value of the XON character for both transmission and reception
+		/// </summary>
 		public:
 		char
 		x_on_char;
@@ -1675,7 +1464,9 @@ class
 
 
 
-		/* The value of the XOFF character for both transmission and reception */
+		/// <summary>
+		/// The value of the XOFF character for both transmission and reception
+		/// </summary>
 		public:
 		char
 		x_off_char;
@@ -1683,7 +1474,9 @@ class
 
 
 
-		/* The value of the character used to replace bytes received with a parity error */
+		/// <summary>
+		/// The value of the character used to replace bytes received with a parity error
+		/// </summary>
 		public:
 		char
 		error_char;
@@ -1691,7 +1484,9 @@ class
 
 
 
-		/* The value of the character used to signal the end of data */
+		/// <summary>
+		/// The value of the character used to signal the end of data
+		/// </summary>
 		public:
 		char
 		end_char;
@@ -1699,7 +1494,9 @@ class
 
 
 
-		/* The value of the character used to signal an event */
+		/// <summary>
+		/// The value of the character used to signal an event
+		/// </summary>
 		public:
 		char
 		event_char;
@@ -1708,17 +1505,20 @@ class
 
 
 
-	public:
 	proc
-	Comm_Set_State(readonly Comm_Control_Block * readonly Control_Block);
+	Comm_Set_State
+	(
+		readonly Файл::Описатель Описатель,
+		readonly Comm_Control_Block * readonly Control_Block
+	);
 
 
 
 
-	public:
 	proc
 	Comm_Set_Timeouts
 	(
+		readonly Файл::Описатель Описатель,
 		readonly uint32 read_interval,
 		readonly uint32 read_total_multiplier,
 		readonly uint32 read_total_readonlyant,
@@ -1729,10 +1529,10 @@ class
 
 
 
-	public:
 	proc
 	Comm_Setup_Buffers
 	(
+		readonly Файл::Описатель Описатель,
 		readonly uint32 input,
 		readonly uint32 output
 	);
@@ -1740,29 +1540,72 @@ class
 
 
 
-	/*	WinBase.h: #define PURGE_TXABORT 0x0001
-				   #define PURGE_RXABORT 0x0002
-				   #define PURGE_TXCLEAR 0x0004
-				   #define PURGE_RXCLEAR 0x0008
-	*/
+	/// <summary>
+	/// Purge
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinBase.h:
+	/// 
+	/// #define PURGE_TXABORT 0x0001
+	/// #define PURGE_RXABORT 0x0002
+	/// #define PURGE_TXCLEAR 0x0004
+	/// #define PURGE_RXCLEAR 0x0008
+	/// </remarks>
+	namespace
+	Purge
+	{
+		/// <summary>
+		/// Terminates all outstanding overlapped write operations and returns immediately,
+		/// even if the write operations have not been completed.
+		/// </summary>
+		readonly
+		uint16
+		tx_abort =
+		0x0001;
 
-	/* Terminates all outstanding overlapped write operations and returns immediately,
-	   even if the write operations have not been completed.
-	*/
-	#define purge_tx_abort (0x0001)
-	/* Terminates all outstanding overlapped read operations and returns immediately,
-	   even if the read operations have not been completed.
-	*/
-	#define purge_rx_abort (0x0002)
-	/* Clears the output buffer (if the device driver has one) */
-	#define purge_tx_clear (0x0004)
-	/* Clears the input buffer (if the device driver has one) */
-	#define purge_rx_clear (0x0008)
+
+
+
+		/// <summary>
+		/// Terminates all outstanding overlapped read operations and returns immediately,
+		/// even if the read operations have not been completed.
+		/// </summary>
+		readonly
+		uint16
+		rx_abort =
+		0x0002;
 
 
 
 
-	public:
+		/// <summary>
+		/// Clears the output buffer (if the device driver has one)
+		/// </summary>
+		readonly
+		uint16
+		tx_clear =
+		0x0004;
+
+
+
+
+		/// <summary>
+		/// Clears the input buffer (if the device driver has one)
+		/// </summary>
+		readonly
+		uint16
+		rx_clear =
+		0x0008;
+	}
+
+
+
+
 	proc
-	Comm_Purge(readonly uint32 flags);
+	Comm_Purge
+	(
+		readonly Файл::Описатель Описатель,
+		readonly uint32 flags
+	);
 };
