@@ -47,6 +47,11 @@
 
 
 
+#include "..\Коммуникация\Коммуникация.h"
+
+
+
+
 #include "EasyType.h"
 #include "Системное_Окно.h"
 #include "Иконка_В_Трее.h"
@@ -325,7 +330,7 @@ namespace
 
 		Tray_Icon_Data->uFlags = NIF_MESSAGE | NIF_TIP;
 
-		Tray_Icon_Data->uCallbackMessage = WM_Сообщение_Из_Трея;
+		Tray_Icon_Data->uCallbackMessage = Коммуникация::EasyType::Сообщение_Из_Трея;
 
 
 

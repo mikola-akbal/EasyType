@@ -25,11 +25,15 @@
 
 #include "..\Коммуникация\Коммуникация.h"
 
+
+
+
 #include "EasyType.h"
 #include "Системное_Окно.h"
 #include "Диалог_О_Программе.h"
 #include "Иконка_В_Трее.h"
 #include "Состояние_EasyType.h"
+#include "Окно_Переднего_Плана.h"
 
 
 
@@ -285,7 +289,8 @@ namespace
 	{
 		branch (Message)
 		{
-			equal WM_Сообщение_Из_Трея:
+			equal
+			Коммуникация::EasyType::Сообщение_Из_Трея:
 			{
 				if (lParam == WM_RBUTTONUP)
 				{
@@ -298,12 +303,47 @@ namespace
 
 
 
-			equal WM_COMMAND:
+			equal
+			Коммуникация::EasyType::Сообщение_Изменилась_Раскладка_Клавиатуры:
+			{
+				try
+				{
+					Окно_Переднего_Плана::Обновить_Состояние_EasyType();
+				}
+				catch (readonly Исключение & Исключение)
+				{
+					Журнал::Запись_Исключение(&Исключение);
+
+					// Съедаем исключение
+				}
+				catch (...)
+				{
+					Журнал::Запись(L"Исключение ...");
+
+					Журнал::Запись(L"Файл = ", __FILEW__);
+
+					Журнал::Запись(L"Номер строки = ", __LINE__);
+
+					// Съедаем исключение
+				}
+
+
+
+
+				break;
+			}
+
+
+
+
+			equal
+			WM_COMMAND:
 			{
 				readonly
 				Фреймворк::WORD
 				Команда =
-				(uint16)wParam;
+				(uint16)
+				wParam;
 
 
 
@@ -332,7 +372,8 @@ namespace
 
 					other:
 					{
-						return DefWindowProc(hWnd, Message, wParam, lParam);
+						return
+						DefWindowProc(hWnd, Message, wParam, lParam);
 					}
 				}
 
@@ -345,7 +386,8 @@ namespace
 
 
 
-			equal WM_DESTROY:
+			equal
+			WM_DESTROY:
 			{
 				Фреймворк::PostQuitMessage(0);
 
@@ -357,7 +399,8 @@ namespace
 
 			other:
 			{
-				return DefWindowProc(hWnd, Message, wParam, lParam);
+				return
+				DefWindowProc(hWnd, Message, wParam, lParam);
 			}
 		}
 
@@ -374,7 +417,8 @@ namespace
 	proc
 	Зарегистрировать_Оконный_Класс()
 	{
-		Фреймворк::WNDCLASSEXW Window_Class_Ex;
+		Фреймворк::WNDCLASSEXW
+		Window_Class_Ex;
 
 		Память::Обнулить(&Window_Class_Ex, length(Фреймворк::WNDCLASSEX));
 
@@ -482,7 +526,8 @@ namespace
 
 
 
-		Создано = true;
+		Создано =
+		true;
 	}
 
 
@@ -540,7 +585,8 @@ namespace
 
 
 
-		Системное_Окно::Описатель = null;
+		Системное_Окно::Описатель =
+		null;
 
 
 
@@ -574,7 +620,8 @@ namespace
 
 
 
-		Создано = false;
+		Создано =
+		false;
 	}
 
 

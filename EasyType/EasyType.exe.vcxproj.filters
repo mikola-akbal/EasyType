@@ -38,12 +38,6 @@
     <Filter Include="Libraries">
       <UniqueIdentifier>{7cecb61a-aa50-4030-927f-d34c49406147}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Коммуникация_">
-      <UniqueIdentifier>{2a2e374b-8960-43af-a95a-8501be3e5672}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Изменилась_Раскладка_Клавиатуры">
-      <UniqueIdentifier>{2a0b311c-a4a2-4d33-bd2b-a5ff052d0e73}</UniqueIdentifier>
-    </Filter>
     <Filter Include="EasyType">
       <UniqueIdentifier>{07d7bd49-af84-441e-8e95-66320244e659}</UniqueIdentifier>
     </Filter>
@@ -78,9 +72,6 @@
     </ClInclude>
     <ClInclude Include="Окно_Переднего_Плана.h">
       <Filter>Окно_Переднего_Плана</Filter>
-    </ClInclude>
-    <ClInclude Include="Изменилась_Раскладка_Клавиатуры.h">
-      <Filter>Изменилась_Раскладка_Клавиатуры</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Ресурсы</Filter>
@@ -172,9 +163,6 @@
     <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Коммуникация_.h">
-      <Filter>Коммуникация_</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -206,9 +194,6 @@
     </ClCompile>
     <ClCompile Include="Окно_Переднего_Плана.cpp">
       <Filter>Окно_Переднего_Плана</Filter>
-    </ClCompile>
-    <ClCompile Include="Изменилась_Раскладка_Клавиатуры.cpp">
-      <Filter>Изменилась_Раскладка_Клавиатуры</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
       <Filter>Libraries</Filter>
@@ -455,9 +440,6 @@
     </ClCompile>
     <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Коммуникация_.cpp">
-      <Filter>Коммуникация_</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
