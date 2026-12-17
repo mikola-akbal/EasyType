@@ -5,28 +5,32 @@
 
 extern "C"
 bool
-Cpuid_Supported = false;
+Cpuid_Supported =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Aes = false;
+Cpuid_Aes =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Tsc = false;
+Cpuid_Tsc =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Sse = false;
+Cpuid_Sse =
+false;
 
 
 
@@ -40,63 +44,72 @@ Cpuid_Sse2 = false;
 
 extern "C"
 bool
-Cpuid_Rdrand = false;
+Cpuid_Rdrand =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Popcnt = false;
+Cpuid_Popcnt =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Avx = false;
+Cpuid_Avx =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Sha = false;
+Cpuid_Sha =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Bmi1 = false;
+Cpuid_Bmi1 =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Bmi2 = false;
+Cpuid_Bmi2 =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Avx512f = false;
+Cpuid_Avx512f =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Sse2_Aes = false;
+Cpuid_Sse2_Aes =
+false;
 
 
 
 
 extern "C"
 bool
-Cpuid_Sse2_Sha = false;
+Cpuid_Sse2_Sha =
+false;
 
 
 
