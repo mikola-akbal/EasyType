@@ -206,7 +206,6 @@
     <ClInclude Include="Libraries\Файл_Модуля.h" />
     <ClInclude Include="Libraries\Файл_Процесса.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="Коммуникация_.h" />
     <ClInclude Include="Системное_Окно.h" />
     <ClInclude Include="Хуки.h" />
     <ClInclude Include="Hook.Controller.h" />
@@ -296,7 +295,6 @@
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
-    <ClCompile Include="Коммуникация_.cpp" />
     <ClCompile Include="Системное_Окно.cpp" />
     <ClCompile Include="Хуки.cpp" />
     <ClCompile Include="Hook.Controller.cpp" />

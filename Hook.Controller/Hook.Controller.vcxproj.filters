@@ -24,9 +24,6 @@
     <Filter Include="Libraries">
       <UniqueIdentifier>{13b3d309-b3e4-4406-b2f2-a6aceda586af}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Коммуникация_">
-      <UniqueIdentifier>{a2d54a7f-fa9a-42c9-9a9f-04c1cc653072}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -130,9 +127,6 @@
     </ClInclude>
     <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
-    </ClInclude>
-    <ClInclude Include="Коммуникация_.h">
-      <Filter>Коммуникация_</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -393,9 +387,6 @@
     </ClCompile>
     <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Коммуникация_.cpp">
-      <Filter>Коммуникация_</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
