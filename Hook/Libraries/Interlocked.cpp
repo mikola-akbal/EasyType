@@ -570,7 +570,7 @@ Interlocked
 
 
 
-	#if defined(_WIN64)
+	#if defined(_M_AMD64)
 
 		int64
 		Обмен
