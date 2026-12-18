@@ -129,7 +129,12 @@ extern "C"
 __declspec(dllexport)
 Фреймворк::LRESULT
 CALLBACK
-Keyboard_Procedure(_In_ int code, _In_ Фреймворк::WPARAM wParam, _In_ Фреймворк::LPARAM lParam)
+Keyboard_Procedure
+(
+	_In_ int code,
+	_In_ Фреймворк::WPARAM wParam,
+	_In_ Фреймворк::LPARAM lParam
+)
 {
 	// If code is less than zero, the hook procedure must return the value returned by CallNextHookEx
 
