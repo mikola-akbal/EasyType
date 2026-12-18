@@ -74,18 +74,11 @@ namespace
 		{
 			try
 			{
-				readonly
-				uni_16_le *
-				readonly
-				Guid =
-
-					#if defined(_M_AMD64)
-						L"EasyType.Hook.Controller.64.2517622DEAFC434EA17C4427AAB10235"
-					#elif defined(_M_IX86)
-						L"EasyType.Hook.Controller.32.E1EEB4F572D5457E80B47431BF268E8A"
-					#endif
-
-				;
+				#if defined(_M_AMD64)
+					#define Guid (L"EasyType.Hook.Controller.64.2517622DEAFC434EA17C4427AAB10235")
+				#elif defined(_M_IX86)
+					#define Guid (L"EasyType.Hook.Controller.32.E1EEB4F572D5457E80B47431BF268E8A")
+				#endif
 
 
 
@@ -100,7 +93,8 @@ namespace
 
 
 
-			Хук_Контроллер::Описатель_Экземпляра = hInstance;
+			Хук_Контроллер::Описатель_Экземпляра =
+			hInstance;
 
 
 

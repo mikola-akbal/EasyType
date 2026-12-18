@@ -16,17 +16,6 @@
 
 
 
-#include "Libraries\Исключение.h"
-#include "Libraries\Журнал.h"
-
-
-
-
-#include "Раскладки.h"
-
-
-
-
 Фреймворк::BOOL
 APIENTRY
 DllMain

@@ -22,14 +22,19 @@
 
 
 
+#include "Dll_С_Хуком.h"
+
+
+
+
 namespace
 Dll_С_Хуком
 {
-	#if defined(_WIN64)
+	#if defined(_M_AMD64)
 		#define Имя_Файла (L"Hook.64.dll")
 
 		#define Keyboard_Procedure_Имя ("Keyboard_Procedure")
-	#else
+	#elif defined(_M_IX86)
 		#define Имя_Файла (L"Hook.32.dll")
 
 		#define Keyboard_Procedure_Имя ("_Keyboard_Procedure@12")
@@ -79,7 +84,7 @@ Dll_С_Хуком
 
 		if (Описатель == null)
 		{
-			Исключение Исключение;
+			Dll_С_Хуком::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в LoadLibraryW()";
 
@@ -103,7 +108,7 @@ Dll_С_Хуком
 
 		if (Keyboard_Procedure == null)
 		{
-			Исключение Исключение;
+			Dll_С_Хуком::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
 
@@ -147,7 +152,7 @@ Dll_С_Хуком
 
 		if (!Результат)
 		{
-			Исключение Исключение;
+			Dll_С_Хуком::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в FreeLibrary()";
 
