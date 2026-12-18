@@ -66,7 +66,7 @@ namespace
 		proc
 		Locker_Lock(byte volatile * readonly Замок);
 
-	#else
+	#elif defined(_M_IX86)
 
 		extern "C"
 		proc
@@ -155,6 +155,7 @@ namespace
 
 
 
-		*Замок = Замок::Свободен;
+		*Замок =
+		Замок::Свободен;
 	}
 }

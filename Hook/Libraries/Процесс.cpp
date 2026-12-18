@@ -50,9 +50,13 @@ namespace
 
 
 
-		readonly uint Длина_Буфера_В_Символах = 2048;
+		readonly
+		uint
+		Длина_Буфера_В_Символах =
+		2048;
 
-		uni_16_le Буфер[Длина_Буфера_В_Символах];
+		uni_16_le
+		Буфер[Длина_Буфера_В_Символах];
 
 
 
@@ -106,13 +110,16 @@ namespace
 
 
 
-		Фреймворк::STARTUPINFOW Startup_Info_W;
+		Фреймворк::STARTUPINFOW
+		Startup_Info_W;
 
 		Память::Обнулить(&Startup_Info_W, length(Фреймворк::STARTUPINFOW));
 
-		Startup_Info_W.cb = length(Фреймворк::STARTUPINFOW);
+		Startup_Info_W.cb =
+		length(Фреймворк::STARTUPINFOW);
 
-		Фреймворк::PROCESS_INFORMATION Process_Information;
+		Фреймворк::PROCESS_INFORMATION
+		Process_Information;
 
 
 

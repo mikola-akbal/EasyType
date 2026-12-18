@@ -95,7 +95,8 @@ namespace
 	uint64
 	Получить_Uint64()
 	{
-		uint64 Uint64;
+		uint64
+		Uint64;
 
 
 
@@ -119,7 +120,8 @@ namespace
 	int64
 	Получить_Int64()
 	{
-		int64 Int64;
+		int64
+		Int64;
 
 
 
@@ -143,7 +145,8 @@ namespace
 	uint32
 	Получить_Uint32()
 	{
-		uint32 Uint32;
+		uint32
+		Uint32;
 
 
 
@@ -167,7 +170,8 @@ namespace
 	int32
 	Получить_Int32()
 	{
-		int32 Int32;
+		int32
+		Int32;
 
 
 
@@ -191,7 +195,8 @@ namespace
 	uint16
 	Получить_Uint16()
 	{
-		uint16 Uint16;
+		uint16
+		Uint16;
 
 
 
@@ -215,7 +220,8 @@ namespace
 	int16
 	Получить_Int16()
 	{
-		int16 Int16;
+		int16
+		Int16;
 
 
 
@@ -239,7 +245,8 @@ namespace
 	uint8
 	Получить_Uint8()
 	{
-		uint8 Uint8;
+		uint8
+		Uint8;
 
 
 
@@ -263,7 +270,8 @@ namespace
 	int8
 	Получить_Int8()
 	{
-		int8 Int8;
+		int8
+		Int8;
 
 
 
@@ -287,7 +295,8 @@ namespace
 	uint
 	Получить_Uint()
 	{
-		uint Uint;
+		uint
+		Uint;
 
 
 
@@ -311,7 +320,8 @@ namespace
 	sint
 	Получить_Sint()
 	{
-		sint Sint;
+		sint
+		Sint;
 
 
 

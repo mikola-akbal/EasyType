@@ -77,7 +77,8 @@ namespace
 
 		// The year. The valid values for this member are 1601 through 30827.
 
-		Поля->Год = System_Time->wYear;
+		Поля->Год =
+		System_Time->wYear;
 
 
 
@@ -113,7 +114,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->Месяц = (uint8)System_Time->wMonth;
+		Поля->Месяц =
+		(uint8)
+		System_Time->wMonth;
 
 
 
@@ -143,7 +146,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->День_Недели = (uint8)System_Time->wDayOfWeek;
+		Поля->День_Недели =
+		(uint8)
+		System_Time->wDayOfWeek;
 
 		if (Поля->День_Недели == 0)
 		{
@@ -171,7 +176,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->День = (uint8)System_Time->wDay;
+		Поля->День =
+		(uint8)
+		System_Time->wDay;
 
 
 
@@ -193,7 +200,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->Час = (uint8)System_Time->wHour;
+		Поля->Час =
+		(uint8)
+		System_Time->wHour;
 
 
 
@@ -215,7 +224,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->Минута = (uint8)System_Time->wMinute;
+		Поля->Минута =
+		(uint8)
+		System_Time->wMinute;
 
 
 
@@ -237,7 +248,9 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->Секунда = (uint8)System_Time->wSecond;
+		Поля->Секунда =
+		(uint8)
+		System_Time->wSecond;
 
 
 
@@ -259,7 +272,8 @@ namespace
 			throw Исключение;
 		}
 
-		Поля->Миллисекунда = System_Time->wMilliseconds;
+		Поля->Миллисекунда =
+		System_Time->wMilliseconds;
 	}
 
 
@@ -294,9 +308,11 @@ namespace
 
 
 
-		Large_Integer.LowPart = File_Time->dwLowDateTime;
+		Large_Integer.LowPart =
+		File_Time->dwLowDateTime;
 
-		Large_Integer.HighPart = File_Time->dwHighDateTime;
+		Large_Integer.HighPart =
+		File_Time->dwHighDateTime;
 
 
 
