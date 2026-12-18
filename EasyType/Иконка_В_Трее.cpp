@@ -83,7 +83,8 @@ namespace
 		/// </remarks>
 		readonly
 		uint32
-		Длина_Буфера = 1000;
+		Длина_Буфера =
+		1000;
 
 
 
@@ -94,7 +95,8 @@ namespace
 		*/
 		static
 		uint32
-		длина = 0;
+		длина =
+		0;
 
 
 
@@ -108,17 +110,21 @@ namespace
 		{
 			if (длина != 0)
 			{
-				return длина;
+				return
+				длина;
 			}
 
 
 
 
-			Фреймворк::HMODULE Описатель_Модуля = Фреймворк::GetModuleHandleW(L"shell32.dll");
+			readonly
+			Фреймворк::HMODULE
+			Описатель_Модуля =
+			Фреймворк::GetModuleHandleW(L"shell32.dll");
 
 			if (Описатель_Модуля == null)
 			{
-				Исключение Исключение;
+				Иконка_В_Трее::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в GetModuleHandleW(shell32.dll)";
 
@@ -134,11 +140,19 @@ namespace
 
 
 
-			Фреймворк::DLLGETVERSIONPROC DllGetVersion = (Фреймворк::DLLGETVERSIONPROC)Фреймворк::GetProcAddress(Описатель_Модуля, "DllGetVersion");
+			readonly
+			Фреймворк::DLLGETVERSIONPROC
+			DllGetVersion =
+			(Фреймворк::DLLGETVERSIONPROC)
+			Фреймворк::GetProcAddress
+			(
+				Описатель_Модуля,
+				"DllGetVersion"
+			);
 
 			if (DllGetVersion == null)
 			{
-				Исключение Исключение;
+				Иконка_В_Трее::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в GetProcAddress(DllGetVersion)";
 
@@ -154,16 +168,21 @@ namespace
 
 
 
-			Фреймворк::DLLVERSIONINFO DllVersionInfo;
+			Фреймворк::DLLVERSIONINFO
+			DllVersionInfo;
 
 			Память::Обнулить(&DllVersionInfo, length(Фреймворк::DLLVERSIONINFO));
 
-			DllVersionInfo.cbSize = length(Фреймворк::DLLVERSIONINFO);
+			DllVersionInfo.cbSize =
+			length(Фреймворк::DLLVERSIONINFO);
 
 
 
 
-			Фреймворк::HRESULT Результат = DllGetVersion(&DllVersionInfo);
+			readonly
+			Фреймворк::HRESULT
+			Результат =
+			DllGetVersion(&DllVersionInfo);
 
 
 
@@ -184,7 +203,7 @@ namespace
 
 			if (Результат != S_OK_)
 			{
-				Исключение Исключение;
+				Иконка_В_Трее::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в DllGetVersion()";
 
@@ -212,20 +231,23 @@ namespace
 
 			if (DllVersionInfo.dwMajorVersion > 6)
 			{
-				длина = length(Фреймворк::NOTIFYICONDATAW);
+				длина =
+				length(Фреймворк::NOTIFYICONDATAW);
 			}
 			else if (DllVersionInfo.dwMajorVersion == 6)
 			{
 				if (DllVersionInfo.dwMinorVersion > 0)
 				{
-					длина = length(Фреймворк::NOTIFYICONDATAW);
+					длина =
+					length(Фреймворк::NOTIFYICONDATAW);
 				}
 				// dwMinorVersion == 0
 				else
 				{
 					if (DllVersionInfo.dwBuildNumber >= 6)
 					{
-						длина = length(Фреймворк::NOTIFYICONDATAW);
+						длина =
+						length(Фреймворк::NOTIFYICONDATAW);
 					}
 					// Windows XP
 					else
@@ -241,7 +263,8 @@ namespace
 						/// </remarks>
 						#define NOTIFYICONDATAW_V3_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->hBalloonIcon)))
 
-						длина = NOTIFYICONDATAW_V3_SIZE_;
+						длина =
+						NOTIFYICONDATAW_V3_SIZE_;
 					}
 				}
 			}
@@ -259,7 +282,8 @@ namespace
 				/// </remarks>
 				#define NOTIFYICONDATAW_V2_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->guidItem)))
 
-				длина = NOTIFYICONDATAW_V2_SIZE_;
+				длина =
+				NOTIFYICONDATAW_V2_SIZE_;
 			}
 			// Versions lower than 5.0
 			else
@@ -275,13 +299,15 @@ namespace
 				/// </remarks>
 				#define NOTIFYICONDATAW_V1_SIZE_ ((uint32)(uint)(&(((Фреймворк::NOTIFYICONDATAW *)0)->szTip[64])))
 
-				длина = NOTIFYICONDATAW_V1_SIZE_;
+				длина =
+				NOTIFYICONDATAW_V1_SIZE_;
 			}
 
 
 
 
-			return длина;
+			return
+			длина;
 		}
 	}
 
@@ -293,7 +319,8 @@ namespace
 	/// </summary>
 	static
 	bool
-	Создана = false;
+	Создана =
+	false;
 
 
 
@@ -309,7 +336,8 @@ namespace
 
 
 
-		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+		byte
+		Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
 		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
 
@@ -359,7 +387,7 @@ namespace
 
 		if (!Результат)
 		{
-			Исключение Исключение;
+			Иконка_В_Трее::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_ADD)";
 
@@ -375,7 +403,8 @@ namespace
 
 
 
-		Создана = true;
+		Создана =
+		true;
 	}
 
 
@@ -392,14 +421,19 @@ namespace
 
 
 
-		byte Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
+		byte
+		Буфер_Структуры[Структура_NOTIFYICONDATAW::Длина_Буфера];
 
 		Память::Обнулить(Буфер_Структуры, Структура_NOTIFYICONDATAW::Длина_Буфера);
 
 
 
 
-		Фреймворк::NOTIFYICONDATAW * Tray_Icon_Data = (Фреймворк::NOTIFYICONDATAW *)Буфер_Структуры;
+		Фреймворк::NOTIFYICONDATAW *
+		readonly
+		Tray_Icon_Data =
+		(Фреймворк::NOTIFYICONDATAW *)
+		Буфер_Структуры;
 
 		Tray_Icon_Data->cbSize = Структура_NOTIFYICONDATAW::Длина();
 
@@ -410,7 +444,10 @@ namespace
 
 
 
-		Фреймворк::BOOL Результат = Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Shell_NotifyIconW(NIM_DELETE, Tray_Icon_Data);
 
 		if (!Результат)
 		{
@@ -428,7 +465,10 @@ namespace
 
 			*/
 
-			Фреймворк::DWORD Последняя_Ошибка = Фреймворк::GetLastError();
+			readonly
+			Фреймворк::DWORD
+			Последняя_Ошибка =
+			Фреймворк::GetLastError();
 
 			if (Последняя_Ошибка == 2147500037)
 			{
@@ -436,7 +476,7 @@ namespace
 			}
 			else
 			{
-				Исключение Исключение;
+				Иконка_В_Трее::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_DELETE)";
 
@@ -455,7 +495,8 @@ namespace
 
 
 
-		Создана = false;
+		Создана =
+		false;
 	}
 
 
@@ -466,7 +507,8 @@ namespace
 	/// </summary>
 	static
 	Фреймворк::HICON
-	Текущая_Иконка = null;
+	Текущая_Иконка =
+	null;
 
 
 
@@ -565,7 +607,7 @@ namespace
 
 
 
-			Исключение Исключение;
+			Иконка_В_Трее::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в Shell_NotifyIconW(NIM_MODIFY)";
 
@@ -583,7 +625,8 @@ namespace
 
 
 
-		Текущая_Иконка = Иконка;
+		Текущая_Иконка =
+		Иконка;
 	}
 
 
@@ -712,7 +755,8 @@ namespace
 		readonly
 		uint16
 		Id_Языка =
-		(uint16)Раскладка_Клавиатуры;
+		(uint16)
+		Раскладка_Клавиатуры;
 
 
 
@@ -720,7 +764,8 @@ namespace
 		readonly
 		uint8
 		Id_Первичного_Языка =
-		(uint8)Id_Языка;
+		(uint8)
+		Id_Языка;
 
 
 
@@ -728,7 +773,8 @@ namespace
 		readonly
 		uint8
 		Id_Подъязыка =
-		(uint8)(Id_Языка >> 8);
+		(uint8)
+		(Id_Языка >> 8);
 
 
 

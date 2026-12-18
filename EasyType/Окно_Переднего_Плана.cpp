@@ -24,6 +24,7 @@
 
 #include "Иконка_В_Трее.h"
 #include "Состояние_EasyType.h"
+#include "Окно_Переднего_Плана.h"
 
 
 
@@ -80,7 +81,7 @@ namespace
 
 
 
-			Исключение Исключение;
+			Окно_Переднего_Плана::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
@@ -100,9 +101,7 @@ namespace
 
 		Состояние_EasyType::Обновить
 		(
-			Id_Потока,		// readonly uint32 Id_Потока_Ввода
-			0,				// readonly uint32 Раскладка_Клавиатуры
-			0				// readonly uint8 Битность
+			Id_Потока		// readonly uint32 Id_Потока_Ввода
 		);
 	}
 }

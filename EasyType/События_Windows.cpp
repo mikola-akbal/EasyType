@@ -19,24 +19,31 @@
 #include "Libraries\Generic.h"
 #include "Libraries\Журнал.h"
 
+
+
+
 #include "Состояние_EasyType.h"
+#include "События_Windows.h"
 
 
 
 
-namespace События_Windows
+namespace
+События_Windows
 {
 	/// <summary>
 	/// Описатели обработчиков
 	/// </summary>
-	namespace Описатели
+	namespace
+	Описатели
 	{
 		/// <summary>
 		/// Описатель обработчика EVENT_SYSTEM_FOREGROUND
 		/// </summary>
 		static
 		Фреймворк::HWINEVENTHOOK
-		System_Foreground = null;
+		System_Foreground =
+		null;
 
 
 
@@ -46,7 +53,8 @@ namespace События_Windows
 		/// </summary>
 		static
 		Фреймворк::HWINEVENTHOOK
-		Object_Focus = null;
+		Object_Focus =
+		null;
 
 
 
@@ -56,7 +64,8 @@ namespace События_Windows
 		/// </summary>
 		static
 		Фреймворк::HWINEVENTHOOK
-		System_Minimize_End = null;
+		System_Minimize_End =
+		null;
 	}
 
 
@@ -111,7 +120,7 @@ namespace События_Windows
 
 
 
-				Исключение Исключение;
+				События_Windows::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в GetWindowThreadProcessId()";
 
@@ -141,9 +150,7 @@ namespace События_Windows
 
 			Состояние_EasyType::Обновить
 			(
-				Id_Потока,		// readonly uint32 Id_Потока_Ввода
-				0,				// readonly uint32 Раскладка_Клавиатуры
-				0				// readonly uint8 Битность
+				Id_Потока		// readonly uint32 Id_Потока_Ввода
 			);
 		}
 		catch (readonly Исключение & Исключение)
@@ -168,7 +175,7 @@ namespace События_Windows
 
 
 	proc
-	Прослушивать()
+	Запустить_Прослушивание()
 	{
 		Описатели::System_Foreground =
 		Фреймворк::SetWinEventHook
@@ -184,7 +191,7 @@ namespace События_Windows
 
 		if (Описатели::System_Foreground == null)
 		{
-			Исключение Исключение;
+			События_Windows::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_FOREGROUND)";
 
@@ -216,7 +223,7 @@ namespace События_Windows
 
 		if (Описатели::Object_Focus == null)
 		{
-			Исключение Исключение;
+			События_Windows::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_OBJECT_FOCUS)";
 
@@ -248,7 +255,7 @@ namespace События_Windows
 
 		if (Описатели::System_Minimize_End == null)
 		{
-			Исключение Исключение;
+			События_Windows::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND)";
 
@@ -279,7 +286,7 @@ namespace События_Windows
 
 			if (!Результат)
 			{
-				Исключение Исключение;
+				События_Windows::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Foreground)";
 
@@ -310,7 +317,7 @@ namespace События_Windows
 
 			if (!Результат)
 			{
-				Исключение Исключение;
+				События_Windows::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(Object_Focus)";
 
@@ -341,7 +348,7 @@ namespace События_Windows
 
 			if (!Результат)
 			{
-				Исключение Исключение;
+				События_Windows::Исключение Исключение;
 
 				Исключение.Сообщение = L"Ошибка в UnhookWinEvent(System_Minimize_End)";
 
