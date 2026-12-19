@@ -1,6 +1,16 @@
-﻿# В Visual Studio открыть пункт меню "Вид->Терминал". Откроется PowerShell для разработчиков.
+﻿# Меню "Пуск" -> Найти "PowerShell"
+# 
+# Следующий метод использовался ранее, но начал глючить:
+# Окно "Developer PowerShell" в Visual Studio начало глючить - не удаётся корректно вставить текст.
+# В Visual Studio открыть пункт меню "Вид->Терминал". Откроется PowerShell для разработчиков.
 
-cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.x64\"
+cd "D:\Projects\EasyType\Release.x64\"
+
+
+
+
+# Только для текущего сеанса PowerShell:
+$env:Path += ";C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64"
 
 
 
@@ -13,25 +23,25 @@ cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.x64\"
 
 
 
-signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "EasyType.exe"
-
 signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Close.exe"
 
-signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.64.exe"
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "EasyType.exe"
 
 signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.64.dll"
 
-
-
-
-cd "C:\Users\Mikola\Desktop\Projects\EasyType\Release.Win32\"
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.64.exe"
 
 
 
 
-signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.32.exe"
+cd "D:\Projects\EasyType\Release.Win32\"
+
+
+
 
 signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.32.dll"
+
+signtool.exe sign /fd sha256 /tr http://rfc3161timestamp.globalsign.com/advanced /td sha256 /sha1 64d13774017119755f227b61b2d6aa657a51da99 "Hook.Controller.32.exe"
 
 
 
