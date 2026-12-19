@@ -46,10 +46,30 @@ namespace
 
 
 
+	/// <summary>
+	/// Описатель Окна
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// winnt.h (Windows SDK):
+	/// 
+	/// typedef void * HANDLE;
+	/// 
+	/// windef.h:
+	/// 
+	/// typedef HANDLE HWND;
+	/// </remarks>
+	typedef
+	generic *
+	Описатель;
+
+
+
+
 	proc
 	Установить_Положение
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 x,
 		readonly uint32 y
 	);
@@ -57,7 +77,7 @@ namespace
 	proc
 	Установить_Размер
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 Ширина,
 		readonly uint32 Высота
 	);
@@ -65,7 +85,7 @@ namespace
 	proc
 	Установить_Положение_И_Размер
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 x,
 		readonly uint32 y,
 		readonly uint32 Ширина,
@@ -76,39 +96,39 @@ namespace
 
 
 	proc
-	Поместить_В_Центре_Экрана(Фреймворк::HWND Описатель);
+	Поместить_В_Центре_Экрана(readonly Окно::Описатель Описатель);
 
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
 		readonly uni_16_le * Имя_Класса,
 		readonly uni_16_le * Текст,
-		uint32 style
+		readonly uint32 Стиль
 	);
 
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Static
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель,
 		readonly uni_16_le * Текст
 	);
 
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Button
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель,
 		readonly uni_16_le * Текст,
 		readonly uint16 Id
 	);
@@ -116,18 +136,18 @@ namespace
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Progress
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель
 	);
 
 
 
 
 	proc
-	Получить_Прямоугольник_Экрана(Фреймворк::RECT * Прямоугольник);
+	Получить_Прямоугольник_Экрана(Фреймворк::RECT * readonly Прямоугольник);
 
 
 
@@ -135,8 +155,8 @@ namespace
 	proc
 	Получить_Прямоугольник_Клиентской_Области
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	);
 
 
@@ -145,8 +165,8 @@ namespace
 	proc
 	Получить_Прямоугольник
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	);
 
 
@@ -155,28 +175,31 @@ namespace
 	bool
 	Получить_Нормальное_Положение
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	);
 
 
 
 
 	proc
-	Установить_Стандартный_Шрифт(Фреймворк::HWND Описатель);
+	Установить_Стандартный_Шрифт(readonly Окно::Описатель Описатель);
+
+
+
 
 	proc
 	Показать
 	(
-		Фреймворк::HWND Описатель,
-		int show
+		readonly Окно::Описатель Описатель,
+		readonly int show
 	);
 
 
 
 
 	bool
-	Закрыть(Фреймворк::HWND Описатель);
+	Закрыть(readonly Окно::Описатель Описатель);
 
 
 
@@ -188,7 +211,7 @@ namespace
 	Combo_Box
 	{
 		bool
-		Очистить(Фреймворк::HWND Combo_Box);
+		Очистить(readonly Окно::Описатель Combo_Box);
 
 
 
@@ -196,8 +219,8 @@ namespace
 		proc
 		Добавить
 		(
-			Фреймворк::HWND Combo_Box,
-			readonly uni_16_le * Строка,
+			readonly Окно::Описатель Combo_Box,
+			readonly uni_16_le * readonly Строка,
 			readonly uint32 Значение
 		);
 
@@ -205,7 +228,7 @@ namespace
 
 
 		uint32
-		Получить_Количество(Фреймворк::HWND Combo_Box);
+		Получить_Количество(readonly Окно::Описатель Combo_Box);
 
 
 
@@ -213,8 +236,8 @@ namespace
 		bool
 		Получить_Текущее_Значение
 		(
-			Фреймворк::HWND Combo_Box,
-			uint * Значение
+			readonly Окно::Описатель Combo_Box,
+			uint * readonly Значение
 		);
 
 
@@ -223,7 +246,7 @@ namespace
 		proc
 		Установить_Текущее_Значение
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uint32 Значение
 		);
 
@@ -233,8 +256,8 @@ namespace
 		proc
 		Получить_Текущую_Строку
 		(
-			Фреймворк::HWND Combo_Box,
-			uni_16_le * Буфер,
+			readonly Окно::Описатель Combo_Box,
+			uni_16_le * readonly Буфер,
 			readonly uint Длина_Буфера_В_Символах
 		);
 
@@ -244,8 +267,8 @@ namespace
 		proc
 		Установить_Текущую_Строку
 		(
-			Фреймворк::HWND Combo_Box,
-			readonly uni_16_le * Строка
+			readonly Окно::Описатель Combo_Box,
+			readonly uni_16_le * readonly Строка
 		);
 
 
@@ -253,7 +276,7 @@ namespace
 
 		/* (-1) if no item selected */
 		int32
-		Получить_Текущий_Индекс(Фреймворк::HWND Combo_Box);
+		Получить_Текущий_Индекс(readonly Окно::Описатель Combo_Box);
 
 
 
@@ -261,7 +284,7 @@ namespace
 		proc
 		Установить_Текущий_Индекс
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly int32 Индекс
 		);
 
@@ -271,7 +294,7 @@ namespace
 		proc
 		Удалить_Значение
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uint32 Значение
 		);
 	}
@@ -289,7 +312,7 @@ namespace
 		/// Очищает List_Box
 		/// </summary>
 		proc
-		Очистить(Фреймворк::HWND List_Box);
+		Очистить(readonly Окно::Описатель List_Box);
 
 
 
@@ -300,7 +323,7 @@ namespace
 		proc
 		Добавить
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly uni_16_le * Строка,
 			readonly uint32 Значение
 		);
@@ -311,7 +334,7 @@ namespace
 		proc
 		Удалить_Индекс
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly uint32 Индекс
 		);
 
@@ -321,8 +344,8 @@ namespace
 		bool
 		Получить_Текущее_Значение
 		(
-			Фреймворк::HWND List_Box,
-			uint * Значение
+			readonly Окно::Описатель List_Box,
+			uint * readonly Значение
 		);
 
 
@@ -331,7 +354,7 @@ namespace
 		bool
 		Получить_Текущую_Строку
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			uni_16_le * Буфер,
 			readonly uint Длина_Буфера_В_Символах
 		);
@@ -340,14 +363,14 @@ namespace
 
 
 		uint
-		Получить_Количество(Фреймворк::HWND List_Box);
+		Получить_Количество(readonly Окно::Описатель List_Box);
 
 
 
 
 		/* (-1) if no item selected */
 		int32
-		Получить_Текущий_Индекс(Фреймворк::HWND List_Box);
+		Получить_Текущий_Индекс(readonly Окно::Описатель List_Box);
 
 
 
@@ -355,7 +378,7 @@ namespace
 		proc
 		Установить_Текущий_Индекс
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly int32 Индекс
 		);
 	}
@@ -367,7 +390,7 @@ namespace
 	proc
 	Получить_Текст
 	(
-		readonly Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		uni_16_le * readonly Буфер,
 		readonly uint Длина_Буфера_В_Символах
 	);
@@ -375,7 +398,7 @@ namespace
 	proc
 	Установить_Текст
 	(
-		readonly Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uni_16_le * readonly Строка
 	);
 
@@ -385,7 +408,7 @@ namespace
 	proc
 	Enable
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly bool Состояние
 	);
 
@@ -401,7 +424,7 @@ namespace
 		proc
 		Установить_Максимальную_Длину_Текста
 		(
-			Фреймворк::HWND Edit,
+			readonly Окно::Описатель Edit,
 			readonly uint32 Максимальная_Длина_Текста
 		);
 	}
@@ -418,7 +441,7 @@ namespace
 		proc
 		Установить_Текст_Элемента
 		(
-			Фреймворк::HWND Описатель_Диалога,
+			readonly Окно::Описатель Описатель_Диалога,
 			int Id,
 			readonly uni_16_le * Строка
 		);

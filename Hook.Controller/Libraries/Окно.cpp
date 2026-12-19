@@ -174,12 +174,26 @@ namespace
 	proc
 	Установить_Положение
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 x,
 		readonly uint32 y
 	)
 	{
-		if (!Фреймворк::SetWindowPos(Описатель, Фреймворк::HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE))
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetWindowPos
+		(
+			(Фреймворк::HWND)Описатель,
+			(Фреймворк::HWND)null,
+			x,
+			y,
+			0,
+			0,
+			SWP_NOOWNERZORDER | SWP_NOSIZE
+		);
+
+		if (!Результат)
 		{
 			Окно::Исключение Исключение;
 
@@ -201,12 +215,26 @@ namespace
 	proc
 	Установить_Размер
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 Ширина,
 		readonly uint32 Высота
 	)
 	{
-		if (!Фреймворк::SetWindowPos(Описатель, Фреймворк::HWND(0), 0, 0, Ширина, Высота, SWP_NOOWNERZORDER | SWP_NOMOVE))
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetWindowPos
+		(
+			(Фреймворк::HWND)Описатель,
+			(Фреймворк::HWND)null,
+			0,
+			0,
+			Ширина,
+			Высота,
+			SWP_NOOWNERZORDER | SWP_NOMOVE
+		);
+
+		if (!Результат)
 		{
 			Окно::Исключение Исключение;
 
@@ -228,14 +256,28 @@ namespace
 	proc
 	Установить_Положение_И_Размер
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uint32 x,
 		readonly uint32 y,
 		readonly uint32 Ширина,
 		readonly uint32 Высота
 	)
 	{
-		if (!Фреймворк::SetWindowPos(Описатель, Фреймворк::HWND(0), x, y, Ширина, Высота, SWP_NOOWNERZORDER))
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetWindowPos
+		(
+			(Фреймворк::HWND)Описатель,
+			(Фреймворк::HWND)null,
+			x,
+			y,
+			Ширина,
+			Высота,
+			SWP_NOOWNERZORDER
+		);
+
+		if (!Результат)
 		{
 			Окно::Исключение Исключение;
 
@@ -255,14 +297,14 @@ namespace
 
 
 	proc
-	Получить_Прямоугольник_Экрана(Фреймворк::RECT * Прямоугольник)
+	Получить_Прямоугольник_Экрана(Фреймворк::RECT * readonly Прямоугольник)
 	{
 		readonly
-		Фреймворк::HWND
-		screen =
+		Окно::Описатель
+		Экран =
 		Фреймворк::GetDesktopWindow();
 
-		if (screen == null)
+		if (Экран == null)
 		{
 			Окно::Исключение Исключение;
 
@@ -277,7 +319,7 @@ namespace
 			throw Исключение;
 		}
 
-		if (!GetWindowRect(screen, Прямоугольник))
+		if (!GetWindowRect((Фреймворк::HWND)Экран, Прямоугольник))
 		{
 			Окно::Исключение Исключение;
 
@@ -299,11 +341,11 @@ namespace
 	proc
 	Получить_Прямоугольник_Клиентской_Области
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	)
 	{
-		if (!GetClientRect(Описатель, Прямоугольник))
+		if (!GetClientRect((Фреймворк::HWND)Описатель, Прямоугольник))
 		{
 			Окно::Исключение Исключение;
 
@@ -325,11 +367,11 @@ namespace
 	proc
 	Получить_Прямоугольник
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	)
 	{
-		if (!GetWindowRect(Описатель, Прямоугольник))
+		if (!GetWindowRect((Фреймворк::HWND)Описатель, Прямоугольник))
 		{
 			Окно::Исключение Исключение;
 
@@ -349,12 +391,12 @@ namespace
 
 
 	proc
-	Поместить_В_Центре_Экрана(Фреймворк::HWND Описатель)
+	Поместить_В_Центре_Экрана(readonly Окно::Описатель Описатель)
 	{
 		Фреймворк::RECT
-		screen_Прямоугольник;
+		Экран_Прямоугольник;
 
-		Получить_Прямоугольник_Экрана(&screen_Прямоугольник);
+		Получить_Прямоугольник_Экрана(&Экран_Прямоугольник);
 
 
 
@@ -369,11 +411,11 @@ namespace
 
 		uint32
 		x =
-		(screen_Прямоугольник.right - screen_Прямоугольник.left) / 2 - (window_Прямоугольник.right - window_Прямоугольник.left) / 2;
+		(Экран_Прямоугольник.right - Экран_Прямоугольник.left) / 2 - (window_Прямоугольник.right - window_Прямоугольник.left) / 2;
 
 		uint32
 		y =
-		(screen_Прямоугольник.bottom - screen_Прямоугольник.top) / 2 - (window_Прямоугольник.bottom - window_Прямоугольник.top) / 2;
+		(Экран_Прямоугольник.bottom - Экран_Прямоугольник.top) / 2 - (window_Прямоугольник.bottom - window_Прямоугольник.top) / 2;
 
 
 
@@ -384,11 +426,11 @@ namespace
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Static
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель,
 		readonly uni_16_le * Текст
 	)
 	{
@@ -398,7 +440,7 @@ namespace
 
 
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Результат =
 		CreateWindowExW
 		(
@@ -410,7 +452,7 @@ namespace
 			0,
 			0,
 			0,
-			Родитель,
+			(Фреймворк::HWND)Родитель,
 			nullptr,
 			Описатель_Экземпляра_Приложения,
 			nullptr
@@ -444,11 +486,11 @@ namespace
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Button
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель,
 		readonly uni_16_le * Текст,
 		readonly uint16 Id
 	)
@@ -459,7 +501,7 @@ namespace
 
 
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Результат =
 		Фреймворк::CreateWindowExW
 		(
@@ -471,7 +513,7 @@ namespace
 			0,
 			0,
 			0,
-			Родитель,
+			(Фреймворк::HWND)Родитель,
 			(Фреймворк::HMENU)Id,
 			Описатель_Экземпляра_Приложения,
 			nullptr
@@ -505,11 +547,11 @@ namespace
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать_Progress
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
-		readonly Фреймворк::HWND Родитель
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Окно::Описатель Родитель
 	)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
@@ -518,7 +560,7 @@ namespace
 
 
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Результат =
 		CreateWindowExW
 		(
@@ -530,7 +572,7 @@ namespace
 			0,
 			0,
 			0,
-			Родитель,
+			(Фреймворк::HWND)Родитель,
 			nullptr,
 			Описатель_Экземпляра_Приложения,
 			nullptr
@@ -564,13 +606,13 @@ namespace
 
 
 
-	Фреймворк::HWND
+	Окно::Описатель
 	Создать
 	(
-		Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
+		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
 		readonly uni_16_le * Имя_Класса,
 		readonly uni_16_le * Текст,
-		uint32 style
+		readonly uint32 Стиль
 	)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
@@ -579,14 +621,14 @@ namespace
 
 
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Результат =
 		CreateWindowExW
 		(
 			0,
 			Имя_Класса,
 			Текст,
-			style,
+			Стиль,
 			0,
 			0,
 			0,
@@ -630,15 +672,15 @@ namespace
 	CALLBACK
 	Установить_Стандартный_Шрифт
 	(
-		Фреймворк::HWND child,
-		Фреймворк::LPARAM lParam
+		readonly Фреймворк::HWND Дитя,
+		readonly Фреймворк::LPARAM lParam
 	)
 	{
 		if (Стандартный_Шрифт != null)
 		{
 			Фреймворк::SendMessageW
 			(
-				child,
+				(Фреймворк::HWND)Дитя,
 				WM_SETFONT,
 				(Фреймворк::WPARAM)Стандартный_Шрифт,
 				TRUE
@@ -656,16 +698,16 @@ namespace
 
 
 	proc
-	Установить_Стандартный_Шрифт(Фреймворк::HWND Описатель)
+	Установить_Стандартный_Шрифт(readonly Окно::Описатель Описатель)
 	{
 		Инициализировать_Если_Это_Ещё_Не_Сделано();
 
 
 
 
-		if (!EnumChildWindows(Описатель, Установить_Стандартный_Шрифт, 0))
+		if (!Фреймворк::EnumChildWindows((Фреймворк::HWND)Описатель, Установить_Стандартный_Шрифт, 0))
 		{
-			// There are no child windows
+			// There are no Дитя windows
 			if (Фреймворк::GetLastError() == 0)
 			{
 				return;
@@ -694,13 +736,13 @@ namespace
 	proc
 	Показать
 	(
-		Фреймворк::HWND Описатель,
-		int show
+		readonly Окно::Описатель Описатель,
+		readonly int show
 	)
 	{
-		ShowWindow(Описатель, show);
+		Фреймворк::ShowWindow((Фреймворк::HWND)Описатель, show);
 
-		if (!UpdateWindow(Описатель))
+		if (!Фреймворк::UpdateWindow((Фреймворк::HWND)Описатель))
 		{
 			Окно::Исключение Исключение;
 
@@ -720,19 +762,26 @@ namespace
 
 
 	bool
-	Закрыть(Фреймворк::HWND Описатель)
+	Закрыть(readonly Окно::Описатель Описатель)
 	{
 		readonly
 		Фреймворк::LRESULT
 		Результат =
-		Фреймворк::SendMessageW(Описатель, WM_CLOSE, 0, 0);
+		Фреймворк::SendMessageW
+		(
+			(Фреймворк::HWND)Описатель,
+			WM_CLOSE,
+			0,
+			0
+		);
 
 
 
 
 		if (!Результат)
 		{
-			return true;
+			return
+			true;
 		}
 
 
@@ -749,11 +798,11 @@ namespace
 	Combo_Box
 	{
 		bool
-		Очистить(Фреймворк::HWND Combo_Box)
+		Очистить(readonly Окно::Описатель Combo_Box)
 		{
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_RESETCONTENT,
 				0,
 				0
@@ -772,7 +821,7 @@ namespace
 		proc
 		Добавить
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uni_16_le * Строка,
 			readonly uint32 Значение
 		)
@@ -782,7 +831,7 @@ namespace
 			Индекс =
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_ADDSTRING,
 				0,
 				(Фреймворк::LPARAM)Строка
@@ -816,7 +865,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_SETITEMDATA,
 				(Фреймворк::WPARAM)Индекс,
 				(Фреймворк::LPARAM)Значение
@@ -847,14 +896,14 @@ namespace
 
 
 		uint32
-		Получить_Количество(Фреймворк::HWND Combo_Box)
+		Получить_Количество(readonly Окно::Описатель Combo_Box)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_GETCOUNT,
 				0,
 				0
@@ -895,7 +944,7 @@ namespace
 		uint
 		Получить_Значение
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uint32 Индекс
 		)
 		{
@@ -904,7 +953,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_GETITEMDATA,
 				(Фреймворк::WPARAM)Индекс,
 				0
@@ -944,8 +993,8 @@ namespace
 		bool
 		Получить_Текущее_Значение
 		(
-			Фреймворк::HWND Combo_Box,
-			uint * Значение
+			readonly Окно::Описатель Combo_Box,
+			uint * readonly Значение
 		)
 		{
 			if (Значение == null)
@@ -994,7 +1043,7 @@ namespace
 		proc
 		Установить_Текущее_Значение
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uint32 Значение
 		)
 		{
@@ -1028,8 +1077,8 @@ namespace
 		proc
 		Получить_Текущую_Строку
 		(
-			Фреймворк::HWND Combo_Box,
-			uni_16_le * Буфер,
+			readonly Окно::Описатель Combo_Box,
+			uni_16_le * readonly Буфер,
 			readonly uint Длина_Буфера_В_Символах
 		)
 		{
@@ -1082,7 +1131,13 @@ namespace
 
 			Фреймворк::LRESULT
 			Результат =
-			Фреймворк::SendMessageW(Combo_Box, CB_GETLBTEXTLEN, (Фреймворк::WPARAM)Индекс, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)Combo_Box,
+				CB_GETLBTEXTLEN,
+				(Фреймворк::WPARAM)Индекс,
+				0
+			);
 
 
 
@@ -1121,7 +1176,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				Combo_Box,
+				(Фреймворк::HWND)Combo_Box,
 				CB_GETLBTEXT,
 				(Фреймворк::WPARAM)Индекс,
 				(Фреймворк::LPARAM)Буфер
@@ -1154,14 +1209,20 @@ namespace
 		proc
 		Установить_Текущую_Строку
 		(
-			Фреймворк::HWND Combo_Box,
-			readonly uni_16_le * Строка
+			readonly Окно::Описатель Combo_Box,
+			readonly uni_16_le * readonly Строка
 		)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Индекс =
-			Фреймворк::SendMessageW(Combo_Box, CB_FINDSTRINGEXACT, (Фреймворк::WPARAM)(-1), (Фреймворк::LPARAM)Строка);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)Combo_Box,
+				CB_FINDSTRINGEXACT,
+				(Фреймворк::WPARAM)(-1),
+				(Фреймворк::LPARAM)Строка
+			);
 
 			if (Индекс == CB_ERR)
 			{
@@ -1188,11 +1249,17 @@ namespace
 
 
 		int32
-		Получить_Текущий_Индекс(Фреймворк::HWND Combo_Box)
+		Получить_Текущий_Индекс(readonly Окно::Описатель Combo_Box)
 		{
 			return
 			(int32)
-			Фреймворк::SendMessageW(Combo_Box, CB_GETCURSEL, 0, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)Combo_Box,
+				CB_GETCURSEL,
+				0,
+				0
+			);
 		}
 
 
@@ -1201,14 +1268,20 @@ namespace
 		proc
 		Установить_Текущий_Индекс
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly int32 Индекс
 		)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Результат =
-			Фреймворк::SendMessageW(Combo_Box, CB_SETCURSEL, (Фреймворк::WPARAM)Индекс, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)Combo_Box,
+				CB_SETCURSEL,
+				(Фреймворк::WPARAM)Индекс,
+				0
+			);
 
 			if (Результат == CB_ERR)
 			{
@@ -1232,7 +1305,7 @@ namespace
 		proc
 		Удалить_Значение
 		(
-			Фреймворк::HWND Combo_Box,
+			readonly Окно::Описатель Combo_Box,
 			readonly uint32 Значение
 		)
 		{
@@ -1255,7 +1328,7 @@ namespace
 					Результат =
 					Фреймворк::SendMessageW
 					(
-						Combo_Box,
+						(Фреймворк::HWND)Combo_Box,
 						CB_DELETESTRING,
 						(Фреймворк::WPARAM)Индекс,
 						0
@@ -1295,9 +1368,15 @@ namespace
 	List_Box
 	{
 		proc
-		Очистить(Фреймворк::HWND List_Box)
+		Очистить(readonly Окно::Описатель List_Box)
 		{
-			Фреймворк::SendMessageW(List_Box, LB_RESETCONTENT, 0, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)List_Box,
+				LB_RESETCONTENT,
+				0,
+				0
+			);
 		}
 
 
@@ -1306,15 +1385,21 @@ namespace
 		proc
 		Добавить
 		(
-			Фреймворк::HWND List_Box,
-			readonly uni_16_le * Строка,
+			readonly Окно::Описатель List_Box,
+			readonly uni_16_le * readonly Строка,
 			readonly uint32 Значение
 		)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Индекс =
-			Фреймворк::SendMessageW(List_Box, LB_ADDSTRING, 0, (Фреймворк::LPARAM)Строка);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)List_Box,
+				LB_ADDSTRING,
+				0,
+				(Фреймворк::LPARAM)Строка
+			);
 
 			if (Индекс == LB_ERR || Индекс == LB_ERRSPACE)
 			{
@@ -1337,7 +1422,13 @@ namespace
 			readonly
 			Фреймворк::LRESULT
 			Результат =
-			Фреймворк::SendMessageW(List_Box, LB_SETITEMDATA, (Фреймворк::WPARAM)Индекс, (Фреймворк::LPARAM)Значение);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)List_Box,
+				LB_SETITEMDATA,
+				(Фреймворк::WPARAM)Индекс,
+				(Фреймворк::LPARAM)Значение
+			);
 
 			if (Результат == LB_ERR)
 			{
@@ -1361,14 +1452,20 @@ namespace
 		proc
 		Удалить_Индекс
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly uint32 Индекс
 		)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Результат =
-			Фреймворк::SendMessageW(List_Box, LB_DELETESTRING, (Фреймворк::WPARAM)Индекс, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)List_Box,
+				LB_DELETESTRING,
+				(Фреймворк::WPARAM)Индекс,
+				0
+			);
 
 			if (Результат == LB_ERR)
 			{
@@ -1390,11 +1487,17 @@ namespace
 
 
 		int32
-		Получить_Текущий_Индекс(Фреймворк::HWND List_Box)
+		Получить_Текущий_Индекс(readonly Окно::Описатель List_Box)
 		{
 			return
 			(int32)
-			Фреймворк::SendMessageW(List_Box, LB_GETCURSEL, 0, 0);
+			Фреймворк::SendMessageW
+			(
+				(Фреймворк::HWND)List_Box,
+				LB_GETCURSEL,
+				0,
+				0
+			);
 		}
 
 
@@ -1403,7 +1506,7 @@ namespace
 		proc
 		Установить_Текущий_Индекс
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly int32 Индекс
 		)
 		{
@@ -1412,7 +1515,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				List_Box,
+				(Фреймворк::HWND)List_Box,
 				LB_SETCURSEL,
 				(Фреймворк::WPARAM)Индекс,
 				0
@@ -1443,7 +1546,7 @@ namespace
 		uint
 		Получить_Значение
 		(
-			Фреймворк::HWND List_Box,
+			readonly Окно::Описатель List_Box,
 			readonly uint32 Индекс
 		)
 		{
@@ -1452,7 +1555,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				List_Box,
+				(Фреймворк::HWND)List_Box,
 				LB_GETITEMDATA,
 				(Фреймворк::WPARAM)Индекс,
 				0
@@ -1489,8 +1592,8 @@ namespace
 		bool
 		Получить_Текущее_Значение
 		(
-			Фреймворк::HWND List_Box,
-			uint * Значение
+			readonly Окно::Описатель List_Box,
+			uint * readonly Значение
 		)
 		{
 			readonly
@@ -1523,8 +1626,8 @@ namespace
 		bool
 		Получить_Текущую_Строку
 		(
-			Фреймворк::HWND List_Box,
-			uni_16_le * Буфер,
+			readonly Окно::Описатель List_Box,
+			uni_16_le * readonly Буфер,
 			readonly uint Длина_Буфера_В_Символах
 		)
 		{
@@ -1545,7 +1648,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				List_Box,
+				(Фреймворк::HWND)List_Box,
 				LB_GETTEXTLEN,
 				(Фреймворк::WPARAM)Индекс,
 				0
@@ -1596,7 +1699,7 @@ namespace
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				List_Box,
+				(Фреймворк::HWND)List_Box,
 				LB_GETTEXT,
 				(Фреймворк::WPARAM)Индекс,
 				(Фреймворк::LPARAM)Буфер
@@ -1639,17 +1742,17 @@ namespace
 
 
 		uint
-		Получить_Количество(Фреймворк::HWND List_Box)
+		Получить_Количество(readonly Окно::Описатель List_Box)
 		{
 			readonly
 			Фреймворк::LRESULT
 			Результат =
 			Фреймворк::SendMessageW
 			(
-				List_Box,		// _In_ HWND hWnd
-				LB_GETCOUNT,	// _In_ UINT Msg
-				0,				// _In_ WPARAM wParam
-				0				// _In_ LPARAM lParam
+				(Фреймворк::HWND)List_Box,		// _In_ HWND hWnd
+				LB_GETCOUNT,					// _In_ UINT Msg
+				0,								// _In_ WPARAM wParam
+				0								// _In_ LPARAM lParam
 			);
 
 			if (Результат == LB_ERR)
@@ -1684,7 +1787,7 @@ namespace
 	proc
 	Получить_Текст
 	(
-		readonly Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		uni_16_le * readonly Буфер,
 		readonly uint Длина_Буфера_В_Символах
 	)
@@ -1723,7 +1826,7 @@ namespace
 		Результат =
 		Фреймворк::SendMessageW
 		(
-			Описатель,
+			(Фреймворк::HWND)Описатель,
 			WM_GETTEXT,
 			(Фреймворк::WPARAM)Длина_Буфера_В_Символах,
 			(Фреймворк::LPARAM)Буфер
@@ -1761,14 +1864,20 @@ namespace
 	proc
 	Установить_Текст
 	(
-		readonly Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly uni_16_le * readonly Строка
 	)
 	{
 		readonly
 		Фреймворк::LRESULT
 		Результат =
-		Фреймворк::SendMessageW(Описатель, WM_SETTEXT, 0, (Фреймворк::LPARAM)Строка);
+		Фреймворк::SendMessageW
+		(
+			(Фреймворк::HWND)Описатель,
+			WM_SETTEXT,
+			0,
+			(Фреймворк::LPARAM)Строка
+		);
 
 
 
@@ -1800,11 +1909,11 @@ namespace
 	proc
 	Enable
 	(
-		Фреймворк::HWND Описатель,
+		readonly Окно::Описатель Описатель,
 		readonly bool Состояние
 	)
 	{
-		EnableWindow(Описатель, Состояние);
+		Фреймворк::EnableWindow((Фреймворк::HWND)Описатель, Состояние);
 	}
 
 
@@ -1816,13 +1925,13 @@ namespace
 		proc
 		Установить_Максимальную_Длину_Текста
 		(
-			Фреймворк::HWND Edit,
+			Окно::Описатель Edit,
 			readonly uint32 Максимальная_Длина_Текста
 		)
 		{
 			Фреймворк::SendMessageW
 			(
-				Edit,
+				(Фреймворк::HWND)Edit,
 				EM_SETLIMITTEXT,
 				(Фреймворк::WPARAM)Максимальная_Длина_Текста,
 				0
@@ -1839,9 +1948,9 @@ namespace
 		proc
 		Установить_Текст_Элемента
 		(
-			Фреймворк::HWND Описатель_Диалога,
-			int Id,
-			readonly uni_16_le * Строка
+			readonly Окно::Описатель Описатель_Диалога,
+			readonly int Id,
+			readonly uni_16_le * readonly Строка
 		)
 		{
 			readonly
@@ -1849,9 +1958,9 @@ namespace
 			Результат =
 			Фреймворк::SetDlgItemTextW
 			(
-				Описатель_Диалога,		// [in] HWND   hDlg
-				Id,						// [in] int    nIDDlgItem
-				Строка					// [in] LPCSTR lpString
+				(Фреймворк::HWND)Описатель_Диалога,		// [in] HWND   hDlg
+				Id,										// [in] int    nIDDlgItem
+				Строка									// [in] LPCSTR lpString
 			);
 
 
@@ -1884,8 +1993,8 @@ namespace
 	bool
 	Получить_Нормальное_Положение
 	(
-		readonly Фреймворк::HWND Описатель,
-		Фреймворк::RECT * Прямоугольник
+		readonly Окно::Описатель Описатель,
+		Фреймворк::RECT * readonly Прямоугольник
 	)
 	{
 		Фреймворк::WINDOWPLACEMENT
@@ -1904,7 +2013,7 @@ namespace
 
 
 
-		if (!Фреймворк::GetWindowPlacement(Описатель, &Структура))
+		if (!Фреймворк::GetWindowPlacement((Фреймворк::HWND)Описатель, &Структура))
 		{
 			Окно::Исключение Исключение;
 
