@@ -54,7 +54,7 @@ namespace
 	uni_16_le *
 	Текст_О_Программе =
 L"\
-EasyType, Версия 5.0\r\n\
+EasyType, Версия 5\r\n\
 Mikola Akbal̆ © 2026\r\n\
 ";
 
