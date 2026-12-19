@@ -66,6 +66,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Устанавливает положение окна
+	/// </summary>
 	proc
 	Установить_Положение
 	(
@@ -74,6 +77,12 @@ namespace
 		readonly uint32 y
 	);
 
+
+
+
+	/// <summary>
+	/// Устанавливает размер окна
+	/// </summary>
 	proc
 	Установить_Размер
 	(
@@ -82,6 +91,12 @@ namespace
 		readonly uint32 Высота
 	);
 
+
+
+
+	/// <summary>
+	/// Устанавливает положение и размер окна
+	/// </summary>
 	proc
 	Установить_Положение_И_Размер
 	(
@@ -95,6 +110,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Устанавливает большую иконку окна
+	/// </summary>
 	proc
 	Установить_Большую_Иконку
 	(
@@ -105,6 +123,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Устанавливает маленькую иконку окна
+	/// </summary>
 	proc
 	Установить_Маленькую_Иконку
 	(
@@ -115,12 +136,22 @@ namespace
 
 
 
+	/// <summary>
+	/// Помещает окно в центре экрана
+	/// </summary>
 	proc
 	Поместить_В_Центре_Экрана(readonly Окно::Описатель Описатель);
 
 
 
 
+	/// <summary>
+	/// Создаёт окно
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Описатель окна, который гарантированно не равен null
+	/// </returns>
 	Окно::Описатель
 	Создать
 	(
@@ -133,29 +164,50 @@ namespace
 
 
 
+	/// <summary>
+	/// Создаёт Static
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Описатель Static, который гарантированно не равен null
+	/// </returns>
 	Окно::Описатель
 	Создать_Static
 	(
 		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
 		readonly Окно::Описатель Родитель,
-		readonly uni_16_le * Текст
+		readonly uni_16_le * readonly Текст
 	);
 
 
 
 
+	/// <summary>
+	/// Создаёт Button
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Описатель Button, который гарантированно не равен null
+	/// </returns>
 	Окно::Описатель
 	Создать_Button
 	(
 		readonly Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения,
 		readonly Окно::Описатель Родитель,
-		readonly uni_16_le * Текст,
+		readonly uni_16_le * readonly Текст,
 		readonly uint16 Id
 	);
 
 
 
 
+	/// <summary>
+	/// Создаёт Progress
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Описатель Progress, который гарантированно не равен null
+	/// </returns>
 	Окно::Описатель
 	Создать_Progress
 	(
@@ -166,12 +218,18 @@ namespace
 
 
 
+	/// <summary>
+	/// Получает прямоугольник экрана
+	/// </summary>
 	proc
 	Получить_Прямоугольник_Экрана(Фреймворк::RECT * readonly Прямоугольник);
 
 
 
 
+	/// <summary>
+	/// Получает прямоугольник клиентской области
+	/// </summary>
 	proc
 	Получить_Прямоугольник_Клиентской_Области
 	(
@@ -182,6 +240,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Получает прямоугольник окна
+	/// </summary>
 	proc
 	Получить_Прямоугольник
 	(
@@ -192,6 +253,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Получает нормальное положение окна
+	/// </summary>
 	bool
 	Получить_Нормальное_Положение
 	(
@@ -202,12 +266,18 @@ namespace
 
 
 
+	/// <summary>
+	/// Устанавливает стандартный шрифт для окна и всех его детей
+	/// </summary>
 	proc
 	Установить_Стандартный_Шрифт(readonly Окно::Описатель Описатель);
 
 
 
 
+	/// <summary>
+	/// Показывает окно
+	/// </summary>
 	proc
 	Показать
 	(
@@ -218,6 +288,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Закрывает окно
+	/// </summary>
 	bool
 	Закрыть(readonly Окно::Описатель Описатель);
 
@@ -230,12 +303,18 @@ namespace
 	namespace
 	Combo_Box
 	{
+		/// <summary>
+		/// Очищает Combo_Box
+		/// </summary>
 		bool
 		Очистить(readonly Окно::Описатель Combo_Box);
 
 
 
 
+		/// <summary>
+		/// Добавляет в Combo_Box новый элемент
+		/// </summary>
 		proc
 		Добавить
 		(
@@ -247,12 +326,27 @@ namespace
 
 
 
+		/// <summary>
+		/// Получает количество элементов в Combo_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Количество элементов в Combo_Box
+		/// </returns>
 		uint32
 		Получить_Количество(readonly Окно::Описатель Combo_Box);
 
 
 
 
+		/// <summary>
+		/// Получает текущее значение, выбранное в Combo_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// true - если элемент в Combo_Box выбран.
+		/// false - если элемент в Combo_Box не выбран.
+		/// </returns>
 		bool
 		Получить_Текущее_Значение
 		(
@@ -263,6 +357,9 @@ namespace
 
 
 
+		/// <summary>
+		/// Устанавливает текущее значение в Combo_Box
+		/// </summary>
 		proc
 		Установить_Текущее_Значение
 		(
@@ -273,6 +370,9 @@ namespace
 
 
 
+		/// <summary>
+		/// Получает текущую строку в Combo_Box
+		/// </summary>
 		proc
 		Получить_Текущую_Строку
 		(
@@ -284,6 +384,9 @@ namespace
 
 
 
+		/// <summary>
+		/// Устанавливает текущую строку в Combo_Box
+		/// </summary>
 		proc
 		Установить_Текущую_Строку
 		(
@@ -294,13 +397,22 @@ namespace
 
 
 
-		/* (-1) if no item selected */
+		/// <summary>
+		/// Получает текущий индекс в Combo_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Текущий индекс или -1 если нет выбранного элемента
+		/// </returns>
 		int32
 		Получить_Текущий_Индекс(readonly Окно::Описатель Combo_Box);
 
 
 
 
+		/// <summary>
+		/// Устанавливает текущий индекс в Combo_Box
+		/// </summary>
 		proc
 		Установить_Текущий_Индекс
 		(
@@ -311,6 +423,9 @@ namespace
 
 
 
+		/// <summary>
+		/// Удаляет значение из Combo_Box
+		/// </summary>
 		proc
 		Удалить_Значение
 		(
@@ -344,13 +459,16 @@ namespace
 		Добавить
 		(
 			readonly Окно::Описатель List_Box,
-			readonly uni_16_le * Строка,
+			readonly uni_16_le * readonly Строка,
 			readonly uint32 Значение
 		);
 
 
 
 
+		/// <summary>
+		/// Удаляет из List_Box элемент с указанным индексом
+		/// </summary>
 		proc
 		Удалить_Индекс
 		(
@@ -361,6 +479,14 @@ namespace
 
 
 
+		/// <summary>
+		/// Получает значение текущего элемента List_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// true - элемент в List_Box выбран.
+		/// false - элемент в List_Box не выбран.
+		/// </returns>
 		bool
 		Получить_Текущее_Значение
 		(
@@ -371,30 +497,50 @@ namespace
 
 
 
+		/// <summary>
+		/// Получает текущую строку в List_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// true - если элемент в List_Box выбран.
+		/// false - если элемент в List_Box не выбран.
+		/// </returns>
 		bool
 		Получить_Текущую_Строку
 		(
 			readonly Окно::Описатель List_Box,
-			uni_16_le * Буфер,
+			uni_16_le * readonly Буфер,
 			readonly uint Длина_Буфера_В_Символах
 		);
 
 
 
 
+		/// <summary>
+		/// Получает количество элементов в List_Box
+		/// </summary>
 		uint
 		Получить_Количество(readonly Окно::Описатель List_Box);
 
 
 
 
-		/* (-1) if no item selected */
+		/// <summary>
+		/// Получает текущий индекс в List_Box
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Индекс выбранного элемента в List_Box или -1 если элемент не выбран.
+		/// </returns>
 		int32
 		Получить_Текущий_Индекс(readonly Окно::Описатель List_Box);
 
 
 
 
+		/// <summary>
+		/// Устанавливает текущий индекс в List_Box
+		/// </summary>
 		proc
 		Установить_Текущий_Индекс
 		(
@@ -406,7 +552,10 @@ namespace
 
 
 
-	/* String is null-terminated */
+	/// <summary>
+	/// Получает текст окна.
+	/// Возвращает Буфер со строкой, завершённой null.
+	/// </summary>
 	proc
 	Получить_Текст
 	(
@@ -415,6 +564,12 @@ namespace
 		readonly uint Длина_Буфера_В_Символах
 	);
 
+
+
+
+	/// <summary>
+	/// Устанавливает текст окна
+	/// </summary>
 	proc
 	Установить_Текст
 	(
@@ -425,6 +580,9 @@ namespace
 
 
 
+	/// <summary>
+	/// Активирует или деактивирует окно
+	/// </summary>
 	proc
 	Enable
 	(
@@ -441,6 +599,9 @@ namespace
 	namespace
 	Edit
 	{
+		/// <summary>
+		/// Устанавливает максимальную длину текста
+		/// </summary>
 		proc
 		Установить_Максимальную_Длину_Текста
 		(
@@ -458,12 +619,15 @@ namespace
 	namespace
 	Диалог
 	{
+		/// <summary>
+		/// Устанавливает текст элемента диалога
+		/// </summary>
 		proc
 		Установить_Текст_Элемента
 		(
 			readonly Окно::Описатель Описатель_Диалога,
-			int Id,
-			readonly uni_16_le * Строка
+			readonly int Id,
+			readonly uni_16_le * readonly Строка
 		);
 	}
 }
