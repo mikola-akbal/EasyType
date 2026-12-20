@@ -48,6 +48,51 @@
     <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Libraries\Журнал.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Записать_Строку.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Записать_Строку_Ascii_7.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Записать_Строку_Uni_16_Le.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Запись.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Запись_Мнемоника_Ошибки.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Исключение.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Старые_Записи.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Строка.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Строки.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Файл.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
     <ClInclude Include="Libraries\Замок.h">
       <Filter>Libraries</Filter>
     </ClInclude>
@@ -81,6 +126,9 @@
     <ClInclude Include="Libraries\Семафор.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Libraries\Событие.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
     <ClInclude Include="Libraries\Сокет.h">
       <Filter>Libraries</Filter>
     </ClInclude>
@@ -94,12 +142,6 @@
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Файл_Процесса.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
-    <ClInclude Include="Libraries\Журнал.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
-    <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
@@ -138,6 +180,60 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Записать_Строку.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Записать_Строку_Ascii_7.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Записать_Строку_Uni_16_Le.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись.Строки.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_CommDlgExtendedError.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Errno.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Исключение.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Мнемоника_Ошибки.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Оконное_Сообщение.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Параметры.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Файл.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Замок.cpp">
@@ -192,6 +288,9 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Семафор.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Сокет.cpp">
@@ -303,60 +402,6 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Записать_Строку.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись.Внутренняя.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись.Интерфейсные.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_CommDlgExtendedError.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Errno.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Исключение.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Мнемоника_Ошибки.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Оконное_Сообщение.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Сформировать_Путь_Файла.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>

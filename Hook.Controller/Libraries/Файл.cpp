@@ -627,7 +627,7 @@ namespace
 
 
 	uint32
-	Прочитать_Длина_Uint32
+	Прочитать_С_Длиной_Uint32
 	(
 		readonly Файл::Описатель Описатель,
 		byte * readonly Буфер,
@@ -839,7 +839,7 @@ namespace
 			readonly
 			uint32
 			Прочитано_Байт =
-			Прочитать_Длина_Uint32
+			Прочитать_С_Длиной_Uint32
 			(
 				Описатель,				// readonly Файл::Описатель Описатель
 				Буфер + Смещение,		// byte * readonly Буфер
@@ -950,8 +950,9 @@ namespace
 
 
 
+	static
 	proc
-	Записать_Длина_Uint32
+	Записать_С_Длиной_Uint32
 	(
 		readonly Файл::Описатель Описатель,
 		readonly byte * readonly Буфер,
@@ -1182,7 +1183,7 @@ namespace
 
 
 
-			Записать_Длина_Uint32
+			Записать_С_Длиной_Uint32
 			(
 				Описатель,				// readonly Файл::Описатель Описатель
 				Буфер + Смещение,		// readonly byte * readonly Буфер
@@ -1234,7 +1235,7 @@ namespace
 
 
 	bool
-	Существует_Ли_Файл(readonly uni_16_le * readonly Путь)
+	Существует_Ли(readonly uni_16_le * readonly Путь)
 	{
 		if (Путь == null)
 		{
@@ -1370,145 +1371,8 @@ namespace
 
 
 
-	bool
-	Существует_Ли_Папка(readonly uni_16_le * readonly Путь)
-	{
-		if (Путь == null)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Путь == null";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		Файл::Описатель
-		Описатель =
-		null;
-
-
-
-
-		#undef Закрыть_Файл
-
-		#define Закрыть_Файл()					\
-			if (Описатель != null)				\
-			{									\
-				Файл::Закрыть(Описатель);		\
-												\
-				Описатель = null;				\
-			}									\
-
-
-
-
-		try
-		{
-			try
-			{
-				Описатель =
-				Файл::Открыть
-				(
-					Путь,															// readonly uni_16_le * readonly Путь
-					Доступ::Чтение_Атрибутов,										// readonly uint32 Доступ
-
-					Совместный_Доступ::Чтение |										// readonly uint32 Совместный_Доступ
-					Совместный_Доступ::Запись |
-					Совместный_Доступ::Удаление,
-
-					Способ_Открытия::Открыть_Файл_Только_Если_Он_Существует,		// readonly uint32 Способ_Открытия
-					Флаги::Семантика_Бэкапа											// readonly uint32 Флаги_И_Атрибуты
-				);
-			}
-			catch (readonly Не_Существует &)
-			{
-				return
-				false;
-			}
-
-
-
-
-			Фреймворк::BY_HANDLE_FILE_INFORMATION
-			Информация_О_Файле;
-
-
-
-
-			readonly
-			Фреймворк::BOOL
-			Результат =
-			Фреймворк::GetFileInformationByHandle
-			(
-				Описатель,				// [in]  HANDLE                       hFile
-				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
-			);
-
-
-
-
-			if (!Результат)
-			{
-				Файл::Исключение Исключение;
-
-				Исключение.Сообщение = L"Ошибка в GetFileInformationByHandle()";
-
-				Исключение.GetLastError = Фреймворк::GetLastError();
-
-				Исключение.Параметры_Указатели[0] = Описатель;
-
-				Исключение.Параметры_Указатели[1] = &Информация_О_Файле;
-
-				Исключение.Файл = __FILEW__;
-
-				Исключение.Номер_Строки = __LINE__;
-
-				throw Исключение;
-			}
-
-
-
-
-			Закрыть_Файл();
-
-
-
-
-			if (Информация_О_Файле.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
-			{
-				// Папка существует
-
-				return
-				true;
-			}
-			else
-			{
-				// Папка не существует - это не папка, а файл
-
-				return
-				false;
-			}
-		}
-		catch (...)
-		{
-			Закрыть_Файл();
-
-			throw;
-		}
-	}
-
-
-
-
 	proc
-	Удалить_Файл(readonly uni_16_le * readonly Путь)
+	Удалить(readonly uni_16_le * readonly Путь)
 	{
 		if (Путь == null)
 		{
@@ -1572,7 +1436,7 @@ namespace
 
 
 	proc
-	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
+	Переместить
 	(
 		readonly uni_16_le * readonly Существующий_Путь,
 		readonly uni_16_le * readonly Новый_Путь
@@ -1639,161 +1503,6 @@ namespace
 		Исключение.Номер_Строки = __LINE__;
 
 		throw Исключение;
-	}
-
-
-
-
-	proc
-	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь)
-	{
-		if (Путь == null)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Путь == null";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		readonly
-		Фреймворк::BOOL
-		Результат =
-		Фреймворк::CreateDirectoryW
-		(
-			Путь,		// [in]           LPCWSTR               lpPathName
-			null		// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
-		);
-
-
-
-
-		if (!Результат)
-		{
-			readonly
-			Фреймворк::DWORD
-			Последняя_Ошибка =
-			Фреймворк::GetLastError();
-
-
-
-
-			if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
-			{
-				readonly
-				bool
-				Папка_Существует =
-				Существует_Ли_Папка(Путь);
-
-
-
-
-				if (Папка_Существует == true)
-				{
-					return;
-				}
-
-
-
-
-				readonly
-				bool
-				Файл_Существует =
-				Существует_Ли_Файл(Путь);
-
-
-
-
-				if (Файл_Существует == true)
-				{
-					Файл::Исключение Исключение;
-
-					Исключение.Сообщение = L"Такой путь существует, но это не папка, а файл";
-
-					Исключение.GetLastError = Последняя_Ошибка;
-
-					Исключение.Параметры_Uni_16_Le[0] = Путь;
-
-					Исключение.Файл = __FILEW__;
-
-					Исключение.Номер_Строки = __LINE__;
-
-					throw Исключение;
-				}
-			}
-
-
-
-
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Ошибка в CreateDirectoryW()";
-
-			Исключение.GetLastError = Последняя_Ошибка;
-
-			Исключение.Параметры_Uni_16_Le[0] = Путь;
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-	}
-
-
-
-
-	proc
-	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь)
-	{
-		if (Путь == null)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Путь == null";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		readonly
-		Фреймворк::BOOL
-		Результат =
-		Фреймворк::SetCurrentDirectoryW(Путь);
-
-
-
-
-		if (!Результат)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Ошибка в SetCurrentDirectoryW()";
-
-			Исключение.GetLastError = Фреймворк::GetLastError();
-
-			Исключение.Параметры_Uni_16_Le[0] = Путь;
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
 	}
 
 
@@ -2030,18 +1739,371 @@ namespace
 
 
 
-	proc
-	Comm_Set_State
-	(
-		readonly Файл::Описатель Описатель,
-		readonly Comm_Control_Block * readonly Control_Block
-	)
+	namespace
+	Коммуникационное_Устройство
 	{
-		if (Описатель == null)
+		proc
+		Установить_Состояние
+		(
+			readonly Файл::Описатель Описатель,
+			readonly Управляющий_Блок * readonly Управляющий_Блок
+		)
+		{
+			if (Описатель == null)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Описатель == Недействительный_Описатель)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Управляющий_Блок == null)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Управляющий_Блок == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			Фреймворк::DCB
+			DCB;
+
+			Память::Обнулить(&DCB, length(DCB));
+
+
+
+
+			DCB.DCBlength = length(DCB);
+			DCB.BaudRate = Управляющий_Блок->Baud_Rate;
+
+			if (Управляющий_Блок->Binary) DCB.fBinary = TRUE;
+			if (Управляющий_Блок->Check_Parity) DCB.fParity = TRUE;
+			if (Управляющий_Блок->Outx_Cts_Flow) DCB.fOutxCtsFlow = TRUE;
+			if (Управляющий_Блок->Outx_Dsr_Flow) DCB.fOutxDsrFlow = TRUE;
+
+			DCB.fDtrControl = Управляющий_Блок->Dtr_Control;
+
+			if (Управляющий_Блок->Dsr_Sensitivity) DCB.fDsrSensitivity = TRUE;
+			if (Управляющий_Блок->Tx_Continue_On_X_Off) DCB.fTXContinueOnXoff = TRUE;
+			if (Управляющий_Блок->Out_X) DCB.fOutX = TRUE;
+			if (Управляющий_Блок->In_X) DCB.fInX = TRUE;
+			if (Управляющий_Блок->Use_Error_Char) DCB.fErrorChar = TRUE;
+			if (Управляющий_Блок->Discard_Null_Bytes) DCB.fNull = TRUE;
+
+			DCB.fRtsControl = Управляющий_Блок->Rts_Control;
+
+			if (Управляющий_Блок->Abort_On_Error) DCB.fAbortOnError = TRUE;
+
+			DCB.fDummy2 = 0;
+			DCB.wReserved = 0;
+
+			DCB.XonLim = Управляющий_Блок->X_On_Limit;
+			DCB.XoffLim = Управляющий_Блок->X_Off_Limit;
+			DCB.ByteSize = Управляющий_Блок->Byte_Length;
+			DCB.Parity = Управляющий_Блок->Parity;
+			DCB.StopBits = Управляющий_Блок->Stop_Bits;
+			DCB.XonChar = Управляющий_Блок->X_On_Char;
+			DCB.XoffChar = Управляющий_Блок->X_Off_Char;
+			DCB.ErrorChar = Управляющий_Блок->Error_Char;
+			DCB.EofChar = Управляющий_Блок->End_Char;
+			DCB.EvtChar = Управляющий_Блок->Event_Char;
+
+			DCB.wReserved1 = 0;
+
+
+
+
+			readonly
+			Фреймворк::BOOL
+			Результат =
+			Фреймворк::SetCommState
+			(
+				Описатель,
+				&DCB
+			);
+
+
+
+
+			if (!Результат)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в SetCommState()";
+
+				Исключение.GetLastError = Фреймворк::GetLastError();
+
+				Исключение.Параметры_Указатели[0] = Описатель;
+
+				Исключение.Параметры_Указатели[1] = &DCB;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+		}
+
+
+
+
+		proc
+		Установить_Таймауты
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Read_Interval,
+			readonly uint32 Read_Total_Multiplier,
+			readonly uint32 Read_Total_Readonlyant,
+			readonly uint32 Write_Total_Multiplier,
+			readonly uint32 Write_Total_Readonlyant
+		)
+		{
+			if (Описатель == null)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Описатель == Недействительный_Описатель)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			Фреймворк::COMMTIMEOUTS timeouts;
+			timeouts.ReadIntervalTimeout = Read_Interval;
+			timeouts.ReadTotalTimeoutMultiplier = Read_Total_Multiplier;
+			timeouts.ReadTotalTimeoutConstant = Read_Total_Readonlyant;
+			timeouts.WriteTotalTimeoutMultiplier = Write_Total_Multiplier;
+			timeouts.WriteTotalTimeoutConstant = Write_Total_Readonlyant;
+
+
+
+
+			readonly
+			Фреймворк::BOOL
+			Результат =
+			Фреймворк::SetCommTimeouts
+			(
+				Описатель,
+				&timeouts
+			);
+
+
+
+
+			if (!Результат)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в SetCommTimeouts()";
+
+				Исключение.GetLastError = Фреймворк::GetLastError();
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+		}
+
+
+
+
+		proc
+		Установить_Буферы
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Input,
+			readonly uint32 Output
+		)
+		{
+			if (Описатель == null)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Описатель == Недействительный_Описатель)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			readonly
+			Фреймворк::BOOL
+			Результат =
+			Фреймворк::SetupComm
+			(
+				Описатель,
+				Input,
+				Output
+			);
+
+
+
+
+			if (!Результат)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в SetupComm()";
+
+				Исключение.GetLastError = Фреймворк::GetLastError();
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+		}
+
+
+
+
+		proc
+		Очистить
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Флаги
+		)
+		{
+			if (Описатель == null)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == null";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+			if (Описатель == Недействительный_Описатель)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			readonly
+			Фреймворк::BOOL
+			Результат =
+			Фреймворк::PurgeComm
+			(
+				Описатель,
+				Флаги
+			);
+
+
+
+
+			if (!Результат)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в PurgeComm()";
+
+				Исключение.GetLastError = Фреймворк::GetLastError();
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+		}
+	}
+}
+
+
+
+
+namespace
+Папка
+{
+	proc
+	Создать_Если_Не_Существует(readonly uni_16_le * readonly Путь)
+	{
+		if (Путь == null)
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Описатель == null";
+			Исключение.Сообщение = L"Путь == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -2049,80 +2111,6 @@ namespace
 
 			throw Исключение;
 		}
-
-		if (Описатель == Недействительный_Описатель)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-		if (Control_Block == null)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Control_Block == null";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		Фреймворк::DCB
-		Framework_Control_Block;
-
-		Память::Обнулить(&Framework_Control_Block, length(Framework_Control_Block));
-
-
-
-
-		Framework_Control_Block.DCBlength = length(Framework_Control_Block);
-		Framework_Control_Block.BaudRate = Control_Block->baud_rate;
-
-		if (Control_Block->binary) Framework_Control_Block.fBinary = TRUE;
-		if (Control_Block->check_parity) Framework_Control_Block.fParity = TRUE;
-		if (Control_Block->outx_cts_flow) Framework_Control_Block.fOutxCtsFlow = TRUE;
-		if (Control_Block->outx_dsr_flow) Framework_Control_Block.fOutxDsrFlow = TRUE;
-
-		Framework_Control_Block.fDtrControl = Control_Block->Dtr_Control;
-
-		if (Control_Block->dsr_sensitivity) Framework_Control_Block.fDsrSensitivity = TRUE;
-		if (Control_Block->tx_continue_on_x_off) Framework_Control_Block.fTXContinueOnXoff = TRUE;
-		if (Control_Block->out_x) Framework_Control_Block.fOutX = TRUE;
-		if (Control_Block->in_x) Framework_Control_Block.fInX = TRUE;
-		if (Control_Block->use_error_char) Framework_Control_Block.fErrorChar = TRUE;
-		if (Control_Block->discard_null_bytes) Framework_Control_Block.fNull = TRUE;
-
-		Framework_Control_Block.fRtsControl = Control_Block->Rts_Control;
-
-		if (Control_Block->abort_on_error) Framework_Control_Block.fAbortOnError = TRUE;
-
-		Framework_Control_Block.fDummy2 = 0;
-		Framework_Control_Block.wReserved = 0;
-
-		Framework_Control_Block.XonLim = Control_Block->x_on_limit;
-		Framework_Control_Block.XoffLim = Control_Block->x_off_limit;
-		Framework_Control_Block.ByteSize = Control_Block->byte_length;
-		Framework_Control_Block.Parity = Control_Block->Parity;
-		Framework_Control_Block.StopBits = Control_Block->Stop_Bits;
-		Framework_Control_Block.XonChar = Control_Block->x_on_char;
-		Framework_Control_Block.XoffChar = Control_Block->x_off_char;
-		Framework_Control_Block.ErrorChar = Control_Block->error_char;
-		Framework_Control_Block.EofChar = Control_Block->end_char;
-		Framework_Control_Block.EvtChar = Control_Block->event_char;
-
-		Framework_Control_Block.wReserved1 = 0;
 
 
 
@@ -2130,10 +2118,10 @@ namespace
 		readonly
 		Фреймворк::BOOL
 		Результат =
-		Фреймворк::SetCommState
+		Фреймворк::CreateDirectoryW
 		(
-			Описатель,
-			&Framework_Control_Block
+			Путь,		// [in]           LPCWSTR               lpPathName
+			null		// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
 		);
 
 
@@ -2141,11 +2129,68 @@ namespace
 
 		if (!Результат)
 		{
+			readonly
+			Фреймворк::DWORD
+			Последняя_Ошибка =
+			Фреймворк::GetLastError();
+
+
+
+
+			if (Последняя_Ошибка == ERROR_ALREADY_EXISTS)
+			{
+				readonly
+				bool
+				Папка_Существует =
+				Папка::Существует_Ли(Путь);
+
+
+
+
+				if (Папка_Существует == true)
+				{
+					return;
+				}
+
+
+
+
+				readonly
+				bool
+				Файл_Существует =
+				Файл::Существует_Ли(Путь);
+
+
+
+
+				if (Файл_Существует == true)
+				{
+					Файл::Исключение Исключение;
+
+					Исключение.Сообщение = L"Такой путь существует, но это не папка, а файл";
+
+					Исключение.GetLastError = Последняя_Ошибка;
+
+					Исключение.Параметры_Uni_16_Le[0] = Путь;
+
+					Исключение.Файл = __FILEW__;
+
+					Исключение.Номер_Строки = __LINE__;
+
+					throw Исключение;
+				}
+			}
+
+
+
+
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Ошибка в SetCommState()";
+			Исключение.Сообщение = L"Ошибка в CreateDirectoryW()";
 
-			Исключение.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Последняя_Ошибка;
+
+			Исключение.Параметры_Uni_16_Le[0] = Путь;
 
 			Исключение.Файл = __FILEW__;
 
@@ -2159,21 +2204,13 @@ namespace
 
 
 	proc
-	Comm_Set_Timeouts
-	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 read_interval,
-		readonly uint32 read_total_multiplier,
-		readonly uint32 read_total_readonlyant,
-		readonly uint32 write_total_multiplier,
-		readonly uint32 write_total_readonlyant
-	)
+	Установить_Текущую(readonly uni_16_le * readonly Путь)
 	{
-		if (Описатель == null)
+		if (Путь == null)
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Описатель == null";
+			Исключение.Сообщение = L"Путь == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -2181,29 +2218,6 @@ namespace
 
 			throw Исключение;
 		}
-
-		if (Описатель == Недействительный_Описатель)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-
-
-
-		Фреймворк::COMMTIMEOUTS timeouts;
-		timeouts.ReadIntervalTimeout = read_interval;
-		timeouts.ReadTotalTimeoutMultiplier = read_total_multiplier;
-		timeouts.ReadTotalTimeoutConstant = read_total_readonlyant;
-		timeouts.WriteTotalTimeoutMultiplier = write_total_multiplier;
-		timeouts.WriteTotalTimeoutConstant = write_total_readonlyant;
 
 
 
@@ -2211,11 +2225,7 @@ namespace
 		readonly
 		Фреймворк::BOOL
 		Результат =
-		Фреймворк::SetCommTimeouts
-		(
-			Описатель,
-			&timeouts
-		);
+		Фреймворк::SetCurrentDirectoryW(Путь);
 
 
 
@@ -2224,9 +2234,11 @@ namespace
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Ошибка в SetCommTimeouts()";
+			Исключение.Сообщение = L"Ошибка в SetCurrentDirectoryW()";
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
+
+			Исключение.Параметры_Uni_16_Le[0] = Путь;
 
 			Исключение.Файл = __FILEW__;
 
@@ -2239,32 +2251,14 @@ namespace
 
 
 
-	proc
-	Comm_Setup_Buffers
-	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 input,
-		readonly uint32 output
-	)
+	bool
+	Существует_Ли(readonly uni_16_le * readonly Путь)
 	{
-		if (Описатель == null)
+		if (Путь == null)
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Описатель == null";
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
-		}
-
-		if (Описатель == Недействительный_Описатель)
-		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+			Исключение.Сообщение = L"Путь == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -2276,32 +2270,118 @@ namespace
 
 
 
-		readonly
-		Фреймворк::BOOL
-		Результат =
-		Фреймворк::SetupComm
-		(
-			Описатель,
-			input,
-			output
-		);
+		Файл::Описатель
+		Описатель =
+		null;
 
 
 
 
-		if (!Результат)
+		#undef Закрыть_Файл
+
+		#define Закрыть_Файл()					\
+			if (Описатель != null)				\
+			{									\
+				Файл::Закрыть(Описатель);		\
+												\
+				Описатель = null;				\
+			}									\
+
+
+
+
+		try
 		{
-			Файл::Исключение Исключение;
+			try
+			{
+				Описатель =
+				Файл::Открыть
+				(
+					Путь,																	// readonly uni_16_le * readonly Путь
+					Файл::Доступ::Чтение_Атрибутов,											// readonly uint32 Доступ
 
-			Исключение.Сообщение = L"Ошибка в SetupComm()";
+					Файл::Совместный_Доступ::Чтение |										// readonly uint32 Совместный_Доступ
+					Файл::Совместный_Доступ::Запись |
+					Файл::Совместный_Доступ::Удаление,
 
-			Исключение.GetLastError = Фреймворк::GetLastError();
+					Файл::Способ_Открытия::Открыть_Файл_Только_Если_Он_Существует,			// readonly uint32 Способ_Открытия
+					Файл::Флаги::Семантика_Бэкапа											// readonly uint32 Флаги_И_Атрибуты
+				);
+			}
+			catch (readonly Файл::Не_Существует &)
+			{
+				return
+				false;
+			}
 
-			Исключение.Файл = __FILEW__;
 
-			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение;
+
+			Фреймворк::BY_HANDLE_FILE_INFORMATION
+			Информация_О_Файле;
+
+
+
+
+			readonly
+			Фреймворк::BOOL
+			Результат =
+			Фреймворк::GetFileInformationByHandle
+			(
+				Описатель,				// [in]  HANDLE                       hFile
+				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
+			);
+
+
+
+
+			if (!Результат)
+			{
+				Файл::Исключение Исключение;
+
+				Исключение.Сообщение = L"Ошибка в GetFileInformationByHandle()";
+
+				Исключение.GetLastError = Фреймворк::GetLastError();
+
+				Исключение.Параметры_Указатели[0] = Описатель;
+
+				Исключение.Параметры_Указатели[1] = &Информация_О_Файле;
+
+				Исключение.Файл = __FILEW__;
+
+				Исключение.Номер_Строки = __LINE__;
+
+				throw Исключение;
+			}
+
+
+
+
+			Закрыть_Файл();
+
+
+
+
+			if (Информация_О_Файле.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+			{
+				// Папка существует
+
+				return
+				true;
+			}
+			else
+			{
+				// Папка не существует - это не папка, а файл
+
+				return
+				false;
+			}
+		}
+		catch (...)
+		{
+			Закрыть_Файл();
+
+			throw;
 		}
 	}
 
@@ -2309,17 +2389,17 @@ namespace
 
 
 	proc
-	Comm_Purge
+	Переместить_Вместе_С_Содержимым
 	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 flags
+		readonly uni_16_le * readonly Существующий_Путь,
+		readonly uni_16_le * readonly Новый_Путь
 	)
 	{
-		if (Описатель == null)
+		if (Существующий_Путь == null)
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Описатель == null";
+			Исключение.Сообщение = L"Существующий_Путь == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -2328,11 +2408,11 @@ namespace
 			throw Исключение;
 		}
 
-		if (Описатель == Недействительный_Описатель)
+		if (Новый_Путь == null)
 		{
 			Файл::Исключение Исключение;
 
-			Исключение.Сообщение = L"Описатель == Недействительный_Описатель";
+			Исключение.Сообщение = L"Новый_Путь == null";
 
 			Исключение.Файл = __FILEW__;
 
@@ -2347,24 +2427,34 @@ namespace
 		readonly
 		Фреймворк::BOOL
 		Результат =
-		Фреймворк::PurgeComm(Описатель, flags);
+		Фреймворк::MoveFileW
+		(
+			Существующий_Путь,
+			Новый_Путь
+		);
 
-
-
-
-		if (!Результат)
+		if (Результат)
 		{
-			Файл::Исключение Исключение;
-
-			Исключение.Сообщение = L"Ошибка в PurgeComm()";
-
-			Исключение.GetLastError = Фреймворк::GetLastError();
-
-			Исключение.Файл = __FILEW__;
-
-			Исключение.Номер_Строки = __LINE__;
-
-			throw Исключение;
+			return;
 		}
+
+
+
+
+		Файл::Исключение Исключение;
+
+		Исключение.Сообщение = L"Ошибка в MoveFileW()";
+
+		Исключение.GetLastError = Фреймворк::GetLastError();
+
+		Исключение.Параметры_Uni_16_Le[0] = Существующий_Путь;
+
+		Исключение.Параметры_Uni_16_Le[1] = Новый_Путь;
+
+		Исключение.Файл = __FILEW__;
+
+		Исключение.Номер_Строки = __LINE__;
+
+		throw Исключение;
 	}
 }

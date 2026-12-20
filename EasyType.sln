@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.13.12503.80 stable
+VisualStudioVersion = 18.13.12503.80
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Hook", "Hook\Hook.vcxproj", "{506E6008-117E-4F74-83C4-6DB0A63460C0}"
 EndProject
@@ -77,7 +77,6 @@ Global
 		{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}.Release|x64.ActiveCfg = Release|x64
 		{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}.Release|x64.Build.0 = Release|x64
 		{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}.Release|x86.ActiveCfg = Release|Win32
-		{7D58E6AE-B5B7-48BD-BAC8-A6B49881BCB9}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

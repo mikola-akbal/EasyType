@@ -811,17 +811,6 @@ namespace
 
 
 
-	uint32
-	Прочитать_Длина_Uint32
-	(
-		readonly Файл::Описатель Описатель,
-		byte * readonly Буфер,
-		readonly uint32 Длина
-	);
-
-
-
-
 	/// <summary>
 	/// Читает указанное количество байт из файла в буфер.
 	/// 
@@ -846,17 +835,6 @@ namespace
 
 
 
-	proc
-	Записать_Длина_Uint32
-	(
-		readonly Файл::Описатель Описатель,
-		readonly byte * readonly Буфер,
-		readonly uint32 Длина
-	);
-
-
-
-
 	/// <summary>
 	/// Записывает в файл
 	/// </summary>
@@ -875,16 +853,7 @@ namespace
 	/// Возвращает bool - существует ли файл
 	/// </summary>
 	bool
-	Существует_Ли_Файл(readonly uni_16_le * readonly Путь);
-
-
-
-
-	/// <summary>
-	/// Возвращает bool - существует ли папка
-	/// </summary>
-	bool
-	Существует_Ли_Папка(readonly uni_16_le * readonly Путь);
+	Существует_Ли(readonly uni_16_le * readonly Путь);
 
 
 
@@ -894,38 +863,20 @@ namespace
 	/// Если не существует - не делает ничего.
 	/// </summary>
 	proc
-	Удалить_Файл(readonly uni_16_le * readonly Путь);
+	Удалить(readonly uni_16_le * readonly Путь);
 
 
 
 
 	/// <summary>
-	/// Перемещает файл или папку вместе с содержимым
+	/// Перемещает файл
 	/// </summary>
 	proc
-	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
+	Переместить
 	(
 		readonly uni_16_le * readonly Существующий_Путь,
 		readonly uni_16_le * readonly Новый_Путь
 	);
-
-
-
-
-	/// <summary>
-	/// Создаёт папку, если она не существует
-	/// </summary>
-	proc
-	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь);
-
-
-
-
-	/// <summary>
-	/// Устанавливает текущую папку
-	/// </summary>
-	proc
-	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь);
 
 
 
@@ -1002,376 +953,61 @@ namespace
 
 
 	/// <summary>
-	/// The DTR (data-terminal-ready) flow control
+	/// Коммуникационное устройство
 	/// </summary>
 	/// 
 	/// <remarks>
-	/// WinBase.h:
-	/// 
-	/// #define DTR_CONTROL_DISABLE   0x00
-	/// #define DTR_CONTROL_ENABLE    0x01
-	/// #define DTR_CONTROL_HANDSHAKE 0x02
+	/// Например, последовательный порт COM
 	/// </remarks>
 	namespace
-	Dtr_Control
+	Коммуникационное_Устройство
 	{
-		/// <summary>
-		/// Disables the DTR line when the device is opened and leaves it disabled
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Disable =
-		0x00;
-
-
-
-
-		/// <summary>
-		/// Enables the DTR line when the device is opened and leaves it on
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Enable =
-		0x01;
-
-
-
-
-		/// <summary>
-		/// Enables DTR handshaking.
-		/// If handshaking is enabled, it is an error for the application to adjust
-		/// the line by using the EscapeCommFunction function.
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Handshake =
-		0x02;
-	};
-
-
-
-
-	/// <summary>
-	/// The RTS (request-to-send) flow control
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// WinBase.h:
-	/// 
-	/// #define RTS_CONTROL_DISABLE    0x00
-	/// #define RTS_CONTROL_ENABLE     0x01
-	/// #define RTS_CONTROL_HANDSHAKE  0x02
-	/// #define RTS_CONTROL_TOGGLE     0x03
-	/// </remarks>
-	namespace
-	Rts_Control
-	{
-		/// <summary>
-		/// Disables the RTS line when the device is opened and leaves it disabled
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Disable =
-		0x00;
-
-
-
-
-		/// <summary>
-		/// Enables the RTS line when the device is opened and leaves it on
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Enable =
-		0x01;
-
-
-
-
-		/// <summary>
-		/// Enables RTS handshaking. The driver raises the RTS line when the "type-ahead" (input) buffer
-		/// is less than one-half full and lowers the RTS line when the buffer is more than three-quarters full.
-		/// If handshaking is enabled, it is an error for the application to adjust the line by using the
-		/// EscapeCommFunction function.
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Handshake =
-		0x02;
-
-
-
-
-		/// <summary>
-		/// Specifies that the RTS line will be high if bytes are available for transmission.
-		/// After all buffered bytes have been sent, the RTS line will be low.
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		readonly
-		uint32
-		Toggle =
-		0x03;
-	};
-
-
-
-
-	/// <summary>
-	/// The parity scheme to be used
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// WinBase.h:
-	/// 
-	/// #define NOPARITY    0
-	/// #define ODDPARITY   1
-	/// #define EVENPARITY  2
-	/// #define MARKPARITY  3
-	/// #define SPACEPARITY 4
-	/// </remarks>
-	namespace
-	Parity
-	{
-		readonly
-		uint8
-		No =
-		0;
-
-
-
-
-		readonly
-		uint8
-		Odd =
-		1;
-
-
-
-
-		readonly
-		uint8
-		Even =
-		2;
-
-
-
-
-		readonly
-		uint8
-		Mark =
-		3;
-
-
-
-
-		readonly
-		uint8
-		Space =
-		4;
-	};
-
-
-
-
-	/// <summary>
-	/// The number of stop bits to be used
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// WinBase.h:
-	/// 
-	/// #define ONESTOPBIT   0
-	/// #define ONE5STOPBITS 1
-	/// #define TWOSTOPBITS  2
-	/// </remarks>
-	namespace
-	Stop_Bits
-	{
-		readonly
-		uint8
-		One =
-		0;
-
-
-
-
-		readonly
-		uint8
-		One_And_Half =
-		1;
-
-
-
-
-		readonly
-		uint8
-		Two =
-		2;
-	};
-
-
-
-
-	class
-	Comm_Control_Block
-	{
-		/// <summary>
-		/// The baud rate at which the communications device operates.
-		/// This member can be an actual baud rate value, or one of the standard values : 110, 300, 600, 1200 etc.
-		/// </summary>
-		public:
-		uint32
-		baud_rate;
-
-
-
-
-		/// <summary>
-		/// If this member is "true", binary mode is enabled. Windows does not support non-binary mode transfers,
-		/// so this member must be "true".
-		/// </summary>
-		public:
-		bool
-		binary;
-
-
-
-
-		/// <summary>
-		/// If this member is "true", parity checking is performed and errors are reported
-		/// </summary>
-		public:
-		bool
-		check_parity;
-
-
-
-
-		/// <summary>
-		/// If this member is "true", the CTS (clear-to-send) signal is monitored for output flow control.
-		/// If this member is "true" and CTS is turned off, output is suspended until CTS is sent again.
-		/// </summary>
-		public:
-		bool
-		outx_cts_flow;
-
-
-
-
-		/// <summary>
-		/// If this member is "true", the DSR (data-set-ready) signal is monitored for output flow control.
-		/// If this member is "true" and DSR is turned off, output is suspended until DSR is sent again.
-		/// </summary>
-		public:
-		bool
-		outx_dsr_flow;
-
-
-
-
 		/// <summary>
 		/// The DTR (data-terminal-ready) flow control
 		/// </summary>
-		public:
-		uint32
-		Dtr_Control;
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define DTR_CONTROL_DISABLE   0x00
+		/// #define DTR_CONTROL_ENABLE    0x01
+		/// #define DTR_CONTROL_HANDSHAKE 0x02
+		/// </remarks>
+		namespace
+		Dtr_Control
+		{
+			/// <summary>
+			/// Disables the DTR line when the device is opened and leaves it disabled
+			/// </summary>
+			readonly
+			uint32
+			Disable =
+			0x00;
 
 
 
 
-		/// <summary>
-		/// If this member is "true", the communications driver is sensitive to the state of the DSR signal.
-		/// The driver ignores any bytes received, unless the DSR modem input line is high.
-		/// </summary>
-		public:
-		bool
-		dsr_sensitivity;
+			/// <summary>
+			/// Enables the DTR line when the device is opened and leaves it on
+			/// </summary>
+			readonly
+			uint32
+			Enable =
+			0x01;
 
 
 
 
-		/// <summary>
-		/// If this member is "true", transmission continues after the input buffer has come within "x_off_limit"
-		/// bytes of being full and the driver has transmitted the "x_off_char" character to stop receiving bytes.
-		/// If this member is "false", transmission does not continue until the input buffer is within "x_on_limit"
-		/// bytes of being empty and the driver has transmitted the "x_on_char" character to resume reception.
-		/// </summary>
-		public:
-		bool
-		tx_continue_on_x_off;
-
-
-
-
-		/// <summary>
-		/// Indicates whether XON/XOFF flow control is used during transmission.
-		/// If this member is "true", transmission stops when the "x_off_char" character is received and starts
-		/// again when the "x_on_char" character is received.
-		/// </summary>
-		public:
-		bool
-		out_x;
-
-
-
-
-		/// <summary>
-		/// Indicates whether XON/XOFF flow control is used during reception.
-		/// If this member is "true", the "x_off_char" character is sent when the input buffer comes within
-		/// "x_off_limit" bytes of being full, and the "x_on_char" character is sent when the input buffer comes
-		/// within "x_on_limit" bytes of being empty.
-		/// </summary>
-		public:
-		bool
-		in_x;
-
-
-
-
-		/// <summary>
-		/// Indicates whether bytes received with parity errors are replaced with the character specified
-		/// by the "error_char" member.If this member is "true" and the fParity member is "true", replacement occurs.
-		/// </summary>
-		public:
-		bool
-		use_error_char;
-
-
-
-
-		/// <summary>
-		/// If this member is "true", null bytes are discarded when received
-		/// </summary>
-		public:
-		bool
-		discard_null_bytes;
+			/// <summary>
+			/// Enables DTR handshaking.
+			/// If handshaking is enabled, it is an error for the application to adjust
+			/// the line by using the EscapeCommFunction function.
+			/// </summary>
+			readonly
+			uint32
+			Handshake =
+			0x02;
+		};
 
 
 
@@ -1379,57 +1015,63 @@ namespace
 		/// <summary>
 		/// The RTS (request-to-send) flow control
 		/// </summary>
-		public:
-		uint32
-		Rts_Control;
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define RTS_CONTROL_DISABLE    0x00
+		/// #define RTS_CONTROL_ENABLE     0x01
+		/// #define RTS_CONTROL_HANDSHAKE  0x02
+		/// #define RTS_CONTROL_TOGGLE     0x03
+		/// </remarks>
+		namespace
+		Rts_Control
+		{
+			/// <summary>
+			/// Disables the RTS line when the device is opened and leaves it disabled
+			/// </summary>
+			readonly
+			uint32
+			Disable =
+			0x00;
 
 
 
 
-		/// <summary>
-		/// If this member is "true", the driver terminates all read and write operations with an error status
-		/// if an error occurs.The driver will not accept any further communications operations until the
-		/// application has acknowledged the error by calling the ClearCommError function.
-		/// </summary>
-		public:
-		bool
-		abort_on_error;
+			/// <summary>
+			/// Enables the RTS line when the device is opened and leaves it on
+			/// </summary>
+			readonly
+			uint32
+			Enable =
+			0x01;
 
 
 
 
-		/// <summary>
-		/// The minimum number of bytes allowed in the input buffer before flow control is activated to
-		/// inhibit the sender.Note that the sender may transmit characters after the flow control signal
-		/// has been activated, so this value should never be zero.This assumes that either XON / XOFF, RTS,
-		/// or DTR input flow control is specified in "in_x", "rts_control", or "dtr_control".
-		/// </summary>
-		public:
-		uint16
-		x_on_limit;
+			/// <summary>
+			/// Enables RTS handshaking. The driver raises the RTS line when the "type-ahead" (input) buffer
+			/// is less than one-half full and lowers the RTS line when the buffer is more than three-quarters full.
+			/// If handshaking is enabled, it is an error for the application to adjust the line by using the
+			/// EscapeCommFunction function.
+			/// </summary>
+			readonly
+			uint32
+			Handshake =
+			0x02;
 
 
 
 
-		/// <summary>
-		/// The maximum number of bytes allowed in the input buffer before flow control is activated to allow
-		/// transmission by the sender.This assumes that either XON / XOFF, RTS, or DTR input flow control is
-		/// specified in "in_x", "rts_control", or "dtr_control".The maximum number of bytes allowed is calculated
-		/// by subtracting this value from the size, in bytes, of the input buffer.
-		/// </summary>
-		public:
-		uint16
-		x_off_limit;
-
-
-
-
-		/// <summary>
-		/// The number of bits in the bytes transmitted and received: 4-8 bits
-		/// </summary>
-		public:
-		uint8
-		byte_length;
+			/// <summary>
+			/// Specifies that the RTS line will be high if bytes are available for transmission.
+			/// After all buffered bytes have been sent, the RTS line will be low.
+			/// </summary>
+			readonly
+			uint32
+			Toggle =
+			0x03;
+		};
 
 
 
@@ -1437,9 +1079,56 @@ namespace
 		/// <summary>
 		/// The parity scheme to be used
 		/// </summary>
-		public:
-		uint8
-		Parity;
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define NOPARITY    0
+		/// #define ODDPARITY   1
+		/// #define EVENPARITY  2
+		/// #define MARKPARITY  3
+		/// #define SPACEPARITY 4
+		/// </remarks>
+		namespace
+		Parity
+		{
+			readonly
+			uint8
+			No =
+			0;
+
+
+
+
+			readonly
+			uint8
+			Odd =
+			1;
+
+
+
+
+			readonly
+			uint8
+			Even =
+			2;
+
+
+
+
+			readonly
+			uint8
+			Mark =
+			3;
+
+
+
+
+			readonly
+			uint8
+			Space =
+			4;
+		};
 
 
 
@@ -1447,165 +1136,460 @@ namespace
 		/// <summary>
 		/// The number of stop bits to be used
 		/// </summary>
-		public:
-		uint8
-		Stop_Bits;
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define ONESTOPBIT   0
+		/// #define ONE5STOPBITS 1
+		/// #define TWOSTOPBITS  2
+		/// </remarks>
+		namespace
+		Stop_Bits
+		{
+			readonly
+			uint8
+			One =
+			0;
+
+
+
+
+			readonly
+			uint8
+			One_And_Half =
+			1;
+
+
+
+
+			readonly
+			uint8
+			Two =
+			2;
+		};
+
+
+
+
+		class
+		Управляющий_Блок
+		{
+			/// <summary>
+			/// The baud rate at which the communications device operates.
+			/// This member can be an actual baud rate value, or one of the standard values : 110, 300, 600, 1200 etc.
+			/// </summary>
+			public:
+			uint32
+			Baud_Rate;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", binary mode is enabled. Windows does not support non-binary mode transfers,
+			/// so this member must be "true".
+			/// </summary>
+			public:
+			bool
+			Binary;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", parity checking is performed and errors are reported
+			/// </summary>
+			public:
+			bool
+			Check_Parity;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", the CTS (clear-to-send) signal is monitored for output flow control.
+			/// If this member is "true" and CTS is turned off, output is suspended until CTS is sent again.
+			/// </summary>
+			public:
+			bool
+			Outx_Cts_Flow;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", the DSR (data-set-ready) signal is monitored for output flow control.
+			/// If this member is "true" and DSR is turned off, output is suspended until DSR is sent again.
+			/// </summary>
+			public:
+			bool
+			Outx_Dsr_Flow;
+
+
+
+
+			/// <summary>
+			/// The DTR (data-terminal-ready) flow control
+			/// </summary>
+			public:
+			uint32
+			Dtr_Control;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", the communications driver is sensitive to the state of the DSR signal.
+			/// The driver ignores any bytes received, unless the DSR modem input line is high.
+			/// </summary>
+			public:
+			bool
+			Dsr_Sensitivity;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", transmission continues after the input buffer has come within "x_off_limit"
+			/// bytes of being full and the driver has transmitted the "x_off_char" character to stop receiving bytes.
+			/// If this member is "false", transmission does not continue until the input buffer is within "x_on_limit"
+			/// bytes of being empty and the driver has transmitted the "x_on_char" character to resume reception.
+			/// </summary>
+			public:
+			bool
+			Tx_Continue_On_X_Off;
+
+
+
+
+			/// <summary>
+			/// Indicates whether XON/XOFF flow control is used during transmission.
+			/// If this member is "true", transmission stops when the "x_off_char" character is received and starts
+			/// again when the "x_on_char" character is received.
+			/// </summary>
+			public:
+			bool
+			Out_X;
+
+
+
+
+			/// <summary>
+			/// Indicates whether XON/XOFF flow control is used during reception.
+			/// If this member is "true", the "x_off_char" character is sent when the input buffer comes within
+			/// "x_off_limit" bytes of being full, and the "x_on_char" character is sent when the input buffer comes
+			/// within "x_on_limit" bytes of being empty.
+			/// </summary>
+			public:
+			bool
+			In_X;
+
+
+
+
+			/// <summary>
+			/// Indicates whether bytes received with parity errors are replaced with the character specified
+			/// by the "error_char" member.If this member is "true" and the fParity member is "true", replacement occurs.
+			/// </summary>
+			public:
+			bool
+			Use_Error_Char;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", null bytes are discarded when received
+			/// </summary>
+			public:
+			bool
+			Discard_Null_Bytes;
+
+
+
+
+			/// <summary>
+			/// The RTS (request-to-send) flow control
+			/// </summary>
+			public:
+			uint32
+			Rts_Control;
+
+
+
+
+			/// <summary>
+			/// If this member is "true", the driver terminates all read and write operations with an error status
+			/// if an error occurs.The driver will not accept any further communications operations until the
+			/// application has acknowledged the error by calling the ClearCommError function.
+			/// </summary>
+			public:
+			bool
+			Abort_On_Error;
+
+
+
+
+			/// <summary>
+			/// The minimum number of bytes allowed in the input buffer before flow control is activated to
+			/// inhibit the sender.Note that the sender may transmit characters after the flow control signal
+			/// has been activated, so this value should never be zero.This assumes that either XON / XOFF, RTS,
+			/// or DTR input flow control is specified in "in_x", "rts_control", or "dtr_control".
+			/// </summary>
+			public:
+			uint16
+			X_On_Limit;
+
+
+
+
+			/// <summary>
+			/// The maximum number of bytes allowed in the input buffer before flow control is activated to allow
+			/// transmission by the sender.This assumes that either XON / XOFF, RTS, or DTR input flow control is
+			/// specified in "in_x", "rts_control", or "dtr_control".The maximum number of bytes allowed is calculated
+			/// by subtracting this value from the size, in bytes, of the input buffer.
+			/// </summary>
+			public:
+			uint16
+			X_Off_Limit;
+
+
+
+
+			/// <summary>
+			/// The number of bits in the bytes transmitted and received: 4-8 bits
+			/// </summary>
+			public:
+			uint8
+			Byte_Length;
+
+
+
+
+			/// <summary>
+			/// The parity scheme to be used
+			/// </summary>
+			public:
+			uint8
+			Parity;
+
+
+
+
+			/// <summary>
+			/// The number of stop bits to be used
+			/// </summary>
+			public:
+			uint8
+			Stop_Bits;
+
+
+
+
+			/// <summary>
+			/// The value of the XON character for both transmission and reception
+			/// </summary>
+			public:
+			char
+			X_On_Char;
+
+
+
+
+			/// <summary>
+			/// The value of the XOFF character for both transmission and reception
+			/// </summary>
+			public:
+			char
+			X_Off_Char;
+
+
+
+
+			/// <summary>
+			/// The value of the character used to replace bytes received with a parity error
+			/// </summary>
+			public:
+			char
+			Error_Char;
+
+
+
+
+			/// <summary>
+			/// The value of the character used to signal the end of data
+			/// </summary>
+			public:
+			char
+			End_Char;
+
+
+
+
+			/// <summary>
+			/// The value of the character used to signal an event
+			/// </summary>
+			public:
+			char
+			Event_Char;
+		};
+
+
+
+
+		proc
+		Установить_Состояние
+		(
+			readonly Файл::Описатель Описатель,
+			readonly Управляющий_Блок * readonly Управляющий_Блок
+		);
+
+
+
+
+		proc
+		Установить_Таймауты
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Read_Interval,
+			readonly uint32 Read_Total_Multiplier,
+			readonly uint32 Read_Total_Readonlyant,
+			readonly uint32 Write_Total_Multiplier,
+			readonly uint32 Write_Total_Readonlyant
+		);
+
+
+
+
+		proc
+		Установить_Буферы
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Input,
+			readonly uint32 Output
+		);
 
 
 
 
 		/// <summary>
-		/// The value of the XON character for both transmission and reception
+		/// Purge
 		/// </summary>
-		public:
-		char
-		x_on_char;
+		/// 
+		/// <remarks>
+		/// WinBase.h:
+		/// 
+		/// #define PURGE_TXABORT 0x0001
+		/// #define PURGE_RXABORT 0x0002
+		/// #define PURGE_TXCLEAR 0x0004
+		/// #define PURGE_RXCLEAR 0x0008
+		/// </remarks>
+		namespace
+		Purge
+		{
+			/// <summary>
+			/// Terminates all outstanding overlapped write operations and returns immediately,
+			/// even if the write operations have not been completed.
+			/// </summary>
+			readonly
+			uint16
+			Tx_Abort =
+			0x0001;
+
+
+
+
+			/// <summary>
+			/// Terminates all outstanding overlapped read operations and returns immediately,
+			/// even if the read operations have not been completed.
+			/// </summary>
+			readonly
+			uint16
+			Rx_Abort =
+			0x0002;
+
+
+
+
+			/// <summary>
+			/// Clears the output buffer (if the device driver has one)
+			/// </summary>
+			readonly
+			uint16
+			Tx_Clear =
+			0x0004;
+
+
+
+
+			/// <summary>
+			/// Clears the input buffer (if the device driver has one)
+			/// </summary>
+			readonly
+			uint16
+			Rx_Clear =
+			0x0008;
+		}
 
 
 
 
 		/// <summary>
-		/// The value of the XOFF character for both transmission and reception
+		/// Purge
 		/// </summary>
-		public:
-		char
-		x_off_char;
+		proc
+		Очистить
+		(
+			readonly Файл::Описатель Описатель,
+			readonly uint32 Флаги
+		);
+	}
+}
 
 
 
 
-		/// <summary>
-		/// The value of the character used to replace bytes received with a parity error
-		/// </summary>
-		public:
-		char
-		error_char;
-
-
-
-
-		/// <summary>
-		/// The value of the character used to signal the end of data
-		/// </summary>
-		public:
-		char
-		end_char;
-
-
-
-
-		/// <summary>
-		/// The value of the character used to signal an event
-		/// </summary>
-		public:
-		char
-		event_char;
-	};
-
-
-
-
+/// <summary>
+/// Папка
+/// </summary>
+namespace
+Папка
+{
+	/// <summary>
+	/// Создаёт папку, если она не существует
+	/// </summary>
 	proc
-	Comm_Set_State
-	(
-		readonly Файл::Описатель Описатель,
-		readonly Comm_Control_Block * readonly Control_Block
-	);
-
-
-
-
-	proc
-	Comm_Set_Timeouts
-	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 read_interval,
-		readonly uint32 read_total_multiplier,
-		readonly uint32 read_total_readonlyant,
-		readonly uint32 write_total_multiplier,
-		readonly uint32 write_total_readonlyant
-	);
-
-
-
-
-	proc
-	Comm_Setup_Buffers
-	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 input,
-		readonly uint32 output
-	);
+	Создать_Если_Не_Существует(readonly uni_16_le * readonly Путь);
 
 
 
 
 	/// <summary>
-	/// Purge
+	/// Устанавливает текущую папку
 	/// </summary>
-	/// 
-	/// <remarks>
-	/// WinBase.h:
-	/// 
-	/// #define PURGE_TXABORT 0x0001
-	/// #define PURGE_RXABORT 0x0002
-	/// #define PURGE_TXCLEAR 0x0004
-	/// #define PURGE_RXCLEAR 0x0008
-	/// </remarks>
-	namespace
-	Purge
-	{
-		/// <summary>
-		/// Terminates all outstanding overlapped write operations and returns immediately,
-		/// even if the write operations have not been completed.
-		/// </summary>
-		readonly
-		uint16
-		tx_abort =
-		0x0001;
-
-
-
-
-		/// <summary>
-		/// Terminates all outstanding overlapped read operations and returns immediately,
-		/// even if the read operations have not been completed.
-		/// </summary>
-		readonly
-		uint16
-		rx_abort =
-		0x0002;
-
-
-
-
-		/// <summary>
-		/// Clears the output buffer (if the device driver has one)
-		/// </summary>
-		readonly
-		uint16
-		tx_clear =
-		0x0004;
-
-
-
-
-		/// <summary>
-		/// Clears the input buffer (if the device driver has one)
-		/// </summary>
-		readonly
-		uint16
-		rx_clear =
-		0x0008;
-	}
-
-
-
-
 	proc
-	Comm_Purge
+	Установить_Текущую(readonly uni_16_le * readonly Путь);
+
+
+
+
+	/// <summary>
+	/// Возвращает bool - существует ли папка
+	/// </summary>
+	bool
+	Существует_Ли(readonly uni_16_le * readonly Путь);
+
+
+
+
+	/// <summary>
+	/// Перемещает папку вместе с содержимым
+	/// </summary>
+	proc
+	Переместить_Вместе_С_Содержимым
 	(
-		readonly Файл::Описатель Описатель,
-		readonly uint32 flags
+		readonly uni_16_le * readonly Существующий_Путь,
+		readonly uni_16_le * readonly Новый_Путь
 	);
-};
+}
