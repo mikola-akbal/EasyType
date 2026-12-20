@@ -205,6 +205,9 @@
     <ClInclude Include="Libraries\Файл_Процесса.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Libraries\Журнал.Хранилище.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Системное_Окно.cpp">
@@ -484,6 +487,9 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Хранилище.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>
