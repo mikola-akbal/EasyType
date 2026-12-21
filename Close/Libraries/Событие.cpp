@@ -26,18 +26,25 @@ namespace
 Событие
 {
 	Событие::Описатель
-	Создать(readonly Событие::Сброс Сброс, readonly bool Начальное_Состояние, readonly uni_16_le * readonly Имя)
+	Создать
+	(
+		readonly Событие::Сброс Сброс,
+		readonly bool Начальное_Состояние,
+		readonly uni_16_le * readonly Имя
+	)
 	{
 		Фреймворк::BOOL
 		Initial_State;
 
 		if (Начальное_Состояние == true)
 		{
-			Initial_State = TRUE;
+			Initial_State =
+			TRUE;
 		}
 		else
 		{
-			Initial_State = FALSE;
+			Initial_State =
+			FALSE;
 		}
 
 
@@ -83,7 +90,11 @@ namespace
 
 
 	Событие::Описатель
-	Открыть(readonly uni_16_le * readonly Имя, readonly Событие::Доступ Доступ)
+	Открыть
+	(
+		readonly uni_16_le * readonly Имя,
+		readonly Событие::Доступ Доступ
+	)
 	{
 		if (Имя == null)
 		{
@@ -101,6 +112,7 @@ namespace
 
 
 
+		readonly
 		Фреймворк::HANDLE
 		Описатель =
 		Фреймворк::OpenEventW
@@ -228,10 +240,15 @@ namespace
 
 
 
-	/*	The same with WAIT_OBJECT_0 that can not be used because of type DWORD inside macro.
-		WinBase.h: #define WAIT_OBJECT_0 ((STATUS_WAIT_0 ) + 0 )
-		WinNT.h: #define STATUS_WAIT_0 ((DWORD)0x00000000L)
-	*/
+	// The same with WAIT_OBJECT_0 that can not be used because of type DWORD inside macro
+	// 
+	// WinBase.h:
+	// 
+	// #define WAIT_OBJECT_0 ((STATUS_WAIT_0 ) + 0 )
+	// 
+	// WinNT.h:
+	// 
+	// #define STATUS_WAIT_0 ((DWORD)0x00000000L)
 	#define WAIT_OBJECT_0_ (0)
 
 

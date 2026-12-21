@@ -37,7 +37,8 @@ false;
 
 extern "C"
 bool
-Cpuid_Sse2 = false;
+Cpuid_Sse2 =
+false;
 
 
 
@@ -299,7 +300,8 @@ proc
 
 	if (Cpuid_Sse2 && Cpuid_Aes)
 	{
-		Cpuid_Sse2_Aes = true;
+		Cpuid_Sse2_Aes =
+		true;
 	}
 
 
@@ -307,6 +309,7 @@ proc
 
 	if (Cpuid_Sse2 && Cpuid_Sha)
 	{
-		Cpuid_Sse2_Sha = true;
+		Cpuid_Sse2_Sha =
+		true;
 	}
 }

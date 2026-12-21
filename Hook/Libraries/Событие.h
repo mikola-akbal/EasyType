@@ -58,7 +58,11 @@ namespace
 		/// 
 		/// Требует ручного сброса События для установки его в несигнальное состояние.
 		/// </summary>
-		Ручной = TRUE,
+		Ручной =
+		TRUE,
+
+
+
 
 		/// <summary>
 		/// Автоматический сброс События.
@@ -66,7 +70,8 @@ namespace
 		/// Событие автоматически сбрасывается в несигнальное состояние после того,
 		/// как один ожидающий поток получает сигнал о его установке и освобождается.
 		/// </summary>
-		Автоматический = FALSE
+		Автоматический =
+		FALSE
 	};
 
 
@@ -95,7 +100,12 @@ namespace
 	/// Описатель События, который гарантированно не равен null
 	/// </returns>
 	Событие::Описатель
-	Создать(readonly Событие::Сброс Сброс, readonly bool Начальное_Состояние, readonly uni_16_le * readonly Имя);
+	Создать
+	(
+		readonly Событие::Сброс Сброс,
+		readonly bool Начальное_Состояние,
+		readonly uni_16_le * readonly Имя
+	);
 
 
 
@@ -109,32 +119,53 @@ namespace
 		/// <summary>
 		/// Стандартные права чтения События
 		/// </summary>
-		Стандартные_Права_Чтения = STANDARD_RIGHTS_READ,
+		Стандартные_Права_Чтения =
+		STANDARD_RIGHTS_READ,
+
+
+
 
 		/// <summary>
 		/// Стандартные права записи События
 		/// </summary>
-		Стандартные_Права_Записи = STANDARD_RIGHTS_WRITE,
+		Стандартные_Права_Записи =
+		STANDARD_RIGHTS_WRITE,
+
+
+
 
 		/// <summary>
 		/// Синхронизация События
 		/// </summary>
-		Синхронизация = SYNCHRONIZE,
+		Синхронизация =
+		SYNCHRONIZE,
+
+
+
 
 		/// <summary>
 		/// Удаление События
 		/// </summary>
-		Удаление = DELETE,
+		Удаление =
+		DELETE,
+
+
+
 
 		/// <summary>
 		/// Изменение состояния События
 		/// </summary>
-		Изменение_Состояния = EVENT_MODIFY_STATE,
+		Изменение_Состояния =
+		EVENT_MODIFY_STATE,
+
+
+
 
 		/// <summary>
 		/// Полный доступ к Событию
 		/// </summary>
-		Полный_Доступ = EVENT_ALL_ACCESS
+		Полный_Доступ =
+		EVENT_ALL_ACCESS
 	};
 
 
@@ -154,7 +185,11 @@ namespace
 	/// Описатель События, который гарантированно не равен null
 	/// </returns>
 	Событие::Описатель
-	Открыть(readonly uni_16_le * readonly Имя, readonly Событие::Доступ Доступ);
+	Открыть
+	(
+		readonly uni_16_le * readonly Имя,
+		readonly Событие::Доступ Доступ
+	);
 
 
 
@@ -187,7 +222,9 @@ namespace
 
 
 	#if !defined(Бесконечность)
-		/* WinBase.h: #define INFINITE 0xFFFFFFFF */
+		// WinBase.h:
+		// 
+		// #define INFINITE 0xFFFFFFFF
 		#define Бесконечность (0xFFFFFFFF)
 	#endif
 
