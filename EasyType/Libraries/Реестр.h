@@ -106,7 +106,7 @@ namespace
 		/// </summary>
 		readonly
 		uint8
-		ClassesRoot =
+		Classes_Root =
 		0;
 
 
@@ -117,7 +117,7 @@ namespace
 		/// </summary>
 		readonly
 		uint8
-		CurrentUser =
+		Current_User =
 		1;
 
 
@@ -128,7 +128,7 @@ namespace
 		/// </summary>
 		readonly
 		uint8
-		LocalMachine =
+		Local_Machine =
 		2;
 
 
@@ -150,7 +150,7 @@ namespace
 		/// </summary>
 		readonly
 		uint8
-		CurrentConfig =
+		Current_Config =
 		5;
 	}
 

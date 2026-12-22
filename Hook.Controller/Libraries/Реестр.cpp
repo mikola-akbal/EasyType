@@ -100,15 +100,15 @@ namespace
 	{
 		branch (Корень)
 		{
-			equal Реестр::Корень::ClassesRoot :		return HKEY_CLASSES_ROOT_;
+			equal Реестр::Корень::Classes_Root :		return HKEY_CLASSES_ROOT_;
 
-			equal Реестр::Корень::CurrentUser :		return HKEY_CURRENT_USER_;
+			equal Реестр::Корень::Current_User :		return HKEY_CURRENT_USER_;
 
-			equal Реестр::Корень::LocalMachine :	return HKEY_LOCAL_MACHINE_;
+			equal Реестр::Корень::Local_Machine :		return HKEY_LOCAL_MACHINE_;
 
-			equal Реестр::Корень::Users :			return HKEY_USERS_;
+			equal Реестр::Корень::Users :				return HKEY_USERS_;
 
-			equal Реестр::Корень::CurrentConfig :	return HKEY_CURRENT_CONFIG_;
+			equal Реестр::Корень::Current_Config :		return HKEY_CURRENT_CONFIG_;
 
 			other :
 			{
@@ -182,6 +182,8 @@ namespace
 
 
 
+		#undef Закрыть_Описатель_Ключа
+
 		#define Закрыть_Описатель_Ключа()												\
 			if (Описатель_Ключа != null)												\
 			{																			\
@@ -212,6 +214,11 @@ namespace
 																						\
 					throw Исключение;													\
 				}																		\
+																						\
+																						\
+																						\
+																						\
+				Описатель_Ключа = null;													\
 			}																			\
 
 
@@ -278,11 +285,15 @@ namespace
 
 
 
-			Фреймворк::DWORD Тип_Данных;
+			Фреймворк::DWORD
+			Тип_Данных;
 
-			Фреймворк::DWORD Данные;
+			Фреймворк::DWORD
+			Данные;
 
-			Фреймворк::DWORD Длина_Данных = length(Фреймворк::DWORD);
+			Фреймворк::DWORD
+			Длина_Данных =
+			length(Фреймворк::DWORD);
 
 
 
@@ -466,6 +477,8 @@ namespace
 
 
 
+		#undef Закрыть_Описатель_Ключа
+
 		#define Закрыть_Описатель_Ключа()												\
 			if (Описатель_Ключа != null)												\
 			{																			\
@@ -496,6 +509,11 @@ namespace
 																						\
 					throw Исключение;													\
 				}																		\
+																						\
+																						\
+																						\
+																						\
+				Описатель_Ключа = null;													\
 			}																			\
 
 
