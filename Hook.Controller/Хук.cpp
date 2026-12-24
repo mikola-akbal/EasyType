@@ -54,10 +54,10 @@ namespace
 		Описатель =
 		Фреймворк::SetWindowsHookExW
 		(
-			WH_KEYBOARD,
-			Dll_С_Хуком::Keyboard_Procedure,
-			Dll_С_Хуком::Описатель,
-			0
+			WH_KEYBOARD,						// _In_ int idHook
+			Dll_С_Хуком::Keyboard_Procedure,	// _In_ HOOKPROC lpfn
+			Dll_С_Хуком::Описатель,				// _In_opt_ HINSTANCE hmod
+			0									// _In_ DWORD dwThreadId
 		);
 
 
@@ -103,7 +103,10 @@ namespace
 		readonly
 		Фреймворк::BOOL
 		Результат =
-		Фреймворк::UnhookWindowsHookEx(Описатель);
+		Фреймворк::UnhookWindowsHookEx
+		(
+			Описатель		// _In_ HHOOK hhk
+		);
 
 
 
