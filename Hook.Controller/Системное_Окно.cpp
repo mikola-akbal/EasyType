@@ -31,7 +31,7 @@
 
 #include "Hook.Controller.h"
 #include "Системное_Окно.h"
-#include "Хук.h"
+#include "Хуки.h"
 
 
 
@@ -79,7 +79,7 @@ namespace
 			{
 				try
 				{
-					Хук::Установить();
+					Хуки::Установить();
 
 					return 0;
 				}
@@ -113,7 +113,7 @@ namespace
 			{
 				try
 				{
-					Хук::Убрать();
+					Хуки::Убрать();
 
 					return 0;
 				}

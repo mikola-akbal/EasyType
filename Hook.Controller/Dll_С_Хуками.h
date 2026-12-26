@@ -27,20 +27,20 @@ namespace
 
 
 /// <summary>
-/// Dll с хуком
+/// Dll с хуками
 /// </summary>
 namespace
-Dll_С_Хуком
+Dll_С_Хуками
 {
 	/// <summary>
-	/// Исключение Dll с хуком
+	/// Исключение Dll с хуками
 	/// </summary>
 	class
 	Исключение : public ::Исключение
 	{
 		public: Исключение() : ::Исключение()
 		{
-			Имя_Типа = L"Dll_С_Хуком::Исключение";
+			Имя_Типа = L"Dll_С_Хуками::Исключение";
 		}
 	};
 
@@ -48,7 +48,7 @@ Dll_С_Хуком
 
 
 	/// <summary>
-	/// Загружает Dll с хуком
+	/// Загружает Dll с хуками
 	/// </summary>
 	proc
 	Загрузить();
@@ -57,7 +57,7 @@ Dll_С_Хуком
 
 
 	/// <summary>
-	/// Освобождает Dll с хуком
+	/// Освобождает Dll с хуками
 	/// </summary>
 	proc
 	Освободить();
@@ -66,7 +66,7 @@ Dll_С_Хуком
 
 
 	/// <summary>
-	/// Описатель Dll с хуком
+	/// Описатель Dll с хуками
 	/// </summary>
 	extern
 	Фреймворк::HMODULE
@@ -81,4 +81,14 @@ Dll_С_Хуком
 	extern
 	Фреймворк::HOOKPROC
 	Low_Level_Keyboard_Procedure;
+
+
+
+
+	/// <summary>
+	/// Указатель на Keyboard_Procedure()
+	/// </summary>
+	extern
+	Фреймворк::HOOKPROC
+	Keyboard_Procedure;
 }

@@ -13,6 +13,9 @@
     <Filter Include="Low_Level_Keyboard_Procedure">
       <UniqueIdentifier>{501cd082-ec5f-4fbd-8db8-eba0d88da79e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Keyboard_Procedure">
+      <UniqueIdentifier>{a6c3699e-f9c3-4a0c-9b9f-7af6f9803039}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Раскладки.h">
@@ -415,6 +418,9 @@
     </ClCompile>
     <ClCompile Include="Low_Level_Keyboard_Procedure.cpp">
       <Filter>Low_Level_Keyboard_Procedure</Filter>
+    </ClCompile>
+    <ClCompile Include="Keyboard_Procedure.cpp">
+      <Filter>Keyboard_Procedure</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -22,29 +22,37 @@
 
 
 
-#include "Dll_С_Хуком.h"
+#include "Dll_С_Хуками.h"
 
 
 
 
 namespace
-Dll_С_Хуком
+Dll_С_Хуками
 {
 	#if defined(_M_AMD64)
+
 		#define Имя_Файла (L"Hook.64.dll")
 
 		#define Имя_Low_Level_Keyboard_Procedure ("Low_Level_Keyboard_Procedure")
+
+		#define Имя_Keyboard_Procedure ("Keyboard_Procedure")
+
 	#elif defined(_M_IX86)
+
 		#define Имя_Файла (L"Hook.32.dll")
 
 		#define Имя_Low_Level_Keyboard_Procedure ("_Low_Level_Keyboard_Procedure@12")
+
+		#define Имя_Keyboard_Procedure ("_Keyboard_Procedure@12")
+
 	#endif
 
 
 
 
 	/// <summary>
-	/// Флаг, показывающий, что Dll с хуком загружена
+	/// Флаг, показывающий, что Dll с хуками загружена
 	/// </summary>
 	static
 	bool
@@ -68,6 +76,13 @@ Dll_С_Хуком
 
 
 
+	Фреймворк::HOOKPROC
+	Keyboard_Procedure =
+	null;
+
+
+
+
 	proc
 	Загрузить()
 	{
@@ -84,7 +99,7 @@ Dll_С_Хуком
 
 		if (Описатель == null)
 		{
-			Dll_С_Хуком::Исключение Исключение;
+			Dll_С_Хуками::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в LoadLibraryW()";
 
@@ -108,7 +123,7 @@ Dll_С_Хуком
 
 		if (Low_Level_Keyboard_Procedure == null)
 		{
-			Dll_С_Хуком::Исключение Исключение;
+			Dll_С_Хуками::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
 
@@ -117,6 +132,32 @@ Dll_С_Хуком
 			Исключение.Параметры_Указатели[0] = Описатель;
 
 			Исключение.Параметры_Ascii_7[0] = Имя_Low_Level_Keyboard_Procedure;
+
+			Исключение.Файл = __FILEW__;
+
+			Исключение.Номер_Строки = __LINE__;
+
+			throw Исключение;
+		}
+
+
+
+
+		Keyboard_Procedure =
+		(Фреймворк::HOOKPROC)
+		Фреймворк::GetProcAddress(Описатель, Имя_Keyboard_Procedure);
+
+		if (Keyboard_Procedure == null)
+		{
+			Dll_С_Хуками::Исключение Исключение;
+
+			Исключение.Сообщение = L"Ошибка в GetProcAddress()";
+
+			Исключение.GetLastError = Фреймворк::GetLastError();
+
+			Исключение.Параметры_Указатели[0] = Описатель;
+
+			Исключение.Параметры_Ascii_7[0] = Имя_Keyboard_Procedure;
 
 			Исключение.Файл = __FILEW__;
 
@@ -152,7 +193,7 @@ Dll_С_Хуком
 
 		if (!Результат)
 		{
-			Dll_С_Хуком::Исключение Исключение;
+			Dll_С_Хуками::Исключение Исключение;
 
 			Исключение.Сообщение = L"Ошибка в FreeLibrary()";
 

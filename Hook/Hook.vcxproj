@@ -220,6 +220,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
+    <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="Libraries\Cpuid.cpp" />
     <ClCompile Include="Libraries\Interlocked.cpp" />
     <ClCompile Include="Libraries\Sha256.cpp" />
