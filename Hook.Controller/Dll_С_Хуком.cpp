@@ -33,11 +33,11 @@ Dll_С_Хуком
 	#if defined(_M_AMD64)
 		#define Имя_Файла (L"Hook.64.dll")
 
-		#define Keyboard_Procedure_Имя ("Keyboard_Procedure")
+		#define Имя_Low_Level_Keyboard_Procedure ("Low_Level_Keyboard_Procedure")
 	#elif defined(_M_IX86)
 		#define Имя_Файла (L"Hook.32.dll")
 
-		#define Keyboard_Procedure_Имя ("_Keyboard_Procedure@12")
+		#define Имя_Low_Level_Keyboard_Procedure ("_Low_Level_Keyboard_Procedure@12")
 	#endif
 
 
@@ -62,7 +62,7 @@ Dll_С_Хуком
 
 
 	Фреймворк::HOOKPROC
-	Keyboard_Procedure =
+	Low_Level_Keyboard_Procedure =
 	null;
 
 
@@ -102,11 +102,11 @@ Dll_С_Хуком
 
 
 
-		Keyboard_Procedure =
+		Low_Level_Keyboard_Procedure =
 		(Фреймворк::HOOKPROC)
-		Фреймворк::GetProcAddress(Описатель, Keyboard_Procedure_Имя);
+		Фреймворк::GetProcAddress(Описатель, Имя_Low_Level_Keyboard_Procedure);
 
-		if (Keyboard_Procedure == null)
+		if (Low_Level_Keyboard_Procedure == null)
 		{
 			Dll_С_Хуком::Исключение Исключение;
 
@@ -116,7 +116,7 @@ Dll_С_Хуком
 
 			Исключение.Параметры_Указатели[0] = Описатель;
 
-			Исключение.Параметры_Ascii_7[0] = Keyboard_Procedure_Имя;
+			Исключение.Параметры_Ascii_7[0] = Имя_Low_Level_Keyboard_Procedure;
 
 			Исключение.Файл = __FILEW__;
 

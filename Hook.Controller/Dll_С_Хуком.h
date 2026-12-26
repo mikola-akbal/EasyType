@@ -76,9 +76,9 @@ Dll_С_Хуком
 
 
 	/// <summary>
-	/// Указатель на Keyboard_Procedure()
+	/// Указатель на Low_Level_Keyboard_Procedure()
 	/// </summary>
 	extern
 	Фреймворк::HOOKPROC
-	Keyboard_Procedure;
+	Low_Level_Keyboard_Procedure;
 }

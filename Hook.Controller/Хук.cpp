@@ -54,10 +54,10 @@ namespace
 		Описатель =
 		Фреймворк::SetWindowsHookExW
 		(
-			WH_KEYBOARD,						// _In_ int idHook
-			Dll_С_Хуком::Keyboard_Procedure,	// _In_ HOOKPROC lpfn
-			Dll_С_Хуком::Описатель,				// _In_opt_ HINSTANCE hmod
-			0									// _In_ DWORD dwThreadId
+			WH_KEYBOARD_LL,									// _In_ int idHook
+			Dll_С_Хуком::Low_Level_Keyboard_Procedure,		// _In_ HOOKPROC lpfn
+			Dll_С_Хуком::Описатель,							// _In_opt_ HINSTANCE hmod
+			0												// _In_ DWORD dwThreadId
 		);
 
 
@@ -71,9 +71,9 @@ namespace
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение.Параметры_Uint64[0] = WH_KEYBOARD;
+			Исключение.Параметры_Uint64[0] = WH_KEYBOARD_LL;
 
-			Исключение.Параметры_Указатели[0] = Dll_С_Хуком::Keyboard_Procedure;
+			Исключение.Параметры_Указатели[0] = Dll_С_Хуком::Low_Level_Keyboard_Procedure;
 
 			Исключение.Параметры_Указатели[0] = Dll_С_Хуком::Описатель;
 
