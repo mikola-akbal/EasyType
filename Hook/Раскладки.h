@@ -47,7 +47,7 @@ namespace
 	/// <summary>
 	/// Максимальное количество раскладок, которое поддерживает программа
 	/// </summary>
-	const
+	readonly
 	uint
 	Максимальное_Количество =
 	100;
@@ -77,7 +77,7 @@ namespace
 		/// Код виртуальной клавиши.
 		/// </summary>
 		public:
-		Фреймворк::WPARAM
+		uint8
 		Клавиша =
 		0;
 
@@ -93,7 +93,7 @@ namespace
 		/// </summary>
 		public:
 		static
-		const
+		readonly
 		uint
 		Размер_Буфера_Id =
 		8 + 1;

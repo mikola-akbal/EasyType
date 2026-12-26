@@ -4,14 +4,14 @@
     <Filter Include="DllMain">
       <UniqueIdentifier>{7b63329e-c159-43d8-8977-948c509f21bb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Keyboard_Procedure">
-      <UniqueIdentifier>{d60cd339-15e1-43ed-a52c-cf2002b0f9ce}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Раскладки">
       <UniqueIdentifier>{0b0abd71-1fae-4000-976e-3487c9556b16}</UniqueIdentifier>
     </Filter>
     <Filter Include="Libraries">
       <UniqueIdentifier>{92856096-6642-4507-97ca-934181b37c2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Low_Level_Keyboard_Procedure">
+      <UniqueIdentifier>{501cd082-ec5f-4fbd-8db8-eba0d88da79e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -148,9 +148,6 @@
   <ItemGroup>
     <ClCompile Include="DllMain.cpp">
       <Filter>DllMain</Filter>
-    </ClCompile>
-    <ClCompile Include="Keyboard_Procedure.cpp">
-      <Filter>Keyboard_Procedure</Filter>
     </ClCompile>
     <ClCompile Include="Раскладки.cpp">
       <Filter>Раскладки</Filter>
@@ -403,6 +400,9 @@
     </ClCompile>
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
       <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Low_Level_Keyboard_Procedure.cpp">
+      <Filter>Low_Level_Keyboard_Procedure</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

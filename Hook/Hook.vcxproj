@@ -220,7 +220,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
-    <ClCompile Include="Keyboard_Procedure.cpp" />
     <ClCompile Include="Libraries\Cpuid.cpp" />
     <ClCompile Include="Libraries\Interlocked.cpp" />
     <ClCompile Include="Libraries\Sha256.cpp" />
@@ -304,6 +303,7 @@
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
+    <ClCompile Include="Low_Level_Keyboard_Procedure.cpp" />
     <ClCompile Include="Раскладки.cpp" />
   </ItemGroup>
   <ItemGroup>
