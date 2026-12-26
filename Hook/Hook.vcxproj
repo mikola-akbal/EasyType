@@ -295,10 +295,14 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Ascii_7.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Uni_16_Le.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Порядок_Байтов.Поменять_На_Обратный.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int16.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int32.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int64.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int8.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint16.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint32.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint8.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Адрес_IPv4.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />

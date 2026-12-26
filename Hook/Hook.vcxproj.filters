@@ -401,6 +401,18 @@
     <ClCompile Include="Libraries\Файл_Процесса.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int8.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int16.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint8.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint16.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
     <ClCompile Include="Low_Level_Keyboard_Procedure.cpp">
       <Filter>Low_Level_Keyboard_Procedure</Filter>
     </ClCompile>
