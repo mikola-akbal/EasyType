@@ -18,35 +18,12 @@
 
 #include "Libraries\Журнал.h"
 #include "Libraries\Клавиша.h"
+#include "Libraries\Окно.h"
 
 
 
 
 #include "Раскладки.h"
-
-
-
-
-/// <summary>
-/// Возвращает описатель окна переднего плана.
-/// Может быть равен null - например, когда окно теряет активность.
-/// </summary>
-/// <returns></returns>
-static
-Фреймворк::HWND
-Найти_Окно_Переднего_Плана()
-{
-	readonly
-	Фреймворк::HWND
-	Окно_Переднего_Плана =
-	Фреймворк::GetForegroundWindow();
-
-
-
-
-	return
-	Окно_Переднего_Плана;
-}
 
 
 
@@ -74,9 +51,9 @@ proc
 
 
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Окно_Переднего_Плана =
-		Найти_Окно_Переднего_Плана();
+		Окно::Найти_Окно_Переднего_Плана();
 
 
 
@@ -88,7 +65,7 @@ proc
 			Результат =
 			Фреймворк::PostMessageW
 			(
-				Окно_Переднего_Плана,							// [in, optional] HWND   hWnd
+				(Фреймворк::HWND)Окно_Переднего_Плана,			// [in, optional] HWND   hWnd
 				WM_INPUTLANGCHANGEREQUEST,						// [in]           UINT   Msg
 				(Фреймворк::WPARAM)0,							// [in]           WPARAM wParam
 				(Фреймворк::LPARAM)Раскладка->Описатель			// [in]           LPARAM lParam
