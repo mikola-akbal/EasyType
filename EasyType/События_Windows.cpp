@@ -90,14 +90,23 @@ namespace
 	{
 		try
 		{
+			uint32
+			Id_Процесса;
+
+
+
+
 			readonly
 			Фреймворк::DWORD
 			Id_Потока =
 			Фреймворк::GetWindowThreadProcessId
 			(
-				hWnd,	// [in]            HWND    hWnd
-				null	// [out, optional] LPDWORD lpdwProcessId
+				hWnd,									// [in]            HWND    hWnd
+				(Фреймворк::LPDWORD)&Id_Процесса		// [out, optional] LPDWORD lpdwProcessId
 			);
+
+
+
 
 			if (Id_Потока == 0)
 			{
@@ -105,6 +114,9 @@ namespace
 				Фреймворк::DWORD
 				Последняя_Ошибка =
 				Фреймворк::GetLastError();
+
+
+
 
 				// Время от времени возникает следующая ошибка:
 				// 
@@ -128,16 +140,6 @@ namespace
 
 				Исключение.Параметры_Указатели[0] = hWnd;
 
-				Исключение.Параметры_Uint64[0] = event;
-
-				Исключение.Параметры_Uint64[1] = idObject;
-
-				Исключение.Параметры_Uint64[2] = idChild;
-
-				Исключение.Параметры_Uint64[3] = idEventThread;
-
-				Исключение.Параметры_Uint64[4] = dwmsEventTime;
-
 				Исключение.Файл = __FILEW__;
 
 				Исключение.Номер_Строки = __LINE__;
@@ -150,7 +152,8 @@ namespace
 
 			Состояние_EasyType::Обновить
 			(
-				Id_Потока		// readonly uint32 Id_Потока_Ввода
+				Id_Процесса,	// readonly uint32 Id_Процесса
+				Id_Потока		// readonly uint32 Id_Потока
 			);
 		}
 		catch (readonly Исключение & Исключение)

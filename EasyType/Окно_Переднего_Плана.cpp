@@ -18,6 +18,7 @@
 
 #include "Libraries\Generic.h"
 #include "Libraries\Исключение.h"
+#include "Libraries\Окно.h"
 
 
 
@@ -36,17 +37,17 @@ namespace
 	Обновить_Состояние_EasyType()
 	{
 		readonly
-		Фреймворк::HWND
+		Окно::Описатель
 		Окно_Переднего_Плана =
-		Фреймворк::GetForegroundWindow();
+		Окно::Найти_Окно_Переднего_Плана();
 
-		/* The foreground window can be NULL in certain circumstances,
-		 * such as when a window is losing activation
-		 * 
-		 * В этом случае, оставляем иконку без изменений.
-		 * Иначе, при сворачивании окна мелькает иконка неизвестной раскладки.
-		 * Что отвлекает внимание. Что несущественно, потому что при сворачивании окна ввода нет.
-		*/
+		// The foreground window can be NULL in certain circumstances,
+		// such as when a window is losing activation
+		// 
+		// В этом случае, оставляем иконку без изменений.
+		// Иначе, при сворачивании окна мелькает иконка неизвестной раскладки.
+		// Что отвлекает внимание. Что несущественно, потому что при сворачивании окна ввода нет.
+
 		if (Окно_Переднего_Плана == null)
 		{
 			return;
@@ -55,13 +56,19 @@ namespace
 
 
 
+		uint32
+		Id_Процесса;
+
+
+
+
 		readonly
 		Фреймворк::DWORD
 		Id_Потока =
-		GetWindowThreadProcessId
+		Фреймворк::GetWindowThreadProcessId
 		(
-			Окно_Переднего_Плана,	// [in]            HWND    hWnd
-			null					// [out, optional] LPDWORD lpdwProcessId
+			(Фреймворк::HWND)Окно_Переднего_Плана,		// [in]            HWND    hWnd
+			(Фреймворк::LPDWORD)&Id_Процесса			// [out, optional] LPDWORD lpdwProcessId
 		);
 
 		if (Id_Потока == 0)
@@ -70,6 +77,9 @@ namespace
 			Фреймворк::DWORD
 			Последняя_Ошибка =
 			Фреймворк::GetLastError();
+
+
+
 
 			if (Последняя_Ошибка == ERROR_INVALID_WINDOW_HANDLE)
 			{
@@ -89,6 +99,8 @@ namespace
 
 			Исключение.Параметры_Указатели[0] = Окно_Переднего_Плана;
 
+			Исключение.Параметры_Указатели[1] = &Id_Процесса;
+
 			Исключение.Файл = __FILEW__;
 
 			Исключение.Номер_Строки = __LINE__;
@@ -101,7 +113,8 @@ namespace
 
 		Состояние_EasyType::Обновить
 		(
-			Id_Потока		// readonly uint32 Id_Потока_Ввода
+			Id_Процесса,	// readonly uint32 Id_Процесса
+			Id_Потока		// readonly uint32 Id_Потока
 		);
 	}
 }

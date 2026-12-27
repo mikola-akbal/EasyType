@@ -747,7 +747,7 @@ namespace
 
 
 	proc 
-	Установить(readonly uint32 Раскладка_Клавиатуры)
+	Установить(readonly Фреймворк::HKL Раскладка_Клавиатуры)
 	{
 		// The low word contains a Language Identifier for the input language
 		// and the high word contains a device handle to the physical layout of the keyboard.
@@ -756,6 +756,7 @@ namespace
 		uint16
 		Id_Языка =
 		(uint16)
+		(uint)
 		Раскладка_Клавиатуры;
 
 
@@ -782,7 +783,11 @@ namespace
 		readonly
 		Фреймворк::HICON
 		Иконка =
-		Иконка_Раскладки::Получить(Id_Первичного_Языка, Id_Подъязыка);
+		Иконка_Раскладки::Получить
+		(
+			Id_Первичного_Языка,
+			Id_Подъязыка
+		);
 
 
 
